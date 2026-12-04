@@ -1,3 +1,4 @@
+import { agentLoopPlugins } from './agent-loop-plugins.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { Readable } from 'node:stream'
@@ -69,7 +70,7 @@ test('official rc.2 cold preview runs AgentLoop variables and SessionController 
   let requests = 0, events = 0, modelReads = 0, prepared, preparedEvents
   try {
     await ctx.plugin(SystemPrompt, { includeHarnessIdentity: false, personaPrefix: '{{provider}}/{{model}} at {{cwd}}' })
-    for (const name of ['session', 'agent', 'session-projection', 'llm', 'tools', 'tool-executor-native', 'agent-loop']) await ctx.plugin(((await load(`@deepseek-ai/dsh-${name}`)).default ?? await load(`@deepseek-ai/dsh-${name}`)), name === 'agent-loop' ? { agents: [] } : {})
+    for (const name of agentLoopPlugins(require)) await ctx.plugin(((await load(`@deepseek-ai/dsh-${name}`)).default ?? await load(`@deepseek-ai/dsh-${name}`)), name === 'agent-loop' ? { agents: [] } : {})
     await ctx.plugin((await load('@deepseek-ai/dsh-typert-registry')).default)
     await ctx.plugin((await load('@deepseek-ai/dsh-api-remote-access')).default)
     ctx.provide('fileUploads', { registerAgentResolver: () => () => {} })

@@ -14,9 +14,11 @@ Tavern 3.2.0 使用独立共享的 [dsh-prompt-assembler](https://github.com/Pla
 
 3.2.0 与 Assembler 1.2.0 适配 DSH 0.2.2-rc.1、Cordis 4.1.0 和 Node >=24.9。会话冷读取使用公开观察接口并释放句柄；推理强度遵循 DSH 原生模型选择，预设编辑器不再提供该项修改。已有 V4 历史与引用无需迁移。
 
-> 当前 Tavern 源码适配 DSH **0.2.2-rc.1**，提供独立 assembler 接入、受限 MVU、只读提示词模板与 RP 渲染。[变更记录](CHANGELOG.md) · [MIT License](LICENSE)。
+> 使用 **DSH 0.2.3-alpha.3** 时，在本源码目录依次运行 `npm ci` 和 `npm run pack:release`，从 `.local/packages/` 先安装并启用 Assembler **1.2.1**，再安装并启用 Tavern，随后重启 Host。下方已发布的 1.2.0 和 3.2.0 下载示例适用于 DSH 0.2.2 系列。
+
+> 当前 Tavern 源码适配 DSH **0.2.2-rc.1 / 0.2.3-alpha.3**，提供独立 assembler 接入、受限 MVU、只读提示词模板与 RP 渲染。[变更记录](CHANGELOG.md) · [MIT License](LICENSE)。
 >
-> 从 3.1.5 升级时，备份数据并停止目标 Host，先更新独立 Assembler 至 1.2.0，再更新 Tavern 至 3.2.0。更早仍内嵌 Assembler 的版本须先卸载旧 Tavern 软件包并保留数据，再安装两个独立组件，避免 pnpm 残留旧副本。默认 Assembler 数据目录保持不变；自定义存储与原先转发的安全配置按[升级步骤](docs/INSTALLATION.md#upgrade-to-3-2-0)处理。本版 DSH 范围为 `>=0.2.2-rc.1 <0.2.3-0`。已有 V4 会话与引用无需再次转换；更早格式按 [升级指南](docs/DSH_0.1.7_MIGRATION.md)单向迁移。不支持旧版 Host。
+> 从 3.1.5 升级时，备份数据并停止目标 Host，先更新独立 Assembler 至 1.2.0，再更新 Tavern 至 3.2.0。更早仍内嵌 Assembler 的版本须先卸载旧 Tavern 软件包并保留数据，再安装两个独立组件，避免 pnpm 残留旧副本。默认 Assembler 数据目录保持不变；自定义存储与原先转发的安全配置按[升级步骤](docs/INSTALLATION.md#upgrade-to-3-2-0)处理。本版 DSH 范围为 `>=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3`。已有 V4 会话与引用无需再次转换；更早格式按 [升级指南](docs/DSH_0.1.7_MIGRATION.md)单向迁移。不支持旧版 Host。
 >
 > Tavern Trace 可查看每次请求的配置、世界书触发情况和提示词段落的内容与来源；第三方工具也可通过只读 v3 API 读取这些信息。见 [API 与设计](docs/PROMPT_API_V3.md)。
 >
@@ -24,7 +26,7 @@ Tavern 3.2.0 使用独立共享的 [dsh-prompt-assembler](https://github.com/Pla
 
 本项目只维护嵌入 DSH Web 与桌面端的前端，不额外开发独立 Web UI。导航、输入框与会话生命周期继续由 DSH 拥有，Tavern 通过公开扩展点提供 RP 展示；第三方仍可组合 HTTP API 开发客户端。这项决策调整产品范围，不引入数据迁移。
 
-兼容范围：`>=0.2.2-rc.1 <0.2.3-0`。目标版本为 DSH 0.2.2-rc.1；范围内后续 RC 和正式版按策略允许加载，不表示已经逐版验收。0.2.3 及其预发布需重新评估。
+源码兼容范围为 `>=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3`。分别用 0.2.2-rc.1 搭配 Cordis 4.1.0、0.2.3-alpha.3 搭配 Cordis 4.2.0-alpha.2 验证。alpha.3 使用独立标准 Assembler 1.2.1。
 
 ## 设计理念
 

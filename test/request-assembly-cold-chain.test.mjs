@@ -1,3 +1,4 @@
+import { agentLoopPlugins } from './agent-loop-plugins.mjs'
 import { installIndependentAssembler } from './helpers/assembler-host.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
@@ -42,12 +43,12 @@ test('full official persisted cold preview traverses Tavern catalog, actual Mana
     ctx.provide('workspaceRegistry', { list: () => [], get: () => undefined, archivedSessionIds: [] })
     await ctx.plugin(SystemPrompt, { includeHarnessIdentity: false, personaPrefix: 'HOST {{provider}}/{{model}}' })
     await ctx.plugin((await load('@deepseek-ai/dsh-session-persistence-jsonl')).default, { root: join(directory, 'sessions') })
-    for (const name of ['session', 'agent', 'session-projection', 'llm', 'tools', 'tool-executor-native', 'agent-loop']) await ctx.plugin(((await load(`@deepseek-ai/dsh-${name}`)).default ?? await load(`@deepseek-ai/dsh-${name}`)), name === 'agent-loop' ? { agents: [] } : {})
+    for (const name of agentLoopPlugins(require)) await ctx.plugin(((await load(`@deepseek-ai/dsh-${name}`)).default ?? await load(`@deepseek-ai/dsh-${name}`)), name === 'agent-loop' ? { agents: [] } : {})
     ctx.provide('typert', { lookups: { configure: () => () => {} }, contexts: { configureHost: () => () => {} } })
     ctx.provide('agentDefaultModel', { currentSelection: () => ({ provider: 'authored', model: 'cold-only' }), saveSelection: async () => { throw Error('read must not save model selection') } })
     ctx.provide('fileUploads', { registerAgentResolver: () => () => {} })
     ctx.provide('shell', { sandboxMode: 'workspace-write' }); ctx.provide('approval', { config: { policy: 'ask' } })
-    ctx.provide('fs', {}); ctx.provide('attachments', { imageLimits: { maxImageBytes: 1024 } })
+    ctx.provide('fs', { resolve: path => path, processPath: path => path }); ctx.provide('attachments', { imageLimits: { maxImageBytes: 1024 } })
     await ctx.plugin((await load('@deepseek-ai/dsh-session-query')).SessionQueryEngine, {})
     await ctx.plugin((await load('@deepseek-ai/dsh-api-gateway')).TypertGatewayService, {})
     await ctx.plugin((await load('@deepseek-ai/dsh-api-session-controller')).SessionController, { nativeOpen: false })

@@ -18,6 +18,48 @@ function messageReference(event, kind) {
     messageHash: contentHash(message), textHash: digest(messageText(message)) }
 }
 
+function matchesContextBody(message, sections) {
+  const body = sections.map(part => part.text).join('\n\n')
+  const delivered = messageText(message)
+  if (delivered.endsWith(body)) return true
+  const escaped = body.replace(/<\/system-reminder\s*>/gi, tag => `<\\${tag.slice(1)}`)
+  return delivered.startsWith('<system-reminder>\n') && delivered.endsWith(`\n\n${escaped}\n</system-reminder>`)
+}
+
+// Incremental system updates can retain sections from several messages.
+// Follow explicit attribution and ignore replacement notices between blocks.
+function captureNamedSections(messages, references, sections) {
+  const active = new Map()
+  for (const [index, message] of messages.entries()) {
+    const parts = message.source?.sections
+    if (!Array.isArray(parts) || message.source.reset) active.clear()
+    if (!Array.isArray(parts)) continue
+    const offsets = []
+    let offset = 0
+    for (const block of message.content) {
+      offsets.push(offset)
+      if (block.type === 'text') offset += block.text.length
+    }
+    for (const part of parts) {
+      active.delete(part.name)
+      const block = message.content[part.contentIndex]
+      if (!references[index] || part.state !== 'active' || block?.type !== 'text') continue
+      const startUtf16 = offsets[part.contentIndex]
+      active.set(part.name, {
+        hash: digest(block.text),
+        reference: { ...references[index], sourceSectionName: part.name, contentIndex: part.contentIndex,
+          range: { startUtf16, endUtf16: startUtf16 + block.text.length } },
+      })
+    }
+  }
+  for (const section of sections) {
+    const match = active.get(section.name)
+    if (!match || match.hash !== section.hash) continue
+    section.reference = match.reference
+    section.offsetUtf16 = match.reference.range.startUtf16
+  }
+}
+
 /** Capture only references verified against the current public model surface. */
 export function captureBodyReferences(session, options, sections, contexts, verifiedSystemIndex) {
   const version = session?.header?.version ?? 0
@@ -45,7 +87,9 @@ export function captureBodyReferences(session, options, sections, contexts, veri
     return matches.length === 1 ? messageReference(matches[0], 'system-message') : null
   })
   const systemRef = verifiedSystemIndex === null ? null : systemMessageRefs[verifiedSystemIndex]
-  if (systemRef) for (const section of sections) section.reference = { ...systemRef,
+  if (systems.some(message => Array.isArray(message.source?.sections))) {
+    captureNamedSections(systems, systemMessageRefs, sections)
+  } else if (systemRef) for (const section of sections) section.reference = { ...systemRef,
     range: { startUtf16: section.offsetUtf16, endUtf16: section.offsetUtf16 + section.utf16Units } }
 
   // Official context snapshots retain their named sections. Their user-message
@@ -63,7 +107,7 @@ export function captureBodyReferences(session, options, sections, contexts, veri
     const admitted = message.source.sections
     if (reference && message.source.kind === 'runtime-context' && admitted === undefined && message.source.form === undefined) contexts.splice(0, contexts.length)
     if (reference && Array.isArray(admitted) && admitted.every(part => typeof part.name === 'string' && typeof part.text === 'string')
-      && messageText(message).endsWith(admitted.map(part => part.text).join('\n\n'))) {
+      && matchesContextBody(message, admitted)) {
       const previous = contexts.slice()
       contexts.splice(0, contexts.length, ...admitted.map((part, index) => {
         const hash = digest(part.text)
@@ -109,7 +153,12 @@ function readReference(reference, sessionRef, events, cache, expectedHash) {
       const part = message.source.sections?.[reference.sourceSectionIndex]
       if (part?.name !== reference.sourceSectionName) return { error: 'identity-mismatch' }
       text = part.text
-    } else if (reference.kind !== 'system-message' || event.type !== 'system/message') return { error: 'identity-mismatch' }
+    } else if (reference.kind !== 'system-message' || event.type !== 'system/message') {
+      return { error: 'identity-mismatch' }
+    } else if (reference.contentIndex !== undefined && !message.source?.sections?.some(part =>
+      part.state === 'active' && part.name === reference.sourceSectionName && part.contentIndex === reference.contentIndex)) {
+      return { error: 'identity-mismatch' }
+    }
   }
   if (typeof text !== 'string') return { error: 'event-unavailable' }
   if (reference.kind !== 'context-section' && body.textHash !== reference.textHash) return { error: 'hash-mismatch' }

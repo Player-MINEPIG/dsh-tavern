@@ -116,20 +116,21 @@
   },
   "engines": {
     "node": ">=24.9.0",
-    "dsh": ">=0.2.2-rc.1 <0.2.3-0"
+    "dsh": ">=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "4.1.0",
-    "@deepseek-ai/dsh-llm": "0.2.2-rc.1",
-    "@deepseek-ai/dsh-util-crypto": "0.2.2-rc.1",
-    "dsh-prompt-assembler": "https://github.com/Player-MINEPIG/dsh-prompt-assembler/releases/download/v1.2.0/dsh-prompt-assembler-1.2.0.tgz",
+    "@deepseek-ai/cordis": "4.2.0-alpha.2",
+    "@deepseek-ai/dsh-error": "0.2.3-alpha.3",
+    "@deepseek-ai/dsh-llm": "0.2.3-alpha.3",
+    "@deepseek-ai/dsh-util-crypto": "0.2.3-alpha.3",
+    "dsh-prompt-assembler": "https://github.com/Player-MINEPIG/dsh-prompt-assembler/archive/7777ef34d3ca385494b029e8576b157eda0b6114.tar.gz",
     "esbuild": "^0.28.2",
     "react": "18.3.1",
     "react-dom": "18.3.1"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "4.1.0",
-    "@deepseek-ai/dsh-util-crypto": ">=0.2.2-rc.1 <0.2.3-0",
+    "@deepseek-ai/cordis": "4.1.0 || 4.2.0-alpha.2",
+    "@deepseek-ai/dsh-util-crypto": ">=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3",
     "dsh-prompt-assembler": "~1.2.0"
   },
   "license": "MIT",

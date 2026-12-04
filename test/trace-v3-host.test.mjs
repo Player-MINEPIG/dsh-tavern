@@ -1,3 +1,4 @@
+import { agentLoopPlugins } from './agent-loop-plugins.mjs'
 import { installIndependentAssembler } from './helpers/assembler-host.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
@@ -23,7 +24,7 @@ test('DSH real AgentLoop: official sections, LLM capture, durable system message
   try {
     for (const name of ['sessionController', 'workspaceController', 'directoryPickerController']) root.provide(name, {})
     await root.plugin(SystemPrompt, { personaPrefix: 'HOST_PERSONA' })
-    for (const name of ['session', 'agent', 'session-projection', 'llm', 'tools', 'tool-executor-native', 'agent-loop']) {
+    for (const name of agentLoopPlugins(require)) {
       const module = await load(`@deepseek-ai/dsh-${name}`)
       await root.plugin(module.default ?? module, name === 'agent-loop' ? { agents: [] } : {})
     }
@@ -106,7 +107,12 @@ test('DSH real AgentLoop: official sections, LLM capture, durable system message
     await turn()
     const second = await readRecord(store.assemblyStore.list(agent.id)[2].id)
     assert.equal(second.delivery.assemblyVerified, false)
-    assert.deepEqual(second.systemMessages, ['ONLY_COMPLETE'])
+    const override = agent.session.deriveMessages().filter(message => message.role === 'system').at(-1)
+    if (override.source.sections) {
+      assert.equal(override.source.complete, true)
+      assert.deepEqual(override.source.sections.map(part => override.content[part.contentIndex].text), ['ONLY_COMPLETE'])
+      assert.equal(second.systemMessages.at(-1), override.content.map(block => block.text).join(''))
+    } else assert.deepEqual(second.systemMessages, ['ONLY_COMPLETE'])
     removeComplete()
     await plugin.dispose()
     const clean = await root.systemPrompt.assemble({ agent, scope: agent })

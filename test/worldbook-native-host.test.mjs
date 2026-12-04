@@ -1,3 +1,4 @@
+import { agentLoopPlugins } from './agent-loop-plugins.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
@@ -22,7 +23,7 @@ test('native and ST assembly accept official request preparation with world-book
     for (const id of ['sessionController', 'directoryPickerController']) ctx.provide(id, {})
     ctx.provide('workspaceController', { create: async ({ path }) => ({ workspace: { workspaceId: 'play', path }, created: true }) })
     await ctx.plugin(SystemPrompt, { personaPrefix: 'NATIVE' })
-    for (const name of ['session', 'agent', 'session-projection', 'llm', 'tools', 'tool-executor-native', 'agent-loop']) await ctx.plugin(((await load(`@deepseek-ai/dsh-${name}`)).default ?? await load(`@deepseek-ai/dsh-${name}`)), name === 'agent-loop' ? { agents: [] } : {})
+    for (const name of agentLoopPlugins(require)) await ctx.plugin(((await load(`@deepseek-ai/dsh-${name}`)).default ?? await load(`@deepseek-ai/dsh-${name}`)), name === 'agent-loop' ? { agents: [] } : {})
     await ctx.plugin(((await load('@deepseek-ai/dsh-session-title')).default ?? await load('@deepseek-ai/dsh-session-title')), { fallbackMaxWords: 8, fallbackMaxBytes: 80, maxTitleBytes: 160 })
     ctx.on('agent/error', e => errors.push(e.error))
     class Provider extends llm.LlmAdapter {
