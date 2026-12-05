@@ -9,7 +9,7 @@ import { requireAssemblerVersion, requireSharedAssembler } from '../packages/tav
 test('only compatible stable shared Assembler implementations are admitted', () => {
   for (const version of ['1.2.0', '1.2.1', '1.2.99']) assert.doesNotThrow(() => requireAssemblerVersion(version, 'test'))
   for (const version of [undefined, '', '1.1.2', '1.2.0-rc.1', '1.3.0', '2.0.0', 'invalid']) {
-    assert.throws(() => requireAssemblerVersion(version, 'test'), error => error.code === 'TAVERN_ASSEMBLER_INCOMPATIBLE' && error.message.includes('releases/download/v1.2.0'))
+    assert.throws(() => requireAssemblerVersion(version, 'test'), error => error.code === 'TAVERN_ASSEMBLER_INCOMPATIBLE' && error.message.includes('dsh-prompt-assembler/archive/'))
   }
 })
 
@@ -38,7 +38,7 @@ function isolatedHost(t, version) {
 }
 
 test('the installed Host entry explains a missing independent peer without importing the SDK', async t => {
-  await assert.rejects(import(isolatedHost(t)), error => error.code === 'TAVERN_ASSEMBLER_MISSING' && error.message.includes('Install and enable') && error.message.includes('releases/download/v1.2.0'))
+  await assert.rejects(import(isolatedHost(t)), error => error.code === 'TAVERN_ASSEMBLER_MISSING' && error.message.includes('Install and enable') && error.message.includes('dsh-prompt-assembler/archive/'))
 })
 
 test('Host admission rejects an old SDK even when a different compatible service might exist', async t => {

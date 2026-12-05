@@ -14,9 +14,11 @@ This README describes Tavern **3.2.0**. Combined installation with the independe
 
 Version 3.2.0 and Assembler 1.2.0 target DSH 0.2.2-rc.1, Cordis 4.1.0 and Node >=24.9. Cold session reads use public observation leases. Reasoning effort follows the native DSH model selection and is no longer editable in presets. Existing V4 history and references need no migration.
 
-> Current Tavern source targets DSH **0.2.2-rc.1**, with independent assembler integration, scoped MVU, read-only prompt templates and RP rendering. [Changelog](CHANGELOG.md) · [MIT License](LICENSE).
+> For **DSH 0.2.3-alpha.3**, build this checkout with `npm ci` and `npm run pack:release`. Install and enable the two archives from `.local/packages/` in order, Assembler **1.2.1** then Tavern. Restart the Host. The published 1.2.0 and 3.2.0 download examples below target DSH 0.2.2.
+
+> Current Tavern source targets DSH **0.2.2-rc.1 / 0.2.3-alpha.3**, with independent assembler integration, scoped MVU, read-only prompt templates and RP rendering. [Changelog](CHANGELOG.md) · [MIT License](LICENSE).
 >
-> From 3.1.5, back up data and stop the Host, then update independent Assembler to 1.2.0 followed by Tavern to 3.2.0. Older versions that bundled Assembler require removing the old Tavern package while retaining data before installing the two independent components. The default Assembler data directory stays unchanged. Follow the [upgrade steps](docs/INSTALLATION_en.md#upgrade-to-3-2-0) for custom storage and security settings previously forwarded to Assembler. The DSH range remains `>=0.2.2-rc.1 <0.2.3-0`. Existing V4 sessions and references need no conversion. Earlier formats use the [one-way upgrade guide](docs/DSH_0.1.7_MIGRATION_en.md). Older Hosts are unsupported.
+> From 3.1.5, back up data and stop the Host, then update independent Assembler to 1.2.0 followed by Tavern to 3.2.0. Older versions that bundled Assembler require removing the old Tavern package while retaining data before installing the two independent components. The default Assembler data directory stays unchanged. Follow the [upgrade steps](docs/INSTALLATION_en.md#upgrade-to-3-2-0) for custom storage and security settings previously forwarded to Assembler. The DSH range remains `>=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3`. Existing V4 sessions and references need no conversion. Earlier formats use the [one-way upgrade guide](docs/DSH_0.1.7_MIGRATION_en.md). Older Hosts are unsupported.
 >
 > Tavern Trace shows each request's configuration, world-book activation, and prompt section content and sources. Third-party tools can read the same information through the read-only v3 API. See [API/design](docs/PROMPT_API_V3_en.md).
 >
@@ -26,7 +28,7 @@ Version 3.2.0 and Assembler 1.2.0 target DSH 0.2.2-rc.1, Cordis 4.1.0 and Node >
 
 This project maintains the frontend embedded in DSH Web and Desktop and will not build an additional standalone Web UI. Native navigation, composition input and session lifecycle remain owned by DSH; Tavern supplies RP presentation through public extensions. Third-party clients can still compose the HTTP APIs. This decision changes product scope and requires no data migration.
 
-Compatibility range: `>=0.2.2-rc.1 <0.2.3-0`. The target is DSH 0.2.2-rc.1; later 0.2.2 RCs and the final release are admitted by policy, not a claim of prior validation. Reassess 0.2.3, including its prereleases.
+The source supports `>=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3`. Test against both 0.2.2-rc.1 with Cordis 4.1.0 and 0.2.3-alpha.3 with Cordis 4.2.0-alpha.2. Use Standard Assembler 1.2.1 on alpha.3.
 
 ## Design
 

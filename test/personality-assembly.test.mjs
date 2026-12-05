@@ -1,3 +1,4 @@
+import { agentLoopPlugins } from './agent-loop-plugins.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { mkdtempSync, rmSync } from 'node:fs'
@@ -213,7 +214,7 @@ test('stock DSH sends one personality with native instructions and records its f
   try {
     for (const name of ['sessionController','workspaceController','directoryPickerController']) root.provide(name,{})
     await root.plugin(SystemPrompt, { personaPrefix: 'HOST BASE' })
-    for (const suffix of ['session','agent','session-projection','llm','tools','tool-executor-native','agent-loop']) {
+    for (const suffix of agentLoopPlugins(require)) {
       const module = await load('dsh-' + suffix)
       await root.plugin(module.default ?? module, suffix === 'agent-loop' ? { agents: [] } : {})
     }

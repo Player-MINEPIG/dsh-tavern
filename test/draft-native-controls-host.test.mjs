@@ -1,3 +1,4 @@
+import { agentLoopPlugins } from './agent-loop-plugins.mjs'
 import { NATIVE_PHI_LAST } from './fixtures/assembly-references.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
@@ -25,7 +26,7 @@ test('stock Host applies draft model, reasoning and permission before first send
     ctx.provide('directoryPickerController', {})
     await ctx.plugin(SystemPrompt, { personaPrefix: 'OFFLINE {{provider}}/{{model}} at {{cwd}}' })
     await ctx.plugin(await load('@deepseek-ai/dsh-session-persistence-jsonl'), { root: join(directory, 'sessions') })
-    for (const name of ['session', 'agent', 'session-projection', 'llm', 'tools', 'tool-executor-native', 'agent-loop']) await ctx.plugin(((await load(`@deepseek-ai/dsh-${name}`)).default ?? await load(`@deepseek-ai/dsh-${name}`)), name === 'agent-loop' ? { agents: [] } : {})
+    for (const name of agentLoopPlugins(require)) await ctx.plugin(((await load(`@deepseek-ai/dsh-${name}`)).default ?? await load(`@deepseek-ai/dsh-${name}`)), name === 'agent-loop' ? { agents: [] } : {})
     await ctx.plugin(((await load('@deepseek-ai/dsh-storage')).default ?? await load('@deepseek-ai/dsh-storage')))
     await ctx.plugin(await load('@deepseek-ai/dsh-storage-json'), { root: join(directory, 'storage') })
     await ctx.plugin(await load('@deepseek-ai/dsh-storage-domain'), { backend: 'json' })
@@ -37,8 +38,8 @@ test('stock Host applies draft model, reasoning and permission before first send
     ctx.provide('attachments', { admitPromptContent: async content => content })
     ctx.provide('shell', { sandboxMode: 'workspace-write' }); ctx.provide('approval', { config: { policy: 'ask' } })
     await ctx.plugin((await load('@deepseek-ai/dsh-permission-presets')).default)
-    new (await load('@deepseek-ai/dsh-session-query')).SessionQueryEngine(ctx)
-    ctx.provide('fs', {})
+    await ctx.plugin((await load('@deepseek-ai/dsh-session-query')).SessionQueryEngine)
+    ctx.provide('fs', { resolve: path => path, processPath: path => path })
     await ctx.plugin((await load('@deepseek-ai/dsh-api-gateway')).TypertGatewayService, {})
     await ctx.plugin((await load('@deepseek-ai/dsh-api-session-controller')).SessionController, { nativeOpen: false })
     await ctx.plugin((await load('@deepseek-ai/dsh-api-workspace-controller')).WorkspaceController)

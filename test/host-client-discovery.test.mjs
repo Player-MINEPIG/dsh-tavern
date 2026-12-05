@@ -14,7 +14,7 @@ test('the bundle Host declaration also exposes its client to official DSH discov
   const patch = fileURLToPath(new URL('../cordis.patch.yml', import.meta.url))
   const [row] = loadOverlayPatches('dsh', patch)[0].insert
   const ctx = new Context()
-  ctx.provide('loader', { entries: () => [{ options: row, fiber: {}, parent: { tree: { ctx: { baseUrl: pathToFileURL(patch).href } } } }] })
+  ctx.provide('loader', { entries: () => [{ options: row, fiber: { ctx }, parent: { tree: { ctx: { baseUrl: pathToFileURL(patch).href } } } }] })
   try {
     await ctx.plugin(ClientModuleRegistry)
     assert.ok(ctx.get('clientModules').graph().entries.some(entry => entry.id === 'pmp-dsh-tavern'), 'running Tavern Host must advertise its browser bundle')

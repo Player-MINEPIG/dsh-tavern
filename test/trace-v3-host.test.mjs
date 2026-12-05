@@ -1,3 +1,4 @@
+import { agentLoopPlugins } from './agent-loop-plugins.mjs'
 import { installIndependentAssembler } from './helpers/assembler-host.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
@@ -25,7 +26,7 @@ test('DSH real AgentLoop: official sections, LLM capture, durable system message
   try {
     for (const name of ['sessionController', 'workspaceController', 'directoryPickerController']) root.provide(name, {})
     await root.plugin(SystemPrompt, { personaPrefix: 'HOST_PERSONA' })
-    for (const name of ['session', 'agent', 'session-projection', 'llm', 'tools', 'tool-executor-native', 'agent-loop']) {
+    for (const name of agentLoopPlugins(require)) {
       const module = await load(`@deepseek-ai/dsh-${name}`)
       await root.plugin(module.default ?? module, name === 'agent-loop' ? { agents: [] } : {})
     }
@@ -108,7 +109,12 @@ test('DSH real AgentLoop: official sections, LLM capture, durable system message
     await turn()
     const second = await readRecord(store.assemblyStore.list(agent.id)[2].id)
     assert.equal(second.delivery.assemblyVerified, false)
-    assert.deepEqual(second.systemMessages, ['ONLY_COMPLETE'])
+    const override = agent.session.deriveMessages().filter(message => message.role === 'system').at(-1)
+    if (override.source.sections) {
+      assert.equal(override.source.complete, true)
+      assert.deepEqual(override.source.sections.map(part => override.content[part.contentIndex].text), ['ONLY_COMPLETE'])
+      assert.equal(second.systemMessages.at(-1), override.content.map(block => block.text).join(''))
+    } else assert.deepEqual(second.systemMessages, ['ONLY_COMPLETE'])
     removeComplete()
     const card = store.personalityStore.import(JSON.stringify({ spec: 'chara_card_v2', spec_version: '2.0',
       data: { name: 'Archivist', personality: 'Cite only verified facts 📚' } }))
@@ -135,7 +141,7 @@ test('DSH real AgentLoop: official sections, LLM capture, durable system message
       assert.equal(field.text, 'Traits: Cite only verified facts 📚')
       const message = result.messages[field.messageIndex]
       assert.equal(message.id, field.messageId)
-      assert.equal(message.content[0].text.slice(field.range.startUtf16, field.range.endUtf16), field.text)
+      assert.equal(message.content.map(block => block.text).join('').slice(field.range.startUtf16, field.range.endUtf16), field.text)
       if (policy) {
         const archived = structuredClone(row)
         const old = archived.nativeSourceRefs.find(node => node.source.field === 'personality')

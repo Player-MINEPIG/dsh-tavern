@@ -1,7 +1,10 @@
 # Prompt assembly Trace and primitive API v3
 
-Contract version: Tavern **3.2.0**, targeting DSH **0.2.2-rc.1**.
+Contract version: Tavern **3.2.0**, targeting DSH **0.2.2-rc.1 / 0.2.3-alpha.3**.
+
 [中文](PROMPT_API_V3.md) · [API index and scope audit](API_en.md#api-scope) · [Verification](TESTING_en.md)
+
+On alpha.3, DSH records named system sections as separate text blocks. Trace checks names, block positions and hashes against the delivered message. UTF-16 offsets address concatenated block text before provider formatting. Context references use the admitted snapshot inside the Host reminder wrapper.
 
 Request layout CRUD, application, preview, recorded request references and the optional advanced core extension are documented in [Request assembly](REQUEST_ASSEMBLY_en.md).
 

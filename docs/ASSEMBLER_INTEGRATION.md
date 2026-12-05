@@ -2,6 +2,10 @@
 
 [English](ASSEMBLER_INTEGRATION_en.md) · [装配行为](REQUEST_ASSEMBLY.md) · [独立插件仓库](https://github.com/Player-MINEPIG/dsh-prompt-assembler)
 
+使用 **DSH 0.2.3-alpha.3** 时，在本源码目录依次运行 `npm ci` 和 `npm run pack:release`，从 `.local/packages/` 先安装并启用 Assembler **1.2.1**，再安装并启用 Tavern，随后重启 Host。下方已发布的 1.2.0 和 3.2.0 下载示例适用于 DSH 0.2.2 系列。
+
+alpha.3 按预设顺序提交完整系统提示。内容或顺序变化时，Assembler 通过公开 Session 接口追加当前消息头的整体快照，DSH 随后重建具名段落并保留旧事件。卸载后原生指令取代先前的装配结果。原生聊天可将 pre-step 注入显示为上下文行。
+
 Tavern 3.2.0 需要独立安装并启用标准 Assembler 1.2.0。必需 peer 范围为 `~1.2.0`。Assembler 拥有策略存储、来源注册、请求钩子、安全 API 和独立配置入口，不依赖 Tavern 或 Memory Manager。Tavern 及其他插件消费同一个公共服务，不各自托管副本。
 
 `adapters/tavern` 与 `adapters/memory-manager` 位于 Assembler 仓库，消费来源公开的只读服务。来源继续拥有数据、解析语法和权限，DSH durable history 是历史的权威记录。第三方可 fork 或向该仓库提交适配改动。

@@ -468,17 +468,43 @@ export function apply(ctx, config = {}) {
   const requestAssembler = sharedAssembler.runtime
   ctx.effect(() => registerTavernSources(registry, sourceOptions))
   ctx.effect(() => registerPersonalitySource(registry, personalityStore))
-  ctx.effect(() => sharedAssembler.attachTavern({ resources: runtime, sessionReads, mode: () => chromeStore.get().mode, builtins: [...NATIVE_ASSEMBLY_BUILTINS, ...ASSEMBLY_BUILTINS].map(withPersonalityRule), defaultPresetId: 'builtin-native-slots', readActual: id => nativeRequests.readActual(id), afterAssembly(assembly, context) { reconcilePersonalityPreview(assembly, context); orderPersonalityDynamicTail(assembly, context); diagnoseTavernAssembly(assembly, context) },
-      validateResult: (result, agent) => { const nativeContext = runtime.assembledFor(agent)?.memoryContext; if (nativeContext) memorySources.worldBooks.validateResolved(nativeContext); memorySources.validateAssembly(result.metadata?.assembly) } }))
+  ctx.effect(() => sharedAssembler.attachTavern({
+    resources: runtime, sessionReads, mode: () => chromeStore.get().mode,
+    builtins: [...NATIVE_ASSEMBLY_BUILTINS, ...ASSEMBLY_BUILTINS].map(withPersonalityRule), defaultPresetId: 'builtin-native-slots',
+    readActual: id => nativeRequests.readActual(id),
+    afterAssembly(assembly, context) {
+      reconcilePersonalityPreview(assembly, context)
+      orderPersonalityDynamicTail(assembly, context)
+      diagnoseTavernAssembly(assembly, context)
+    },
+    ordersSystemSections: (agent, assembly) => runtime.assembledFor(agent)?.systemPromptMode === 'replace'
+      || assembly.sections.some(section => section.text && (section.name === PROFILE_SECTION
+        || section.name.startsWith(`${PLUGIN_ID}:part:`) || section.name === rpModeConstants.sectionName)),
+    validateResult: (result, agent) => {
+      const nativeContext = runtime.assembledFor(agent)?.memoryContext
+      if (nativeContext) memorySources.worldBooks.validateResolved(nativeContext)
+      memorySources.validateAssembly(result.metadata?.assembly)
+    },
+  }))
   installMemorySources(ctx, memorySources, registry)
   store.assemblyPresets = assemblyPresets
   store.requestAssembler = requestAssembler
   ctx.provide('tavernRequestSources', requestAssembler.registry) // Protocol-1 compatibility alias.
-  const renderingCacheApi=createRenderingCacheHandler(createRenderingCache(storageDir),{getConnection:()=>ctx.get('connection')})
+  // Cordis scopes the authentication subservice used by connection.admit().
+  // Older Hosts provide admission on the connection alone.
+  let connectionScope = ctx
+  ctx.inject?.(['connection', 'connection.authentication'], scope => {
+    scope.effect(() => {
+      connectionScope = scope
+      return () => { connectionScope = ctx }
+    }, 'dsh-tavern: connection admission')
+  })
+  const getConnection = () => connectionScope.get('connection')
+  const renderingCacheApi = createRenderingCacheHandler(createRenderingCache(storageDir), { getConnection })
   const renderingAuthority=createRenderingAuthority()
   ctx.provide('tavernRenderingAuthority',renderingAuthority)
   ctx.effect(()=>()=>renderingAuthority.dispose(),'dsh-tavern: rendering write authority')
-  const renderingAuthorityApi=createRenderingAuthorityHandler(renderingAuthority,{getConnection:()=>ctx.get('connection')})
+  const renderingAuthorityApi=createRenderingAuthorityHandler(renderingAuthority, { getConnection })
   const mvuResources = (config.mvu?.resources ?? []).map(resource => resource.characterId && resource.initial === undefined
     ? mvuResourceFromCharacter(characterStore.get(resource.characterId), resource) : resource)
   let mvu
@@ -814,8 +840,8 @@ export function apply(ctx, config = {}) {
       if (section.name !== PROFILE_SECTION) return [section]
       if (section.text !== snapshot.registeredProfileText) return [section]
       const imported = snapshot.importedContext
-      return [...[...contributions, ...snapshot.officialPersonalitySections].map(({ name, text, interpolate }) => ({ name, text, ...(interpolate === false ? { interpolate } : {}) })),
-        ...(imported ? [{ name: PROFILE_SECTION, text: imported }] : [])]
+      return [...[...contributions, ...snapshot.officialPersonalitySections].map(({ name, text, interpolate }) => ({ name, order: section.order, text, ...(interpolate === false ? { interpolate } : {}) })),
+        ...(imported ? [{ name: PROFILE_SECTION, order: section.order, text: imported }] : [])]
     })
     const selected = snapshot.systemPromptMode === 'replace'
       ? sections.filter(s => s.name === PROFILE_SECTION || s.name.startsWith(`${PLUGIN_ID}:part:`) || s.name === rpModeConstants.sectionName)
@@ -828,6 +854,7 @@ export function apply(ctx, config = {}) {
     const result = await next()
     if (snapshot.memoryContext) memorySources.worldBooks.validateResolved(snapshot.memoryContext)
     // Ancestor transforms and complete-section enforcement may still follow.
+    snapshot.sectionBlocks = Boolean(context.toolStep)
     snapshot.officialAssembly = structuredClone(result)
     return result
   })
@@ -942,7 +969,7 @@ export function apply(ctx, config = {}) {
         notifyChange()
       },
     })
-    const openingWorldBookApi = createOpeningWorldBookHandler(openingWorldBooks, { getConnection: () => ctx.get('connection') })
+    const openingWorldBookApi = createOpeningWorldBookHandler(openingWorldBooks, { getConnection })
     const api = secureTavernApi(
       (req, res) => isOpeningWorldBookPath(req.url)
         ? openingWorldBookApi(req, res)

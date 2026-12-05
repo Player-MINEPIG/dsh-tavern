@@ -1,7 +1,10 @@
 # 提示词装配 Trace 与 v3 元 API
 
-合同版本：Tavern **3.2.0**，目标 DSH **0.2.2-rc.1**。
+合同版本：Tavern **3.2.0**，目标 DSH **0.2.2-rc.1 / 0.2.3-alpha.3**。
+
 [English](PROMPT_API_V3_en.md) · [API 总览与范围核对](API.md#api-scope) · [开发验证](TESTING.md)
+
+alpha.3 将具名系统段落分别写入文本块。Trace 对照实际请求核验段落名、块位置和哈希。UTF-16 偏移按各块正文直接拼接计算，提供方排版在此之后进行。运行上下文引用取自宿主提醒包装内的准入快照。
 
 装配规则的 CRUD、应用、预览、实际请求引用与可选进阶核心扩展见[请求装配器](REQUEST_ASSEMBLY.md)。
 

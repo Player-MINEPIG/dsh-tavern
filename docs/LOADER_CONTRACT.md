@@ -6,7 +6,7 @@ Tavern 的 DSH bundle 使用 `packages/tavern-loader/src/host.js`（也导出为
 
 bundle patch 使用包内相对文件路径声明 Host。DSH 锚定该路径，再通过所属软件包的 manifest 发现浏览器 bundle；软件包子路径说明符不参与官方客户端发现。
 
-当前合同面向 Tavern **3.2.0**、Assembler **v1.2.0** 与 DSH **0.2.2-rc.1**。保留文件名是因为 `tavern-loader` 模块仍负责资源解析与 Host 接入；本文不再把 loader 描述为最终请求的统一装配器。策略与后端行为见 [Assembler 接入](ASSEMBLER_INTEGRATION.md)、[请求装配](REQUEST_ASSEMBLY.md)和[消息流](DSH_MESSAGE_FLOW.md)。
+当前合同面向 Tavern **3.2.0**、Assembler **1.2.x** 与 DSH **0.2.2-rc.1 / 0.2.3-alpha.3**。保留文件名是因为 `tavern-loader` 模块仍负责资源解析与 Host 接入；本文不再把 loader 描述为最终请求的统一装配器。策略与后端行为见 [Assembler 接入](ASSEMBLER_INTEGRATION.md)、[请求装配](REQUEST_ASSEMBLY.md)和[消息流](DSH_MESSAGE_FLOW.md)。
 
 ## 目标与所有权
 
@@ -33,7 +33,7 @@ loader 通过 `attachTavern` 向共享 store/registry/runtime 提供只读资源
 
 ## Session policy
 
-Host 兼容范围为 `>=0.2.2-rc.1 <0.2.3-0`，已验证 0.2.2-rc.1。Host 等待串行 `agent/created` listener：先冻结或恢复资源选择，从公开 own events 重建 pending input，再初始化 RP 及只读沙箱，之后才允许 Agent 处理请求。初始化失败向注册过程传播，不降为 warning；fork、resume 与委派 agent 使用同一初始化边界。
+Host 兼容范围为 `>=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3`，目标为 0.2.2-rc.1 和 0.2.3-alpha.3。Host 等待串行 `agent/created` listener：先冻结或恢复资源选择，从公开 own events 重建 pending input，再初始化 RP 及只读沙箱，之后才允许 Agent 处理请求。初始化失败向注册过程传播，不降为 warning；fork、resume 与委派 agent 使用同一初始化边界。
 
 持久文件为插件 data 目录下的 `session-selections.json`：
 

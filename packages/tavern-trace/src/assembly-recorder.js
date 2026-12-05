@@ -13,8 +13,9 @@ function render(text, variables) {
     return variables[key]
   })
 }
-function sectionSnapshot(section, variables, known, index) {
-  const text = section.interpolate === false ? section.text : render(section.text, variables)
+function sectionSnapshot(section, variables, known, index, trim = false) {
+  const rendered = section.interpolate === false ? section.text : render(section.text, variables)
+  const text = trim ? rendered.trim() : rendered
   let origin = known.find(p => p.name === section.name && p.text === section.text)
   // Assembler gives its output sections new ordinal names. Match the raw
   // personality contributor only by its captured identity and rendered body.
@@ -28,6 +29,20 @@ function sectionSnapshot(section, variables, known, index) {
     provenance: origin?.provenance ?? 'unknown', sources: (origin?.sources ?? []).map(({ text, ...source }) => ({
       ...structuredClone(source), hash: digest(text ?? ''), textStatus: 'not-stored',
     })) }
+}
+
+// DSH can deliver each named section in its own text block. References slice
+// the concatenated message body, so provider-specific separators have no offset.
+function matchSectionBlocks(message, sections) {
+  const parts = message.source?.sections
+  if (!Array.isArray(parts) || parts.length !== message.content.length
+    || !parts.every((part, index) => part.contentIndex === index)) return false
+  const active = parts.filter(part => message.content[part.contentIndex]?.text !== '')
+  return active.length === sections.length && active.every((part, index) => {
+    const block = message.content[part.contentIndex]
+    return part.state === 'active' && part.name === sections[index].name
+      && block?.type === 'text' && digest(block.text) === sections[index].hash
+  })
 }
 
 export class AssemblyRecorder {
@@ -64,7 +79,7 @@ export class AssemblyRecorder {
     try {
       if (!assembly) throw new Error('No captured assembly')
       const known = [...(snapshot.personalitySections ?? []), ...(snapshot.sections ?? [])]
-      record.sections = assembly.sections.map((s, i) => sectionSnapshot(s, assembly.variables, known, i)).filter(s => s.text !== '')
+      record.sections = assembly.sections.map((s, i) => sectionSnapshot(s, assembly.variables, known, i, snapshot.sectionBlocks)).filter(s => s.text !== '')
       record.contexts = assembly.contexts.map((s, i) => sectionSnapshot(s, assembly.variables, [], i)).filter(s => s.text !== '')
       record.assemblyHash = digest(record.sections.map(section => section.text).join('\n\n'))
       let offset = 0
@@ -97,10 +112,17 @@ export class AssemblyRecorder {
     if (native && nativeMessagesHash !== digest(session?.deriveMessages?.())) return null
     if (this.requiresRequestAssembly(options.sessionId) && !currentAssembly) return null
     if (currentAssembly && digest(requestEvent.data.messages) !== digest(options.messages)) return null
-    const systems = typeof options.system === 'string' ? [options.system]
-      : (options.messages ?? []).filter(m => m.role === 'system').map(messageText)
-    const indices = systems.flatMap((text, index) => digest(text) === record.assemblyHash ? [index] : [])
-    // Only an exact unique whole-message match establishes output offsets.
+    const messages = typeof options.system === 'string' ? [] : (options.messages ?? []).filter(m => m.role === 'system')
+    const systems = typeof options.system === 'string' ? [options.system] : messages.map(messageText)
+    const indices = []
+    for (const [index, text] of systems.entries()) {
+      const message = messages[index]
+      // Earlier named blocks may have been superseded by a later delta or reset.
+      const matches = message?.source?.sections
+        ? index === messages.length - 1 && matchSectionBlocks(message, record.sections)
+        : digest(text) === record.assemblyHash
+      if (matches) indices.push(index)
+    }
     const verified = record.contentStatus === 'reference-only' && indices.length === 1
     record.delivery = { stage: 'llm/stream',
       logCutSeq: Number.isSafeInteger(session?.seq) ? session.seq - 1 : null,

@@ -2,11 +2,11 @@
 
 [中文](DSH_0.1.7_MIGRATION.md)
 
-The supported Host is DSH **0.2.2-rc.1**, whose current Session writer is V4. Earlier DSH runtimes are not supported. Reading and upgrading historical formats is a data compatibility path, not an older-runtime promise. Use Node `>=24.9.0`, as required by the target Host.
+The supported Host is DSH **0.2.2-rc.1 / 0.2.3-alpha.3**, whose current Session writer is V4. Earlier DSH runtimes are not supported. Reading and upgrading historical formats is a data compatibility path, not an older-runtime promise. Use Node `>=24.9.0`, as required by the target Host.
 
 DSH durable history remains authoritative. Tavern uses public lifecycle, Session, and controller interfaces; removing Tavern leaves native DSH and the original Sessions usable. The upgrade is one-way. Retained predecessors and backups protect the original data; there is no Tavern rollback tool, and a Host without V4 support cannot read V4 writes.
 
-When upgrading an older DSH to 0.2.2-rc.1, V4 data whose Tavern references are already marked V4 needs no additional conversion. Offline migration accepts only the verified 0.1.7-alpha.1, 0.1.7-alpha.2, 0.1.7-rc.1, 0.2.0-rc.2, 0.2.1-rc.2, 0.2.1-rc.3 and 0.2.2-rc.1 format libraries. This whitelist is independent of Host admission and does not automatically accept future RCs.
+When upgrading an older DSH to either target, V4 data whose Tavern references are already marked V4 needs no additional conversion. Offline migration accepts only the verified 0.1.7-alpha.1, 0.1.7-alpha.2, 0.1.7-rc.1, 0.2.0-rc.2, 0.2.1-rc.2, 0.2.1-rc.3, 0.2.2-rc.1 and 0.2.3-alpha.3 format libraries. This whitelist is independent of Host admission and does not automatically accept future RCs.
 
 ## Current coordinates and Trace
 
@@ -50,7 +50,7 @@ Prepare this manifest using absolute log and root paths; `timelines` contains pa
 }
 ```
 
-`dshRoot` must resolve the official format/catalog packages from **0.1.7-alpha.1, 0.1.7-alpha.2, 0.1.7-rc.1, 0.2.0-rc.2, 0.2.1-rc.2, 0.2.1-rc.3 or 0.2.2-rc.1**, including `@deepseek-ai/dsh-session-format-v3-to-v4`; it is not DSH_HOME. Sources may be V0, V1, V2, or V3. Targets must be V4. Plain JSONL and appended multi-frame `.zstd` files are supported; the header determines the format, not the filename.
+`dshRoot` must resolve the official format/catalog packages from **0.1.7-alpha.1, 0.1.7-alpha.2, 0.1.7-rc.1, 0.2.0-rc.2, 0.2.1-rc.2, 0.2.1-rc.3, 0.2.2-rc.1 or 0.2.3-alpha.3**, including `@deepseek-ai/dsh-session-format-v3-to-v4`; it is not DSH_HOME. Sources may be V0, V1, V2, or V3. Targets must be V4. Plain JSONL and appended multi-frame `.zstd` files are supported; the header determines the format, not the filename.
 
 Every pair requires `children`: the complete available list of retained direct-subagent-child log paths, or explicit `[]` when none are available. The command derives child facts through official readers, checks direct parent membership and unique child identities, and refuses conflicting evidence. It does not infer missing descriptors or child identities from tool arguments. Supply the retained child generation appropriate to the verified successor; changed descriptors can make a successor mismatch.
 

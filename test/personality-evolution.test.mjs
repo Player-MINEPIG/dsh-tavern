@@ -1,3 +1,4 @@
+import { agentLoopPlugins } from './agent-loop-plugins.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { mkdtempSync, rmSync } from 'node:fs'
@@ -92,7 +93,7 @@ test('official Host evaluates a durable human reply out of band and carries the 
   try {
     for (const id of ['sessionController','workspaceController','directoryPickerController']) root.provide(id,{})
     await root.plugin(SystemPrompt,{ personaPrefix:'HOST BASE' })
-    for (const suffix of ['session','agent','session-projection','llm','tools','tool-executor-native','agent-loop']) {
+    for (const suffix of agentLoopPlugins(require)) {
       const mod = await load('dsh-'+suffix)
       await root.plugin(mod.default ?? mod,suffix==='agent-loop'?{agents:[]}: {})
     }

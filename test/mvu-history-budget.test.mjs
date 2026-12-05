@@ -1,3 +1,4 @@
+import { agentLoopPlugins } from './agent-loop-plugins.mjs'
 import { NATIVE_BUILTINS } from 'dsh-prompt-assembler/adapters/tavern'
 const MODULE_ORDER = NATIVE_BUILTINS[0]
 import { installIndependentAssembler } from './helpers/assembler-host.mjs'
@@ -162,7 +163,7 @@ test('official AgentLoop eight-turn state history and large assembly bodies surv
   t.after(async () => { await ctx.fiber.dispose(); rmSync(storageDir, { recursive: true, force: true }) })
   for (const name of ['sessionController', 'workspaceController', 'directoryPickerController']) ctx.provide(name, {})
   await ctx.plugin(SystemPrompt, { personaPrefix: 'SYNTHETIC\n' + 'n'.repeat(256 * 1024) })
-  for (const name of ['session', 'agent', 'session-projection', 'llm', 'tools', 'tool-executor-native', 'agent-loop']) await ctx.plugin(((await load(`@deepseek-ai/dsh-${name}`)).default ?? await load(`@deepseek-ai/dsh-${name}`)), name === 'agent-loop' ? { agents: [] } : {})
+  for (const name of agentLoopPlugins(require)) await ctx.plugin(((await load(`@deepseek-ai/dsh-${name}`)).default ?? await load(`@deepseek-ai/dsh-${name}`)), name === 'agent-loop' ? { agents: [] } : {})
   class Adapter extends llm.LlmAdapter {
     async resolveModel(provider, id) { return { provider, id, name: id, systemPromptUpdate: 'in-history' } }
     async *stream(request) {

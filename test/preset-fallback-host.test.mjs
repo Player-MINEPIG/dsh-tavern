@@ -1,3 +1,4 @@
+import { agentLoopPlugins } from './agent-loop-plugins.mjs'
 import { installIndependentAssembler } from './helpers/assembler-host.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
@@ -22,7 +23,7 @@ test('official AgentLoop fallback preserves request evidence, defaults and retry
     try {
       for (const name of ['sessionController', 'workspaceController', 'directoryPickerController']) root.provide(name, {})
       await root.plugin(SystemPrompt, {})
-      for (const name of ['session', 'agent', 'session-projection', 'llm', 'tools', 'tool-executor-native', 'agent-loop']) {
+      for (const name of agentLoopPlugins(require)) {
         const module = await load(`@deepseek-ai/dsh-${name}`)
         await root.plugin(module.default ?? module, name === 'agent-loop' ? { agents: [] } : {})
       }

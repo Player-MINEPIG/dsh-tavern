@@ -8,7 +8,7 @@ Current assembly sources use shared `dshPromptSources` protocol 1; legacy `taver
 
 Request layout CRUD, application, preview, recorded request references and the optional advanced core extension are documented in [Request assembly](REQUEST_ASSEMBLY_en.md).
 
-Contract: current Tavern source (package version in package.json), compatible with `>=0.2.2-rc.1 <0.2.3-0`, targeting 0.2.2-rc.1.
+The source supports `>=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3`. Test against both 0.2.2-rc.1 with Cordis 4.1.0 and 0.2.3-alpha.3 with Cordis 4.2.0-alpha.2. Use Standard Assembler 1.2.1 on alpha.3.
 Root: `/pmp-dsh-tavern/api`. API versions and DSH log format V4 are independent.
 
 All endpoint catalogs use **Method / Path / Behavior / Status**, following the v2
@@ -24,11 +24,11 @@ message coordinates, branch inputs, and unmigrated timeline references.
 <a id="impact-on-third-party-consumers-in-240"></a>
 ## Impact on third-party consumers in the current version
 
-The current contract targets DSH `0.2.2-rc.1`, including the optional Host services and session opening world-book routes below. HTTP message responses retain source text; third-party clients choose their own rendering. Persistent operation logs, the desktop request token, avatars and presentation settings retain their existing contracts.
+The current contract targets DSH `0.2.2-rc.1` / `0.2.3-alpha.3`, including the optional Host services and session opening world-book routes below. HTTP message responses retain source text; third-party clients choose their own rendering. Persistent operation logs, the desktop request token, avatars and presentation settings retain their existing contracts.
 
 Compared with `v2.3.2`, the API root, v1/v2/v3 prefixes and existing routes remain.
 This does not mean that every accepted input, historical reference or Host integration behavior is unchanged.
-The runtime range is `>=0.2.2-rc.1 <0.2.3-0`. Later 0.2.2 RCs and the final release are admitted by policy; reassess 0.2.3 and its prereleases.
+The runtime range is `>=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3`.
 
 | Integration | Impact and consumer requirements |
 | --- | --- |

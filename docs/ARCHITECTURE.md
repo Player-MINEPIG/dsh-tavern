@@ -6,7 +6,7 @@
 
 DSH 破坏性更新评估：[原生依赖架构图与分级矩阵](assets/dsh-dependencies/README.md)（含交互 HTML、仓库相对源码链接和升级检查入口）。
 
-当前合同面向本仓库源码（版本见 [package.json](../package.json)）与 DSH `0.2.2-rc.1`；安装标识为
+当前合同面向本仓库源码（版本见 [package.json](../package.json)）与 DSH `0.2.2-rc.1` / `0.2.3-alpha.3`；安装标识为
 `pmp-dsh-tavern`。HTTP 挂载 `/pmp-dsh-tavern/api`，资源走 `/v1`，扮演表面合同走
 `/v2`，装配审计走 `/v3`。本文记录当前架构决策与发布审查门槛。
 
@@ -35,7 +35,7 @@ flowchart LR
 
 ## 目标 Host 与持久数据边界
 
-3.2.0 的 Host 与 DSH crypto 兼容范围为 `>=0.2.2-rc.1 <0.2.3-0`，Cordis 为 4.1.0；目标运行环境为 0.2.2-rc.1，不支持范围外的 Host；运行时验收要求见[验证清单](TESTING.md)。串行 `agent/created` listener 在首次使用前初始化选择、公开 pending-input 投影与 RP；初始化失败向外传播。
+源码兼容范围为 `>=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3`。分别用 0.2.2-rc.1 搭配 Cordis 4.1.0、0.2.3-alpha.3 搭配 Cordis 4.2.0-alpha.2 验证。alpha.3 使用独立标准 Assembler 1.2.1。 运行时验收要求见[验证清单](TESTING.md)。串行 `agent/created` listener 在首次使用前初始化选择、公开 pending-input 投影与 RP；初始化失败向外传播。
 
 DSH V4 拥有 system/user/assistant/tool 历史与 producer source，包括 `runtime-context` snapshot 和原生 tool-role result。准备顺序为装配 → pre-step → request/config 准备 → 接纳消息写入 → request header 与冻结消息 → stream。Trace 捕获官方正文/错误引用及生效参数，不建立第二份历史。[单向坐标升级](DSH_0.1.7_MIGRATION.md) 使用已验证的官方迁移阶段，保留全部升级前插件备份，不改写 DSH 日志。V3 之前的 header-body Trace 引用明确拒绝转换，不提供回滚工具。
 

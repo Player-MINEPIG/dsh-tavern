@@ -1,3 +1,4 @@
+import { agentLoopPlugins } from './agent-loop-plugins.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
@@ -118,7 +119,7 @@ test('stock native multi-step requests preserve tool topology and official provi
   try {
     for (const name of ['sessionController', 'workspaceController', 'directoryPickerController']) root.provide(name, {})
     await root.plugin(SystemPrompt, { personaPrefix: 'HOST BASE' })
-    for (const suffix of ['session', 'agent', 'session-projection', 'llm', 'tools', 'tool-executor-native', 'agent-loop']) {
+    for (const suffix of agentLoopPlugins(require)) {
       const module = await load('dsh-' + suffix)
       await root.plugin(module.default ?? module, suffix === 'agent-loop' ? { agents: [] } : {})
     }
@@ -192,8 +193,7 @@ test('stock native multi-step requests preserve tool topology and official provi
       assert.ok(wire.system.includes('careful and steady'))
       assert.ok(!wire.messages.some(m => m.role === 'system'))
     }, { inHistory: false })
-    // With the assembler disabled, stock in-history updates retain earlier
-    // snapshots. The newest explicit pause must supersede historical mood.
+    // A pause must supersede the prior mood across retries and native history formats.
     replies.change(agent.session, card.id, { skipNextReply: true, expectedReplyRevision: replies.view(agent.session, card.id).revision })
     failNext = true
     await turn('Retry paused')
@@ -205,8 +205,13 @@ test('stock native multi-step requests preserve tool topology and official provi
     await turn('Native paused')
     await withDeepSeekWire(compat, async ({ send }) => {
       const wire = await send(requests.at(-1).messages)
-      assert.ok(JSON.stringify(wire).includes('careful and steady'), 'a previous native mood snapshot remains visible')
-      assert.ok(wire.messages.some(m => m.role === 'system' && JSON.stringify(m).includes('paused only when')))
+      if (require('@deepseek-ai/dsh-agent-loop/package.json').version === '0.2.3-alpha.3') {
+        assert.ok(wire.system.includes('paused only when'))
+        assert.ok(!JSON.stringify(wire).includes('careful and steady'))
+      } else {
+        assert.ok(JSON.stringify(wire).includes('careful and steady'), 'a previous native mood snapshot remains visible')
+        assert.ok(wire.messages.some(m => m.role === 'system' && JSON.stringify(m).includes('paused only when')))
+      }
     })
     const stable = requests.slice(0, 6).map(request => textOf(request.messages.filter(m => m.role === 'system').at(-1)).split('Current mood')[0])
     assert.ok(stable.every(prefix => prefix === stable[0]))
