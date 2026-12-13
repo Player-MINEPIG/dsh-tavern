@@ -14,6 +14,8 @@ import { migrateTimelineCoordinates, migrateImportCoordinates } from '../package
 import { migrateTraceCoordinates } from '../packages/tavern-trace/src/coordinate-migration.js'
 import { resolvePlayPath, assertSafeRoot } from '../packages/play/src/paths.js'
 
+const verifiedFormats = ['0.1.7-alpha.1', '0.1.7-alpha.2', '0.1.7-rc.1', '0.2.0-rc.2', '0.2.1-rc.2', '0.2.1-rc.3', '0.2.2-rc.1', '0.2.3-alpha.3', '0.3.0-rc.1']
+
 const help = `Usage: node scripts/migrate-session-coordinates.mjs --manifest <json> [--stamp-only | --auto-v3-v4] [--apply]
 
 Stop DSH before --apply. The default only validates and previews changes.
@@ -22,7 +24,7 @@ Manifest: { "dshRoot": "/path/to/dsh-install", "workspace": "/path/to/rp",
   "sessions": [{ "source": "/path/session.v3.jsonl.zstd", "target": "/path/session.v4.jsonl.zstd", "children": [] }],
   "timelines": ["character/playthrough/timeline.json"] }
 
-Use a DSH 0.1.7-alpha.1, 0.1.7-alpha.2, 0.1.7-rc.1, 0.2.0-rc.2, 0.2.1-rc.2, 0.2.1-rc.3 or 0.2.2-rc.1 installation. Each source/target pair must belong to the
+Use a DSH ${verifiedFormats.join(', ')} installation. Each source/target pair must belong to the
 same Session. Sources may use format V0, V1, V2, or V3. Unversioned references in each listed file must use the source log format.
 Include every Session owning coordinates, including import lineage parents.
 Raw JSONL and .zstd are supported. Original plugin files are backed up next to
@@ -62,8 +64,8 @@ function readLogRows(path, evidence) {
 function requireVerifiedFormatLibrary(require) {
   const manifest = require('@deepseek-ai/dsh-session-format-v3-to-v4/package.json')
   // Explicitly verified codec releases; later prereleases may change migration semantics.
-  if (!['0.1.7-alpha.1', '0.1.7-alpha.2', '0.1.7-rc.1', '0.2.0-rc.2', '0.2.1-rc.2', '0.2.1-rc.3', '0.2.2-rc.1'].includes(manifest.version)) {
-    throw new Error(`Migration requires DSH format library 0.1.7-alpha.1, 0.1.7-alpha.2, 0.1.7-rc.1, 0.2.0-rc.2, 0.2.1-rc.2, 0.2.1-rc.3 or 0.2.2-rc.1; found ${manifest.version}`)
+  if (!verifiedFormats.includes(manifest.version)) {
+    throw new Error(`Migration requires DSH format library ${verifiedFormats.join(', ')}; found ${manifest.version}`)
   }
 }
 

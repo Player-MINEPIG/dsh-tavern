@@ -39,6 +39,34 @@ test('references hydrate exact Unicode ranges and official context sections in o
   assert.equal(f.row.sections[0].text, undefined)
 })
 
+test('named system deltas hydrate retained blocks and skip notices, retired sections and stale attribution', async () => {
+  const f = fixture()
+  const active = (name, contentIndex) => ({ name, state: 'active', contentIndex, order: 0 })
+  const system = (id, texts, sections) => ({
+    id, role: 'system', content: texts.map(text => ({ type: 'text', text })),
+    source: { kind: 'system-prompt', sections },
+  })
+  const first = system('first', ['😀', 'keep', 'old'], [active('prefix', 0), active('retained', 1), active('removed', 2)])
+  const update = system('update', ['notice', 'new'], [
+    { ...active('prefix', 1), noticeIndex: [0] }, { name: 'removed', state: 'retired' },
+  ])
+  f.events[0].data.message = first
+  f.events.push({ seq: 2, type: 'system/message', data: { message: update } })
+  f.session.seq = 3
+  f.session.surface.nodes.push(2)
+  const sections = [part('retained', 'keep'), part('prefix', 'new'), part('removed', 'old')]
+  const refs = captureBodyReferences(f.session, { messages: [first, update] }, sections, [], null)
+  const read = createAssemblyBodyReader({ inspect: async () => f.inspection() })
+  const row = { ...f.row, ...refs, sections, contexts: [] }
+  assert.deepEqual((await read(row)).sections.map(section => section.text), ['keep', 'new', undefined])
+  update.source.sections[0].name = 'other'
+  assert.equal((await read(row)).sections[1].referenceError, 'identity-mismatch')
+  update.source.reset = true
+  const reset = [part('retained', 'keep')]
+  captureBodyReferences(f.session, { messages: [first, update] }, reset, [], null)
+  assert.equal(reset[0].reference, undefined)
+})
+
 test('durable references survive surface replacement and inherited child prefixes', async () => {
   const f = fixture()
   f.events.push({ seq: 2, type: 'system/message', data: { message: message('new', 'system', 'REPLACEMENT') } })

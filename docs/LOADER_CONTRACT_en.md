@@ -2,11 +2,13 @@
 
 [中文](LOADER_CONTRACT.md)
 
-The Tavern DSH bundle uses `packages/tavern-loader/src/host.js` (also exported as `pmp-dsh-tavern/host`) and requires separately installed and enabled Assembler `~1.2.0`. The entry checks the package version and shared `dshPromptAssembler.version` before mounting the business loader; it does not start or restore an Assembler instance. Installation, disabling and removal follow the [integration contract](ASSEMBLER_INTEGRATION_en.md#shared-services-and-lifecycle).
+The Tavern DSH bundle uses `packages/tavern-loader/src/host.js` (also exported as `pmp-dsh-tavern/host`) and requires separately installed and enabled Assembler `~1.2.2`. The entry checks the package version and shared `dshPromptAssembler.version` before mounting the business loader; it does not start or restore an Assembler instance. Installation, disabling and removal follow the [integration contract](ASSEMBLER_INTEGRATION_en.md#shared-services-and-lifecycle).
 
 The bundle patch declares the Host file relative to its package. DSH anchors that path and discovers the browser bundle from the enclosing package manifest; a package subpath specifier would not participate in official client discovery.
 
-This contract covers Tavern **3.3.0**, Assembler **v1.2.0** and DSH **0.2.2-rc.1**. The retained filename reflects the `tavern-loader` module, which still owns resource resolution and Host integration. It no longer describes a single loader owning final request assembly. See [Assembler integration](ASSEMBLER_INTEGRATION_en.md), [request assembly](REQUEST_ASSEMBLY_en.md) and [message flow](DSH_MESSAGE_FLOW_en.md) for strategy and backend behavior.
+This contract covers Tavern **3.3.0**, Assembler **~1.2.2** and DSH **0.2.2-rc.1 / 0.2.3-alpha.3 / 0.3.0-rc.1**. The retained filename reflects the `tavern-loader` module, which still owns resource resolution and Host integration. It no longer describes a single loader owning final request assembly. See [Assembler integration](ASSEMBLER_INTEGRATION_en.md), [request assembly](REQUEST_ASSEMBLY_en.md) and [message flow](DSH_MESSAGE_FLOW_en.md) for strategy and backend behavior.
+
+DSH 0.3.0-rc.1 exposes the model catalog through `remote.models.catalog()`. Earlier Hosts use `remote.session.modelCatalog()`. Cold preview and Trace replay use Assembler’s `replaySession` to reconstruct a specified cut in memory, preserving inherited events and message projections without activating an Agent or writing to the session.
 
 ## Goals and ownership
 
@@ -33,7 +35,7 @@ For an applied strategy, `TavernProfileLoader.compile()` resolves resources and 
 
 ## Session policy
 
-The Host range is `>=0.2.2-rc.1 <0.2.3-0`, targeting 0.2.2-rc.1. The awaited serial `agent/created` listener freezes or restores selection, reconstructs pending input from public own events, then initializes RP and its read-only sandbox before the Agent is exposed for requests. Initialization failure propagates to registration; it is not downgraded to a warning. Forks, resumes, and delegated agents use the same initialization boundary.
+The Host range is `>=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3 || 0.3.0-rc.1`, targeting 0.2.2-rc.1, 0.2.3-alpha.3 and 0.3.0-rc.1. The awaited serial `agent/created` listener freezes or restores selection, reconstructs pending input from public own events, then initializes RP and its read-only sandbox before the Agent is exposed for requests. Initialization failure propagates to registration; it is not downgraded to a warning. Forks, resumes, and delegated agents use the same initialization boundary.
 
 The durable file is `session-selections.json` under the plugin data directory:
 

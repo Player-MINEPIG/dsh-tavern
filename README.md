@@ -1,6 +1,6 @@
 # pmp-dsh-tavern
 
-Tavern 3.3.0 使用独立共享的 [dsh-prompt-assembler](https://github.com/Player-MINEPIG/dsh-prompt-assembler) 1.2.0。先安装并启用 Assembler，再安装 Tavern。Tavern 不携带或自动启动另一份 Assembler，见[接入说明](docs/ASSEMBLER_INTEGRATION.md)。新版仅支持标准版，进阶扩展冻结于 DSH 0.2.0-rc.2。
+当前源码 使用独立共享的 [dsh-prompt-assembler](https://github.com/Player-MINEPIG/dsh-prompt-assembler) 1.2.2。先安装并启用 Assembler，再安装 Tavern。Tavern 不携带或自动启动另一份 Assembler，见[接入说明](docs/ASSEMBLER_INTEGRATION.md)。新版仅支持标准版，进阶扩展冻结于 DSH 0.2.0-rc.2。
 
 [dsh-memory-manager v1.0.0](https://github.com/Player-MINEPIG/dsh-memory-manager/releases/tag/v1.0.0) 是可选的查看与管理扩展。Tavern 不依赖它；未安装或卸载后，世界书和 MVU 使用来源默认行为，原会话与资源保留。
 
@@ -14,9 +14,11 @@ Tavern 3.3.0 使用独立共享的 [dsh-prompt-assembler](https://github.com/Pla
 
 3.3.0 修复旧周目读取问答楼层时的坐标版本报错，并增加 **周目 ⋯ → 修复周目**。程序先备份并修复可核实的记录；仍有问题时，新开的 RP 工作区普通会话会交给 Agent 核对。也可以在聊天框输入 `/tavern-repair preview` 先预览。[修复范围与用法](docs/USAGE_zh-CN.md#在聊天框修复周目)
 
-> 当前 Tavern 源码适配 DSH **0.2.2-rc.1**，提供独立 assembler 接入、受限 MVU、只读提示词模板与 RP 渲染。[变更记录](CHANGELOG.md) · [MIT License](LICENSE)。
+> 使用当前源码时，运行 `npm ci --legacy-peer-deps` 和 `npm run pack:release`。从 `.local/packages/` 先安装并启用 Assembler **1.2.2**，再安装并启用 Tavern，重启 Host。DSH 0.3.0-rc.1 要求 Node `^24.22.3 || >=26.13.1`。下方已发布的 1.2.0 和 3.3.0 下载示例仅适用于 DSH 0.2.2 系列。
+
+> 当前 Tavern 源码适配 DSH **0.2.2-rc.1 / 0.2.3-alpha.3 / 0.3.0-rc.1**，提供独立 assembler 接入、受限 MVU、只读提示词模板与 RP 渲染。[变更记录](CHANGELOG.md) · [MIT License](LICENSE)。
 >
-> 从 3.1.5 升级时，备份数据并停止目标 Host，先更新独立 Assembler 至 1.2.0，再更新 Tavern 至 3.3.0。更早仍内嵌 Assembler 的版本须先卸载旧 Tavern 软件包并保留数据，再安装两个独立组件，避免 pnpm 残留旧副本。默认 Assembler 数据目录保持不变；自定义存储与原先转发的安全配置按[升级步骤](docs/INSTALLATION.md#upgrade-to-3-3-0)处理。本版 DSH 范围为 `>=0.2.2-rc.1 <0.2.3-0`。已有 V4 会话与引用无需再次转换；更早格式按 [升级指南](docs/DSH_0.1.7_MIGRATION.md)单向迁移。不支持旧版 Host。
+> 从 3.1.5 升级时，备份数据并停止目标 Host，先更新独立 Assembler 至 1.2.0，再更新 Tavern 至 3.3.0。更早仍内嵌 Assembler 的版本须先卸载旧 Tavern 软件包并保留数据，再安装两个独立组件，避免 pnpm 残留旧副本。默认 Assembler 数据目录保持不变；自定义存储与原先转发的安全配置按[升级步骤](docs/INSTALLATION.md#upgrade-to-3-3-0)处理。
 >
 > Tavern Trace 可查看每次请求的配置、世界书触发情况和提示词段落的内容与来源；第三方工具也可通过只读 v3 API 读取这些信息。见 [API 与设计](docs/PROMPT_API_V3.md)。
 >
@@ -24,7 +26,7 @@ Tavern 3.3.0 使用独立共享的 [dsh-prompt-assembler](https://github.com/Pla
 
 本项目只维护嵌入 DSH Web 与桌面端的前端，不额外开发独立 Web UI。导航、输入框与会话生命周期继续由 DSH 拥有，Tavern 通过公开扩展点提供 RP 展示；第三方仍可组合 HTTP API 开发客户端。这项决策调整产品范围，不引入数据迁移。
 
-兼容范围：`>=0.2.2-rc.1 <0.2.3-0`。目标版本为 DSH 0.2.2-rc.1；范围内后续 RC 和正式版按策略允许加载，不表示已经逐版验收。0.2.3 及其预发布需重新评估。
+源码兼容范围为 `>=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3 || 0.3.0-rc.1`。使用标准 Assembler 1.2.2 分别验证 DSH 0.2.2-rc.1、0.2.3-alpha.3 和 0.3.0-rc.1，对应 Cordis 4.1.0、4.2.0-alpha.2 和 4.2.0。
 
 ## 设计理念
 
@@ -65,7 +67,7 @@ dsh plugin --profile web add https://github.com/Player-MINEPIG/dsh-prompt-assemb
 dsh plugin --profile web add https://github.com/Player-MINEPIG/dsh-tavern/releases/download/v3.3.0/pmp-dsh-tavern-3.3.0.tgz
 ```
 
-Tavern 要求 Assembler `~1.2.0`，不会自动下载或启动它。已有独立 Assembler 时先核对版本与启用状态。标准版通过 DSH 公开接口运行；进阶扩展冻结于 Assembler 1.1.0 / DSH 0.2.0-rc.2，见[接入说明](docs/ASSEMBLER_INTEGRATION.md)。
+Tavern 要求 Assembler `~1.2.2`，不会自动下载或启动它。已有独立 Assembler 时先核对版本与启用状态。标准版通过 DSH 公开接口运行；进阶扩展冻结于 Assembler 1.1.0 / DSH 0.2.0-rc.2，见[接入说明](docs/ASSEMBLER_INTEGRATION.md)。
 
 可选 Memory Manager v1.0.0 仅在旧 DSH 0.2.0-rc.2 上验证，当前目标的组合兼容性须另行验证；能力与通用资源装配要求见[接入说明](docs/ASSEMBLER_INTEGRATION.md#可选-memory-manager)：
 

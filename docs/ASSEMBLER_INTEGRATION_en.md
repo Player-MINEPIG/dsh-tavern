@@ -2,7 +2,11 @@
 
 [中文](ASSEMBLER_INTEGRATION.md) · [Assembly behavior](REQUEST_ASSEMBLY_en.md) · [Plugin repository](https://github.com/Player-MINEPIG/dsh-prompt-assembler)
 
-Tavern 3.3.0 requires independently installed and enabled Standard Assembler 1.2.0. Its required peer range is `~1.2.0`. Assembler owns strategy storage, source registration, request hooks, the secure API and independent configuration entry. It has no package dependency on Tavern or Memory Manager. Tavern and other plugins consume the same public service without owning private copies.
+Build this checkout with `npm ci --legacy-peer-deps` and `npm run pack:release`. Install and enable Assembler **1.2.2** then Tavern from `.local/packages/` and restart the Host. DSH 0.3.0-rc.1 requires Node `^24.22.3 || >=26.13.1`. The published 1.2.0 and 3.3.0 download examples below apply only to DSH 0.2.2.
+
+On alpha.3 and 0.3.0-rc.1, ordered assembly uses the complete presentation in preset order. When it changes, Assembler appends a whole snapshot of the visible head through the public Session API. DSH rebuilds the named sections and retains earlier events. On unload, native instructions supersede the previous presentation. Native Chat can show pre-step inputs as context rows.
+
+This checkout requires independently installed and enabled Standard Assembler 1.2.2. Its required peer range is `~1.2.2`. Assembler owns strategy storage, source registration, request hooks, the secure API and independent configuration entry. It has no package dependency on Tavern or Memory Manager. Tavern and other plugins consume the same public service without owning private copies.
 
 The Assembler repository owns `adapters/tavern` and `adapters/memory-manager`, which consume providers' public read-only services. Sources retain ownership of their data, parsing and permissions. DSH durable history remains authoritative. Third parties can fork the repository or contribute adapter changes.
 

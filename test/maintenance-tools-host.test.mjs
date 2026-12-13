@@ -1,3 +1,4 @@
+import { agentLoopPlugins } from './agent-loop-plugins.mjs'
 import { createSessionReader } from 'dsh-prompt-assembler/session-reader'
 import test from 'node:test'
 import assert from 'node:assert/strict'
@@ -112,8 +113,8 @@ test('official Host runs chat repair, scoped maintenance tools and plugin dispos
     ctx.provide('directoryPickerController', {})
     await ctx.plugin(SystemPrompt, { personaPrefix: 'OFFLINE' })
     await ctx.plugin(await load('@deepseek-ai/dsh-session-persistence-jsonl'), { root: join(directory, 'sessions') })
-    for (const name of ['session', 'agent', 'session-projection', 'llm', 'tools', 'tool-executor-native', 'agent-loop']) {
-      await ctx.plugin(((await load(`@deepseek-ai/dsh-${name}`)).default ?? await load(`@deepseek-ai/dsh-${name}`)), name === 'agent-loop' ? { agents: [] } : {})
+    for (const name of agentLoopPlugins(require)) {
+      await ctx.plugin(((await load(`@deepseek-ai/dsh-${name}`)).default ?? await load(`@deepseek-ai/dsh-${name}`)), {})
     }
     await ctx.plugin(((await load('@deepseek-ai/dsh-storage')).default ?? await load('@deepseek-ai/dsh-storage')))
     await ctx.plugin(await load('@deepseek-ai/dsh-storage-json'), { root: join(directory, 'storage') })
@@ -126,19 +127,20 @@ test('official Host runs chat repair, scoped maintenance tools and plugin dispos
     ctx.provide('attachments', { admitPromptContent: async content => content, imageLimits: { maxImageBytes: 1024,
       maxImagesPerMessage: 4, maxMessageImageBytes: 4096, maxImagePixels: 4096, maxImageDimension: 1024, mediaTypes: ['image/png'] } })
     ctx.provide('shell', { sandboxMode: 'workspace-write' }); ctx.provide('approval', { config: { policy: 'ask' } })
-    new (await load('@deepseek-ai/dsh-session-query')).SessionQueryEngine(ctx)
-    ctx.provide('fs', {})
+    await ctx.plugin((await load('@deepseek-ai/dsh-session-query')).SessionQueryEngine)
+    ctx.provide('fs', { resolve: path => path, processPath: path => path })
     await ctx.plugin((await load('@deepseek-ai/dsh-api-gateway')).TypertGatewayService, {})
-    await ctx.plugin((await load('@deepseek-ai/dsh-api-session-controller')).SessionController, { nativeOpen: false })
+    await ctx.plugin((await load('@deepseek-ai/dsh-api-session-controller')).SessionController, {})
     await ctx.plugin((await load('@deepseek-ai/dsh-api-workspace-controller')).WorkspaceController)
     await ctx.plugin((await load('@deepseek-ai/dsh-commands')).CommandRuntime)
     await ctx.plugin(assembler, { storageDir: join(directory, 'assembler') })
+    const definitions = () => ctx.tools.getAll?.() ?? ctx.tools.schemas()
     await mount(false)
-    assert.equal(ctx.tools.schemas().some(tool => tool.name === REPAIR_TOOL), false)
-    assert.equal(ctx.tools.schemas().some(tool => tool.name === MAINTENANCE_TOOL), false)
+    assert.equal(definitions().some(tool => tool.name === REPAIR_TOOL), false)
+    assert.equal(definitions().some(tool => tool.name === MAINTENANCE_TOOL), false)
     await handle.dispose()
     await mount(true)
-    assert.equal(ctx.tools.schemas().filter(tool => tool.name === MAINTENANCE_TOOL).length, 1)
+    assert.equal(definitions().filter(tool => tool.name === MAINTENANCE_TOOL).length, 1)
     await store.playWorkspaceStore.bindRoot(rp)
     const created = await ctx.sessionController.create({ cwd: rp })
     const nativeBefore = await createSessionReader(ctx)(created.sessionId)
@@ -152,13 +154,13 @@ test('official Host runs chat repair, scoped maintenance tools and plugin dispos
     const call = async (arguments_, name = MAINTENANCE_TOOL, expectError = false) => {
       const { agent } = await ctx.sessionController.resolveAgent(created.sessionId)
       const signal = new AbortController().signal
-      const toolSet = await ctx.tools.resolve({ agent, modelSelection: agent.model.current(), signal })
+      const toolSet = await ctx.tools.resolve?.({ agent, modelSelection: agent.model.current(), signal })
       try {
         const batch = await ctx.tools.execute({ agent, signal, toolSet, calls: [{ id: `maintenance-${++seq}`, name, arguments: arguments_ }] })
         const result = batch.results[0].result
         assert.equal(result.isError, expectError, JSON.stringify(result))
         return result.value
-      } finally { toolSet.dispose() }
+      } finally { toolSet?.dispose() }
     }
     const repair = await call({}, REPAIR_TOOL)
     assert.deepEqual(repair.items, [{ id: rows[0].id, changes: [], remaining: [{
@@ -170,12 +172,12 @@ test('official Host runs chat repair, scoped maintenance tools and plugin dispos
     const cleaned = await call({ action: 'clean', ids: [rows[0].id, rows[1].id], workspaceScope: preview.workspaceScope })
     assert.deepEqual(cleaned.results.map(item => item.status), ['cleaned', 'available'])
     await handle.dispose()
-    assert.equal(ctx.tools.schemas().some(tool => tool.name === MAINTENANCE_TOOL), false)
+    assert.equal(definitions().some(tool => tool.name === MAINTENANCE_TOOL), false)
     await mount(true)
     const restored = await call({ action: 'restore', ids: [cleaned.results[0].backupId], workspaceScope: preview.workspaceScope })
     assert.equal(restored.results[0].status, 'restored')
     await handle.dispose()
-    assert.equal(ctx.tools.schemas().some(tool => tool.name === MAINTENANCE_TOOL), false)
+    assert.equal(definitions().some(tool => tool.name === MAINTENANCE_TOOL), false)
     assert.deepEqual(await createSessionReader(ctx)(created.sessionId), nativeBefore)
     await mount(true)
     const { agent } = await ctx.sessionController.resolveAgent(created.sessionId)

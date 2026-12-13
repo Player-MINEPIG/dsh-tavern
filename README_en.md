@@ -1,6 +1,6 @@
 # pmp-dsh-tavern
 
-Tavern 3.3.0 uses independent shared [dsh-prompt-assembler](https://github.com/Player-MINEPIG/dsh-prompt-assembler) 1.2.0. Install and enable Assembler before Tavern. Tavern carries no private Assembler package and starts no additional instance. See [integration](docs/ASSEMBLER_INTEGRATION_en.md). Current versions support Standard only; Advanced remains frozen at DSH 0.2.0-rc.2.
+This checkout uses independent shared [dsh-prompt-assembler](https://github.com/Player-MINEPIG/dsh-prompt-assembler) 1.2.2. Install and enable Assembler before Tavern. Tavern carries no private Assembler package and starts no additional instance. See [integration](docs/ASSEMBLER_INTEGRATION_en.md). Current versions support Standard only; Advanced remains frozen at DSH 0.2.0-rc.2.
 
 [dsh-memory-manager v1.0.0](https://github.com/Player-MINEPIG/dsh-memory-manager/releases/tag/v1.0.0) is an optional viewing and management extension. Tavern does not depend on it. Without it, or after removing it, world books and MVU use source defaults; existing sessions and resources remain available.
 
@@ -14,9 +14,11 @@ This README describes Tavern **3.3.0**. Combined installation with the independe
 
 Version 3.3.0 fixes coordinate-version errors when reading older playthroughs. Choose **⋯ → Repair playthrough** to open a normal chat in the RP workspace. The command backs up and repairs verifiable records first and asks the agent to investigate unresolved issues. Use `/tavern-repair preview` in chat for a read-only workspace check. [Repair scope and usage](docs/USAGE_en.md#repair-playthroughs-from-chat)
 
-> Current Tavern source targets DSH **0.2.2-rc.1**, with independent assembler integration, scoped MVU, read-only prompt templates and RP rendering. [Changelog](CHANGELOG.md) · [MIT License](LICENSE).
+> Build this checkout with `npm ci --legacy-peer-deps` and `npm run pack:release`. Install and enable Assembler **1.2.2** then Tavern from `.local/packages/` and restart the Host. DSH 0.3.0-rc.1 requires Node `^24.22.3 || >=26.13.1`. The published 1.2.0 and 3.3.0 download examples below apply only to DSH 0.2.2.
+
+> Current Tavern source targets DSH **0.2.2-rc.1 / 0.2.3-alpha.3 / 0.3.0-rc.1**, with independent assembler integration, scoped MVU, read-only prompt templates and RP rendering. [Changelog](CHANGELOG.md) · [MIT License](LICENSE).
 >
-> From 3.1.5, back up data and stop the Host, then update independent Assembler to 1.2.0 followed by Tavern to 3.3.0. Older versions that bundled Assembler require removing the old Tavern package while retaining data before installing the two independent components. The default Assembler data directory stays unchanged. Follow the [upgrade steps](docs/INSTALLATION_en.md#upgrade-to-3-3-0) for custom storage and security settings previously forwarded to Assembler. The DSH range remains `>=0.2.2-rc.1 <0.2.3-0`. Existing V4 sessions and references need no conversion. Earlier formats use the [one-way upgrade guide](docs/DSH_0.1.7_MIGRATION_en.md). Older Hosts are unsupported.
+> From 3.1.5, back up data and stop the Host, then update independent Assembler to 1.2.0 followed by Tavern to 3.3.0. Older versions that bundled Assembler require removing the old Tavern package while retaining data before installing the two independent components. The default Assembler data directory stays unchanged. Follow the [upgrade steps](docs/INSTALLATION_en.md#upgrade-to-3-3-0) for custom storage and security settings previously forwarded to Assembler.
 >
 > Tavern Trace shows each request's configuration, world-book activation, and prompt section content and sources. Third-party tools can read the same information through the read-only v3 API. See [API/design](docs/PROMPT_API_V3_en.md).
 >
@@ -26,7 +28,7 @@ Version 3.3.0 fixes coordinate-version errors when reading older playthroughs. C
 
 This project maintains the frontend embedded in DSH Web and Desktop and will not build an additional standalone Web UI. Native navigation, composition input and session lifecycle remain owned by DSH; Tavern supplies RP presentation through public extensions. Third-party clients can still compose the HTTP APIs. This decision changes product scope and requires no data migration.
 
-Compatibility range: `>=0.2.2-rc.1 <0.2.3-0`. The target is DSH 0.2.2-rc.1; later 0.2.2 RCs and the final release are admitted by policy, not a claim of prior validation. Reassess 0.2.3, including its prereleases.
+The source supports `>=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3 || 0.3.0-rc.1`. Test Standard Assembler 1.2.2 with DSH 0.2.2-rc.1, 0.2.3-alpha.3 and 0.3.0-rc.1 paired with Cordis 4.1.0, 4.2.0-alpha.2 and 4.2.0 respectively.
 
 ## Design
 
@@ -67,7 +69,7 @@ dsh plugin --profile web add https://github.com/Player-MINEPIG/dsh-prompt-assemb
 dsh plugin --profile web add https://github.com/Player-MINEPIG/dsh-tavern/releases/download/v3.3.0/pmp-dsh-tavern-3.3.0.tgz
 ```
 
-Tavern requires Assembler `~1.2.0` and does not download or start it automatically. If Assembler is already installed independently, check its version and enabled state. Standard uses public DSH interfaces. Advanced remains frozen at Assembler 1.1.0 / DSH 0.2.0-rc.2. See [integration](docs/ASSEMBLER_INTEGRATION_en.md).
+Tavern requires Assembler `~1.2.2` and does not download or start it automatically. If Assembler is already installed independently, check its version and enabled state. Standard uses public DSH interfaces. Advanced remains frozen at Assembler 1.1.0 / DSH 0.2.0-rc.2. See [integration](docs/ASSEMBLER_INTEGRATION_en.md).
 
 Optional resource viewing and management is available through Memory Manager v1.0.0. Version 1.0.0 was validated on DSH 0.2.0-rc.2 and needs separate validation for this target; see [integration](docs/ASSEMBLER_INTEGRATION_en.md#optional-memory-manager) for its capabilities and generic resource assembly requirements:
 

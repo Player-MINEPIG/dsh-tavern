@@ -1,4 +1,4 @@
-import { createSessionReader } from 'dsh-prompt-assembler/session-reader'
+import { createSessionReader, replaySession } from 'dsh-prompt-assembler/session-reader'
 import { requireSharedAssembler } from './assembler-compatibility.js'
 import {createRenderingCache} from '../../rendering-cache/store.js'
 import {createRenderingCacheHandler,isRenderingCachePath} from '../../rendering-cache/http.js'
@@ -347,7 +347,7 @@ export function apply(ctx, config = {}) {
       throw error
     }
     signal?.throwIfAborted()
-    const session = sessions.get(sessionId) ?? sessions.prepare(sessionId, { seed: record.events, meta: record.meta, inheritedEventCount: record.inheritedEventCount, eventState: 'detached' })
+    const session = sessions.get(sessionId) ?? replaySession(sessions, ctx.get('sessionData'), record)
     return sessionReads.run(session, callback)
   }
   ctx.effect(() => () => sessionReads.dispose())
@@ -457,17 +457,38 @@ export function apply(ctx, config = {}) {
   const registry = sharedAssembler.registry
   const requestAssembler = sharedAssembler.runtime
   ctx.effect(() => registerTavernSources(registry, sourceOptions))
-  ctx.effect(() => sharedAssembler.attachTavern({ resources: runtime, sessionReads, mode: () => chromeStore.get().mode, builtins: [...NATIVE_ASSEMBLY_BUILTINS, ...ASSEMBLY_BUILTINS], defaultPresetId: 'builtin-native-slots', readActual: id => nativeRequests.readActual(id), afterAssembly: diagnoseTavernAssembly,
-      validateResult: (result, agent) => { const nativeContext = runtime.assembledFor(agent)?.memoryContext; if (nativeContext) memorySources.worldBooks.validateResolved(nativeContext); memorySources.validateAssembly(result.metadata?.assembly) } }))
+  ctx.effect(() => sharedAssembler.attachTavern({
+    resources: runtime, sessionReads, mode: () => chromeStore.get().mode,
+    builtins: [...NATIVE_ASSEMBLY_BUILTINS, ...ASSEMBLY_BUILTINS], defaultPresetId: 'builtin-native-slots',
+    readActual: id => nativeRequests.readActual(id), afterAssembly: diagnoseTavernAssembly,
+    ordersSystemSections: (agent, assembly) => runtime.assembledFor(agent)?.systemPromptMode === 'replace'
+      || assembly.sections.some(section => section.text && (section.name === PROFILE_SECTION
+        || section.name.startsWith(`${PLUGIN_ID}:part:`) || section.name === rpModeConstants.sectionName)),
+    validateResult: (result, agent) => {
+      const nativeContext = runtime.assembledFor(agent)?.memoryContext
+      if (nativeContext) memorySources.worldBooks.validateResolved(nativeContext)
+      memorySources.validateAssembly(result.metadata?.assembly)
+    },
+  }))
   installMemorySources(ctx, memorySources, registry)
   store.assemblyPresets = assemblyPresets
   store.requestAssembler = requestAssembler
   ctx.provide('tavernRequestSources', requestAssembler.registry) // Protocol-1 compatibility alias.
-  const renderingCacheApi=createRenderingCacheHandler(createRenderingCache(storageDir),{getConnection:()=>ctx.get('connection')})
+  // Cordis scopes the authentication subservice used by connection.admit().
+  // Older Hosts provide admission on the connection alone.
+  let connectionScope = ctx
+  ctx.inject?.(['connection', 'connection.authentication'], scope => {
+    scope.effect(() => {
+      connectionScope = scope
+      return () => { connectionScope = ctx }
+    }, 'dsh-tavern: connection admission')
+  })
+  const getConnection = () => connectionScope.get('connection')
+  const renderingCacheApi = createRenderingCacheHandler(createRenderingCache(storageDir), { getConnection })
   const renderingAuthority=createRenderingAuthority()
   ctx.provide('tavernRenderingAuthority',renderingAuthority)
   ctx.effect(()=>()=>renderingAuthority.dispose(),'dsh-tavern: rendering write authority')
-  const renderingAuthorityApi=createRenderingAuthorityHandler(renderingAuthority,{getConnection:()=>ctx.get('connection')})
+  const renderingAuthorityApi=createRenderingAuthorityHandler(renderingAuthority, { getConnection })
   const mvuResources = (config.mvu?.resources ?? []).map(resource => resource.characterId && resource.initial === undefined
     ? mvuResourceFromCharacter(characterStore.get(resource.characterId), resource) : resource)
   let mvu
@@ -502,7 +523,7 @@ export function apply(ctx, config = {}) {
   if (traceStore.resetOversizedFile) {
     recordFailure('trace.record', { code: 'TRACE_STORAGE_OVERSIZED' })
   }
-  const nativeRequests = createNativeRequestReader({ assemblies: assemblyStore, sessionController: { inspect: inspectSession }, sessions: () => ctx.get('sessions'),
+  const nativeRequests = createNativeRequestReader({ sessionData: () => ctx.get('sessionData'), assemblies: assemblyStore, sessionController: { inspect: inspectSession }, sessions: () => ctx.get('sessions'),
     resolveSourceName(source) {
       if (source.plugin !== 'pmp-dsh-tavern' || source.module !== 'preset' || !source.resourceId || !source.field) return null
       const matches = store.get(source.resourceId).prompts.filter(prompt => prompt.identifier === source.field)
@@ -638,9 +659,7 @@ export function apply(ctx, config = {}) {
     getCharacter: id => characterStore.get(id),
     deriveMessages(record) {
       const sessions = ctx.get('sessions')
-      const session = sessions.get(record.meta.id) ?? sessions.prepare(record.meta.id, {
-        seed: record.events, meta: record.meta, inheritedEventCount: record.inheritedEventCount, eventState: 'detached',
-      })
+      const session = sessions.get(record.meta.id) ?? replaySession(sessions, ctx.get('sessionData'), record)
       return session.deriveMessages()
     },
   }, {
@@ -813,8 +832,8 @@ export function apply(ctx, config = {}) {
       if (section.name !== PROFILE_SECTION) return [section]
       if (section.text !== snapshot.registeredProfileText) return [section]
       const imported = snapshot.importedContext
-      return [...contributions.map(({ name, text, interpolate }) => ({ name, text, ...(interpolate === false ? { interpolate } : {}) })),
-        ...(imported ? [{ name: PROFILE_SECTION, text: imported }] : [])]
+      return [...contributions.map(({ name, text, interpolate }) => ({ name, order: section.order, text, ...(interpolate === false ? { interpolate } : {}) })),
+        ...(imported ? [{ name: PROFILE_SECTION, order: section.order, text: imported }] : [])]
     })
     const selected = snapshot.systemPromptMode === 'replace'
       ? sections.filter(s => s.name === PROFILE_SECTION || s.name.startsWith(`${PLUGIN_ID}:part:`) || s.name === rpModeConstants.sectionName)
@@ -826,6 +845,7 @@ export function apply(ctx, config = {}) {
     const result = await next()
     if (snapshot.memoryContext) memorySources.worldBooks.validateResolved(snapshot.memoryContext)
     // Ancestor transforms and complete-section enforcement may still follow.
+    snapshot.sectionBlocks = Boolean(context.toolStep)
     snapshot.officialAssembly = structuredClone(result)
     return result
   })
@@ -933,7 +953,7 @@ export function apply(ctx, config = {}) {
         notifyChange()
       },
     })
-    const openingWorldBookApi = createOpeningWorldBookHandler(openingWorldBooks, { getConnection: () => ctx.get('connection') })
+    const openingWorldBookApi = createOpeningWorldBookHandler(openingWorldBooks, { getConnection })
     const api = secureTavernApi(
       (req, res) => isOpeningWorldBookPath(req.url)
         ? openingWorldBookApi(req, res)
