@@ -1,3 +1,4 @@
+import { loadModelCatalog } from './model-catalog.js'
 import { installTavernStyle } from '../../client-style.js'
 import { createDraftResourceTarget } from './play/draft-resources.js'
 import { useMemo } from 'react'
@@ -1398,7 +1399,7 @@ export function apply(ctx, { conversationPhase }) {
       playClient,
       diagnostics,
       chromeService: chrome.face,
-      loadPersonalityModels: () => ctx.remote.session.modelCatalog(),
+      loadPersonalityModels: () => loadModelCatalog(ctx),
       openExperienceSession: id => openExperienceSource(ctx,id),
       playSlots,
       openPersonalitySession: async (workspaceId, applyPersonality) => {

@@ -2,11 +2,13 @@
 
 [English](LOADER_CONTRACT_en.md)
 
-Tavern 的 DSH bundle 使用 `packages/tavern-loader/src/host.js`（也导出为 `pmp-dsh-tavern/host`） 入口，依赖另行安装并启用的 Assembler `~1.2.0`。入口检查软件包版本及共享 `dshPromptAssembler.version`，通过后才挂载业务 loader；它不启动或恢复 Assembler 实例。安装、停用与卸载遵循[接入说明](ASSEMBLER_INTEGRATION.md#共享服务与生命周期)。
+Tavern 的 DSH bundle 使用 `packages/tavern-loader/src/host.js`（也导出为 `pmp-dsh-tavern/host`） 入口，依赖另行安装并启用的 Assembler `~1.2.2`。入口检查软件包版本及共享 `dshPromptAssembler.version`，通过后才挂载业务 loader；它不启动或恢复 Assembler 实例。安装、停用与卸载遵循[接入说明](ASSEMBLER_INTEGRATION.md#共享服务与生命周期)。
 
 bundle patch 使用包内相对文件路径声明 Host。DSH 锚定该路径，再通过所属软件包的 manifest 发现浏览器 bundle；软件包子路径说明符不参与官方客户端发现。
 
-当前合同面向 Tavern **3.2.0**、Assembler **1.2.x** 与 DSH **0.2.2-rc.1 / 0.2.3-alpha.3**。保留文件名是因为 `tavern-loader` 模块仍负责资源解析与 Host 接入；本文不再把 loader 描述为最终请求的统一装配器。策略与后端行为见 [Assembler 接入](ASSEMBLER_INTEGRATION.md)、[请求装配](REQUEST_ASSEMBLY.md)和[消息流](DSH_MESSAGE_FLOW.md)。
+当前合同面向 Tavern **3.2.0**、Assembler **~1.2.2** 与 DSH **0.2.2-rc.1 / 0.2.3-alpha.3 / 0.3.0-rc.1**。保留文件名是因为 `tavern-loader` 模块仍负责资源解析与 Host 接入；本文不再把 loader 描述为最终请求的统一装配器。策略与后端行为见 [Assembler 接入](ASSEMBLER_INTEGRATION.md)、[请求装配](REQUEST_ASSEMBLY.md)和[消息流](DSH_MESSAGE_FLOW.md)。
+
+DSH 0.3.0-rc.1 通过 `remote.models.catalog()` 读取模型目录，旧版使用 `remote.session.modelCatalog()`。冷会话预览与 Trace 回放通过独立 Assembler 的 `replaySession` 在内存中还原指定截点，保留继承事件与消息投影。回放不激活 Agent，也不写入原会话。
 
 ## 目标与所有权
 
@@ -33,7 +35,7 @@ loader 通过 `attachTavern` 向共享 store/registry/runtime 提供只读资源
 
 ## Session policy
 
-Host 兼容范围为 `>=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3`，目标为 0.2.2-rc.1 和 0.2.3-alpha.3。Host 等待串行 `agent/created` listener：先冻结或恢复资源选择，从公开 own events 重建 pending input，再初始化 RP 及只读沙箱，之后才允许 Agent 处理请求。初始化失败向注册过程传播，不降为 warning；fork、resume 与委派 agent 使用同一初始化边界。
+Host 兼容范围为 `>=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3 || 0.3.0-rc.1`，目标为 0.2.2-rc.1、0.2.3-alpha.3 和 0.3.0-rc.1。Host 等待串行 `agent/created` listener：先冻结或恢复资源选择，从公开 own events 重建 pending input，再初始化 RP 及只读沙箱，之后才允许 Agent 处理请求。初始化失败向注册过程传播，不降为 warning；fork、resume 与委派 agent 使用同一初始化边界。
 
 持久文件为插件 data 目录下的 `session-selections.json`：
 

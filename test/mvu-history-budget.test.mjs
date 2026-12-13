@@ -1,3 +1,4 @@
+import { replaySession } from 'dsh-prompt-assembler/session-reader'
 import { agentLoopPlugins } from './agent-loop-plugins.mjs'
 import { NATIVE_BUILTINS } from 'dsh-prompt-assembler/adapters/tavern'
 const MODULE_ORDER = NATIVE_BUILTINS[0]
@@ -163,7 +164,7 @@ test('official AgentLoop eight-turn state history and large assembly bodies surv
   t.after(async () => { await ctx.fiber.dispose(); rmSync(storageDir, { recursive: true, force: true }) })
   for (const name of ['sessionController', 'workspaceController', 'directoryPickerController']) ctx.provide(name, {})
   await ctx.plugin(SystemPrompt, { personaPrefix: 'SYNTHETIC\n' + 'n'.repeat(256 * 1024) })
-  for (const name of agentLoopPlugins(require)) await ctx.plugin(((await load(`@deepseek-ai/dsh-${name}`)).default ?? await load(`@deepseek-ai/dsh-${name}`)), name === 'agent-loop' ? { agents: [] } : {})
+  for (const name of agentLoopPlugins(require)) await ctx.plugin(((await load(`@deepseek-ai/dsh-${name}`)).default ?? await load(`@deepseek-ai/dsh-${name}`)), {})
   class Adapter extends llm.LlmAdapter {
     async resolveModel(provider, id) { return { provider, id, name: id, systemPromptUpdate: 'in-history' } }
     async *stream(request) {
@@ -191,7 +192,7 @@ test('official AgentLoop eight-turn state history and large assembly bodies surv
   assert(Buffer.byteLength(JSON.stringify(history)) > 2 * 1024 * 1024)
   const events = structuredClone(agent.session.snapshotEvents())
   assert(Buffer.byteLength(JSON.stringify(requests)) > 2 * 1024 * 1024, 'large actual request bodies stay outside MVU state budgets')
-  const restored = sessions.Session.fromRestore(agent.id, structuredClone(events), agent.session.header, sessions.SessionLogOffset(0), 'detached')
+  const restored = replaySession(ctx.sessions, ctx.get('sessionData'), { meta: agent.session.header, events: structuredClone(events) })
   assert.deepEqual(restored.deriveMessages(), agent.session.deriveMessages())
   const cold = new MvuService({ storageDir, resources, inspect: async () => ({ header: restored.header, events: restored.snapshotEvents() }) }); t.after(() => cold.dispose())
   await cold.ingest(restored)

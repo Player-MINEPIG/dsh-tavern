@@ -5,6 +5,15 @@ const assessmentFailure = (code, message) => Object.assign(new Error(message), {
 
 const textOf = message => (message?.content ?? []).filter(b => b.type === 'text').map(b => b.text).join('\n')
 
+// RC1 escapes "&" and "<" in bodies. Only one non-self message can be
+// attributed without the live dispatcher's trigger. Keep quotes out of evidence.
+function nativeRelayText(raw) {
+  const message = raw.trim().replace(/^<im-chat [^<>]*\/>\s*/, '')
+  const match = /^<im-message seq="\d+" from="[^"<>]+" time="\d\d:\d\d"(?: quote(?:-from|-text)?="[^"<>]*")*>([^<]*)<\/im-message>$/.exec(message)
+  if (!match || !match[1].trim()) return null
+  return match[1].replaceAll('&lt;', '<').replaceAll('&amp;', '&')
+}
+
 // DSH relays ordinary IM text and structured group deliveries through the same
 // source. In a group envelope only the trigger is current speech: background
 // and a bot's own startTopic must never become human evidence.
@@ -13,8 +22,9 @@ function humanText(data, raw) {
   const source = message.source ?? data.source
   if (source?.kind === 'user') return raw
   if (source?.kind !== 'im' || source.form !== 'relay') return null
+  if (/^\s*<im-(?:chat|message)\b/.test(raw)) return nativeRelayText(raw)
   const start = raw.search(/(?:^|\n)\s*\{\s*"(?:background|trigger)"\s*:/)
-  if (start < 0) return raw.trim() ? raw : null
+  if (start < 0) return raw.trim() && !/<im-(?:chat|message)\b/.test(raw) ? raw : null
   try {
     const { background, trigger } = JSON.parse(raw.slice(start))
     if (!Array.isArray(background) || !trigger?.sender || Object.hasOwn(trigger, 'startTopic')) return null

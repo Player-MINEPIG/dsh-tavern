@@ -42,16 +42,19 @@ test('full official persisted cold preview traverses Tavern catalog, actual Mana
     ctx.provide('directoryPickerController', {}); ctx.provide('workspaceController', { create: async () => ({ workspace: { workspaceId: 'authored-play' }, created: true }) })
     ctx.provide('workspaceRegistry', { list: () => [], get: () => undefined, archivedSessionIds: [] })
     await ctx.plugin(SystemPrompt, { includeHarnessIdentity: false, personaPrefix: 'HOST {{provider}}/{{model}}' })
-    await ctx.plugin((await load('@deepseek-ai/dsh-session-persistence-jsonl')).default, { root: join(directory, 'sessions') })
-    for (const name of agentLoopPlugins(require)) await ctx.plugin(((await load(`@deepseek-ai/dsh-${name}`)).default ?? await load(`@deepseek-ai/dsh-${name}`)), name === 'agent-loop' ? { agents: [] } : {})
-    ctx.provide('typert', { lookups: { configure: () => () => {} }, contexts: { configureHost: () => () => {} } })
+    await ctx.plugin(await load('@deepseek-ai/dsh-session-persistence-jsonl'), { root: join(directory, 'sessions') })
+    for (const name of agentLoopPlugins(require)) await ctx.plugin(((await load(`@deepseek-ai/dsh-${name}`)).default ?? await load(`@deepseek-ai/dsh-${name}`)), {})
+    for (const name of ['typert-registry', 'api-remote-access']) {
+      const plugin = await load(`@deepseek-ai/dsh-${name}`)
+      await ctx.plugin(plugin.default ?? plugin)
+    }
     ctx.provide('agentDefaultModel', { currentSelection: () => ({ provider: 'authored', model: 'cold-only' }), saveSelection: async () => { throw Error('read must not save model selection') } })
     ctx.provide('fileUploads', { registerAgentResolver: () => () => {} })
     ctx.provide('shell', { sandboxMode: 'workspace-write' }); ctx.provide('approval', { config: { policy: 'ask' } })
     ctx.provide('fs', { resolve: path => path, processPath: path => path }); ctx.provide('attachments', { imageLimits: { maxImageBytes: 1024 } })
     await ctx.plugin((await load('@deepseek-ai/dsh-session-query')).SessionQueryEngine, {})
     await ctx.plugin((await load('@deepseek-ai/dsh-api-gateway')).TypertGatewayService, {})
-    await ctx.plugin((await load('@deepseek-ai/dsh-api-session-controller')).SessionController, { nativeOpen: false })
+    await ctx.plugin((await load('@deepseek-ai/dsh-api-session-controller')).SessionController, {})
     await ctx.plugin((await load('@deepseek-ai/dsh-permission-presets')).default, { defaultPreset: 'workspace-write' })
     ctx.on('llm/stream', () => { calls.model++; throw Error('cold preview cannot call a model') }, { global: true, prepend: true })
     for (const method of ['prepareCall', 'resolveCallConfig', 'modelInfo']) ctx.llm[method] = () => { calls.provider++; throw Error('cold preview cannot prepare a provider') }

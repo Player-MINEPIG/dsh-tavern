@@ -31,7 +31,7 @@ test('real AgentLoop failure references preserve attempt identity and cold-read 
         await root.plugin(SystemPrompt, { personaPrefix: 'SYNTHETIC_ONLY' })
         for (const name of agentLoopPlugins(require)) {
           const module = await load(`@deepseek-ai/dsh-${name}`)
-          await root.plugin(module.default ?? module, name === 'agent-loop' ? { agents: [] } : {})
+          await root.plugin(module.default ?? module, {})
         }
         class Adapter extends llm.LlmAdapter {
           async *stream() {

@@ -1,6 +1,6 @@
 # 提示词装配 Trace 与 v3 元 API
 
-合同版本：Tavern **3.2.0**，目标 DSH **0.2.2-rc.1 / 0.2.3-alpha.3**。
+合同版本：Tavern **3.2.0**，目标 DSH **0.2.2-rc.1 / 0.2.3-alpha.3 / 0.3.0-rc.1**。
 
 [English](PROMPT_API_V3_en.md) · [API 总览与范围核对](API.md#api-scope) · [开发验证](TESTING.md)
 

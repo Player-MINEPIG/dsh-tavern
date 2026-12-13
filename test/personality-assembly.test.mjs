@@ -1,3 +1,4 @@
+import { replaySession } from 'dsh-prompt-assembler/session-reader'
 import { agentLoopPlugins } from './agent-loop-plugins.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
@@ -244,7 +245,7 @@ test('stock DSH sends one personality with native instructions and records its f
     await root.plugin(SystemPrompt, { personaPrefix: 'HOST BASE' })
     for (const suffix of agentLoopPlugins(require)) {
       const module = await load('dsh-' + suffix)
-      await root.plugin(module.default ?? module, suffix === 'agent-loop' ? { agents: [] } : {})
+      await root.plugin(module.default ?? module, {})
     }
     root.on('agent/error', event => errors.push(event.error))
     let revisedAgain = false
@@ -330,7 +331,7 @@ test('stock DSH sends one personality with native instructions and records its f
     store.personalityMood.change(card.id, agent.id, { expectedRevision: store.personalityMood.read(card.id,agent.id).revision,
       mood: { feeling:'focused', intensity:4, reason:'SHARED REASON' } }, 'event')
     for (const [id,cwd] of [['cold-work',directory],['cold-other',join(directory,'other')]]) {
-      const session = root.sessions.prepare(id,{meta:{ ...agent.session.header, id, cwd },seed:[],eventState:'detached'})
+      const session = replaySession(root.sessions, root.get('sessionData'), { meta: { ...agent.session.header, id, cwd }, events: [] })
       cards.select(id,{characterCardId:card.id})
       const view = await face.runtime.preview({ agent:{id,session},sessionId:id,preset:face.store.get('builtin-native-slots') })
       const system = view.messages.filter(m => m.role === 'system').map(m => m.content[0].text).join('\n')
@@ -342,7 +343,7 @@ test('stock DSH sends one personality with native instructions and records its f
       assert.ok(!system.includes('SHARED REASON'), 'raw mood reasons remain source data rather than instructions')
       assert.equal(root.sessions.get(id),undefined, 'preview did not activate the detached session')
     }
-    const reader = createNativeRequestReader({ assemblies: store.assemblyStore, sessions: () => root.sessions,
+    const reader = createNativeRequestReader({ sessionData: () => root.get('sessionData'), assemblies: store.assemblyStore, sessions: () => root.sessions,
       sessionController: { inspect: async () => ({ meta: agent.session.header, events: agent.session.snapshotEvents() }) } })
     const sourceList = face.runtime.sources(agent.id)
     const preset = face.store.get('builtin-native-slots')

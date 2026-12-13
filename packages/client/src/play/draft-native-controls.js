@@ -1,3 +1,4 @@
+import { loadModelCatalog } from '../model-catalog.js'
 import { createElement as h, useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { translate as t } from '../i18n.js'
 import { RP_PERMISSION, withRpPermission, isNativePermissionEntry } from '../rp-permission.js'
@@ -21,7 +22,7 @@ export function DraftNativeControls({ native, draft, locked, change, report, pri
   useEffect(() => {
     let active = true
     setLoading(true)
-    Promise.all([native.remote.session.modelCatalog(), native.remote.permissionPresets.catalog()]).then(([models, permission]) => {
+    Promise.all([loadModelCatalog(native), native.remote.permissionPresets.catalog()]).then(([models, permission]) => {
       if (!models.ok) throw Error(models.error.message)
       if (!permission.ok) throw Error(permission.error.message)
       if (active) { setCatalog(models.value); setPermissions(permission.value); setError(null) }

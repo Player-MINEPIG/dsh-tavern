@@ -28,7 +28,7 @@ test('DSH real AgentLoop: official sections, LLM capture, durable system message
     await root.plugin(SystemPrompt, { personaPrefix: 'HOST_PERSONA' })
     for (const name of agentLoopPlugins(require)) {
       const module = await load(`@deepseek-ai/dsh-${name}`)
-      await root.plugin(module.default ?? module, name === 'agent-loop' ? { agents: [] } : {})
+      await root.plugin(module.default ?? module, {})
     }
     class SyntheticAdapter extends llm.LlmAdapter {
       async *stream() {
@@ -119,7 +119,7 @@ test('DSH real AgentLoop: official sections, LLM capture, durable system message
     const card = store.personalityStore.import(JSON.stringify({ spec: 'chara_card_v2', spec_version: '2.0',
       data: { name: 'Archivist', personality: 'Cite only verified facts 📚' } }))
     store.personalityStore.select(agent.id, { characterCardId: card.id })
-    const reader = createNativeRequestReader({ assemblies: store.assemblyStore, sessions: () => root.sessions,
+    const reader = createNativeRequestReader({ sessionData: () => root.get('sessionData'), assemblies: store.assemblyStore, sessions: () => root.sessions,
       sessionController: { inspect: async () => ({ meta: agent.session.header, events: agent.session.snapshotEvents() }) } })
     for (const policy of [null, 'builtin-native-slots']) {
       if (policy) root.get('dshPromptAssembler').store.apply(agent.id, policy)

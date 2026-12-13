@@ -70,15 +70,17 @@ test('official rc.2 cold preview runs AgentLoop variables and SessionController 
   let requests = 0, events = 0, modelReads = 0, prepared, preparedEvents
   try {
     await ctx.plugin(SystemPrompt, { includeHarnessIdentity: false, personaPrefix: '{{provider}}/{{model}} at {{cwd}}' })
-    for (const name of agentLoopPlugins(require)) await ctx.plugin(((await load(`@deepseek-ai/dsh-${name}`)).default ?? await load(`@deepseek-ai/dsh-${name}`)), name === 'agent-loop' ? { agents: [] } : {})
+    for (const name of agentLoopPlugins(require)) await ctx.plugin(((await load(`@deepseek-ai/dsh-${name}`)).default ?? await load(`@deepseek-ai/dsh-${name}`)), {})
     await ctx.plugin((await load('@deepseek-ai/dsh-typert-registry')).default)
     await ctx.plugin((await load('@deepseek-ai/dsh-api-remote-access')).default)
+    await ctx.plugin((await load('@deepseek-ai/dsh-session-query')).SessionQueryEngine)
+    ctx.provide('attachments', { imageLimits: { maxImageBytes: 1024 } })
     ctx.provide('fileUploads', { registerAgentResolver: () => () => {} })
     ctx.provide('workspaceRegistry', { list: () => [], get: () => undefined, archivedSessionIds: [] })
     const defaults = { provider: 'default', model: 'base' }
     ctx.provide('agentDefaultModel', { currentSelection: () => defaults })
     await ctx.plugin((await load('@deepseek-ai/dsh-api-gateway')).TypertGatewayService, {})
-    await ctx.plugin((await load('@deepseek-ai/dsh-api-session-controller')).SessionController, { nativeOpen: false })
+    await ctx.plugin((await load('@deepseek-ai/dsh-api-session-controller')).SessionController, {})
     ctx.on('llm/stream', () => { requests++; throw Error('preview must not send a request') }, { global: true, prepend: true })
     ctx.on('session/event', () => events++)
     // Even adapter preparation/catalog reads are outside preview's contract.
@@ -89,9 +91,13 @@ test('official rc.2 cold preview runs AgentLoop variables and SessionController 
     let seed = []
     const inspect = async () => ({ meta: structuredClone(meta), events: structuredClone(seed), inheritedEventCount: 0 })
     const runtime = new RequestAssembler({ ctx, store: {}, resources })
-    const handler = createAssemblyApi({ store: {}, runtime, agents: () => ctx.agents, sessions: () => ({
-      get: id => ctx.sessions.get(id), prepare(id, options) { prepared = ctx.sessions.prepare(id, options); preparedEvents = structuredClone(prepared.snapshotEvents()); return prepared }
-    }), inspect })
+    const assemble = runtime.preview.bind(runtime)
+    runtime.preview = input => {
+      prepared = input.agent.session
+      preparedEvents = structuredClone(prepared.snapshotEvents())
+      return assemble(input)
+    }
+    const handler = createAssemblyApi({ store: {}, runtime, agents: () => ctx.agents, sessions: () => ctx.sessions, inspect })
     for (const [records, expected] of [[[], 'default/base'], [[historical], 'history/previous'], [[historical, picked], 'pending/next']]) {
       seed = records
       const original = JSON.stringify(seed), result = await preview(handler)

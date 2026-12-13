@@ -66,13 +66,13 @@ test('plugin identity uses pmp-dsh-tavern with versioned API roots', () => {
 test('official runtime peers admit the supported hosts and pin the development baseline', () => {
   const packageJson = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
   const peers = {
-    '@deepseek-ai/cordis': '4.1.0 || 4.2.0-alpha.2',
-    '@deepseek-ai/dsh-util-crypto': '>=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3',
+    '@deepseek-ai/cordis': '4.1.0 || 4.2.0-alpha.2 || 4.2.0',
+    '@deepseek-ai/dsh-util-crypto': '>=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3 || 0.3.0-rc.1',
   }
-  assert.deepEqual(packageJson.peerDependencies, { ...peers, 'dsh-prompt-assembler': '~1.2.0' })
+  assert.deepEqual(packageJson.peerDependencies, { ...peers, 'dsh-prompt-assembler': '~1.2.2' })
   assert.equal(packageJson.peerDependenciesMeta?.['dsh-prompt-assembler']?.optional, undefined)
   for (const name of Object.keys(peers)) {
-    assert.equal(packageJson.devDependencies[name], name === '@deepseek-ai/cordis' ? '4.2.0-alpha.2' : '0.2.3-alpha.3')
+    assert.equal(packageJson.devDependencies[name], name === '@deepseek-ai/cordis' ? '4.2.0' : '0.3.0-rc.1')
     assert.equal(packageJson.peerDependenciesMeta?.[name]?.optional, undefined)
   }
   for (const field of ['dependencies', 'optionalDependencies']) {

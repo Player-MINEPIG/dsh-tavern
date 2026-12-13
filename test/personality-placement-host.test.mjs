@@ -121,7 +121,7 @@ test('stock native multi-step requests preserve tool topology and official provi
     await root.plugin(SystemPrompt, { personaPrefix: 'HOST BASE' })
     for (const suffix of agentLoopPlugins(require)) {
       const module = await load('dsh-' + suffix)
-      await root.plugin(module.default ?? module, suffix === 'agent-loop' ? { agents: [] } : {})
+      await root.plugin(module.default ?? module, {})
     }
     root.on('agent/error', event => errors.push(event.error))
     root.on('agent/request-error', async (event, next) => event.failure?.message === 'OFFLINE RETRY' ? { kind: 'retry' } : next())
@@ -210,7 +210,7 @@ test('stock native multi-step requests preserve tool topology and official provi
     await turn('Native paused')
     await withDeepSeekWire(compat, async ({ send }) => {
       const wire = await send(requests.at(-1).messages)
-      if (require('@deepseek-ai/dsh-agent-loop/package.json').version === '0.2.3-alpha.3') {
+      if (require('@deepseek-ai/dsh-agent-loop/package.json').version !== '0.2.2-rc.1') {
         assert.ok(wire.system.includes('paused only when'))
         assert.ok(!JSON.stringify(wire).includes('careful and steady'))
       } else {

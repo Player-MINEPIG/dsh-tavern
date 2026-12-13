@@ -95,7 +95,7 @@ test('official Host evaluates a durable human reply out of band and carries the 
     await root.plugin(SystemPrompt,{ personaPrefix:'HOST BASE' })
     for (const suffix of agentLoopPlugins(require)) {
       const mod = await load('dsh-'+suffix)
-      await root.plugin(mod.default ?? mod,suffix==='agent-loop'?{agents:[]}: {})
+      await root.plugin(mod.default ?? mod,{})
     }
     root.tools.register({ name:'observe', description:'Return a fixed external observation', parameters:{type:'object',properties:{}},
       output:{schema:{type:'string'},render:(_,text)=>[{type:'text',text}]},execute:async()=> 'MEASURED: expected 42, observed 7; the prior conclusion is disproven.' })
@@ -380,5 +380,31 @@ test('IM growth uses live speech only, skips autonomous openings, and verifies t
   assert.doesNotMatch(evidence.text,/old correction|Group relay/)
   const message=events.findLast(e=>e.type==='user/message').data.content[0]
   message.text=message.text.replace('old correction','altered context')
+  assert.equal((await read()).available,false)
+})
+
+test('native IM assessment isolates the single speaker and keeps the full relay hash', async t => {
+  const {id, session, events, requests, errors, boot, turn} = batchFixture(t)
+  const worker = boot()
+  t.after(worker.dispose)
+  worker.evolution.mutate(id, 'config', {operationId:'native-im',expectedRevision:0,enabled:true,assessmentInterval:2})
+  const relay = {kind:'im',form:'relay'}
+  const chat = '<im-chat key="chat" source="source" type="group" />\n'
+  const message = '<im-message seq="12" from="Alice" time="14:07" quote="#10" quote-from="Bob" quote-text="old advice">A &amp; B &lt; C &amp;lt;</im-message>'
+  await turn(worker,1,chat+message.replace(' quote=', ' self="true" quote='),relay)
+  await turn(worker,2,chat+message+'\n'+message,relay)
+  await turn(worker,3,chat+message.slice(0,-1),relay)
+  assert.equal(worker.evolution.view(id).pendingCount,0)
+  await turn(worker,4,chat+message,relay)
+  await turn(worker,5,'Please remember my preference.',relay)
+  assert.deepEqual(errors,[])
+  assert.equal(requests.length,1)
+  assert.deepEqual(requests[0].evidence.map(x=>x.users),[['A & B < C &lt;'],['Please remember my preference.']])
+  const read = () => readRevisionEvidence(worker.evolution,id,2,async()=>({meta:session.header,events}))
+  const evidence = await read()
+  assert.equal(evidence.available,true)
+  assert.doesNotMatch(evidence.text,/old advice|Alice|Bob|im-chat/)
+  const original = events.find(e=>e.type==='user/message' && e.data.content[0].text===chat+message)
+  original.data.content[0].text = original.data.content[0].text.replace('old advice','edited quote')
   assert.equal((await read()).available,false)
 })

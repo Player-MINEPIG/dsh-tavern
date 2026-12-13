@@ -25,7 +25,7 @@ test('official AgentLoop fallback preserves request evidence, defaults and retry
       await root.plugin(SystemPrompt, {})
       for (const name of agentLoopPlugins(require)) {
         const module = await load(`@deepseek-ai/dsh-${name}`)
-        await root.plugin(module.default ?? module, name === 'agent-loop' ? { agents: [] } : {})
+        await root.plugin(module.default ?? module, {})
       }
       class Adapter extends llm.LlmAdapter {
         async resolveModel(provider, model) { return { provider, id: model, name: model, reasoning: { efforts: [{ id: 'standard', name: 'Standard' }], defaultEffort: 'standard' } } }

@@ -119,6 +119,9 @@ test('target Cordis Host mounts the production cache route, restores after remou
  try{
   for(const id of ['sessionController','workspaceController','directoryPickerController'])ctx.provide(id,{})
   ctx.provide('connection',{admit:()=>({})});ctx.provide('webServer',{register(value){route=value;return()=>{route=null}}})
+  if (require('@deepseek-ai/dsh-session/package.json').version === '0.3.0-rc.1') {
+    await ctx.plugin((await load('@deepseek-ai/dsh-session-data-persisted')).default)
+  }
   await ctx.plugin((await load('@deepseek-ai/dsh-session-projection')).default)
   await ctx.plugin(SystemPrompt,{includeHarnessIdentity:false})
   await ctx.plugin(assembler,{storageDir:join(dir,'assembler')})

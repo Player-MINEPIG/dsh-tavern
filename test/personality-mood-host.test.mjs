@@ -23,7 +23,7 @@ test('stock AgentLoop mood judges an actual tool failure once across reworded re
     await root.plugin(SystemPrompt, { personaPrefix: 'HOST' })
     for (const suffix of agentLoopPlugins(require)) {
       const module = await load('dsh-' + suffix)
-      await root.plugin(module.default ?? module, suffix === 'agent-loop' ? { agents: [] } : {})
+      await root.plugin(module.default ?? module, {})
     }
     root.on('agent/error', e => errors.push(e.error))
     root.tools.register({ name: 'probe', description: 'A deliberately unavailable probe', parameters: { type: 'object', properties: {} },
