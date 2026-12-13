@@ -102,8 +102,9 @@ test('official Host evaluates a durable human reply out of band and carries the 
     class Adapter extends llm.LlmAdapter {
       async *stream(request) {
         const aux=request.purpose==='tavern-personality-evolution'
-        ;(aux?auxiliary:foreground).push(request)
-        if (!aux && callTool) {
+        const mood=request.purpose==='tavern-personality-mood'
+        if (!mood) (aux?auxiliary:foreground).push(request)
+        if (!aux && !mood && callTool) {
           callTool=false
           yield {type:'block-start',index:0,blockType:'tool-call'}
           yield {type:'block-end',index:0,block:{type:'tool-call',id:'observation-call',name:'observe',arguments:'{}'}}
@@ -113,7 +114,7 @@ test('official Host evaluates a durable human reply out of band and carries the 
         const input=aux?JSON.parse(request.messages[0].content[0].text):null
         const answer=aux?assessment(auxiliary.length===1?change:null,input):null
         if (answer?.change && input.evidence.tools?.length) answer.basis.supports=[{index:1,toolSeq:input.evidence.tools[0].seq,quote:input.evidence.tools[0].text}]
-        const text=aux?JSON.stringify(answer):'WORK COMPLETE'
+        const text=aux?JSON.stringify(answer):mood?JSON.stringify({moods:null}):'WORK COMPLETE'
         yield {type:'block-start',index:0,blockType:'text'}
         yield {type:'block-end',index:0,block:{type:'text',text}}
         yield {type:'finish',reason:{kind:'stop'}}
@@ -129,7 +130,7 @@ test('official Host evaluates a durable human reply out of band and carries the 
       store.personalityStore.select(id,{characterCardId:card.id})
       agent.followup(llm.createUserMessage({content:[{type:'text',text:'Tell me what to check next.'}],source:{kind:'user'}}))
       await agent.whenIdle()
-      await store.personalityEvolutionHost.idle()
+      await Promise.all([store.personalityEvolutionHost.idle(), store.personalityMoodHost.idle()])
       return agent.session.snapshotEvents()
     }
     const events=await turn('review-a')
@@ -177,10 +178,10 @@ function batchFixture(t, source, response = input => assessment(change,input)) {
       { cards, evolution, nativeLease: () => () => true, notify() {}, report(error) { errors.push(error) } })
     return { evolution, host, emit(type,data) { const e = { type, data, seq: events.length }; events.push(e); listener(session,e); return e }, replay: e => listener(session,e), dispose }
   }
-  const turn = async (worker,n,text='Original text '+n) => {
+  const turn = async (worker,n,text='Original text '+n,source={kind:'user'}) => {
     const start = worker.emit('turn/start',{ turn:n })
     worker.emit('request/header',{ header:{ config:{ provider:'offline', model:'test' } } })
-    worker.emit('user/message',{ source:{ kind:'user' }, content:[{ type:'text', text }] })
+    worker.emit('user/message',{ source, content:[{ type:'text', text }] })
     worker.emit('assistant/message',{ turn:n, message:{ content:[{ type:'text',text:'Reply '+n }] } })
     const end = worker.emit('turn/end',{ turn:n, reason:{ kind:'completed' } })
     await worker.host.idle()
@@ -353,4 +354,31 @@ test('invalid assessor output defers its batch with bounded backoff while new ev
   assert.ok(requests.some(input=>input.evidence.users[0]==='Original text 5'))
   assert.equal(errors.length,requests.length)
   assert.ok(errors.every(error=>error.code==='PERSONALITY_ASSESSMENT_SCHEMA'))
+})
+
+test('IM growth uses live speech only, skips autonomous openings, and verifies the original relay on reread', async t => {
+  const {id, session, events, requests, errors, boot, turn} = batchFixture(t)
+  const worker = boot()
+  t.after(worker.dispose)
+  worker.evolution.mutate(id, 'config', {operationId:'im',expectedRevision:0,enabled:true,assessmentInterval:2})
+  const relay = {kind:'im',form:'relay'}
+  const envelope = trigger => 'Group relay\n' + JSON.stringify({background:[{text:'old correction'}],trigger})
+  await turn(worker,1,envelope({startTopic:'start a conversation'}),relay)
+  await turn(worker,2,'background only',{kind:'runtime-context'})
+  await turn(worker,3,envelope({sender:'member',text:'  '}),relay)
+  await turn(worker,4,'Do you remember our agreement?',relay)
+  assert.equal(worker.evolution.view(id).pendingCount,1)
+  await turn(worker,5,envelope({sender:'member',text:'Give me a check I can actually run.'}),relay)
+  assert.deepEqual(errors,[])
+  assert.equal(requests.length,1)
+  assert.deepEqual(requests[0].evidence.map(x=>x.users),[['Do you remember our agreement?'],['Give me a check I can actually run.']])
+  const inspect=async()=>({meta:session.header,events})
+  const read=()=>readRevisionEvidence(worker.evolution,id,2,inspect)
+  const evidence=await read()
+  assert.equal(evidence.available,true)
+  assert.match(evidence.text,/check I can actually run/)
+  assert.doesNotMatch(evidence.text,/old correction|Group relay/)
+  const message=events.findLast(e=>e.type==='user/message').data.content[0]
+  message.text=message.text.replace('old correction','altered context')
+  assert.equal((await read()).available,false)
 })

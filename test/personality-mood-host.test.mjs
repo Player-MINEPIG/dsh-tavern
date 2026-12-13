@@ -16,7 +16,7 @@ test('stock AgentLoop mood judges an actual tool failure once across reworded re
   const require = createRequire(join(resolve(compat), 'package.json'))
   const load = name => import(pathToFileURL(require.resolve('@deepseek-ai/' + name)))
   const { Context } = await load('cordis'), { SystemPrompt } = await load('dsh-system-prompt'), llm = await load('dsh-llm')
-  const root = new Context(), judgments = [], errors = []
+  const root = new Context(), judgments = [], errors = [], requests = []
   let triggerTool = false, callNumber = 0, blocked
   try {
     for (const name of ['sessionController','workspaceController','directoryPickerController']) root.provide(name, {})
@@ -36,9 +36,13 @@ test('stock AgentLoop mood judges an actual tool failure once across reworded re
           const input = JSON.parse(req.messages[0].content[0].text)
           judgments.push(input)
           if (blocked) { blocked.entered(); await blocked.wait }
-          text = JSON.stringify(input.eventKind === 'repair-or-clarification'
-            ? { resolution: 'current', mood: null }
-            : { mood: { feeling: 'concerned', intensity: 3, reason: 'The unavailable probe check could not complete.' } })
+          text = JSON.stringify(['Read the headings.', 'List the headings.'].includes(input.user[0]) ? { moods: null }
+            : input.eventKind === 'repair-or-clarification'
+            ? { resolution: 'current', moods: [] }
+            : { moods: [
+              { family: 'fear', variant: 'graded', intensity: 2, reason: 'The unavailable probe check could not complete.' },
+              { family: 'interest', variant: 'graded', intensity: 1, reason: 'A different check might clarify the problem.' },
+            ] })
         } else if (triggerTool) {
           triggerTool = false
           const block = { type:'tool-call', id:'probe-'+(++callNumber), name:'probe', arguments:'{}' }
@@ -46,7 +50,7 @@ test('stock AgentLoop mood judges an actual tool failure once across reworded re
           yield { type:'block-end', index:0, block }
           yield { type:'finish', reason:{ kind:'tool-calls' } }
           return
-        }
+        } else requests.push(requestText(req))
         yield { type:'block-start', index:0, blockType:'text' }
         yield { type:'block-end', index:0, block:{ type:'text', text } }
         yield { type:'finish', reason:{ kind:'stop' } }
@@ -62,9 +66,9 @@ test('stock AgentLoop mood judges an actual tool failure once across reworded re
     store.personalityEvolution.mutate(id,'config',{operationId:'mood-isolation',expectedRevision:0,enabled:false})
     const moods = store.personalityMood
     moods.change(id,agent.id,{expectedRevision:0,automatic:true})
-    const turn = async (text,fail=false) => {
+    const turn = async (text,fail=false,source={kind:'user'}) => {
       triggerTool = fail
-      agent.followup(llm.createUserMessage({content:[{type:'text',text}],source:{kind:'user'}}))
+      agent.followup(llm.createUserMessage({content:[{type:'text',text}],source}))
       await agent.whenIdle()
       assert.deepEqual(errors,[])
     }
@@ -76,20 +80,30 @@ test('stock AgentLoop mood judges an actual tool failure once across reworded re
     }
     await turn('Read the headings.')
     await store.personalityMoodHost.idle()
-    assert.equal(judgments.length,0)
+    assert.equal(judgments.length,1)
+    assert.equal(moods.read(id,agent.id).mood,null)
     const first = barrier()
-    await turn('Check the headings.',true)
+    await turn('Group relay\n' + JSON.stringify({ background: [{text:'old conversation'}], trigger:{sender:'member',text:'Check the headings.'} }),true,{kind:'im',form:'relay'})
     await first.ready
+    assert.deepEqual(judgments[1].user, ['Check the headings.'])
     await turn('Try checking once more.',true)
     first.release()
     await store.personalityMoodHost.idle()
-    assert.equal(judgments.length,1)
-    assert.equal(judgments[0].toolFailed,true)
+    assert.equal(judgments.length,2)
+    assert.equal(judgments[1].toolFailed,true)
     assert.equal(moods.read(id,agent.id).mood.source,'event')
+    assert.deepEqual(moods.read(id, agent.id).moods.map(mood => mood.family), ['fear', 'interest'])
+    await turn('List the headings.')
+    assert.match(requests.at(-1), /careful and steady/)
+    assert.match(requests.at(-1), /engaged and exploratory/)
+    assert.match(requests.at(-1), /feelings coexist as one natural voice/)
+    await store.personalityMoodHost.idle()
     await turn('The unavailable probe issue is resolved.')
     await store.personalityMoodHost.idle()
-    assert.equal(judgments.length,2)
+    assert.equal(judgments.length,4)
+    assert.equal(judgments[3].currentMoods.length, 2)
     assert.equal(moods.read(id,agent.id).mood,null)
+    moods.now = () => Date.now() + 3600001
     const late = barrier()
     await turn('我有些担心这份承诺。')
     await late.ready
@@ -98,7 +112,12 @@ test('stock AgentLoop mood judges an actual tool failure once across reworded re
     late.release()
     await store.personalityMoodHost.idle()
     assert.equal(moods.read(id,agent.id).mood.feeling,'calm')
-    assert.equal(judgments.length,3)
+    assert.equal(judgments.length,5)
     assert.equal(agent.session.snapshotEvents().filter(e => e.type==='tool/result' && e.data.message.isError).length,2)
   } finally { blocked?.release(); await root.fiber.dispose() }
 })
+
+function requestText(request) {
+  return request.messages.filter(message => message.role === 'system').flatMap(message => message.content ?? [])
+    .filter(block => block.type === 'text').map(block => block.text).join('\n')
+}

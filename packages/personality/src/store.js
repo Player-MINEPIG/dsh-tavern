@@ -1,6 +1,12 @@
 import { join } from 'node:path'
 import { readFileSync } from 'node:fs'
 import { CharacterStore } from '../../character/src/store.js'
+import { PersonalityMood } from './mood.js'
+
+const moodExtension = 'dsh_tavern_mood'
+function exportFields(card) {
+  return card.source.format === 'sillytavern-v1' ? card.source.raw : card.source.raw.data
+}
 
 /** CC resources and session bindings live in a separate library from RP characters. */
 export class PersonalityStore extends CharacterStore {
@@ -9,8 +15,9 @@ export class PersonalityStore extends CharacterStore {
   #decisions = new Set()
   #defaults = new Set()
   #bindingListeners = new Set()
-  constructor(storageDir) {
+  constructor(storageDir, moodOptions) {
     super(join(storageDir, 'personality'))
+    this.moods = new PersonalityMood(this.storageDir, { nameFor: id => this.scopeIndex.summary(id)?.name ?? this.get(id).name, ...moodOptions })
     let saved
     try { saved = JSON.parse(readFileSync(this.statePath, 'utf8')) } catch (error) {
       if (error.code !== 'ENOENT') throw error
@@ -56,9 +63,35 @@ export class PersonalityStore extends CharacterStore {
     this.#edits.set(id, (this.#edits.get(id) ?? 0) + 1)
     return result
   }
+  exportDocument(id) {
+    const card = this.get(id)
+    if (this.moods.hasSavedMood(id)) {
+      const fields = exportFields(card)
+      fields.extensions ??= {}
+      fields.extensions[moodExtension] = this.moods.exportResource(id)
+    }
+    return card
+  }
+  import(input, options) {
+    const card = super.import(input, options)
+    if (!Object.hasOwn(card.data.extensions, moodExtension)) return card
+    try {
+      const resource = card.data.extensions[moodExtension]
+      // Keep the live binding authoritative after unpacking a portable card.
+      delete card.data.extensions[moodExtension]
+      delete exportFields(card).extensions[moodExtension]
+      this.persistCharacter(card.id, card)
+      this.moods.importIntoNewCard(card.id, resource)
+      return card
+    } catch (error) {
+      this.delete(card.id)
+      throw error
+    }
+  }
   delete(id) {
     const sessions = Object.entries(this.state.selectedBySessionId).filter(([, selection]) => selection.characterCardId === id).map(([sessionId]) => sessionId)
     super.delete(id)
+    this.moods.remove(id)
     this.#edits.set(id, (this.#edits.get(id) ?? 0) + 1)
     for (const sessionId of sessions) for (const listener of this.#bindingListeners) listener(sessionId)
   }

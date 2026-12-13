@@ -430,8 +430,12 @@ export class CharacterStore {
     return null
   }
 
+  exportDocument(id) {
+    return this.get(id)
+  }
+
   json(id) {
-    const character = this.get(id)
+    const character = this.exportDocument(id)
     return {
       text: exportCharacterCardJson(character),
       fileName: `${character.name || 'character'}.json`,
@@ -439,7 +443,7 @@ export class CharacterStore {
   }
 
   png(id) {
-    const character = this.get(id)
+    const character = this.exportDocument(id)
     const image = this.coverImage(id) ?? readFileSync(PLACEHOLDER_PNG_PATH)
     return {
       bytes: exportCharacterCardPng(character, image),

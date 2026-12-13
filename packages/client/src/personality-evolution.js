@@ -34,7 +34,7 @@ function Evidence({ path, revision, evidence }) {
     result && h('p', { className: 'dcc-status', style: { whiteSpace: 'pre-wrap' }, role: 'status' }, result.available ? result.text : t('personality.evidenceUnavailable', { reason: reasonLabels[result.reason] ? t(reasonLabels[result.reason]) : result.reason || '—' })))
 }
 
-export function PersonalityEvolution({ personalityId, focusRevision, observedRevision, loadModels }) {
+export function PersonalityEvolution({ personalityId, focusRevision, observedRevision, loadModels, openTimeline }) {
   const path = `/personalities/${encodeURIComponent(personalityId)}/evolution`
   const [snapshot, setSnapshot] = useState(null)
   const [error, setError] = useState('')
@@ -87,6 +87,9 @@ export function PersonalityEvolution({ personalityId, focusRevision, observedRev
   const missingModel = modelValue && !modelOptions.some(option => option.value === modelValue)
   const savedInstructions = snapshot.config.assessmentInstructions || DEFAULT_EVOLUTION_INSTRUCTIONS
   return h('div', { className: 'dcc-card' },
+    openTimeline && h('button', { type: 'button', className: 'dcc-button', disabled: busy, onClick: () => {
+      if (instructions === savedInstructions || window.confirm(t('personality.discard'))) openTimeline()
+    } }, t('experiences.title')),
     h('label', { className: 'dcc-check' }, h('input', { type: 'checkbox', checked: snapshot.config.enabled, disabled: busy, onChange: event => configure({ enabled: event.target.checked }) }), t('personality.learning')),
     h('label', { className: 'dcc-field' }, t('personality.reference'),
       h('select', { className: 'dcc-select', value: snapshot.config.referenceSource, disabled: busy, onChange: event => configure({ referenceSource: event.target.value }) },

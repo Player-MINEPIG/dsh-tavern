@@ -35,7 +35,7 @@ function sendCardError(res, error) {
   } })
 }
 
-export function createPersonalityApiHandler(store, { onChange = () => {}, isRunning = () => false, evolution, inspectSession, clearSidecars = () => {} } = {}) {
+export function createPersonalityApiHandler(store, { onChange = () => {}, isRunning = () => false, evolution, inspectSession, experiences, clearSidecars = () => {} } = {}) {
   return async (req, res) => {
     try {
       const url = new URL(req.url, 'http://localhost')
@@ -71,6 +71,22 @@ export function createPersonalityApiHandler(store, { onChange = () => {}, isRunn
           : (store.select(sessionId, personalityId === null ? null : { characterCardId: personalityId }), true)
         if (applied) onChange()
         return sendJson(res, 200, { ...selectionPayload(store, sessionId, evolution), applied })
+      }
+      const timeline = libraryPath + '/experiences'
+      if (experiences && url.pathname === timeline && method === 'GET' && (url.searchParams.has('sessionId') || url.searchParams.has('personalityId'))) {
+        const query = Object.fromEntries(url.searchParams)
+        if (query.limit !== undefined) query.limit = Number(query.limit)
+        return sendJson(res, 200, { ok: true, ...experiences.list(query) })
+      }
+      if (experiences && method === 'POST' && url.pathname.startsWith(timeline + '/')) {
+        const { id, index, token } = await readJson(req, 8192)
+        if (url.pathname === timeline + '/source') return sendJson(res, 200, { ok: true, ...await experiences.source(id,index,inspectSession) })
+        if (url.pathname === timeline + '/preview') return sendJson(res, 200, { ok: true, ...experiences.preview(id) })
+        if (url.pathname === timeline + '/apply') {
+          experiences.apply(id,token)
+          onChange()
+          return sendJson(res, 200, { ok: true })
+        }
       }
       const ref = url.pathname.match(evidenceRoute)
       if (ref && evolution && method === 'GET') {

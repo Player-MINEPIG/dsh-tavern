@@ -663,7 +663,7 @@ loader 的独立书合成顺序固定为：会话显式绑定、用户关系、�
 
 ## 人格卡
 
-路径相对 `/pmp-dsh-tavern/api/v1`，沿用 Tavern 的 HTTP 准入与 mutation 保护。人格库与 RP 角色库各自分配资源 ID，按会话单独绑定。一张人格卡的多个绑定共享成长历史。导入、编辑与导出沿用现有角色卡文档和格式限制。JSON/PNG 附件包含当前可编辑卡面；修订历史、证据引用与心情另行存储。
+路径相对 `/pmp-dsh-tavern/api/v1`，沿用 Tavern 的 HTTP 准入与 mutation 保护。人格库与 RP 角色库各自分配资源 ID，按会话单独绑定。一张人格卡的多个绑定共享成长历史。导入、编辑与导出沿用现有角色卡文档和格式限制。JSON/PNG 附件包含当前可编辑卡面；修订历史、经历和证据引用只保存在本地；已保存的心情可随卡导出。
 
 | 方法 | 路径 | 输入与响应 |
 | --- | --- | --- |
@@ -675,7 +675,15 @@ loader 的独立书合成顺序固定为：会话显式绑定、用户关系、�
 | GET / PUT | `/personalities/:id/evolution` | GET 返回 `{ok,evolution:{revision,config,current,history,availableSources,pendingCount,deferredCount,deferredReasons}}`。PUT 用 `{enabled,referenceSource?,assessmentInterval?,refreshMode?,assessmentModel?,assessmentInstructions?,expectedRevision,operationId}` 修改配置，返回同形状。 |
 | POST | `/personalities/:id/evolution/rollback` | `{targetRevision,expectedRevision,operationId}`；0 恢复卡面基线，其它值须对应已有历史条目。回滚本身是新修订。 |
 | GET | `/personalities/:id/evolution/:revision/evidence` | 按记录的 DSH 身份/事件或外部固定版本取证；检查 `evidence.available` 后使用 `evidence.text`。无法核对时显示不可用。 |
-| GET / POST | `/personality-mood` | GET 用 `?sessionId=…`。POST 用 `{sessionId,personalityId,expectedRevision,mood?,automatic?}` 设置心情或自动判断。mood 为 `{feeling,intensity,reason}` 或 null，强度为整数 1–5。返回 `{ok,personalityId,revision,automatic,mood}`。已打开的原生会话另返回 `reply:{revision,status,skipNextReply}`。 |
+| GET | `/personalities/experiences` | 指定 `sessionId` 或 `personalityId` 其中之一。按记录时间倒序返回 `items,nextCursor`。用 `beforeId=nextCursor` 继续，`limit` 为 1–200，默认 100。 |
+| POST | `/personalities/experiences/source` | `{id,index}` 从已存引用按零基下标核验原文，返回 `sessionId,text` 和可用的 `turn`。原文缺失或版本不符返回 404。 |
+| POST | `/personalities/experiences/preview` | `{id}` 返回撤回或恢复方向、前后值、关联影响、共享卡名、可能的阻止原因和确认用 `token`。 |
+| POST | `/personalities/experiences/apply` | `{id,token}` 重新检查版本后执行。重复提交同一次已完成的确认不重复写入。冲突返回 409。 |
+| GET / POST | `/personality-mood` | GET 用 `?sessionId=…`。返回绑定的 `resourceId/resourceName`、可绑定的 `resources`、`revision`、`automatic`、`assessmentModel` 和已衰减的 `moods[]`。旧字段 `mood` 为第一项或 null。已打开的原生会话另返回 `reply`。 |
+
+写入提供 `sessionId`、当前 `personalityId` 和最近读取的 `expectedRevision`。用 `moods:[{family,variant,intensity,reason?}]` 提交整组感受，空数组清除。六类为 `anger/fear/joy/sad/interest/surprise`，强度为 1–3，默认性质为 `graded`，愤怒还支持 `unfair/blocked`。旧的单项 `mood:{feeling,intensity,reason}`（强度 1–5）和 `automatic` 仍有效。`assessmentModel` 设为 `null` 时跟随发起该轮的会话模型，也可以传 `{provider,model}`；该设置随绑定的心情资源保存和导出。提交整组时，对改动项传 `edited:true` 重新计时；其他项原样带回 `updatedAt` 并传 `edited:false`，即可保留它们各自的衰减时间。绑定或内容有变化时，旧修订写入返回 409。
+
+用 `{action:"bind",resourceId}` 换绑到现有资源。用 GET `?sessionId=…&personalityId=…&export=1` 下载带原时间戳的情绪 JSON。可附 `resourceId` 和 `expectedRevision` 防止下载到刚被换绑或改动的状态。再用 `{action:"import",resource,name?}` 导入为独立副本并绑定。情绪单独导出包含当前共享状态、原因与设置。人格卡 JSON/PNG 通过可选的 `extensions.dsh_tavern_mood` 携带同样的数据，不含迁移备份和经历。
 
 用单独的 POST `{sessionId,personalityId,expectedReplyRevision,skipNextReply}` 预约（true）或取消（false）下一次回复暂停心情。`expectedReplyRevision` 取自最新的 `reply.revision`。生命周期为 `idle → pending → active → idle`。人工输入开始该轮时生效，工具步骤和重试共用一个决定。冲突返回 409，应重新读取状态。暂停仅影响本次表达，心情强度和后台判断继续使用已有设置。
 
@@ -710,7 +718,7 @@ loader 的独立书合成顺序固定为：会话显式绑定、用户关系、�
 
 该适配器只读已入库的记忆。它按 `conversation:<sessionId>` 查找最多 16 条候选，再核对最多 8 条的正文与来源块。有效的 `world` 或 `experience` 条目必须带 `harness:dsh` 和 `source:chat`，来源块须能对应到一次完整 DSH 交互。历史读取会重新核对版本。纯摘要、混合多回合的块及失效条目无法用作本轮依据。适配器不会代用户写入记忆；接入方需先配置 Hindsight 的 DSH 会话采集。[官方采集实现](https://github.com/vectorize-io/hindsight/blob/0bd55015393d224deec1073d63b24bcc0faad164/hindsight-integrations/coding-agents/src/core/chat.ts)
 
-手动心情跟随人格；自动心情默认关闭。开启后，候选事件来自合格普通工作回合，规则筛选后可作一次额外模型判断。推断心情以工作目录划定范围，取不到目录时限于当前会话。读取按距上次设置的时间计算强度，当前试行半衰期为 4 小时；降至零的状态不装配。装配详情和证据边界见 [Prompt Trace](PROMPT_API_V3.md)。
+手动心情跟随人格；新心情资源默认开启自动更新，既有资源保留已保存的开关。启用时，一轮原生对话正常完成后可异步调用模型判断；无需出现特定情绪词，判断可以返回不变。每份资源在滚动一小时内最多发起四次判断。手动与自动心情都由绑定资源跨会话共享。读取按距上次设置的时间计算强度，当前试行半衰期为 4 小时；降至零的状态不装配。装配详情和证据边界见 [Prompt Trace](PROMPT_API_V3.md)。
 
 ## v3 提示词装配审计
 

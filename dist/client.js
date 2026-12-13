@@ -6785,7 +6785,7 @@ function mountHistoryPolicyPanel(container, { sessionId, root = "/dsh-prompt-ass
         onInvalid("");
       } catch (error) {
         onInvalid(error.message);
-        status.textContent = `\u89C4\u5219\u65E0\u6548\uFF1A${error.message}\u3002\u8BF7\u68C0\u67E5\u7247\u6BB5 JSON \u6216\u6765\u6E90\u540D\u79F0\u540E\u518D\u4FDD\u5B58\u3002`;
+        status2.textContent = `\u89C4\u5219\u65E0\u6548\uFF1A${error.message}\u3002\u8BF7\u68C0\u67E5\u7247\u6BB5 JSON \u6216\u6765\u6E90\u540D\u79F0\u540E\u518D\u4FDD\u5B58\u3002`;
       }
     }
   };
@@ -6803,8 +6803,8 @@ function mountHistoryPolicyPanel(container, { sessionId, root = "/dsh-prompt-ass
   if (tabs) tabs.className = "dta-tabs";
   panel.addEventListener("input", () => setDirty(true));
   panel.addEventListener("change", () => setDirty(true));
-  const title = el("h2", "\u6A21\u578B\u5386\u53F2\u7B5B\u9009", panel);
-  title.hidden = embedded;
+  const title2 = el("h2", "\u6A21\u578B\u5386\u53F2\u7B5B\u9009", panel);
+  title2.hidden = embedded;
   const explanation2 = el("p", "\u4FDD\u7559\u539F\u59CB\u65E5\u5FD7\u548C\u5C55\u793A\u539F\u6587\u3002\u4FDD\u5B58\u540E\u4ECE\u4E0B\u4E00\u6B65\u8BF7\u6C42\u91CD\u65B0\u7B5B\u9009\u73B0\u5B58\u6709\u6548\u5386\u53F2\uFF0C\u540C\u4E00\u6B65\u91CD\u8BD5\u6CBF\u7528\u539F\u89C4\u5219\uFF1B\u5173\u95ED\u540E\u6062\u590D\u539F\u751F\u6709\u6548\u5386\u53F2\u3002\u5DF2\u88AB\u539F\u751F\u538B\u7F29\u7684\u5185\u5BB9\u4E0D\u4F1A\u590D\u539F\u3002", panel);
   const label = el("label", "", panel), enabled = el("input", "", label);
   enabled.type = "checkbox";
@@ -6837,15 +6837,15 @@ function mountHistoryPolicyPanel(container, { sessionId, root = "/dsh-prompt-ass
   fragments.rows = 9;
   fragments.setAttribute("aria-label", "\u7247\u6BB5\u89C4\u5219 JSON");
   for (const preset of fragmentPresets) {
-    const button2 = el("button", `\u6DFB\u52A0 ${preset.name}`, advanced);
-    button2.onclick = () => {
+    const button3 = el("button", `\u6DFB\u52A0 ${preset.name}`, advanced);
+    button3.onclick = () => {
       try {
         const rules = JSON.parse(fragments.value);
         if (!rules.some((r) => r.id === preset.rule.id)) rules.push(structuredClone(preset.rule));
         fragments.value = JSON.stringify(rules, null, 2);
         setDirty(true);
       } catch (error) {
-        status.textContent = error.message;
+        status2.textContent = error.message;
       }
     };
   }
@@ -6862,8 +6862,8 @@ function mountHistoryPolicyPanel(container, { sessionId, root = "/dsh-prompt-ass
   previewButton.disabled = true;
   if (saveButton) saveButton.disabled = true;
   addSource.disabled = true;
-  const status = el("p", "\u6B63\u5728\u8BFB\u53D6\u2026", panel);
-  status.setAttribute("role", "status");
+  const status2 = el("p", "\u6B63\u5728\u8BFB\u53D6\u2026", panel);
+  status2.setAttribute("role", "status");
   const results = el("div", "", panel);
   results.className = "history-results";
   results.setAttribute("aria-label", "\u5386\u53F2\u5339\u914D\u9884\u89C8");
@@ -6910,17 +6910,17 @@ ${block.text}` : `\u3014${block.type}\u3015`).join("\n\n");
       sourceName.value = "";
       setDirty(true);
     } catch (error) {
-      status.textContent = error.message;
+      status2.textContent = error.message;
     }
   };
-  async function action(button2, run) {
-    button2.disabled = true;
+  async function action(button3, run) {
+    button3.disabled = true;
     try {
       await run();
     } catch (error) {
-      if (!disposed) status.textContent = error.message;
+      if (!disposed) status2.textContent = error.message;
     } finally {
-      if (!disposed) button2.disabled = false;
+      if (!disposed) button3.disabled = false;
     }
   }
   previewButton.onclick = () => action(previewButton, async () => {
@@ -6928,7 +6928,7 @@ ${block.text}` : `\u3014${block.type}\u3015`).join("\n\n");
     if (disposed) return;
     show("preview");
     results.replaceChildren();
-    status.textContent = `\u9884\u89C8\uFF1A${standard ? result.operations.length : result.audit.decisions.filter((d2) => d2.action !== "keep").length} \u6761\u6D88\u606F\u6539\u53D8\uFF0C${result.audit.warnings.length} \u6761\u63D0\u793A\u3002${standard ? "\u9884\u89C8\u4E0B\u4E00\u6B65\u7684\u6E05\u7406\u4E0E\u6062\u590D\uFF1B\u672A\u5305\u542B\u4E0B\u4E00\u6B65\u65B0\u6CE8\u5165\uFF0C\u4ECD\u4FDD\u7559\u6700\u65B0\u8FD0\u884C\u4E0A\u4E0B\u6587\u3002" : "\u4EC5\u5305\u542B\u5DF2\u4FDD\u5B58\u7684\u539F\u751F\u6709\u6548\u5386\u53F2\uFF0C\u4E0D\u542B\u8F93\u5165\u6846\u8349\u7A3F\u3002"}`;
+    status2.textContent = `\u9884\u89C8\uFF1A${standard ? result.operations.length : result.audit.decisions.filter((d2) => d2.action !== "keep").length} \u6761\u6D88\u606F\u6539\u53D8\uFF0C${result.audit.warnings.length} \u6761\u63D0\u793A\u3002${standard ? "\u9884\u89C8\u4E0B\u4E00\u6B65\u7684\u6E05\u7406\u4E0E\u6062\u590D\uFF1B\u672A\u5305\u542B\u4E0B\u4E00\u6B65\u65B0\u6CE8\u5165\uFF0C\u4ECD\u4FDD\u7559\u6700\u65B0\u8FD0\u884C\u4E0A\u4E0B\u6587\u3002" : "\u4EC5\u5305\u542B\u5DF2\u4FDD\u5B58\u7684\u539F\u751F\u6709\u6548\u5386\u53F2\uFF0C\u4E0D\u542B\u8F93\u5165\u6846\u8349\u7A3F\u3002"}`;
     const legend = el("div", "", results);
     legend.className = "history-diff-legend";
     for (const [kind, label2] of [["remove", "\u2212 \u53BB\u9664"], ["keep", "= \u4FDD\u7559"], ["add", "+ \u65B0\u589E\uFF08\u6062\u590D\uFF09"]]) {
@@ -6942,7 +6942,7 @@ ${block.text}` : `\u3014${block.type}\u3015`).join("\n\n");
       item.className = `history-result history-result-${kind}`;
       const actionLabel = { exclude: "\u53BB\u9664", keep: "\u4FDD\u7559", edit: "\u90E8\u5206\u53BB\u9664", restore: "\u65B0\u589E\uFF08\u6062\u590D\uFF09" }[row.action] ?? row.action;
       el("summary", `${row.role} \xB7 ${row.sourceKind} \xB7 ${actionLabel} \xB7 seq ${row.seq ?? "\u672C\u6B65\u88C5\u914D"}`, item);
-      if (row.reasons.length) el("p", row.reasons.map((reason) => reasonLabels2[reason] ?? reason).join(" \xB7 "), item);
+      if (row.reasons.length) el("p", row.reasons.map((reason2) => reasonLabels2[reason2] ?? reason2).join(" \xB7 "), item);
       const text3 = el("pre", "", item);
       text3.className = "history-diff";
       const segment = (value2, color) => {
@@ -6977,12 +6977,12 @@ ${block.text}` : `\u3014${block.type}\u3015`).join("\n\n");
     results.replaceChildren();
     if (editGeneration === savingGeneration) setDirty(false);
     onSaved();
-    status.textContent = `\u5DF2\u4FDD\u5B58\u7248\u672C ${revision}\u3002\u4ECE\u4E0B\u4E00\u6B65${standard ? "\u539F\u751F" : "\u8FDB\u9636"}\u8BF7\u6C42\u751F\u6548\uFF1B\u540C\u4E00\u6B65\u91CD\u8BD5\u548C\u8FC7\u53BB\u7684\u5BA1\u8BA1\u8BB0\u5F55\u4E0D\u53D8\u3002${dirty ? " \u4ECD\u6709\u4FDD\u5B58\u671F\u95F4\u7684\u65B0\u4FEE\u6539\u5F85\u4FDD\u5B58\u3002" : ""}`;
+    status2.textContent = `\u5DF2\u4FDD\u5B58\u7248\u672C ${revision}\u3002\u4ECE\u4E0B\u4E00\u6B65${standard ? "\u539F\u751F" : "\u8FDB\u9636"}\u8BF7\u6C42\u751F\u6548\uFF1B\u540C\u4E00\u6B65\u91CD\u8BD5\u548C\u8FC7\u53BB\u7684\u5BA1\u8BA1\u8BB0\u5F55\u4E0D\u53D8\u3002${dirty ? " \u4ECD\u6709\u4FDD\u5B58\u671F\u95F4\u7684\u65B0\u4FEE\u6539\u5F85\u4FDD\u5B58\u3002" : ""}`;
   });
   const ready = (value !== void 0 ? Promise.resolve({ policy: value, revision: 0 }) : sessionId ? call() : Promise.resolve({ policy: DEFAULT_HISTORY_POLICY, revision: 0 })).then((result) => {
     if (disposed) return;
     standard = embedded ? backend === "native" : result.capabilities?.mode === "standard";
-    title.textContent = `\u6A21\u578B\u5386\u53F2\u7B5B\u9009 \xB7 ${standard ? "\u6807\u51C6\u7248" : "\u8FDB\u9636\u7248"}`;
+    title2.textContent = `\u6A21\u578B\u5386\u53F2\u7B5B\u9009 \xB7 ${standard ? "\u6807\u51C6\u7248" : "\u8FDB\u9636\u7248"}`;
     if (standard) {
       explanation2.textContent = "\u6309\u53EF\u9760\u6765\u6E90\u81EA\u52A8\u6E05\u7406\u5DF2\u6D88\u8D39\u7684\u63D2\u4EF6 user \u6CE8\u5165\u3002\u539F\u751F\u65E5\u5FD7\u4FDD\u7559\uFF1B\u4FDD\u5B58\u540E\u4ECE\u4E0B\u4E00\u6B65\u751F\u6548\uFF0C\u6539\u89C4\u5219\u6216\u5173\u95ED\u4F1A\u6062\u590D\u4ECD\u7531\u672C\u529F\u80FD\u9690\u85CF\u7684\u6D88\u606F\u3002\u538B\u7F29\u8986\u76D6\u7684\u5185\u5BB9\u4E0D\u4F1A\u590D\u539F\u3002\u5378\u8F7D\u4FDD\u7559\u5DF2\u5199\u5165\u7684\u6E05\u7406\u7ED3\u679C\uFF0C\u539F\u751F\u4F1A\u8BDD\u53EF\u7EE7\u7EED\uFF1B\u9700\u6062\u590D\u65F6\u8BF7\u5148\u5173\u95ED\u5E76\u8FD0\u884C\u4E00\u6B65\u3002";
       for (const input of advanced.querySelectorAll("input, textarea, button")) input.disabled = true;
@@ -7000,9 +7000,9 @@ ${block.text}` : `\u3014${block.type}\u3015`).join("\n\n");
     if (saveButton) saveButton.disabled = false;
     addSource.disabled = false;
     onReady();
-    status.textContent = embedded ? `${standard ? "\u6807\u51C6\u7248\uFF1A\u6765\u6E90\u6E05\u7406\uFF1B\u52A9\u624B\u6B63\u6587\u5B8C\u6574\u4FDD\u7559\u3002" : "\u8FDB\u9636\u7248\uFF1A\u53EF\u7B5B\u9009\u6765\u6E90\u3001\u5185\u5BB9\u7C7B\u578B\u4E0E\u6B63\u6587\u7247\u6BB5\u3002"}${sessionId ? "\u5339\u914D\u9884\u89C8\u4E0D\u4FEE\u6539\u4F1A\u8BDD\u3002" : "\u5C1A\u65E0\u4F1A\u8BDD\u5386\u53F2\uFF0C\u53EF\u5148\u7F16\u8F91\u548C\u4FDD\u5B58\uFF1B\u521B\u5EFA\u4F1A\u8BDD\u540E\u518D\u9884\u89C8\u3002"}${value === void 0 && sessionId ? "\u6B64\u65E7\u9884\u8BBE\u5C1A\u65E0\u5386\u53F2\u8BBE\u7F6E\uFF0C\u5F53\u524D\u663E\u793A\u4F1A\u8BDD\u8BBE\u7F6E\uFF0C\u4FDD\u5B58\u9884\u8BBE\u65F6\u4F1A\u4E00\u5E76\u6536\u5F55\u3002" : ""}` : `\u5DF2\u8BFB\u53D6\u7248\u672C ${revision}\u3002\u672A\u77E5\u6765\u6E90\u3001\u5DE5\u5177\u4E8B\u52A1\u548C adapter replay \u6570\u636E\u4FDD\u7559\u3002`;
+    status2.textContent = embedded ? `${standard ? "\u6807\u51C6\u7248\uFF1A\u6765\u6E90\u6E05\u7406\uFF1B\u52A9\u624B\u6B63\u6587\u5B8C\u6574\u4FDD\u7559\u3002" : "\u8FDB\u9636\u7248\uFF1A\u53EF\u7B5B\u9009\u6765\u6E90\u3001\u5185\u5BB9\u7C7B\u578B\u4E0E\u6B63\u6587\u7247\u6BB5\u3002"}${sessionId ? "\u5339\u914D\u9884\u89C8\u4E0D\u4FEE\u6539\u4F1A\u8BDD\u3002" : "\u5C1A\u65E0\u4F1A\u8BDD\u5386\u53F2\uFF0C\u53EF\u5148\u7F16\u8F91\u548C\u4FDD\u5B58\uFF1B\u521B\u5EFA\u4F1A\u8BDD\u540E\u518D\u9884\u89C8\u3002"}${value === void 0 && sessionId ? "\u6B64\u65E7\u9884\u8BBE\u5C1A\u65E0\u5386\u53F2\u8BBE\u7F6E\uFF0C\u5F53\u524D\u663E\u793A\u4F1A\u8BDD\u8BBE\u7F6E\uFF0C\u4FDD\u5B58\u9884\u8BBE\u65F6\u4F1A\u4E00\u5E76\u6536\u5F55\u3002" : ""}` : `\u5DF2\u8BFB\u53D6\u7248\u672C ${revision}\u3002\u672A\u77E5\u6765\u6E90\u3001\u5DE5\u5177\u4E8B\u52A1\u548C adapter replay \u6570\u636E\u4FDD\u7559\u3002`;
   }).catch((error) => {
-    if (!disposed) status.textContent = error.message;
+    if (!disposed) status2.textContent = error.message;
   });
   return { ready, getPolicy() {
     if (!loaded) throw new Error("\u5386\u53F2\u7B5B\u9009\u5C1A\u672A\u8BFB\u53D6\u6210\u529F\uFF0C\u8BF7\u91CD\u65B0\u6253\u5F00\u7B56\u7565\u9875\u540E\u518D\u4FDD\u5B58\u3002");
@@ -8229,11 +8229,11 @@ var init_emscripten_module_browser_VTL2UBYQ = __esm({
           for (e = ""; b2 < d2; ) {
             var g = a[b2++];
             if (g & 128) {
-              var h39 = a[b2++] & 63;
-              if ((g & 224) == 192) e += String.fromCharCode((g & 31) << 6 | h39);
+              var h42 = a[b2++] & 63;
+              if ((g & 224) == 192) e += String.fromCharCode((g & 31) << 6 | h42);
               else {
                 var k = a[b2++] & 63;
-                g = (g & 240) == 224 ? (g & 15) << 12 | h39 << 6 | k : (g & 7) << 18 | h39 << 12 | k << 6 | a[b2++] & 63, 65536 > g ? e += String.fromCharCode(g) : (g -= 65536, e += String.fromCharCode(55296 | g >> 10, 56320 | g & 1023));
+                g = (g & 240) == 224 ? (g & 15) << 12 | h42 << 6 | k : (g & 7) << 18 | h42 << 12 | k << 6 | a[b2++] & 63, 65536 > g ? e += String.fromCharCode(g) : (g -= 65536, e += String.fromCharCode(55296 | g >> 10, 56320 | g & 1023));
               }
             } else e += String.fromCharCode(g);
           }
@@ -8259,10 +8259,10 @@ var init_emscripten_module_browser_VTL2UBYQ = __esm({
           if (!(0 < d2)) return 0;
           var g = b2;
           d2 = b2 + d2 - 1;
-          for (var h39 = 0; h39 < a.length; ++h39) {
-            var k = a.charCodeAt(h39);
+          for (var h42 = 0; h42 < a.length; ++h42) {
+            var k = a.charCodeAt(h42);
             if (55296 <= k && 57343 >= k) {
-              var l3 = a.charCodeAt(++h39);
+              var l3 = a.charCodeAt(++h42);
               k = 65536 + ((k & 1023) << 10) | l3 & 1023;
             }
             if (127 >= k) {
@@ -8315,12 +8315,12 @@ var init_emscripten_module_browser_VTL2UBYQ = __esm({
             return D2.set(m2, q2), q2;
           } };
           a = c["_" + a];
-          var h39 = [], k = 0;
+          var h42 = [], k = 0;
           if (e) for (var l3 = 0; l3 < e.length; l3++) {
             var v2 = g[d2[l3]];
-            v2 ? (k === 0 && (k = wa()), h39[l3] = v2(e[l3])) : h39[l3] = e[l3];
+            v2 ? (k === 0 && (k = wa()), h42[l3] = v2(e[l3])) : h42[l3] = e[l3];
           }
-          return d2 = a(...h39), d2 = (function(m2) {
+          return d2 = a(...h42), d2 = (function(m2) {
             return k !== 0 && xa(k), b2 === "string" ? m2 ? R2(E2, m2) : "" : b2 === "boolean" ? !!m2 : m2;
           })(d2);
         }, Aa = { b: (a, b2, d2, e) => {
@@ -8340,11 +8340,11 @@ var init_emscripten_module_browser_VTL2UBYQ = __esm({
           }, b2);
           return S3[a] = { id: d2, Na: b2 }, 0;
         }, o: (a, b2, d2, e) => {
-          var g = (/* @__PURE__ */ new Date()).getFullYear(), h39 = new Date(g, 0, 1).getTimezoneOffset();
-          g = new Date(g, 6, 1).getTimezoneOffset(), G2[a >> 2] = 60 * Math.max(h39, g), F2[b2 >> 2] = +(h39 != g), b2 = (k) => {
+          var g = (/* @__PURE__ */ new Date()).getFullYear(), h42 = new Date(g, 0, 1).getTimezoneOffset();
+          g = new Date(g, 6, 1).getTimezoneOffset(), G2[a >> 2] = 60 * Math.max(h42, g), F2[b2 >> 2] = +(h42 != g), b2 = (k) => {
             var l3 = Math.abs(k);
             return `UTC${0 <= k ? "-" : "+"}${String(Math.floor(l3 / 60)).padStart(2, "0")}${String(l3 % 60).padStart(2, "0")}`;
-          }, a = b2(h39), b2 = b2(g), g < h39 ? (U2(a, d2, 17), U2(b2, e, 17)) : (U2(a, e, 17), U2(b2, d2, 17));
+          }, a = b2(h42), b2 = b2(g), g < h42 ? (U2(a, d2, 17), U2(b2, e, 17)) : (U2(a, e, 17), U2(b2, d2, 17));
         }, p: () => Date.now(), m: (a) => {
           var b2 = E2.length;
           if (a >>>= 0, 2147483648 < a) return false;
@@ -8367,8 +8367,8 @@ var init_emscripten_module_browser_VTL2UBYQ = __esm({
         }, f: (a, b2) => {
           var d2 = 0;
           return ta().forEach((e, g) => {
-            var h39 = b2 + d2;
-            for (g = G2[a + 4 * g >> 2] = h39, h39 = 0; h39 < e.length; ++h39) D2[g++] = e.charCodeAt(h39);
+            var h42 = b2 + d2;
+            for (g = G2[a + 4 * g >> 2] = h42, h42 = 0; h42 < e.length; ++h42) D2[g++] = e.charCodeAt(h42);
             D2[g] = 0, d2 += e.length + 1;
           }), 0;
         }, g: (a, b2) => {
@@ -8379,7 +8379,7 @@ var init_emscripten_module_browser_VTL2UBYQ = __esm({
         }, e: () => 52, k: function() {
           return 70;
         }, d: (a, b2, d2, e) => {
-          for (var g = 0, h39 = 0; h39 < d2; h39++) {
+          for (var g = 0, h42 = 0; h42 < d2; h42++) {
             var k = G2[b2 >> 2], l3 = G2[b2 + 4 >> 2];
             b2 += 8;
             for (var v2 = 0; v2 < l3; v2++) {
@@ -8411,11 +8411,11 @@ var init_emscripten_module_browser_VTL2UBYQ = __esm({
             a(d2.instance);
           }).catch(n), {};
         })();
-        c._malloc = (a) => (c._malloc = Y2.u)(a), c._QTS_Throw = (a, b2) => (c._QTS_Throw = Y2.v)(a, b2), c._QTS_NewError = (a) => (c._QTS_NewError = Y2.w)(a), c._QTS_RuntimeSetMemoryLimit = (a, b2) => (c._QTS_RuntimeSetMemoryLimit = Y2.x)(a, b2), c._QTS_RuntimeComputeMemoryUsage = (a, b2) => (c._QTS_RuntimeComputeMemoryUsage = Y2.y)(a, b2), c._QTS_RuntimeDumpMemoryUsage = (a) => (c._QTS_RuntimeDumpMemoryUsage = Y2.z)(a), c._QTS_RecoverableLeakCheck = () => (c._QTS_RecoverableLeakCheck = Y2.A)(), c._QTS_BuildIsSanitizeLeak = () => (c._QTS_BuildIsSanitizeLeak = Y2.B)(), c._QTS_RuntimeSetMaxStackSize = (a, b2) => (c._QTS_RuntimeSetMaxStackSize = Y2.C)(a, b2), c._QTS_GetUndefined = () => (c._QTS_GetUndefined = Y2.D)(), c._QTS_GetNull = () => (c._QTS_GetNull = Y2.E)(), c._QTS_GetFalse = () => (c._QTS_GetFalse = Y2.F)(), c._QTS_GetTrue = () => (c._QTS_GetTrue = Y2.G)(), c._QTS_NewRuntime = () => (c._QTS_NewRuntime = Y2.H)(), c._QTS_FreeRuntime = (a) => (c._QTS_FreeRuntime = Y2.I)(a), c._free = (a) => (c._free = Y2.J)(a), c._QTS_NewContext = (a, b2) => (c._QTS_NewContext = Y2.K)(a, b2), c._QTS_FreeContext = (a) => (c._QTS_FreeContext = Y2.L)(a), c._QTS_FreeValuePointer = (a, b2) => (c._QTS_FreeValuePointer = Y2.M)(a, b2), c._QTS_FreeValuePointerRuntime = (a, b2) => (c._QTS_FreeValuePointerRuntime = Y2.N)(a, b2), c._QTS_FreeVoidPointer = (a, b2) => (c._QTS_FreeVoidPointer = Y2.O)(a, b2), c._QTS_FreeCString = (a, b2) => (c._QTS_FreeCString = Y2.P)(a, b2), c._QTS_DupValuePointer = (a, b2) => (c._QTS_DupValuePointer = Y2.Q)(a, b2), c._QTS_NewObject = (a) => (c._QTS_NewObject = Y2.R)(a), c._QTS_NewObjectProto = (a, b2) => (c._QTS_NewObjectProto = Y2.S)(a, b2), c._QTS_NewArray = (a) => (c._QTS_NewArray = Y2.T)(a), c._QTS_NewArrayBuffer = (a, b2, d2) => (c._QTS_NewArrayBuffer = Y2.U)(a, b2, d2), c._QTS_NewFloat64 = (a, b2) => (c._QTS_NewFloat64 = Y2.V)(a, b2), c._QTS_GetFloat64 = (a, b2) => (c._QTS_GetFloat64 = Y2.W)(a, b2), c._QTS_NewString = (a, b2) => (c._QTS_NewString = Y2.X)(a, b2), c._QTS_GetString = (a, b2) => (c._QTS_GetString = Y2.Y)(a, b2), c._QTS_GetArrayBuffer = (a, b2) => (c._QTS_GetArrayBuffer = Y2.Z)(a, b2), c._QTS_GetArrayBufferLength = (a, b2) => (c._QTS_GetArrayBufferLength = Y2._)(a, b2), c._QTS_NewSymbol = (a, b2, d2) => (c._QTS_NewSymbol = Y2.$)(a, b2, d2), c._QTS_GetSymbolDescriptionOrKey = (a, b2) => (c._QTS_GetSymbolDescriptionOrKey = Y2.aa)(a, b2), c._QTS_IsGlobalSymbol = (a, b2) => (c._QTS_IsGlobalSymbol = Y2.ba)(a, b2), c._QTS_IsJobPending = (a) => (c._QTS_IsJobPending = Y2.ca)(a), c._QTS_ExecutePendingJob = (a, b2, d2) => (c._QTS_ExecutePendingJob = Y2.da)(a, b2, d2), c._QTS_GetProp = (a, b2, d2) => (c._QTS_GetProp = Y2.ea)(a, b2, d2), c._QTS_GetPropNumber = (a, b2, d2) => (c._QTS_GetPropNumber = Y2.fa)(a, b2, d2), c._QTS_SetProp = (a, b2, d2, e) => (c._QTS_SetProp = Y2.ga)(a, b2, d2, e), c._QTS_DefineProp = (a, b2, d2, e, g, h39, k, l3, v2) => (c._QTS_DefineProp = Y2.ha)(a, b2, d2, e, g, h39, k, l3, v2), c._QTS_GetOwnPropertyNames = (a, b2, d2, e, g) => (c._QTS_GetOwnPropertyNames = Y2.ia)(a, b2, d2, e, g), c._QTS_Call = (a, b2, d2, e, g) => (c._QTS_Call = Y2.ja)(a, b2, d2, e, g), c._QTS_ResolveException = (a, b2) => (c._QTS_ResolveException = Y2.ka)(a, b2), c._QTS_Dump = (a, b2) => (c._QTS_Dump = Y2.la)(a, b2), c._QTS_Eval = (a, b2, d2, e, g, h39) => (c._QTS_Eval = Y2.ma)(a, b2, d2, e, g, h39), c._QTS_GetModuleNamespace = (a, b2) => (c._QTS_GetModuleNamespace = Y2.na)(a, b2), c._QTS_Typeof = (a, b2) => (c._QTS_Typeof = Y2.oa)(a, b2), c._QTS_GetLength = (a, b2, d2) => (c._QTS_GetLength = Y2.pa)(a, b2, d2), c._QTS_IsEqual = (a, b2, d2, e) => (c._QTS_IsEqual = Y2.qa)(a, b2, d2, e), c._QTS_GetGlobalObject = (a) => (c._QTS_GetGlobalObject = Y2.ra)(a), c._QTS_NewPromiseCapability = (a, b2) => (c._QTS_NewPromiseCapability = Y2.sa)(a, b2), c._QTS_PromiseState = (a, b2) => (c._QTS_PromiseState = Y2.ta)(a, b2), c._QTS_PromiseResult = (a, b2) => (c._QTS_PromiseResult = Y2.ua)(a, b2), c._QTS_TestStringArg = (a) => (c._QTS_TestStringArg = Y2.va)(a), c._QTS_GetDebugLogEnabled = (a) => (c._QTS_GetDebugLogEnabled = Y2.wa)(a), c._QTS_SetDebugLogEnabled = (a, b2) => (c._QTS_SetDebugLogEnabled = Y2.xa)(a, b2), c._QTS_BuildIsDebug = () => (c._QTS_BuildIsDebug = Y2.ya)(), c._QTS_BuildIsAsyncify = () => (c._QTS_BuildIsAsyncify = Y2.za)(), c._QTS_NewFunction = (a, b2, d2) => (c._QTS_NewFunction = Y2.Aa)(a, b2, d2), c._QTS_ArgvGetJSValueConstPointer = (a, b2) => (c._QTS_ArgvGetJSValueConstPointer = Y2.Ba)(a, b2), c._QTS_RuntimeEnableInterruptHandler = (a) => (c._QTS_RuntimeEnableInterruptHandler = Y2.Ca)(a), c._QTS_RuntimeDisableInterruptHandler = (a) => (c._QTS_RuntimeDisableInterruptHandler = Y2.Da)(a), c._QTS_RuntimeEnableModuleLoader = (a, b2) => (c._QTS_RuntimeEnableModuleLoader = Y2.Ea)(a, b2), c._QTS_RuntimeDisableModuleLoader = (a) => (c._QTS_RuntimeDisableModuleLoader = Y2.Fa)(a), c._QTS_bjson_encode = (a, b2) => (c._QTS_bjson_encode = Y2.Ga)(a, b2), c._QTS_bjson_decode = (a, b2) => (c._QTS_bjson_decode = Y2.Ha)(a, b2);
+        c._malloc = (a) => (c._malloc = Y2.u)(a), c._QTS_Throw = (a, b2) => (c._QTS_Throw = Y2.v)(a, b2), c._QTS_NewError = (a) => (c._QTS_NewError = Y2.w)(a), c._QTS_RuntimeSetMemoryLimit = (a, b2) => (c._QTS_RuntimeSetMemoryLimit = Y2.x)(a, b2), c._QTS_RuntimeComputeMemoryUsage = (a, b2) => (c._QTS_RuntimeComputeMemoryUsage = Y2.y)(a, b2), c._QTS_RuntimeDumpMemoryUsage = (a) => (c._QTS_RuntimeDumpMemoryUsage = Y2.z)(a), c._QTS_RecoverableLeakCheck = () => (c._QTS_RecoverableLeakCheck = Y2.A)(), c._QTS_BuildIsSanitizeLeak = () => (c._QTS_BuildIsSanitizeLeak = Y2.B)(), c._QTS_RuntimeSetMaxStackSize = (a, b2) => (c._QTS_RuntimeSetMaxStackSize = Y2.C)(a, b2), c._QTS_GetUndefined = () => (c._QTS_GetUndefined = Y2.D)(), c._QTS_GetNull = () => (c._QTS_GetNull = Y2.E)(), c._QTS_GetFalse = () => (c._QTS_GetFalse = Y2.F)(), c._QTS_GetTrue = () => (c._QTS_GetTrue = Y2.G)(), c._QTS_NewRuntime = () => (c._QTS_NewRuntime = Y2.H)(), c._QTS_FreeRuntime = (a) => (c._QTS_FreeRuntime = Y2.I)(a), c._free = (a) => (c._free = Y2.J)(a), c._QTS_NewContext = (a, b2) => (c._QTS_NewContext = Y2.K)(a, b2), c._QTS_FreeContext = (a) => (c._QTS_FreeContext = Y2.L)(a), c._QTS_FreeValuePointer = (a, b2) => (c._QTS_FreeValuePointer = Y2.M)(a, b2), c._QTS_FreeValuePointerRuntime = (a, b2) => (c._QTS_FreeValuePointerRuntime = Y2.N)(a, b2), c._QTS_FreeVoidPointer = (a, b2) => (c._QTS_FreeVoidPointer = Y2.O)(a, b2), c._QTS_FreeCString = (a, b2) => (c._QTS_FreeCString = Y2.P)(a, b2), c._QTS_DupValuePointer = (a, b2) => (c._QTS_DupValuePointer = Y2.Q)(a, b2), c._QTS_NewObject = (a) => (c._QTS_NewObject = Y2.R)(a), c._QTS_NewObjectProto = (a, b2) => (c._QTS_NewObjectProto = Y2.S)(a, b2), c._QTS_NewArray = (a) => (c._QTS_NewArray = Y2.T)(a), c._QTS_NewArrayBuffer = (a, b2, d2) => (c._QTS_NewArrayBuffer = Y2.U)(a, b2, d2), c._QTS_NewFloat64 = (a, b2) => (c._QTS_NewFloat64 = Y2.V)(a, b2), c._QTS_GetFloat64 = (a, b2) => (c._QTS_GetFloat64 = Y2.W)(a, b2), c._QTS_NewString = (a, b2) => (c._QTS_NewString = Y2.X)(a, b2), c._QTS_GetString = (a, b2) => (c._QTS_GetString = Y2.Y)(a, b2), c._QTS_GetArrayBuffer = (a, b2) => (c._QTS_GetArrayBuffer = Y2.Z)(a, b2), c._QTS_GetArrayBufferLength = (a, b2) => (c._QTS_GetArrayBufferLength = Y2._)(a, b2), c._QTS_NewSymbol = (a, b2, d2) => (c._QTS_NewSymbol = Y2.$)(a, b2, d2), c._QTS_GetSymbolDescriptionOrKey = (a, b2) => (c._QTS_GetSymbolDescriptionOrKey = Y2.aa)(a, b2), c._QTS_IsGlobalSymbol = (a, b2) => (c._QTS_IsGlobalSymbol = Y2.ba)(a, b2), c._QTS_IsJobPending = (a) => (c._QTS_IsJobPending = Y2.ca)(a), c._QTS_ExecutePendingJob = (a, b2, d2) => (c._QTS_ExecutePendingJob = Y2.da)(a, b2, d2), c._QTS_GetProp = (a, b2, d2) => (c._QTS_GetProp = Y2.ea)(a, b2, d2), c._QTS_GetPropNumber = (a, b2, d2) => (c._QTS_GetPropNumber = Y2.fa)(a, b2, d2), c._QTS_SetProp = (a, b2, d2, e) => (c._QTS_SetProp = Y2.ga)(a, b2, d2, e), c._QTS_DefineProp = (a, b2, d2, e, g, h42, k, l3, v2) => (c._QTS_DefineProp = Y2.ha)(a, b2, d2, e, g, h42, k, l3, v2), c._QTS_GetOwnPropertyNames = (a, b2, d2, e, g) => (c._QTS_GetOwnPropertyNames = Y2.ia)(a, b2, d2, e, g), c._QTS_Call = (a, b2, d2, e, g) => (c._QTS_Call = Y2.ja)(a, b2, d2, e, g), c._QTS_ResolveException = (a, b2) => (c._QTS_ResolveException = Y2.ka)(a, b2), c._QTS_Dump = (a, b2) => (c._QTS_Dump = Y2.la)(a, b2), c._QTS_Eval = (a, b2, d2, e, g, h42) => (c._QTS_Eval = Y2.ma)(a, b2, d2, e, g, h42), c._QTS_GetModuleNamespace = (a, b2) => (c._QTS_GetModuleNamespace = Y2.na)(a, b2), c._QTS_Typeof = (a, b2) => (c._QTS_Typeof = Y2.oa)(a, b2), c._QTS_GetLength = (a, b2, d2) => (c._QTS_GetLength = Y2.pa)(a, b2, d2), c._QTS_IsEqual = (a, b2, d2, e) => (c._QTS_IsEqual = Y2.qa)(a, b2, d2, e), c._QTS_GetGlobalObject = (a) => (c._QTS_GetGlobalObject = Y2.ra)(a), c._QTS_NewPromiseCapability = (a, b2) => (c._QTS_NewPromiseCapability = Y2.sa)(a, b2), c._QTS_PromiseState = (a, b2) => (c._QTS_PromiseState = Y2.ta)(a, b2), c._QTS_PromiseResult = (a, b2) => (c._QTS_PromiseResult = Y2.ua)(a, b2), c._QTS_TestStringArg = (a) => (c._QTS_TestStringArg = Y2.va)(a), c._QTS_GetDebugLogEnabled = (a) => (c._QTS_GetDebugLogEnabled = Y2.wa)(a), c._QTS_SetDebugLogEnabled = (a, b2) => (c._QTS_SetDebugLogEnabled = Y2.xa)(a, b2), c._QTS_BuildIsDebug = () => (c._QTS_BuildIsDebug = Y2.ya)(), c._QTS_BuildIsAsyncify = () => (c._QTS_BuildIsAsyncify = Y2.za)(), c._QTS_NewFunction = (a, b2, d2) => (c._QTS_NewFunction = Y2.Aa)(a, b2, d2), c._QTS_ArgvGetJSValueConstPointer = (a, b2) => (c._QTS_ArgvGetJSValueConstPointer = Y2.Ba)(a, b2), c._QTS_RuntimeEnableInterruptHandler = (a) => (c._QTS_RuntimeEnableInterruptHandler = Y2.Ca)(a), c._QTS_RuntimeDisableInterruptHandler = (a) => (c._QTS_RuntimeDisableInterruptHandler = Y2.Da)(a), c._QTS_RuntimeEnableModuleLoader = (a, b2) => (c._QTS_RuntimeEnableModuleLoader = Y2.Ea)(a, b2), c._QTS_RuntimeDisableModuleLoader = (a) => (c._QTS_RuntimeDisableModuleLoader = Y2.Fa)(a), c._QTS_bjson_encode = (a, b2) => (c._QTS_bjson_encode = Y2.Ga)(a, b2), c._QTS_bjson_decode = (a, b2) => (c._QTS_bjson_decode = Y2.Ha)(a, b2);
         var za = (a, b2) => (za = Y2.Ja)(a, b2), xa = (a) => (xa = Y2.Ka)(a), X2 = (a) => (X2 = Y2.La)(a), wa = () => (wa = Y2.Ma)();
         c.cwrap = (a, b2, d2, e) => {
-          var g = !d2 || d2.every((h39) => h39 === "number" || h39 === "boolean");
-          return b2 !== "string" && g && !e ? c["_" + a] : (...h39) => ya(a, b2, d2, h39);
+          var g = !d2 || d2.every((h42) => h42 === "number" || h42 === "boolean");
+          return b2 !== "string" && g && !e ? c["_" + a] : (...h42) => ya(a, b2, d2, h42);
         }, c.UTF8ToString = (a, b2) => a ? R2(E2, a, b2) : "", c.stringToUTF8 = (a, b2, d2) => U2(a, b2, d2), c.lengthBytesUTF8 = va;
         var Z2;
         M = function Ba() {
@@ -10213,7 +10213,7 @@ var zh_CN_default = Object.freeze({
   "personality.notice": "{name} \u7684\u4EBA\u683C\u5DF2\u66F4\u65B0 \xB7 \u67E5\u770B\u53D8\u5316",
   "personality.dismiss": "\u5173\u95ED\u4EBA\u683C\u66F4\u65B0\u63D0\u793A",
   "personality.learning": "\u81EA\u52A8\u5E94\u7528\u6709\u4F9D\u636E\u7684\u81EA\u6211\u4FEE\u8BA2",
-  "personality.moodScope": "\u624B\u52A8\u5FC3\u60C5\u8DDF\u968F\u8FD9\u5F20\u5361\u8DE8\u4F1A\u8BDD\u751F\u6548\uFF1B\u81EA\u52A8\u5224\u65AD\u7684\u53D8\u5316\u53EA\u5728\u5BF9\u5E94\u5DE5\u4F5C\u60C5\u5883\u4E0B\u751F\u6548\u3002",
+  "personality.moodScope": "\u5FC3\u60C5\u8DDF\u968F\u8FD9\u5F20\u5361\u8DE8\u4F1A\u8BDD\u751F\u6548\uFF1B\u5171\u4EAB\u5FC3\u60C5\u8F6E\u76D8\u7684\u5361\u4F1A\u5171\u540C\u53D7\u5230\u5F71\u54CD\u3002",
   "personality.reference": "\u4FEE\u8BA2\u4F9D\u636E",
   "personality.original": "\u5BF9\u8BDD\u539F\u6587",
   "personality.history": "\u4FEE\u8BA2\u5386\u53F2",
@@ -10262,7 +10262,9 @@ var zh_CN_default = Object.freeze({
   "personality.moodReason": "\u7F18\u7531",
   "personality.setMood": "\u4FDD\u5B58\u5FC3\u60C5",
   "personality.clearMood": "\u6E05\u9664\u5FC3\u60C5",
-  "personality.automaticMood": "\u81EA\u52A8\u66F4\u65B0\u5FC3\u60C5",
+  "personality.automaticMood": "\u81EA\u52A8\u66F4\u65B0\u5FC3\u60C5\uFF08\u4F1A\u989D\u5916\u6D88\u8017 token\uFF09",
+  "personality.moodJudgeFollowSession": "\u8DDF\u968F\u5F53\u524D\u4F1A\u8BDD\u6A21\u578B\uFF08\u9ED8\u8BA4\uFF09",
+  "personality.moodJudgeModel": "\u5FC3\u60C5\u5224\u65AD\u6A21\u578B",
   "personality.skipMoodReply": "\u4E0B\u4E00\u6B21\u56DE\u590D\u8DF3\u8FC7\u5FC3\u60C5",
   "personality.skipMoodActive": "\u672C\u6B21\u56DE\u590D\u5DF2\u8DF3\u8FC7\u5FC3\u60C5",
   "personality.cancelSkipMood": "\u53D6\u6D88\u8DF3\u8FC7\u5FC3\u60C5",
@@ -11122,7 +11124,188 @@ var zh_CN_default = Object.freeze({
   "trace.reason.probability-failed": "\u6982\u7387\u68C0\u67E5\u62D2\u7EDD",
   "trace.reason.budget-exceeded": "\u8D85\u51FA token \u9884\u7B97",
   "trace.reason.empty-content": "\u6B63\u6587\u4E3A\u7A7A\uFF0C\u672A\u63D2\u5165",
-  "trace.reason.outlet-unsupported": "Outlet \u65E0\u7A33\u5B9A\u63D2\u5165 seam"
+  "trace.reason.outlet-unsupported": "Outlet \u65E0\u7A33\u5B9A\u63D2\u5165 seam",
+  "personality.wheel.title": "\u60C5\u7EEA\u5BB6\u65CF\u8F6E\u76D8",
+  "personality.wheel.help": "\u6BCF\u4E2A\u6247\u533A\u662F\u4E00\u4E2A\u793A\u610F\u5BB6\u65CF\uFF0C\u4E09\u5708\u4ECE\u8F7B\u5FAE\u5230\u5F3A\u70C8\uFF1B\u70B9\u5176\u4ED6\u5BB6\u65CF\u53EF\u5E76\u5B58\u3002\u5177\u4F53\u8BCD\u4E5F\u53EF\u5728\u4E0B\u65B9\u9009\uFF0C\u9009\u62E9\u5373\u4FDD\u5B58\u3002",
+  "personality.wheel.empty": "\u8FD8\u6CA1\u6709\u8F6E\u76D8\u9879\u3002",
+  "personality.wheel.keyboard": "\u60C5\u7EEA\u8F6E\u76D8\uFF1A\u5F53\u524D{family}\u3002\u5DE6\u53F3\u6362\u5BB6\u65CF\uFF0C\u4E0A\u4E0B\u8C03\u5F3A\u5EA6\uFF0CDelete \u6E05\u9664\u5F53\u524D\u9879\u3002",
+  "personality.wheel.centerHelp": "\u4E2D\u5FC3\u8868\u793A\u6CA1\u6709\u9009\u4E2D\u5F3A\u5EA6\uFF0C\u4E0D\u4F1A\u6E05\u7A7A\u5176\u4ED6\u9879\u3002\u8BF7\u4F7F\u7528\u5404\u9879\u201C\u6E05\u9664\u201D\u6216\u201C\u6E05\u7A7A\u8F6E\u76D8\u9879\u201D\u3002",
+  "personality.wheel.center": "\u672A\u9009\u5F3A\u5EA6",
+  "personality.wheel.clear": "\u6E05\u7A7A\u8F6E\u76D8\u9879",
+  "personality.wheel.clearItem": "\u6E05\u9664{family}",
+  "personality.wheel.clearAction": "\u6E05\u9664",
+  "personality.wheel.nuance": "\u9009\u8BCD\u770B\u539F\u56E0\uFF0C\u5F3A\u5EA6\u72EC\u7ACB\u8BBE\u7F6E",
+  "personality.wheel.variant.graded": "\u5206\u6863\u8BCD\uFF1A\u5FAE\u607C\uFF0F\u751F\u6C14\uFF0F\u66B4\u6012",
+  "personality.wheel.variant.unfair": "\u6124\u6168\uFF08\u5BF9\u4E0D\u516C\uFF09",
+  "personality.wheel.variant.blocked": "\u607C\u706B\uFF08\u5BF9\u53D7\u963B\uFF09",
+  "personality.wheel.choose": "{word} \xB7 {level}",
+  "personality.wheel.level.1": "\u8F7B\u5FAE",
+  "personality.wheel.level.2": "\u660E\u663E",
+  "personality.wheel.level.3": "\u5F3A\u70C8",
+  "personality.wheel.itemReason": "\u8FD9\u4E00\u9879\u7684\u8BF4\u660E",
+  "personality.wheel.saveReason": "\u4FDD\u5B58\u8FD9\u4E00\u9879\u8BF4\u660E",
+  "personality.wheel.resource": "\u5F53\u524D\u5361\u9ED8\u8BA4\u4F7F\u7528\u7684\u8F6E\u76D8\u8D44\u6E90",
+  "personality.wheel.resourceHelp": "\u6362\u7ED1\u4F1A\u4F7F\u7528\u540C\u4E00\u4EFD\u5171\u4EAB\u8D44\u6E90\uFF1B\u5BFC\u5165\u4F1A\u521B\u5EFA\u5E76\u7ED1\u5B9A\u72EC\u7ACB\u526F\u672C\u3002\u5355\u72EC\u6216\u968F\u5361\u5BFC\u51FA\u7684\u8D44\u6E90\u5305\u542B\u5404\u5DE5\u4F5C\u4E0A\u4E0B\u6587\u7684\u5FC3\u60C5\u3001\u539F\u56E0\u548C\u65F6\u95F4\u3002",
+  "personality.wheel.download": "\u4E0B\u8F7D\u72EC\u7ACB JSON",
+  "personality.wheel.bound": "\u5DF2\u66F4\u6539\u5F53\u524D\u5361\u7684\u9ED8\u8BA4\u8F6E\u76D8\u8D44\u6E90\u3002",
+  "personality.wheel.freeForm": "\u81EA\u7531\u5FC3\u60C5\u8BCD",
+  "personality.wheel.newFree": "\u65B0\u589E\u81EA\u7531\u5FC3\u60C5",
+  "personality.wheel.importCopy": "\u5BFC\u5165\u72EC\u7ACB\u526F\u672C",
+  "personality.wheel.copyName": "\u526F\u672C\u540D\u79F0\uFF08\u53EF\u9009\uFF09",
+  "personality.wheel.file": "\u8F6E\u76D8\u8D44\u6E90 JSON \u6587\u4EF6",
+  "personality.wheel.fileTooLarge": "\u8F6E\u76D8 JSON \u6587\u4EF6\u8D85\u8FC7\u8D44\u6E90\u5927\u5C0F\u4E0A\u9650\uFF082 MiB \u52A0\u5C01\u88C5\u4F59\u91CF\uFF09\u3002",
+  "personality.wheel.imported": "\u5DF2\u5BFC\u5165\u72EC\u7ACB\u526F\u672C\uFF0C\u5E76\u8BBE\u4E3A\u5F53\u524D\u5361\u7684\u9ED8\u8BA4\u8F6E\u76D8\u3002",
+  "personality.wheel.family.anger": "\u6124\u6012",
+  "personality.wheel.family.fear": "\u6050\u60E7",
+  "personality.wheel.family.joy": "\u559C\u60A6",
+  "personality.wheel.family.sad": "\u60B2\u4F24",
+  "personality.wheel.family.interest": "\u5174\u8DA3",
+  "personality.wheel.family.surprise": "\u60CA\u8BB6",
+  "personality.wheel.word.anger.1": "\u5FAE\u607C",
+  "personality.wheel.word.anger.2": "\u751F\u6C14",
+  "personality.wheel.word.anger.3": "\u66B4\u6012",
+  "personality.wheel.word.fear.1": "\u6709\u4E9B\u6015",
+  "personality.wheel.word.fear.2": "\u5BB3\u6015",
+  "personality.wheel.word.fear.3": "\u60CA\u6050",
+  "personality.wheel.word.joy.1": "\u6709\u70B9\u9AD8\u5174",
+  "personality.wheel.word.joy.2": "\u559C\u60A6",
+  "personality.wheel.word.joy.3": "\u72C2\u559C",
+  "personality.wheel.word.sad.1": "\u6709\u4E9B\u96BE\u8FC7",
+  "personality.wheel.word.sad.2": "\u60B2\u4F24",
+  "personality.wheel.word.sad.3": "\u60B2\u75DB\u6B32\u7EDD",
+  "personality.wheel.word.interest.1": "\u6709\u70B9\u5174\u8DA3",
+  "personality.wheel.word.interest.2": "\u611F\u5174\u8DA3",
+  "personality.wheel.word.interest.3": "\u5174\u8DA3\u6D53\u539A",
+  "personality.wheel.word.surprise.1": "\u6709\u4E9B\u610F\u5916",
+  "personality.wheel.word.surprise.2": "\u60CA\u8BB6",
+  "personality.wheel.word.surprise.3": "\u5927\u5403\u4E00\u60CA",
+  "personality.wheel.word.unfair": "\u6124\u6168",
+  "personality.wheel.word.blocked": "\u607C\u706B",
+  "personality.wheel.resourceOption": "{name} \xB7 \u2026{id}",
+  "experiences.rulerHelp": "\u7AD6\u8F74\u662F\u65F6\u95F4\uFF0C\u8D8A\u5F80\u4E0B\u8D8A\u65E9\u3002\u6309\u4F4F Ctrl / \u2318 \u6EDA\u52A8\u53EF\u7F29\u653E\u3002",
+  "experiences.latest": "\u6700\u8FD1\u7ECF\u5386",
+  "experiences.now": "\u73B0\u5728",
+  "experiences.zoomOut": "\u7F29\u5C0F\u65F6\u95F4\u8F74",
+  "experiences.zoomIn": "\u653E\u5927\u65F6\u95F4\u8F74",
+  "experiences.time": "\u65F6\u95F4",
+  "experiences.focusLane": "\u70B9\u51FB\u805A\u7126\u6B64\u5217\uFF0C\u518D\u70B9\u4E00\u6B21\u6062\u590D\u7B49\u5BBD",
+  "experiences.bundle": "\u76F8\u90BB\u7684 {count} \u9879\u7ECF\u5386",
+  "experiences.filters": "\u7B5B\u9009\u4E0E\u6392\u5E8F",
+  "experiences.expired": "\u5DF2\u6D88\u9000",
+  "experiences.toScale": "\u2190 \u8FD4\u56DE\u65F6\u95F4\u7EBF",
+  "experiences.neutral": "\u5E73\u9759",
+  "experiences.showDiagnostics": "\u663E\u793A\u8BCA\u65AD\u8BB0\u5F55",
+  "experiences.tab": "\u7ECF\u5386",
+  "experiences.title": "\u7ECF\u5386\u65F6\u95F4\u7EBF",
+  "experiences.scope": "\u6D4F\u89C8\u8303\u56F4",
+  "experiences.session": "\u672C\u4F1A\u8BDD",
+  "experiences.personality": "\u6574\u5F20\u4EBA\u683C\u5361",
+  "experiences.sessionHelp": "\u6309\u6765\u6E90\u6D4F\u89C8\u672C\u4F1A\u8BDD\u7684\u7ECF\u5386\uFF0C\u5305\u542B\u66FE\u7ED1\u5B9A\u7684\u5176\u4ED6\u4EBA\u683C\u3002\u6362\u7ED1\u4E0D\u8FC1\u79FB\u65E7\u7ECF\u5386\u3002",
+  "experiences.personalityHelp": "\u9ED8\u8BA4\u53EA\u663E\u793A\u5B9E\u9645\u5F71\u54CD\u8FC7\u8FD9\u5F20\u5361\u7684\u7ECF\u5386\uFF0C\u5305\u62EC\u5DF2\u64A4\u56DE\u7684\u5386\u53F2\u3002\u8DE8\u4F1A\u8BDD\u7684\u540C\u4E00\u6B21\u53CD\u601D\u53EA\u8BA1\u4E00\u6B21\u3002",
+  "experiences.noTarget": "\u8BF7\u5148\u6253\u5F00\u4F1A\u8BDD\u6216\u9009\u62E9\u4EBA\u683C\u5361\u3002",
+  "experiences.type": "\u5F71\u54CD\u7C7B\u578B",
+  "experiences.all": "\u5168\u90E8",
+  "experiences.mood": "\u5FC3\u60C5",
+  "experiences.growth": "\u4EBA\u683C",
+  "experiences.sessionFilter": "\u6765\u6E90\u4F1A\u8BDD",
+  "experiences.order": "\u6392\u5E8F\u4F9D\u636E",
+  "experiences.eventTime": "\u53D1\u751F\u65F6\u95F4",
+  "experiences.effectiveTime": "\u751F\u6548\u65F6\u95F4",
+  "experiences.from": "\u5F00\u59CB\u65E5\u671F",
+  "experiences.to": "\u7ED3\u675F\u65E5\u671F",
+  "experiences.diagnostics": "\u663E\u793A\u8BCA\u65AD\uFF08\u65E0\u53D8\u5316\u3001\u8DF3\u8FC7\u3001\u5931\u8D25\u3001\u5019\u9009\u53CA\u5F85\u5BA1\uFF09",
+  "experiences.count": "\u5F53\u524D\u5DF2\u52A0\u8F7D\u8303\u56F4\uFF1A{count} \u9879\u7ECF\u5386",
+  "experiences.kept": "\u539F\u4F1A\u8BDD\u5DF2\u6253\u5F00\uFF1B\u65F6\u95F4\u7EBF\u7684\u8303\u56F4\u3001\u7B5B\u9009\u548C\u4F4D\u7F6E\u4FDD\u7559\u3002",
+  "experiences.returnSession": "\u8FD4\u56DE\u8FDB\u5165\u65F6\u95F4\u7EBF\u65F6\u7684\u4F1A\u8BDD",
+  "experiences.list": "\u7ECF\u5386\u5217\u8868",
+  "experiences.empty": "\u6B64\u8303\u56F4\u5185\u6682\u65E0\u8BB0\u5F55\u3002\u53EF\u8C03\u6574\u7B5B\u9009\u6216\u663E\u793A\u8BCA\u65AD\uFF1B\u65E7\u6570\u636E\u4E0D\u4F1A\u8865\u9020\u5386\u53F2\u539F\u56E0\u3002",
+  "experiences.more": "\u52A0\u8F7D\u66F4\u65E9\u8BB0\u5F55",
+  "experiences.detail": "\u7ECF\u5386\u8BE6\u60C5",
+  "experiences.noReason": "\u672A\u8BB0\u5F55\u539F\u56E0",
+  "experiences.revoked": "\u5DF2\u64A4\u56DE",
+  "experiences.review": "\u5F85\u590D\u6838",
+  "experiences.assessedAt": "\u5224\u65AD\u65F6\u95F4\uFF1A{at}",
+  "experiences.delivery": "\u9996\u6B21\u6838\u5B9E\u88C5\u914D",
+  "experiences.deliveryHelp": "\u6838\u5B9E\u88C5\u914D\u53EA\u8BC1\u660E\u8BF7\u6C42\u5305\u542B\u76F8\u5173\u5185\u5BB9\uFF0C\u4E0D\u80FD\u8BC1\u660E\u56DE\u590D\u7531\u5B83\u9020\u6210\u3002",
+  "experiences.unverified": "\u672A\u77E5\uFF0F\u5C1A\u672A\u6838\u5B9E",
+  "experiences.sources": "\u539F\u6587\u4F9D\u636E",
+  "experiences.readSource": "\u9884\u89C8 {session} \xB7 \u4E8B\u4EF6 {start}\u2013{end}",
+  "experiences.noSource": "\u6CA1\u6709\u53EF\u6838\u9A8C\u7684\u539F\u6587\u5F15\u7528\uFF1B\u53EF\u80FD\u6765\u81EA\u624B\u52A8\u4FEE\u6539\u3001\u65F6\u95F4\u89E6\u53D1\u6216\u65E7\u6570\u636E\u3002",
+  "experiences.undo": "\u9884\u89C8\u64A4\u56DE\u8FD9\u6B21\u5F71\u54CD",
+  "experiences.restore": "\u9884\u89C8\u6062\u590D\u8FD9\u6B21\u5F71\u54CD",
+  "experiences.operations": "\u64CD\u4F5C\u8BB0\u5F55",
+  "experiences.sourcePreview": "\u7ECF\u6821\u9A8C\u7684\u539F\u6587\u9884\u89C8",
+  "experiences.sourceLocation": "\u4F1A\u8BDD {session} \xB7 \u8F6E\u6B21 {turn}",
+  "experiences.openHelp": "\u6253\u5F00\u5BF9\u5E94\u4F1A\u8BDD\uFF1B\u5BBF\u4E3B\u672A\u63D0\u4F9B\u666E\u901A\u6D88\u606F\u7CBE\u786E\u5B9A\u4F4D\u65F6\uFF0C\u8BF7\u6309\u4EE5\u4E0A\u539F\u6587\u548C\u8F6E\u6B21\u67E5\u627E\u3002",
+  "experiences.back": "\u8FD4\u56DE\u7ECF\u5386",
+  "experiences.openSession": "\u6253\u5F00\u539F\u4F1A\u8BDD",
+  "experiences.preview": "\u5F71\u54CD\u53D8\u66F4\u9884\u89C8",
+  "experiences.restoreTitle": "\u6062\u590D\u8FD9\u6B21\u5F71\u54CD\uFF1F",
+  "experiences.undoTitle": "\u64A4\u56DE\u8FD9\u6B21\u5F71\u54CD\uFF1F",
+  "experiences.before": "\u5F53\u524D\uFF0F\u53D8\u5316\u524D",
+  "experiences.after": "\u53D8\u66F4\u540E",
+  "experiences.affected": "\u540E\u7EED\u5173\u8054\u5F71\u54CD",
+  "experiences.noAffected": "\u6CA1\u6709\u9700\u8981\u8FDE\u5E26\u5904\u7406\u7684\u540E\u7EED\u5F71\u54CD\u3002",
+  "experiences.sharedCards": "\u5171\u4EAB\u8D44\u6E90\u6D89\u53CA\u4EBA\u683C\u5361\uFF1A{cards}",
+  "experiences.futureOnly": "\u786E\u8BA4\u540E\u53EA\u5F71\u54CD\u672A\u6765\u88C5\u914D\uFF1B\u539F\u6587\u3001\u5DF2\u53D1\u9001\u56DE\u590D\u3001\u5386\u53F2\u8BF7\u6C42\u548C\u65E0\u5173\u53D8\u5316\u4FDD\u7559\u3002\u6062\u590D\u6CBF\u7528\u539F\u65F6\u95F4\uFF0C\u5DF2\u6D88\u9000\u7684\u5FC3\u60C5\u53EF\u80FD\u4E0D\u6539\u53D8\u5F53\u524D\u503C\u3002",
+  "experiences.confirmRestore": "\u786E\u8BA4\u6062\u590D",
+  "experiences.confirmUndo": "\u786E\u8BA4\u64A4\u56DE",
+  "experiences.restored": "\u5DF2\u6062\u590D\u5F71\u54CD",
+  "experiences.undone": "\u5DF2\u64A4\u56DE\u5F71\u54CD",
+  "experiences.unknown": "\u672A\u77E5",
+  "experiences.status.applied": "\u5DF2\u751F\u6548",
+  "experiences.status.unchanged": "\u5224\u65AD\u65E0\u53D8\u5316",
+  "experiences.status.skipped": "\u5DF2\u8DF3\u8FC7",
+  "experiences.status.failed": "\u5224\u65AD\u5931\u8D25",
+  "experiences.status.pending": "\u5F85\u5BA1\u6279",
+  "experiences.status.rejected": "\u5DF2\u62D2\u7EDD",
+  "experiences.status.candidate": "\u5DF2\u4EA7\u751F\u5019\u9009",
+  "experiences.status.deferred": "\u672C\u6B21\u5EF6\u540E",
+  "experiences.status.unknown": "\u72B6\u6001\u672A\u77E5",
+  "experiences.reason.selection-or-revision-changed": "\u4F1A\u8BDD\u7ED1\u5B9A\u6216\u4FEE\u8BA2\u5DF2\u53D8\u5316\uFF0C\u65E7\u5224\u65AD\u672A\u5199\u5165",
+  "experiences.reason.automatic-disabled": "\u81EA\u52A8\u5224\u65AD\u5DF2\u5173\u95ED",
+  "experiences.reason.manual-mood-active": "\u4FDD\u7559\u624B\u52A8\u5FC3\u60C5\uFF0C\u8DF3\u8FC7\u81EA\u52A8\u6539\u5199",
+  "experiences.reason.unrelated-repair": "\u4FEE\u590D\u4E0E\u5F53\u524D\u5FC3\u60C5\u7684\u539F\u56E0\u65E0\u5173",
+  "experiences.reason.no-meaningful-change": "\u5224\u65AD\u540E\u6CA1\u6709\u6709\u610F\u4E49\u7684\u5FC3\u60C5\u53D8\u5316",
+  "experiences.reason.repair-or-clarification": "\u8D77\u56E0\u4FEE\u590D\u6216\u6F84\u6E05\u540E\u7684\u91CD\u65B0\u5224\u65AD",
+  "experiences.reason.automatic-assessment": "\u81EA\u52A8\u5FC3\u60C5\u5224\u65AD",
+  "experiences.reason.no-completed-human-turn": "\u672A\u627E\u5230\u53EF\u6838\u5BF9\u7684\u5B8C\u6574\u7528\u6237\u56DE\u5408",
+  "experiences.reason.repeated-pending-event": "\u76F8\u540C\u7ECF\u5386\u6B63\u5728\u7B49\u5F85\u5224\u65AD",
+  "experiences.reason.host-stopped": "\u5BBF\u4E3B\u505C\u6B62\uFF0C\u5224\u65AD\u672A\u5B8C\u6210",
+  "experiences.reason.assessment-failed": "\u5224\u65AD\u6267\u884C\u5931\u8D25\uFF0C\u53EF\u67E5\u770B\u8BCA\u65AD\u540E\u91CD\u8BD5",
+  "experiences.reason.reference-unavailable": "\u5F53\u524D\u8BB0\u5FC6\u6765\u6E90\u4E0D\u80FD\u63D0\u4F9B\u53EF\u6838\u5BF9\u4F9D\u636E",
+  "experiences.reason.source-error": "\u8BFB\u53D6\u8BB0\u5FC6\u6765\u6E90\u5931\u8D25",
+  "experiences.reason.original-unavailable": "\u539F\u4F1A\u8BDD\u6216\u539F\u6587\u65E0\u6CD5\u6838\u9A8C",
+  "experiences.reason.source-version-unavailable": "\u539F\u6587\u5DF2\u53D8\u66F4\u6216\u8BB0\u5F55\u7248\u672C\u65E0\u6CD5\u6838\u9A8C",
+  "experiences.reason.assessment-rejected": "\u5224\u65AD\u7ED3\u679C\u672A\u901A\u8FC7\u9A8C\u8BC1",
+  "experiences.reason.stale-growth-assessment": "\u4EBA\u683C\u5DF2\u66F4\u65B0\uFF0C\u8FC7\u671F\u5224\u65AD\u672A\u5199\u5165",
+  "experiences.reason.same-self-understanding": "\u81EA\u6211\u8BA4\u8BC6\u6CA1\u6709\u53D8\u5316",
+  "experiences.reason.growth-save-failed": "\u4EBA\u683C\u4FEE\u8BA2\u4FDD\u5B58\u5931\u8D25",
+  "experiences.reason.no-grounded-change": "\u6CA1\u6709\u8DB3\u591F\u4F9D\u636E\u652F\u6301\u4EBA\u683C\u4FEE\u8BA2",
+  "experiences.reason.manual-edit": "\u624B\u52A8\u4FEE\u6539",
+  "experiences.reason.resource-import": "\u5BFC\u5165\u5FC3\u60C5\u8F6E\u76D8\u526F\u672C",
+  "experiences.reason.resource-bind": "\u66F4\u6362\u5FC3\u60C5\u8F6E\u76D8",
+  "experiences.reason.whole-revision-rollback": "\u6574\u7248\u6062\u590D\u8BB0\u5F55\u4E0D\u80FD\u4F5C\u4E3A\u5355\u9879\u5F71\u54CD\u64A4\u56DE",
+  "experiences.reason.growth-effect-unavailable": "\u8BE5\u4EBA\u683C\u5F71\u54CD\u5DF2\u4E0D\u53EF\u4FEE\u6539",
+  "experiences.reason.growth-effect-not-withdrawn": "\u8BE5\u4EBA\u683C\u5F71\u54CD\u672A\u5904\u4E8E\u64A4\u56DE\u72B6\u6001",
+  "experiences.reason.growth-field-changed": "\u540E\u7EED\u4FEE\u6539\u8986\u76D6\u4E86\u76F8\u540C\u5B57\u6BB5\uFF1B\u9700\u4EBA\u5DE5\u5408\u5E76",
+  "experiences.reason.growth-dependent-revision": "\u540E\u7EED\u4EBA\u683C\u4FEE\u8BA2\u4F9D\u8D56\u8FD9\u6B21\u5F71\u54CD\uFF0C\u9700\u5148\u590D\u6838",
+  "experiences.reason.revision-changed": "\u5FC3\u60C5\u4FEE\u8BA2\u5DF2\u53D8\u5316\uFF0C\u65E7\u5224\u65AD\u672A\u5199\u5165",
+  "experiences.reason.already-reviewed": "\u8FD9\u6BB5\u539F\u6587\u5DF2\u7ECF\u5224\u65AD\u8FC7",
+  "experiences.reason.assessment-budget": "\u5DF2\u8FBE\u5230\u6BCF\u5C0F\u65F6\u5224\u65AD\u6B21\u6570\u9650\u5236",
+  "experiences.reason.repeated-event": "\u8FD1\u671F\u5DF2\u7ECF\u5224\u65AD\u8FC7\u76F8\u540C\u7ECF\u5386",
+  "experiences.reason.PERSONALITY_ASSESSMENT_SCHEMA": "\u5224\u65AD\u7ED3\u679C\u683C\u5F0F\u4E0D\u7B26\u5408\u8981\u6C42",
+  "experiences.reason.INVALID_EVOLUTION": "\u4EBA\u683C\u4FEE\u8BA2\u672A\u901A\u8FC7\u9A8C\u8BC1",
+  "experiences.manual": "\u624B\u52A8\u5FC3\u60C5",
+  "experiences.automatic": "\u7ECF\u5386\u5FC3\u60C5",
+  "experiences.deliveredAt": "\u4F1A\u8BDD {session} \xB7 \u8F6E\u6B21 {turn} \xB7 \u6B65\u9AA4 {step} \xB7 {at}",
+  "experiences.intensity": "\u5F3A\u5EA6\uFF08{intensity}/{max}\uFF09",
+  "experiences.reason.growth-waiting": "\u672C\u8F6E\u5DF2\u5165\u961F\uFF0C\u5C1A\u672A\u8FBE\u5230\u53CD\u601D\u6761\u4EF6",
+  "experiences.reason.resource-binding": "\u66F4\u6362\u5FC3\u60C5\u8F6E\u76D8",
+  "experiences.faded": "\u6309\u539F\u65F6\u95F4\u63A8\u7B97\uFF0C\u8FD9\u6B21\u65B0\u589E\u7684\u611F\u53D7\u5DF2\u81EA\u7136\u8870\u51CF\u81F3\u96F6\u3002",
+  "experiences.unknownEventTime": "\u90E8\u5206\u65E7\u8BB0\u5F55\u7684\u53D1\u751F\u65F6\u95F4\u672A\u77E5\uFF0C\u6309\u5176\u8BB0\u5F55\u65F6\u95F4\u6392\u5E8F\u3002",
+  "experiences.related": "\u76F8\u5173\u7ECF\u5386",
+  "experiences.sharedEvidence": "\u4EE5\u4E0B\u5DF2\u52A0\u8F7D\u7ECF\u5386\u5F15\u7528\u76F8\u540C\u539F\u6587\u3002\u5171\u4EAB\u4F9D\u636E\u4E0D\u8868\u793A\u5F7C\u6B64\u4F9D\u8D56\uFF0C\u4E5F\u4E0D\u4F1A\u4EC5\u56E0\u5171\u4EAB\u539F\u6587\u800C\u8FDE\u5E26\u64A4\u56DE\u3002"
 });
 
 // packages/client/src/i18n/catalogs/en.js
@@ -11456,7 +11639,7 @@ var en_default = Object.freeze({
   "personality.notice": "{name}\u2019s personality changed \xB7 View details",
   "personality.dismiss": "Dismiss personality notice",
   "personality.learning": "Automatically apply supported self-revisions",
-  "personality.moodScope": "A manual mood follows this card across sessions. Automatic changes apply in their work context.",
+  "personality.moodScope": "Moods follow this card across sessions. Cards sharing a mood wheel are affected together.",
   "personality.reference": "Evidence source",
   "personality.original": "Original conversation",
   "personality.history": "Revision history",
@@ -11505,7 +11688,9 @@ var en_default = Object.freeze({
   "personality.moodReason": "Reason",
   "personality.setMood": "Save mood",
   "personality.clearMood": "Clear mood",
-  "personality.automaticMood": "Update mood automatically",
+  "personality.automaticMood": "Update mood automatically (uses extra tokens)",
+  "personality.moodJudgeFollowSession": "Follow session model (default)",
+  "personality.moodJudgeModel": "Mood judging model",
   "personality.skipMoodReply": "Skip mood for the next reply",
   "personality.skipMoodActive": "Mood skipped for this reply",
   "personality.cancelSkipMood": "Cancel skipping mood",
@@ -12365,7 +12550,188 @@ var en_default = Object.freeze({
   "trace.reason.probability-failed": "Rejected by probability check",
   "trace.reason.budget-exceeded": "Token budget exceeded",
   "trace.reason.empty-content": "Empty body; not inserted",
-  "trace.reason.outlet-unsupported": "Outlet has no stable insertion seam"
+  "trace.reason.outlet-unsupported": "Outlet has no stable insertion seam",
+  "personality.wheel.title": "Emotion family wheel",
+  "personality.wheel.help": "Each sector is an illustrative family; rings run from mild to strong. Multiple families can coexist. Choose a word below or on the wheel; changes save immediately.",
+  "personality.wheel.empty": "No wheel entries.",
+  "personality.wheel.keyboard": "Emotion wheel: {family}. Left/Right change family, Up/Down change intensity, Delete clears this entry.",
+  "personality.wheel.centerHelp": "The center means no selected intensity. It does not clear other entries. Use an entry\u2019s Clear button or Clear wheel entries.",
+  "personality.wheel.center": "No intensity",
+  "personality.wheel.clear": "Clear wheel entries",
+  "personality.wheel.clearItem": "Clear {family}",
+  "personality.wheel.clearAction": "Clear",
+  "personality.wheel.nuance": "Choose wording by its focus; intensity is independent",
+  "personality.wheel.variant.graded": "Graded words: annoyed / angry / furious",
+  "personality.wheel.variant.unfair": "Indignation (unfairness)",
+  "personality.wheel.variant.blocked": "Frustration (being blocked)",
+  "personality.wheel.choose": "{word} \xB7 {level}",
+  "personality.wheel.level.1": "Mild",
+  "personality.wheel.level.2": "Noticeable",
+  "personality.wheel.level.3": "Strong",
+  "personality.wheel.itemReason": "Reason for this entry",
+  "personality.wheel.saveReason": "Save entry reason",
+  "personality.wheel.resource": "Default mood resource for this card",
+  "personality.wheel.resourceHelp": "Rebinding uses the same shared resource; importing creates and binds an independent copy. Standalone and card exports include moods, reasons and timestamps from each work context.",
+  "personality.wheel.download": "Download standalone JSON",
+  "personality.wheel.bound": "This card\u2019s default mood resource has changed.",
+  "personality.wheel.freeForm": "Free-form moods",
+  "personality.wheel.newFree": "New free-form mood",
+  "personality.wheel.importCopy": "Import independent copy",
+  "personality.wheel.copyName": "Copy name (optional)",
+  "personality.wheel.file": "Mood resource JSON file",
+  "personality.wheel.fileTooLarge": "The mood JSON file exceeds the resource limit (2 MiB plus envelope allowance).",
+  "personality.wheel.imported": "An independent copy was imported and set as this card\u2019s default mood resource.",
+  "personality.wheel.family.anger": "Anger",
+  "personality.wheel.family.fear": "Fear",
+  "personality.wheel.family.joy": "Joy",
+  "personality.wheel.family.sad": "Sadness",
+  "personality.wheel.family.interest": "Interest",
+  "personality.wheel.family.surprise": "Surprise",
+  "personality.wheel.word.anger.1": "Annoyed",
+  "personality.wheel.word.anger.2": "Angry",
+  "personality.wheel.word.anger.3": "Furious",
+  "personality.wheel.word.fear.1": "A little afraid",
+  "personality.wheel.word.fear.2": "Afraid",
+  "personality.wheel.word.fear.3": "Terrified",
+  "personality.wheel.word.joy.1": "A little happy",
+  "personality.wheel.word.joy.2": "Joyful",
+  "personality.wheel.word.joy.3": "Ecstatic",
+  "personality.wheel.word.sad.1": "A little sad",
+  "personality.wheel.word.sad.2": "Sad",
+  "personality.wheel.word.sad.3": "Devastated",
+  "personality.wheel.word.interest.1": "A little interested",
+  "personality.wheel.word.interest.2": "Interested",
+  "personality.wheel.word.interest.3": "Deeply interested",
+  "personality.wheel.word.surprise.1": "A little surprised",
+  "personality.wheel.word.surprise.2": "Surprised",
+  "personality.wheel.word.surprise.3": "Astonished",
+  "personality.wheel.word.unfair": "Indignant",
+  "personality.wheel.word.blocked": "Frustrated",
+  "personality.wheel.resourceOption": "{name} \xB7 \u2026{id}",
+  "experiences.rulerHelp": "Earlier events appear below. Ctrl / \u2318 + scroll to zoom.",
+  "experiences.latest": "Latest event",
+  "experiences.now": "Now",
+  "experiences.zoomOut": "Zoom out",
+  "experiences.zoomIn": "Zoom in",
+  "experiences.time": "Time",
+  "experiences.focusLane": "Focus this column. Select again for equal widths.",
+  "experiences.bundle": "{count} nearby experiences",
+  "experiences.filters": "Filters and order",
+  "experiences.expired": "Faded",
+  "experiences.toScale": "\u2190 Back to timeline",
+  "experiences.neutral": "Neutral",
+  "experiences.showDiagnostics": "Show diagnostics",
+  "experiences.tab": "Experiences",
+  "experiences.title": "Experience timeline",
+  "experiences.scope": "Timeline scope",
+  "experiences.session": "This session",
+  "experiences.personality": "Whole personality card",
+  "experiences.sessionHelp": "Browse experiences from this session, including previously bound personalities. Rebinding leaves earlier experiences in place.",
+  "experiences.personalityHelp": "Shows experiences that affected this card, including revoked history. Each reflection across sessions appears once.",
+  "experiences.noTarget": "Open a session or choose a personality card first.",
+  "experiences.type": "Impact type",
+  "experiences.all": "All",
+  "experiences.mood": "Mood",
+  "experiences.growth": "Personality",
+  "experiences.sessionFilter": "Source session",
+  "experiences.order": "Order by",
+  "experiences.eventTime": "Event time",
+  "experiences.effectiveTime": "Effective time",
+  "experiences.from": "From",
+  "experiences.to": "To",
+  "experiences.diagnostics": "Show diagnostics (unchanged, skipped, failed, candidates and pending review)",
+  "experiences.count": "{count} experiences in the loaded range",
+  "experiences.kept": "Source session opened; timeline scope, filters and position are preserved.",
+  "experiences.returnSession": "Return to the original session",
+  "experiences.list": "Experience list",
+  "experiences.empty": "No records in this range. Adjust filters or show diagnostics. Missing historical reasons are never invented.",
+  "experiences.more": "Load earlier records",
+  "experiences.detail": "Experience details",
+  "experiences.noReason": "No reason recorded",
+  "experiences.revoked": "Revoked",
+  "experiences.review": "Needs review",
+  "experiences.assessedAt": "Assessed: {at}",
+  "experiences.delivery": "First verified assembly",
+  "experiences.deliveryHelp": "Verified assembly shows that a request included the content; it does not establish that the content caused the reply.",
+  "experiences.unverified": "Unknown / not yet verified",
+  "experiences.sources": "Source evidence",
+  "experiences.readSource": "Preview {session} \xB7 events {start}\u2013{end}",
+  "experiences.noSource": "No verifiable source reference. This may be a manual change, a time trigger or older data.",
+  "experiences.undo": "Preview revoking this impact",
+  "experiences.restore": "Preview restoring this impact",
+  "experiences.operations": "Operation history",
+  "experiences.sourcePreview": "Verified source preview",
+  "experiences.sourceLocation": "Session {session} \xB7 turn {turn}",
+  "experiences.openHelp": "Open the source session. When the Host cannot focus ordinary messages, use the verified excerpt and turn above.",
+  "experiences.back": "Back to experience",
+  "experiences.openSession": "Open source session",
+  "experiences.preview": "Impact change preview",
+  "experiences.restoreTitle": "Restore this impact?",
+  "experiences.undoTitle": "Revoke this impact?",
+  "experiences.before": "Current / before",
+  "experiences.after": "After",
+  "experiences.affected": "Later affected impacts",
+  "experiences.noAffected": "No later impacts need to change.",
+  "experiences.sharedCards": "Cards sharing this resource: {cards}",
+  "experiences.futureOnly": "Confirmation affects future assembly. Source text, sent replies, historical requests and unrelated changes remain. Restoration keeps the original time; an expired mood may leave the current value unchanged.",
+  "experiences.confirmRestore": "Confirm restoration",
+  "experiences.confirmUndo": "Confirm revocation",
+  "experiences.restored": "Impact restored",
+  "experiences.undone": "Impact revoked",
+  "experiences.unknown": "Unknown",
+  "experiences.status.applied": "Applied",
+  "experiences.status.unchanged": "Assessed, unchanged",
+  "experiences.status.skipped": "Skipped",
+  "experiences.status.failed": "Assessment failed",
+  "experiences.status.pending": "Pending approval",
+  "experiences.status.rejected": "Rejected",
+  "experiences.status.candidate": "Candidate generated",
+  "experiences.status.deferred": "Deferred this time",
+  "experiences.status.unknown": "Unknown status",
+  "experiences.reason.selection-or-revision-changed": "The session binding or revision changed; the old assessment was not applied",
+  "experiences.reason.automatic-disabled": "Automatic assessment is disabled",
+  "experiences.reason.manual-mood-active": "Manual feelings are active; automatic changes were skipped",
+  "experiences.reason.unrelated-repair": "The repair does not address the cause of the current mood",
+  "experiences.reason.no-meaningful-change": "Assessment found no meaningful mood change",
+  "experiences.reason.repair-or-clarification": "Reassessed after the cause was repaired or clarified",
+  "experiences.reason.automatic-assessment": "Automatic mood assessment",
+  "experiences.reason.no-completed-human-turn": "No verifiable completed human turn was found",
+  "experiences.reason.repeated-pending-event": "The same experience is already awaiting assessment",
+  "experiences.reason.host-stopped": "The Host stopped before assessment completed",
+  "experiences.reason.assessment-failed": "Assessment failed; check diagnostics before retrying",
+  "experiences.reason.reference-unavailable": "The selected memory source cannot provide verifiable evidence",
+  "experiences.reason.source-error": "Could not read the memory source",
+  "experiences.reason.original-unavailable": "The original session or text could not be verified",
+  "experiences.reason.source-version-unavailable": "The source changed or its recorded version cannot be verified",
+  "experiences.reason.assessment-rejected": "The assessment result did not pass validation",
+  "experiences.reason.stale-growth-assessment": "The personality changed; the stale assessment was not applied",
+  "experiences.reason.same-self-understanding": "Self-understanding is unchanged",
+  "experiences.reason.growth-save-failed": "Could not save the personality revision",
+  "experiences.reason.no-grounded-change": "No grounded personality change was found",
+  "experiences.reason.manual-edit": "Manual edit",
+  "experiences.reason.resource-import": "Imported a mood wheel copy",
+  "experiences.reason.resource-bind": "Changed the mood wheel",
+  "experiences.reason.whole-revision-rollback": "A whole-revision rollback cannot be revoked as one impact",
+  "experiences.reason.growth-effect-unavailable": "This personality impact can no longer be changed",
+  "experiences.reason.growth-effect-not-withdrawn": "This personality impact is not revoked",
+  "experiences.reason.growth-field-changed": "Later changes cover the same fields; a manual merge is required",
+  "experiences.reason.growth-dependent-revision": "Later personality revisions depend on this impact and need review",
+  "experiences.reason.revision-changed": "The mood revision changed; the old assessment was not applied",
+  "experiences.reason.already-reviewed": "This source range was already assessed",
+  "experiences.reason.assessment-budget": "The hourly assessment budget was reached",
+  "experiences.reason.repeated-event": "The same experience was assessed recently",
+  "experiences.reason.PERSONALITY_ASSESSMENT_SCHEMA": "The assessment result has an invalid format",
+  "experiences.reason.INVALID_EVOLUTION": "The personality revision did not pass validation",
+  "experiences.manual": "Manual feelings",
+  "experiences.automatic": "Event feelings",
+  "experiences.deliveredAt": "Session {session} \xB7 turn {turn} \xB7 step {step} \xB7 {at}",
+  "experiences.intensity": "Intensity ({intensity}/{max})",
+  "experiences.reason.growth-waiting": "This turn is queued; reflection conditions have not yet been met",
+  "experiences.reason.resource-binding": "Changed the mood wheel",
+  "experiences.faded": "Calculated from the original time, the feelings added by this impact have naturally decayed to zero.",
+  "experiences.unknownEventTime": "Some older records have no known event time and use their record time for sorting.",
+  "experiences.related": "Related experiences",
+  "experiences.sharedEvidence": "These loaded experiences cite the same source. Shared evidence does not imply dependency or cause automatic revocation."
 });
 
 // packages/client/src/i18n/catalogs/index.js
@@ -12434,9 +12800,9 @@ function rawText(value) {
 function uiMessage(key2, values = {}) {
   return rawText(translate(key2, values));
 }
-function statusText(status) {
-  if (status?.error && !status.key) return rawText(status.text);
-  return uiMessage(status?.key ?? "common.unavailable", status?.values);
+function statusText(status2) {
+  if (status2?.error && !status2.key) return rawText(status2.text);
+  return uiMessage(status2?.key ?? "common.unavailable", status2?.values);
 }
 function uiError(key2, values = {}) {
   const error = new Error(translate(key2, values));
@@ -12548,8 +12914,8 @@ function RpPermissionSelect({ Native, sessionId, useSession, useProjection, useP
           setRp(value);
           setError("");
         }
-      }, (reason) => {
-        if (active2 && epoch === sequence) setError(reason.message);
+      }, (reason2) => {
+        if (active2 && epoch === sequence) setError(reason2.message);
       });
     };
     read();
@@ -12574,8 +12940,8 @@ function RpPermissionSelect({ Native, sessionId, useSession, useProjection, useP
         setRp(result);
         window.dispatchEvent(new Event(CLIENT_REFRESH_EVENT));
         return true;
-      } catch (reason) {
-        setError(reason.message);
+      } catch (reason2) {
+        setError(reason2.message);
         return false;
       } finally {
         setBusy(false);
@@ -12633,10 +12999,10 @@ function DraftNativeControls({ native, draft, locked, change, report, primary, o
         setPermissions(permission.value);
         setError(null);
       }
-    }).catch((reason) => {
+    }).catch((reason2) => {
       if (active) {
-        setError(reason.message);
-        report(reason.message);
+        setError(reason2.message);
+        report(reason2.message);
       }
     }).finally(() => {
       if (active) setLoading(false);
@@ -18669,9 +19035,9 @@ function machine(interpreterVersion = 2) {
     }
     if (fn?.[ISSUES]) {
       if (args.length !== 1 || !args[0] || Object.keys(args[0]).some((key2) => !["code", "path", "message"].includes(key2))) fail("MVU_SCHEMA_CODE", "Invalid custom refinement issue");
-      const { code = "custom", path: path3 = [], message = "Schema refinement rejected value" } = args[0];
-      if (code !== "custom" || !Array.isArray(path3) || path3.length > 64 || typeof message !== "string" || message.length > 1024) fail("MVU_SCHEMA_CODE", "Invalid custom refinement issue");
-      fn[ISSUES].push({ code, path: path3.map(safeKey), message });
+      const { code = "custom", path: path4 = [], message = "Schema refinement rejected value" } = args[0];
+      if (code !== "custom" || !Array.isArray(path4) || path4.length > 64 || typeof message !== "string" || message.length > 1024) fail("MVU_SCHEMA_CODE", "Invalid custom refinement issue");
+      fn[ISSUES].push({ code, path: path4.map(safeKey), message });
       return void 0;
     }
     const name2 = fn?.[BUILTIN] ? fn.builtin : void 0;
@@ -19114,7 +19480,7 @@ function sourceSha256(text3) {
   view.setUint32(length - 8, Math.floor(bits / 4294967296));
   view.setUint32(length - 4, bits >>> 0);
   const k = [1116352408, 1899447441, 3049323471, 3921009573, 961987163, 1508970993, 2453635748, 2870763221, 3624381080, 310598401, 607225278, 1426881987, 1925078388, 2162078206, 2614888103, 3248222580, 3835390401, 4022224774, 264347078, 604807628, 770255983, 1249150122, 1555081692, 1996064986, 2554220882, 2821834349, 2952996808, 3210313671, 3336571891, 3584528711, 113926993, 338241895, 666307205, 773529912, 1294757372, 1396182291, 1695183700, 1986661051, 2177026350, 2456956037, 2730485921, 2820302411, 3259730800, 3345764771, 3516065817, 3600352804, 4094571909, 275423344, 430227734, 506948616, 659060556, 883997877, 958139571, 1322822218, 1537002063, 1747873779, 1955562222, 2024104815, 2227730452, 2361852424, 2428436474, 2756734187, 3204031479, 3329325298];
-  const h39 = [1779033703, 3144134277, 1013904242, 2773480762, 1359893119, 2600822924, 528734635, 1541459225], w = new Uint32Array(64);
+  const h42 = [1779033703, 3144134277, 1013904242, 2773480762, 1359893119, 2600822924, 528734635, 1541459225], w = new Uint32Array(64);
   const r = (x2, n) => x2 >>> n | x2 << 32 - n;
   for (let offset2 = 0; offset2 < length; offset2 += 64) {
     for (let i3 = 0; i3 < 16; i3++) w[i3] = view.getUint32(offset2 + i3 * 4);
@@ -19122,7 +19488,7 @@ function sourceSha256(text3) {
       const a2 = w[i3 - 15], b3 = w[i3 - 2];
       w[i3] = (r(a2, 7) ^ r(a2, 18) ^ a2 >>> 3) + w[i3 - 16] + (r(b3, 17) ^ r(b3, 19) ^ b3 >>> 10) + w[i3 - 7] >>> 0;
     }
-    let [a, b2, c, d2, e, f2, g, j2] = h39;
+    let [a, b2, c, d2, e, f2, g, j2] = h42;
     for (let i3 = 0; i3 < 64; i3++) {
       const t1 = j2 + (r(e, 6) ^ r(e, 11) ^ r(e, 25)) + (e & f2 ^ ~e & g) + k[i3] + w[i3] >>> 0, t2 = (r(a, 2) ^ r(a, 13) ^ r(a, 22)) + (a & b2 ^ a & c ^ b2 & c) >>> 0;
       j2 = g;
@@ -19134,9 +19500,9 @@ function sourceSha256(text3) {
       b2 = a;
       a = t1 + t2 >>> 0;
     }
-    for (const [i3, value] of [a, b2, c, d2, e, f2, g, j2].entries()) h39[i3] = h39[i3] + value >>> 0;
+    for (const [i3, value] of [a, b2, c, d2, e, f2, g, j2].entries()) h42[i3] = h42[i3] + value >>> 0;
   }
-  return h39.map((value) => value.toString(16).padStart(8, "0")).join("");
+  return h42.map((value) => value.toString(16).padStart(8, "0")).join("");
 }
 
 // packages/client/src/play/html-loader-adapters.js
@@ -19347,9 +19713,9 @@ function helperScripts(resource2) {
     items2.slice(0, 128).forEach((entry, index) => {
       const value = entry?.value && typeof entry.value === "object" ? entry.value : entry;
       if (!value || typeof value !== "object") return;
-      const path3 = `${prefix}[${index}]`, enabled = parentEnabled && value.enabled !== false && value.disabled !== true && entry.enabled !== false && entry.disabled !== true;
-      if (typeof value.content === "string") result.push({ path: path3, identityName: typeof value.name === "string" ? value.name : null, id: typeof (value.id ?? entry.id) === "string" ? value.id ?? entry.id : null, name: String(value.name ?? value.id ?? path3).slice(0, 160), content: value.content, enabled });
-      visit3(value.scripts ?? value.children, path3, depth + 1, enabled);
+      const path4 = `${prefix}[${index}]`, enabled = parentEnabled && value.enabled !== false && value.disabled !== true && entry.enabled !== false && entry.disabled !== true;
+      if (typeof value.content === "string") result.push({ path: path4, identityName: typeof value.name === "string" ? value.name : null, id: typeof (value.id ?? entry.id) === "string" ? value.id ?? entry.id : null, name: String(value.name ?? value.id ?? path4).slice(0, 160), content: value.content, enabled });
+      visit3(value.scripts ?? value.children, path4, depth + 1, enabled);
     });
   }
   visit3(helper?.scripts);
@@ -19360,8 +19726,8 @@ function renderingInventory(resource2, { kind, resourceId }) {
   const owner = `${kind}:${resourceId}`;
   const scripts = helperScripts(resource2).map((script2) => ({ ...script2, owner, kind: "helper", key: `${owner}:${script2.path}` }));
   const cardData = raw?.data ?? raw;
-  for (const [path3, content] of [["first_mes", cardData?.first_mes], ...Array.isArray(cardData?.alternate_greetings) ? cardData.alternate_greetings.slice(0, 128).map((text3, index) => [`alternate_greetings[${index}]`, text3]) : []]) {
-    if (typeof content === "string" && /<(?:body|html|script)\b/i.test(content)) scripts.push({ owner, key: `${owner}:${path3}`, path: path3, kind: "greeting", name: path3, content, enabled: true });
+  for (const [path4, content] of [["first_mes", cardData?.first_mes], ...Array.isArray(cardData?.alternate_greetings) ? cardData.alternate_greetings.slice(0, 128).map((text3, index) => [`alternate_greetings[${index}]`, text3]) : []]) {
+    if (typeof content === "string" && /<(?:body|html|script)\b/i.test(content)) scripts.push({ owner, key: `${owner}:${path4}`, path: path4, kind: "greeting", name: path4, content, enabled: true });
   }
   const regex = raw?.data?.extensions?.regex_scripts ?? raw?.extensions?.regex_scripts ?? raw?.regex_scripts ?? [];
   if (Array.isArray(regex)) regex.slice(0, 256).forEach((rule, index) => {
@@ -19920,8 +20286,8 @@ var renderingTrust = createRenderingTrust({ budget: renderingCacheBudget });
 // packages/client/src/play/host-rendering-cache.js
 var ROOT = `${API_V1}/rendering-cache`;
 function cacheRequest(request2 = tavernFetch) {
-  return async (path3, { method = "GET", body: body2 } = {}) => {
-    const response = await request2(ROOT + path3, { method, cache: "no-store", signal: AbortSignal.timeout(3e4), ...method === "GET" ? {} : { headers: { "Content-Type": "application/json" } }, ...body2 === void 0 ? {} : { body: JSON.stringify(body2) } });
+  return async (path4, { method = "GET", body: body2 } = {}) => {
+    const response = await request2(ROOT + path4, { method, cache: "no-store", signal: AbortSignal.timeout(3e4), ...method === "GET" ? {} : { headers: { "Content-Type": "application/json" } }, ...body2 === void 0 ? {} : { body: JSON.stringify(body2) } });
     const value = await response.json();
     if (!response.ok || value?.ok !== true) throw Error(value?.error ?? `Rendering cache: HTTP ${response.status}`);
     return value.value;
@@ -19955,9 +20321,9 @@ function hostDependencyStore({ request: request2 = tavernFetch, legacy: legacy2 
     });
     await initializing;
   }
-  const operation = async (path3, options) => {
+  const operation = async (path4, options) => {
     await ready();
-    return call(path3, options);
+    return call(path4, options);
   };
   const get = (owner) => operation(ownerPath(owner));
   return {
@@ -21010,13 +21376,13 @@ function reorderAtBoundary(items2, from, boundary) {
 }
 
 // packages/client/src/import-failure.js
-function importFailureMessage(reason) {
-  if (typeof reason?.message === "string" && reason.message.trim() !== "") return reason.message.trim().slice(0, 1e3);
-  const value = String(reason ?? "").trim();
+function importFailureMessage(reason2) {
+  if (typeof reason2?.message === "string" && reason2.message.trim() !== "") return reason2.message.trim().slice(0, 1e3);
+  const value = String(reason2 ?? "").trim();
   return value === "" ? "Unknown import error" : value.slice(0, 1e3);
 }
-function announceImportFailure(reason, target = globalThis.window) {
-  const message = importFailureMessage(reason);
+function announceImportFailure(reason2, target = globalThis.window) {
+  const message = importFailureMessage(reason2);
   target?.dispatchEvent?.(new CustomEvent(CLIENT_IMPORT_FAILURE_EVENT, {
     detail: { message }
   }));
@@ -21372,7 +21738,7 @@ function RegexPanel({ client, activeSnapshot, close: close2, embedded = false, o
   const [resourceRules, setResourceRules] = (0, import_react3.useState)({ preset: [], character: [] });
   const [savedResourceRules, setSavedResourceRules] = (0, import_react3.useState)({ preset: [], character: [] });
   const [busy2, setBusy] = (0, import_react3.useState)(false);
-  const [status, setStatus] = (0, import_react3.useState)({ text: uiMessage("common.loading"), error: false });
+  const [status2, setStatus] = (0, import_react3.useState)({ text: uiMessage("common.loading"), error: false });
   const [dragFrom, setDragFrom] = (0, import_react3.useState)(null);
   const [dropIndex, setDropIndex] = (0, import_react3.useState)(null);
   const fileInput = (0, import_react3.useRef)(null);
@@ -21408,8 +21774,8 @@ function RegexPanel({ client, activeSnapshot, close: close2, embedded = false, o
         text: staged.migrated > 0 ? uiMessage("regex.legacyMigrationPending", { count: staged.migrated }) : uiMessage("regex.loaded", { count }),
         error: false
       });
-    } catch (reason) {
-      if (ticket === loadGeneration.current) setStatus({ text: rawText(reason instanceof Error ? reason.message : String(reason)), error: true });
+    } catch (reason2) {
+      if (ticket === loadGeneration.current) setStatus({ text: rawText(reason2 instanceof Error ? reason2.message : String(reason2)), error: true });
     } finally {
       if (ticket === loadGeneration.current) setBusy(false);
     }
@@ -21444,9 +21810,9 @@ function RegexPanel({ client, activeSnapshot, close: close2, embedded = false, o
       const count = saved.rules.length + savedPresetRules.length + savedCharacterRules.length;
       setStatus({ text: uiMessage("regex.saved", { count }), error: false });
       window.dispatchEvent(new Event(CLIENT_REFRESH_EVENT));
-    } catch (reason) {
-      setStatus({ text: rawText(reason instanceof Error ? reason.message : String(reason)), error: true });
-      if (rethrow) throw reason;
+    } catch (reason2) {
+      setStatus({ text: rawText(reason2 instanceof Error ? reason2.message : String(reason2)), error: true });
+      if (rethrow) throw reason2;
     } finally {
       setBusy(false);
     }
@@ -21532,21 +21898,21 @@ function RegexPanel({ client, activeSnapshot, close: close2, embedded = false, o
         await persist(document2, nextResourceRules, { rethrow: true });
       }
       setStatus({ text: uiMessage("regex.imported", { count: imported.length }), error: false });
-    } catch (reason) {
-      announceImportFailure(reason);
-      setStatus({ text: rawText(reason instanceof Error ? reason.message : String(reason)), error: true });
+    } catch (reason2) {
+      announceImportFailure(reason2);
+      setStatus({ text: rawText(reason2 instanceof Error ? reason2.message : String(reason2)), error: true });
       setBusy(false);
     }
   };
-  const title = uiMessage("regex.title");
-  const closeLabel = uiMessage("panel.close", { title: unwrapText(title) });
+  const title2 = uiMessage("regex.title");
+  const closeLabel = uiMessage("panel.close", { title: unwrapText(title2) });
   return h3(
     "div",
     { className: embedded ? "dtv-regex-panel" : "dtv-panel dtv-regex-panel" },
     embedded ? null : h3(
       "div",
       { className: "dtv-header" },
-      h3("div", { className: "dtv-title" }, title),
+      h3("div", { className: "dtv-title" }, title2),
       h3("button", { className: "dtv-close", type: "button", title: closeLabel, "aria-label": closeLabel, onClick: guardedClose }, "\u2715")
     ),
     h3(
@@ -21577,7 +21943,7 @@ function RegexPanel({ client, activeSnapshot, close: close2, embedded = false, o
         setDragFrom,
         setDropIndex
       })),
-      h3("div", { className: "dtv-status", "data-error": status.error }, status.text),
+      h3("div", { className: "dtv-status", "data-error": status2.error }, status2.text),
       h3(
         "div",
         { className: "dtv-regex-footer" },
@@ -21593,7 +21959,7 @@ var HostTooltip;
 function configureRenderingTooltip(Tooltip2) {
   HostTooltip = Tooltip2;
 }
-function RenderingSettings({ client, activeSnapshot, settings = {}, update, busy: busy2 = false, status }) {
+function RenderingSettings({ client, activeSnapshot, settings = {}, update, busy: busy2 = false, status: status2 }) {
   const [sources, setSources] = (0, import_react4.useState)([]), [error, setError] = (0, import_react4.useState)(""), [notice, setNotice] = (0, import_react4.useState)(""), [version3, setVersion] = (0, import_react4.useState)(0);
   const [revision, setRevision] = (0, import_react4.useState)(renderingTrust.revision), [dependencyRevision, setDependencyRevision] = (0, import_react4.useState)(0);
   const generation = (0, import_react4.useRef)(0);
@@ -21734,7 +22100,7 @@ function RenderingSettings({ client, activeSnapshot, settings = {}, update, busy
     (0, import_react4.createElement)("h3", null, translate("rendering.title")),
     (0, import_react4.createElement)("label", { className: "dtv-script-control" }, (0, import_react4.createElement)("input", { type: "checkbox", checked: settings.interactiveCards !== false, disabled: busy2 || !update, onChange: (event) => update({ ...settings, interactiveCards: event.target.checked }) }), translate("rendering.master")),
     (0, import_react4.createElement)("p", { className: "dtv-script-meta" }, translate(settings.interactiveCards !== false ? "rendering.masterOn" : "rendering.masterOff")),
-    status?.text ? (0, import_react4.createElement)("p", { className: "dtv-script-meta", role: status.error ? "alert" : "status" }, status.text) : null,
+    status2?.text ? (0, import_react4.createElement)("p", { className: "dtv-script-meta", role: status2.error ? "alert" : "status" }, status2.text) : null,
     (0, import_react4.createElement)("section", { className: "dtv-script-group" }, (0, import_react4.createElement)("div", { className: "dtv-script-actions" }, (0, import_react4.createElement)("h4", null, translate("rendering.cardScripts")), help(translate("rendering.safetyDetails"), translate("rendering.enablementHelp"))), ...helpers.map(renderHelper), !helpers.length ? (0, import_react4.createElement)("p", { className: "dtv-script-meta" }, translate("rendering.none")) : null),
     (0, import_react4.createElement)("section", { className: "dtv-script-group" }, (0, import_react4.createElement)("div", { className: "dtv-script-actions" }, (0, import_react4.createElement)("h4", null, translate("rendering.dependencies")), help(translate("rendering.safetyDetails"), translate("rendering.boundary"))), ...owners.map(renderGraph), !owners.length ? (0, import_react4.createElement)("p", { className: "dtv-script-meta" }, translate("rendering.none")) : null),
     ...renderingWriteRequests.listRevocations().map((item) => (0, import_react4.createElement)("div", { key: item.id, role: "alert" }, (0, import_react4.createElement)("p", null, translate("rendering.revokePending"), item.error ? " \xB7 " + item.error : ""), (0, import_react4.createElement)("button", { type: "button", disabled: item.pending, onClick: () => run(() => renderingWriteRequests.retryRevocation(item.id)) }, translate("rendering.retryRevoke")))),
@@ -21747,13 +22113,13 @@ function RenderingSettings({ client, activeSnapshot, settings = {}, update, busy
 var import_dsh_client_ui_conversation = require("@deepseek-ai/dsh-client-ui-conversation");
 
 // packages/client-style.js
-function installTavernStyle(key2, css14, legacyMarker) {
+function installTavernStyle(key2, css15, legacyMarker) {
   let style = document.querySelector(`style[data-plugin-css="${key2}"]`) ?? (legacyMarker ? document.querySelector(`style[${legacyMarker}]`) : null);
   if (!style) style = document.createElement("style");
   style.dataset.plugin = PLUGIN_ID;
   style.dataset.pluginCss = key2;
   if (legacyMarker) style.setAttribute(legacyMarker, "");
-  if (style.textContent !== css14) style.textContent = css14;
+  if (style.textContent !== css15) style.textContent = css15;
   if (!style.isConnected) document.head.append(style);
   return style;
 }
@@ -21761,8 +22127,8 @@ function installTavernStyle(key2, css14, legacyMarker) {
 // packages/client/src/play/draft-resources.js
 function createDraftResourceTarget({ client, draftId, label, fetcher = tavernFetch }) {
   let current4;
-  const resource2 = async (path3, options) => {
-    const response = await fetcher(path3.startsWith(API_V2) ? path3 : `${API_V1}${path3}`, { ...options, ...options?.body ? { headers: { "Content-Type": "application/json", ...options.headers } } : {} }), data3 = await response.json();
+  const resource2 = async (path4, options) => {
+    const response = await fetcher(path4.startsWith(API_V2) ? path4 : `${API_V1}${path4}`, { ...options, ...options?.body ? { headers: { "Content-Type": "application/json", ...options.headers } } : {} }), data3 = await response.json();
     if (!response.ok || data3?.ok === false) throw new Error(data3?.error?.message ?? data3?.error ?? `HTTP ${response.status}`);
     return data3;
   };
@@ -21825,8 +22191,8 @@ function createDraftResourceTarget({ client, draftId, label, fetcher = tavernFet
       const draft = await patch(await read(), { assemblyPresetId: id });
       return { selection: draft.assembly };
     },
-    async request(path3, options = {}) {
-      const route = path3.split("?")[0], method = options.method ?? "GET";
+    async request(path4, options = {}) {
+      const route = path4.split("?")[0], method = options.method ?? "GET";
       if (route === "/active") return active();
       if (route === "/presets" && method === "GET") {
         const [data3, draft] = await Promise.all([resource2("/presets"), read()]);
@@ -21849,13 +22215,13 @@ function createDraftResourceTarget({ client, draftId, label, fetcher = tavernFet
         if (route === "/rp-mode") return { rp: { active: true } };
         return { selection };
       }
-      return resource2(path3, options);
+      return resource2(path4, options);
     }
   };
 }
 
 // packages/client/src/index.js
-var import_react45 = require("react");
+var import_react48 = require("react");
 
 // packages/client/src/conversation-panel.js
 var import_react8 = require("react");
@@ -22433,16 +22799,16 @@ function normalizeFocus(value, label = "focus") {
   };
 }
 function timelinePath(value, label = "timeline path") {
-  const path3 = typeof value === "string" ? value : value?.path;
-  stringId(path3, label);
-  if (!path3.endsWith("timeline.json")) fail2(label, "must point to timeline.json");
-  return path3;
+  const path4 = typeof value === "string" ? value : value?.path;
+  stringId(path4, label);
+  if (!path4.endsWith("timeline.json")) fail2(label, "must point to timeline.json");
+  return path4;
 }
 function playthroughCharacterId(playthrough) {
   const explicit = playthrough?.ext?.pmpDshTavern?.characterId;
   if (typeof explicit === "string" && explicit !== "") return explicit;
-  const path3 = typeof playthrough?.path === "string" ? playthrough.path.replaceAll("\\", "/") : "";
-  const first = path3.split("/").filter(Boolean)[0];
+  const path4 = typeof playthrough?.path === "string" ? playthrough.path.replaceAll("\\", "/") : "";
+  const first = path4.split("/").filter(Boolean)[0];
   return first || null;
 }
 
@@ -22493,8 +22859,8 @@ function historicalCharacterName(playthrough, sessions, fallback) {
   if (typeof preserved === "string" && preserved.trim() !== "") return preserved;
   const root = rootSessionId(playthrough);
   if (root === null) return fallback;
-  const title = sessionTitle(sessions[root], root);
-  const inferred = title.replace(/\s+\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}$/, "").trim();
+  const title2 = sessionTitle(sessions[root], root);
+  const inferred = title2.replace(/\s+\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}$/, "").trim();
   return inferred !== "" && inferred !== root ? inferred : fallback;
 }
 function normalizedCharacterName(value) {
@@ -22531,8 +22897,8 @@ function normalizedPath(value) {
   return /^[a-z]:\//i.test(normalized) ? normalized.toLowerCase() : normalized;
 }
 function requiresSystemWorkspaceConfirmation(value) {
-  const path3 = typeof value === "string" ? value.replaceAll("\\", "/") : "";
-  return /^c:\//i.test(path3) || path3 === "/" || path3 === "/usr" || path3.startsWith("/usr/") || path3 === "/System" || path3.startsWith("/System/");
+  const path4 = typeof value === "string" ? value.replaceAll("\\", "/") : "";
+  return /^c:\//i.test(path4) || path4 === "/" || path4 === "/usr" || path4.startsWith("/usr/") || path4 === "/System" || path4.startsWith("/System/");
 }
 function timelineFor(timelines, playthrough) {
   return timelines?.[playthrough.path] ?? timelines?.[playthrough.id] ?? null;
@@ -22640,8 +23006,8 @@ async function loadPlaySidebarResources(client) {
   let catalog2;
   try {
     catalog2 = await client.getCatalog();
-  } catch (reason) {
-    if (reason?.code !== "PLAY_PATH_NOT_FOUND") throw reason;
+  } catch (reason2) {
+    if (reason2?.code !== "PLAY_PATH_NOT_FOUND") throw reason2;
     catalog2 = { playthroughs: [] };
   }
   const timelines = {};
@@ -22649,12 +23015,12 @@ async function loadPlaySidebarResources(client) {
   await mapConcurrent(catalog2.playthroughs, async (playthrough) => {
     try {
       timelines[playthrough.path] = await client.getTimeline(playthrough);
-    } catch (reason) {
+    } catch (reason2) {
       diagnostics.push({
         playthroughId: playthrough.id,
-        ...typeof reason?.code === "string" ? { code: reason.code } : {},
+        ...typeof reason2?.code === "string" ? { code: reason2.code } : {},
         path: playthrough.path,
-        message: reason instanceof Error ? reason.message : String(reason)
+        message: reason2 instanceof Error ? reason2.message : String(reason2)
       });
     }
   });
@@ -22800,8 +23166,8 @@ async function runAutomaticCharacterRelinks(recoveries, { attempted, isActive, r
       try {
         await relink(recovery.missing.id, recovery.character.id);
         changed = true;
-      } catch (reason) {
-        if (isActive()) onError(reason);
+      } catch (reason2) {
+        if (isActive()) onError(reason2);
       }
     }
   } finally {
@@ -22842,9 +23208,9 @@ function rootSessionId2(playthrough) {
   return typeof value === "string" && value !== "" ? value : null;
 }
 function playthroughDirectory(playthrough) {
-  const path3 = typeof playthrough?.path === "string" ? playthrough.path.replaceAll("\\", "/") : "";
-  if (!path3.endsWith("/timeline.json")) throw new TypeError("play.import.timelineRequired");
-  return path3.slice(0, -"/timeline.json".length);
+  const path4 = typeof playthrough?.path === "string" ? playthrough.path.replaceAll("\\", "/") : "";
+  if (!path4.endsWith("/timeline.json")) throw new TypeError("play.import.timelineRequired");
+  return path4.slice(0, -"/timeline.json".length);
 }
 function fallbackImportPath(playthrough, timeline) {
   const direct = playthrough?.ext?.pmpDshTavern?.importContextPath;
@@ -22856,8 +23222,8 @@ async function getPlaythroughImportBinding(client, sessionId, playthrough, timel
   if (typeof client.getImportContextBinding === "function") {
     return client.getImportContextBinding(sessionId);
   }
-  const path3 = fallbackImportPath(playthrough, timeline);
-  return path3 === null ? null : { path: path3, state: "pending" };
+  const path4 = fallbackImportPath(playthrough, timeline);
+  return path4 === null ? null : { path: path4, state: "pending" };
 }
 async function loadPlaythroughImportContext(client, sessionId, playthrough, timeline) {
   const binding = await getPlaythroughImportBinding(client, sessionId, playthrough, timeline);
@@ -22980,9 +23346,9 @@ function isoNow(now) {
 async function catalogOrEmpty(client) {
   try {
     return await client.getCatalog();
-  } catch (reason) {
-    if (reason?.code === "PLAY_PATH_NOT_FOUND") return { playthroughs: [] };
-    throw reason;
+  } catch (reason2) {
+    if (reason2?.code === "PLAY_PATH_NOT_FOUND") return { playthroughs: [] };
+    throw reason2;
   }
 }
 function playthroughCharacterId2(playthrough) {
@@ -23034,9 +23400,9 @@ async function playthroughIsReusable(client, playthrough) {
     const history = await client.getMessages(sessionId);
     if (history?.incompleteTurn === true) return false;
     return !(history?.messages ?? []).some((message) => message?.role === "user" || message?.role === "assistant");
-  } catch (reason) {
-    if (reason?.code === "PLAY_SESSION_NOT_FOUND") return false;
-    throw reason;
+  } catch (reason2) {
+    if (reason2?.code === "PLAY_SESSION_NOT_FOUND") return false;
+    throw reason2;
   }
 }
 function nextPlaythroughNumber(catalog2, characterId) {
@@ -23050,9 +23416,9 @@ function nextPlaythroughNumber(catalog2, characterId) {
   }
   return maximum + 1;
 }
-async function renamePlaythrough(client, playthrough, title) {
+async function renamePlaythrough(client, playthrough, title2) {
   if (client == null) throw new TypeError("playClient.required");
-  const normalized = typeof title === "string" ? title.trim() : "";
+  const normalized = typeof title2 === "string" ? title2.trim() : "";
   if (normalized === "" || normalized.length > 120) throw new TypeError("play.rename.invalid");
   const saved = await updateCatalog(client, (current4) => {
     const freshIndex = current4.playthroughs.findIndex((item) => item.id === playthrough?.id && item.path === playthrough?.path);
@@ -23122,7 +23488,7 @@ async function createCharacterPlaythrough(client, {
   const createdAt = isoNow(now);
   const playthroughId = safeSegment(`playthrough-${randomUUID()}`, "playthrough.id");
   const directory = `${characterId}/${playthroughId}`;
-  const path3 = `${directory}/timeline.json`;
+  const path4 = `${directory}/timeline.json`;
   const sourceId = typeof selectionFromSessionId === "string" && selectionFromSessionId !== "" ? selectionFromSessionId : null;
   const catalog2 = await catalogOrEmpty(client);
   let latest = latestCharacterPlaythrough(catalog2, characterId);
@@ -23177,7 +23543,7 @@ async function createCharacterPlaythrough(client, {
   await ensureCharacterSelection(client, sessionId, characterId);
   const playthrough = {
     id: playthroughId,
-    path: path3,
+    path: path4,
     title: "\u5468\u76EE",
     lastOpenedAt: createdAt,
     ext: {
@@ -23195,7 +23561,7 @@ async function createCharacterPlaythrough(client, {
   await client.putTimeline(playthrough, { nodes: [] });
   let saved;
   const savedCatalog = await updateCatalog(client, (fresh) => {
-    const existing = fresh.playthroughs.find((item) => item.id === playthroughId && item.path === path3);
+    const existing = fresh.playthroughs.find((item) => item.id === playthroughId && item.path === path4);
     if (existing !== void 0) {
       if (existing.ext?.pmpDshTavern?.rootSessionId !== sessionId) throw new Error("playthrough.create.identityConflict");
       saved = existing;
@@ -23214,7 +23580,7 @@ async function createCharacterPlaythrough(client, {
     return { ...fresh, playthroughs: [...fresh.playthroughs, row] };
   });
   const savedTimeline = await client.getTimeline(playthrough);
-  saved ??= savedCatalog?.playthroughs?.find((item) => item.id === playthroughId && item.path === path3);
+  saved ??= savedCatalog?.playthroughs?.find((item) => item.id === playthroughId && item.path === path4);
   if (saved?.ext?.pmpDshTavern?.rootSessionId !== sessionId || savedTimeline.nodes.length !== 0) {
     throw new Error("playthrough verification failed");
   }
@@ -23323,11 +23689,11 @@ async function forkPlaythroughAtNode(client, {
   if (!(value instanceof Date) || Number.isNaN(value.valueOf())) throw new TypeError("now must return a valid Date");
   const playthroughId = safeSegment2(`playthrough-${randomUUID()}`, "playthrough.id");
   const directory = `${characterId}/${playthroughId}`;
-  const path3 = `${directory}/timeline.json`;
+  const path4 = `${directory}/timeline.json`;
   const timeline = forkedTimeline(source, index, adopted.id, sessionId);
   const draft = {
     id: playthroughId,
-    path: path3,
+    path: path4,
     title: "\u5468\u76EE",
     lastOpenedAt: value.toISOString(),
     ext: {
@@ -23343,7 +23709,7 @@ async function forkPlaythroughAtNode(client, {
   await client.putTimeline(draft, timeline);
   let saved;
   const catalog2 = await updateCatalog(client, (fresh) => {
-    const existing = fresh.playthroughs.find((item) => item.id === playthroughId && item.path === path3);
+    const existing = fresh.playthroughs.find((item) => item.id === playthroughId && item.path === path4);
     if (existing !== void 0) {
       if (existing.ext?.pmpDshTavern?.rootSessionId !== sessionId) {
         throw new Error("playthrough.fork.identityConflict");
@@ -23362,7 +23728,7 @@ async function forkPlaythroughAtNode(client, {
     };
     return { ...fresh, playthroughs: [...fresh.playthroughs, saved] };
   });
-  saved ??= catalog2?.playthroughs?.find((item) => item.id === playthroughId && item.path === path3);
+  saved ??= catalog2?.playthroughs?.find((item) => item.id === playthroughId && item.path === path4);
   const focus = await client.getFocus(saved ?? draft);
   if (focus.sessionId !== sessionId || focus.nodeId !== node.id || focus.variantId !== adopted.id) {
     throw new Error("Forked playthrough focus verification failed");
@@ -23732,8 +24098,8 @@ function PlayTurnActions({
     try {
       await operation();
       onChanged();
-    } catch (reason) {
-      onError(reason instanceof Error ? reason.message : String(reason));
+    } catch (reason2) {
+      onError(reason2 instanceof Error ? reason2.message : String(reason2));
     } finally {
       setBusy(false);
     }
@@ -23759,8 +24125,8 @@ function PlayTurnActions({
       });
       window.dispatchEvent(new Event(CLIENT_REFRESH_EVENT));
       onChanged();
-    } catch (reason) {
-      onError(reason instanceof Error ? reason.message : String(reason));
+    } catch (reason2) {
+      onError(reason2 instanceof Error ? reason2.message : String(reason2));
     } finally {
       onSwipePending?.(turn.id, false);
       setGenerating(false);
@@ -23770,8 +24136,8 @@ function PlayTurnActions({
     try {
       if (typeof navigator.clipboard?.writeText !== "function") throw new Error(translate("play.chat.copyUnavailable"));
       await navigator.clipboard.writeText(turn.assistantText);
-    } catch (reason) {
-      onError(reason instanceof Error ? reason.message : String(reason));
+    } catch (reason2) {
+      onError(reason2 instanceof Error ? reason2.message : String(reason2));
     }
   };
   if (editor !== null) {
@@ -23902,7 +24268,7 @@ function MessageRow({ role: role2 = "assistant", avatar, className, children }) 
 }
 
 // packages/client/src/bubble-editor.js
-function BubbleEditor({ settings, update, busy: busy2, status, onDirty }) {
+function BubbleEditor({ settings, update, busy: busy2, status: status2, onDirty }) {
   const selected = settings.bubbleStyle ?? BUBBLE_STYLES[0];
   const fileRef = (0, import_react7.useRef)(null);
   const withSize = (style) => ({ ...style, fontSize: style.fontSize ?? Math.round(14 * settings.textScale) });
@@ -23953,7 +24319,7 @@ function BubbleEditor({ settings, update, busy: busy2, status, onDirty }) {
         setError(error2.message);
       }
     } }),
-    status?.text ? (0, import_react7.createElement)("div", { className: "dtv-status", "data-error": status.error || void 0, role: "status" }, status.text) : null,
+    status2?.text ? (0, import_react7.createElement)("div", { className: "dtv-status", "data-error": status2.error || void 0, role: "status" }, status2.text) : null,
     (0, import_react7.createElement)("p", null, translate("appearance.styleHint")),
     (0, import_react7.createElement)("label", null, translate("appearance.presets"), (0, import_react7.createElement)(
       "select",
@@ -24026,7 +24392,7 @@ function BubbleEditor({ settings, update, busy: busy2, status, onDirty }) {
 
 // packages/client/src/conversation-panel.js
 var TABS = ["appearance", "regex", "external"];
-function ConversationSettingsPanel({ settings, status, busy: busy2, close: close2, update, client, activeSnapshot, registerBeforeLeave, initialTab = "appearance" }) {
+function ConversationSettingsPanel({ settings, status: status2, busy: busy2, close: close2, update, client, activeSnapshot, registerBeforeLeave, initialTab = "appearance" }) {
   const [tab, setTab] = (0, import_react8.useState)(initialTab), dirty = (0, import_react8.useRef)({ appearance: false, regex: false });
   const tabId = (0, import_react8.useId)(), tabRefs = (0, import_react8.useRef)({});
   function navigateTab(event, value) {
@@ -24081,7 +24447,7 @@ function ConversationSettingsPanel({ settings, status, busy: busy2, close: close
           onKeyDown: (event) => navigateTab(event, value)
         }, translate("rendering.tab." + value)))
       ),
-      (0, import_react8.createElement)("div", panelProps("appearance"), (0, import_react8.createElement)(BubbleEditor, { settings, update, busy: busy2, status, onDirty: (value) => {
+      (0, import_react8.createElement)("div", panelProps("appearance"), (0, import_react8.createElement)(BubbleEditor, { settings, update, busy: busy2, status: status2, onDirty: (value) => {
         dirty.current.appearance = value;
       } }), (0, import_react8.createElement)("button", { type: "button", className: "dtv-button", disabled: busy2, onClick: () => {
         if (!dirty.current.appearance || window.confirm(translate("rendering.unsaved"))) update({ ...settings, bubbleStyle: void 0, textScale: 1, actionScale: 1 });
@@ -24089,7 +24455,7 @@ function ConversationSettingsPanel({ settings, status, busy: busy2, close: close
       (0, import_react8.createElement)("div", panelProps("regex"), (0, import_react8.createElement)(RegexPanel, { client, activeSnapshot, close: close2, embedded: true, onDirty: (value) => {
         dirty.current.regex = value;
       } })),
-      (0, import_react8.createElement)("div", panelProps("external"), (0, import_react8.createElement)(RenderingSettings, { client, activeSnapshot, settings, update, busy: busy2, status }))
+      (0, import_react8.createElement)("div", panelProps("external"), (0, import_react8.createElement)(RenderingSettings, { client, activeSnapshot, settings, update, busy: busy2, status: status2 }))
     )
   );
 }
@@ -24139,13 +24505,13 @@ function AssemblyError({ message, locale = 0, context, ...attributes }) {
   const priority = String(message).includes("Invalid position priority order");
   const strategy = String(message).includes("Position strategy unavailable:");
   const network = /Failed to fetch|fetch failed|NetworkError|HTTP 50[234]/i.test(String(message));
-  const title = strategy ? zh ? "\u6240\u9700\u6392\u5E8F\u7B56\u7565\u672A\u6CE8\u518C" : "A required ordering strategy is unavailable" : priority ? zh ? "\u81EA\u52A8\u5B9A\u4F4D\u4F18\u5148\u7EA7\u683C\u5F0F\u4E0D\u517C\u5BB9\u6216\u4E0D\u5B8C\u6574" : "Automatic placement priorities are incompatible or incomplete" : network ? zh ? "\u65E0\u6CD5\u8FDE\u63A5\u88C5\u914D\u670D\u52A1" : "Could not reach the assembly service" : zh ? "\u88C5\u914D\u64CD\u4F5C\u672A\u5B8C\u6210" : "Assembly operation could not be completed";
+  const title2 = strategy ? zh ? "\u6240\u9700\u6392\u5E8F\u7B56\u7565\u672A\u6CE8\u518C" : "A required ordering strategy is unavailable" : priority ? zh ? "\u81EA\u52A8\u5B9A\u4F4D\u4F18\u5148\u7EA7\u683C\u5F0F\u4E0D\u517C\u5BB9\u6216\u4E0D\u5B8C\u6574" : "Automatic placement priorities are incompatible or incomplete" : network ? zh ? "\u65E0\u6CD5\u8FDE\u63A5\u88C5\u914D\u670D\u52A1" : "Could not reach the assembly service" : zh ? "\u88C5\u914D\u64CD\u4F5C\u672A\u5B8C\u6210" : "Assembly operation could not be completed";
   const remedy = strategy ? zh ? "\u8BF7\u91CD\u65B0\u542F\u7528\u63D0\u4F9B\u6B64\u6392\u5E8F\u7B56\u7565\u7684\u63D2\u4EF6\uFF0C\u6216\u5728\u8D44\u6E90\u4F4D\u7F6E\u9875\u79FB\u9664\u6807\u4E3A\u201C\u672A\u6CE8\u518C\u201D\u7684\u7B56\u7565\uFF1B\u7136\u540E\u91CD\u65B0\u9884\u89C8\u5E76\u5E94\u7528\u3002\u5DF2\u4FDD\u5B58\u7684\u89C4\u5219\u548C\u4F1A\u8BDD\u9009\u62E9\u4ECD\u7136\u4FDD\u7559\u3002" : "Enable the plugin that provides this algorithm, or remove the unavailable strategy in Resource positions. Then preview and apply again. Saved rules and session selections are retained." : priority ? zh ? "\u8BF7\u5237\u65B0\u9875\u9762\u540E\u91CD\u65B0\u9009\u62E9\u5185\u7F6E\u7B56\u7565\u3002\u82E5\u5185\u7F6E\u7B56\u7565\u4ECD\u62A5\u9519\uFF0C\u8BF7\u540C\u6B65\u66F4\u65B0 Tavern \u4E0E Assembler \u5E76\u91CD\u542F\u540E\u7AEF\uFF0C\u518D\u5237\u65B0\u9875\u9762\uFF1B\u82E5\u4EC5\u81EA\u5B9A\u4E49\u7B56\u7565\u62A5\u9519\uFF0C\u8BF7\u4ECE\u6B63\u5E38\u7684\u5185\u7F6E\u7B56\u7565\u53E6\u5B58\u4E3A\u526F\u672C\uFF0C\u518D\u91CD\u65B0\u8BBE\u7F6E\u4F4D\u7F6E\u3002" : "Refresh the page and select a built-in strategy again. If built-ins still fail, update both Tavern and Assembler, restart the backend, and refresh. If only a custom strategy fails, save a copy of a working built-in and configure its positions again." : network ? zh ? "\u8BF7\u786E\u8BA4\u6D4B\u8BD5\u73AF\u5883\u540E\u7AEF\u6B63\u5728\u8FD0\u884C\uFF0C\u5237\u65B0\u9875\u9762\u540E\u91CD\u8BD5\u3002" : "Check that the backend is running, then refresh the page and retry." : zh ? "\u8BF7\u5C55\u5F00\u9519\u8BEF\u8BE6\u60C5\uFF0C\u68C0\u67E5\u5BF9\u5E94\u7684\u7B56\u7565\u6216\u8D44\u6E90\u8BBE\u7F6E\uFF1B\u4FEE\u6539\u540E\u70B9\u51FB\u201C\u88C5\u914D\u7ED3\u679C\u201D\u91CD\u65B0\u6821\u9A8C\uFF0C\u901A\u8FC7\u540E\u518D\u5E94\u7528\u3002\u82E5\u5185\u7F6E\u7B56\u7565\u4E5F\u5931\u8D25\uFF0C\u8BF7\u53CD\u9988\u6240\u9009\u7B56\u7565\u540D\u79F0\u548C\u9519\u8BEF\u8BE6\u60C5\u3002" : "Expand the error details and check the relevant strategy or resource settings. After editing, click \u201CAssembly result\u201D to validate before applying. If a built-in also fails, report its name and the error details.";
   return (0, import_react9.createElement)(
     "div",
     { ...attributes, role: "alert", className: "dta-notice", "data-error": true },
     context && (0, import_react9.createElement)("p", null, context),
-    (0, import_react9.createElement)("strong", null, title),
+    (0, import_react9.createElement)("strong", null, title2),
     (0, import_react9.createElement)("p", null, remedy),
     (0, import_react9.createElement)("details", null, (0, import_react9.createElement)("summary", null, zh ? "\u9519\u8BEF\u8BE6\u60C5" : "Error details"), (0, import_react9.createElement)("pre", null, String(message)))
   );
@@ -24577,7 +24943,7 @@ function ResourcePositionEditor({ preset, sources, strategies = createPositionSt
   };
   const fixed = (row) => ["native-system", "history", "input"].includes(row.sourceId);
   const update = (row, patch, before) => onChange(configurePosition(preset, sources, row.key, patch, before, rows.map((r) => r.key)));
-  const title = (row) => row.source.positions ? row.position.name[locale] ?? row.position.name[0] : sourceName(row.sourceId);
+  const title2 = (row) => row.source.positions ? row.position.name[locale] ?? row.position.name[0] : sourceName(row.sourceId);
   return (0, import_react12.createElement)(
     "section",
     { className: "dta-resource-layout", "aria-label": t("\u8D44\u6E90\u4F4D\u7F6E\u914D\u7F6E", "Resource positions") },
@@ -24613,7 +24979,7 @@ function ResourcePositionEditor({ preset, sources, strategies = createPositionSt
       className: "dta-position-list",
       items: rows,
       itemKey: (row) => row.key,
-      itemName: title,
+      itemName: title2,
       handleLabel: t("\u79FB\u52A8\u4F4D\u7F6E", "Move position"),
       busy: busy2,
       locale,
@@ -24626,8 +24992,8 @@ function ResourcePositionEditor({ preset, sources, strategies = createPositionSt
           "div",
           { className: "dta-position-summary" },
           handle,
-          (0, import_react12.createElement)("input", { type: "checkbox", checked: row.enabled, disabled: busy2 || row.missing || row.position.configurable === false || preset.backend === "native" && ["history", "input"].includes(row.sourceId), "aria-label": `${t("\u542F\u7528\u4F4D\u7F6E", "Enable position")}: ${title(row)}`, onChange: (e) => update(row, { enabled: e.target.checked }) }),
-          (0, import_react12.createElement)("div", { className: "dta-position-name" }, (0, import_react12.createElement)("strong", null, title(row)), (0, import_react12.createElement)("small", { className: "dta-origin" }, `${originName(row.source.pluginId)} \xB7 ${sourceName(row.sourceId)}`)),
+          (0, import_react12.createElement)("input", { type: "checkbox", checked: row.enabled, disabled: busy2 || row.missing || row.position.configurable === false || preset.backend === "native" && ["history", "input"].includes(row.sourceId), "aria-label": `${t("\u542F\u7528\u4F4D\u7F6E", "Enable position")}: ${title2(row)}`, onChange: (e) => update(row, { enabled: e.target.checked }) }),
+          (0, import_react12.createElement)("div", { className: "dta-position-name" }, (0, import_react12.createElement)("strong", null, title2(row)), (0, import_react12.createElement)("small", { className: "dta-origin" }, `${originName(row.source.pluginId)} \xB7 ${sourceName(row.sourceId)}`)),
           (0, import_react12.createElement)(SummaryMetadata, { className: "dta-position-meta", items: [
             { label: t("\u7A33\u5B9A\u6027", "Stability"), className: "dta-position-stability", content: row.sourceId === "worldbook" ? t("\u5E38\u9A7B\u6761\u76EE\u968F\u8D44\u6E90\u53D8\u5316\uFF1B\u5176\u4ED6\u6761\u76EE\u968F\u5BF9\u8BDD\u89E6\u53D1\u3002", "Constant entries follow asset changes; other entries follow conversation activation.") : { asset: t("\u6E90\u6B63\u6587\u968F\u8D44\u6E90\u53D8\u5316\uFF1B\u5B8F\u4E0E\u5F15\u7528\u53EF\u80FD\u968F\u8BF7\u6C42\u53D8\u5316\u3002", "Source text follows assets; macros and references may vary per request."), conversation: t("\u53EF\u80FD\u968F\u5BF9\u8BDD\u53D8\u5316", "May change with conversation"), evaluation: t("\u6BCF\u6B21\u6C42\u503C\u53EF\u80FD\u53D8\u5316", "May change on each evaluation"), assembly: t("\u7531\u5B98\u65B9\u88C5\u914D\u51B3\u5B9A", "Determined by native assembly"), snapshot: t("\u5DF2\u4FDD\u5B58\u7684\u5FEB\u7167", "Saved snapshot") }[row.source.stability] ?? t("\u6765\u6E90\u672A\u58F0\u660E", "Not declared by provider") },
             { label: t("\u4F4D\u7F6E\u8BF4\u660E", "Placement"), content: (0, import_react12.createElement)("div", null, row.missing ? t("\u6765\u6E90\u672A\u6CE8\u518C\uFF1B\u4FDD\u7559\u914D\u7F6E\u3002", "Provider unavailable; configuration retained.") : row.source.moduleAvailable === false ? t("\u5F53\u524D\u65E0\u5185\u5BB9\uFF1B\u8D44\u6E90\u53EF\u7528\u540E\u751F\u6548\u3002", "No content is currently available; applies when resources are available.") : fixed(row) ? t("\u7531\u8FD0\u884C\u65F6\u7BA1\u7406", "Managed by runtime") : row.placement === "list" ? t("\u81EA\u5B9A\u4E49\u4F4D\u7F6E\uFF1B\u8986\u76D6\u81EA\u52A8\u5B9A\u4F4D\u89C4\u5219\u3002", "Custom position; overrides automatic placement.") : t("\u8DDF\u968F\u9884\u8BBE\u63D2\u69FD\u6216\u8D44\u6E90\u4F4D\u7F6E", "Follow preset slots or resource position"), row.split && (0, import_react12.createElement)("p", { className: "dta-help" }, t("\u5185\u5BB9\u5206\u6563\u5728\u591A\u4E2A\u4F4D\u7F6E\uFF0C\u8BF7\u5728\u88C5\u914D\u7ED3\u679C\u4E2D\u67E5\u770B\u3002", "Content spans multiple positions; inspect the assembly result.")), row.position.note && (0, import_react12.createElement)("p", { className: "dta-position-note" }, row.position.note[locale]), !fixed(row) && row.position.configurable !== false && row.placement === "list" && (0, import_react12.createElement)("div", { className: "dta-position-actions" }, (0, import_react12.createElement)("button", { disabled: busy2, onClick: () => update(row, { placement: "source" }) }, t("\u8DDF\u968F\u8D44\u6E90\u4F4D\u7F6E", "Follow source position")))) },
@@ -24936,8 +25302,8 @@ function sourceColor(plugin) {
   for (const c of plugin ?? "unknown") hash2 = hash2 * 31 + c.charCodeAt(0) | 0;
   return `hsl(${Math.abs(hash2) % 360} 60% 62%)`;
 }
-async function request(fetcher, apiRoot, path3 = "", method = "GET", body2) {
-  const res = await fetcher(`${apiRoot}${path3}`, { method, headers: { "Content-Type": "application/json" }, ...body2 === void 0 ? {} : { body: JSON.stringify(body2) } });
+async function request(fetcher, apiRoot, path4 = "", method = "GET", body2) {
+  const res = await fetcher(`${apiRoot}${path4}`, { method, headers: { "Content-Type": "application/json" }, ...body2 === void 0 ? {} : { body: JSON.stringify(body2) } });
   const data3 = await res.json();
   if (!res.ok || data3.ok === false) throw new Error(data3.error ?? `HTTP ${res.status}`);
   return data3;
@@ -24985,7 +25351,7 @@ function AssemblyPanelContent({ selectionTarget, sessionId, sessionLabel, onCrea
   const [sources, setSources] = (0, import_react13.useState)([]);
   const [strategies, setStrategies] = (0, import_react13.useState)(void 0), [addParser, setAddParser] = (0, import_react13.useState)("custom"), [addKind, setAddKind] = (0, import_react13.useState)(""), [defaultId3, setDefaultId] = (0, import_react13.useState)(BUILTINS[0].id);
   const [items2, setItems] = (0, import_react13.useState)([]), [draft, setDraftState] = (0, import_react13.useState)(null), [selection, setSelection] = (0, import_react13.useState)(null), [capable, setCapable] = (0, import_react13.useState)(false), [capabilities, setCapabilities] = (0, import_react13.useState)(null);
-  const [status, setStatus] = (0, import_react13.useState)(""), [error, setError] = (0, import_react13.useState)(false), [busy2, setBusy] = (0, import_react13.useState)(false), [tab, setTab] = (0, import_react13.useState)("rules"), [preview, setPreview] = (0, import_react13.useState)(null), [dirty, setDirty] = (0, import_react13.useState)(false), [expanded, setExpanded] = (0, import_react13.useState)({});
+  const [status2, setStatus] = (0, import_react13.useState)(""), [error, setError] = (0, import_react13.useState)(false), [busy2, setBusy] = (0, import_react13.useState)(false), [tab, setTab] = (0, import_react13.useState)("rules"), [preview, setPreview] = (0, import_react13.useState)(null), [dirty, setDirty] = (0, import_react13.useState)(false), [expanded, setExpanded] = (0, import_react13.useState)({});
   const [historyDirty, setHistoryDirty] = (0, import_react13.useState)(false);
   const historyEditor = (0, import_react13.useRef)(null);
   const [historyEpoch, setHistoryEpoch] = (0, import_react13.useState)(0);
@@ -25150,7 +25516,7 @@ function AssemblyPanelContent({ selectionTarget, sessionId, sessionLabel, onCrea
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 0);
   }
-  const button2 = (label, onClick, disabled = false, cls, pressed) => (0, import_react13.createElement)("button", { type: "button", onClick, disabled: busy2 || disabled, "aria-describedby": label === "apply" && applyBlockedReason ? "dta-apply-blocked" : void 0, className: cls, "aria-pressed": pressed }, t(label));
+  const button3 = (label, onClick, disabled = false, cls, pressed) => (0, import_react13.createElement)("button", { type: "button", onClick, disabled: busy2 || disabled, "aria-describedby": label === "apply" && applyBlockedReason ? "dta-apply-blocked" : void 0, className: cls, "aria-pressed": pressed }, t(label));
   const select = (value, values, onChange, disabled = false) => (0, import_react13.createElement)("select", { value, disabled: busy2 || disabled, onChange: (e) => onChange(e.target.value) }, ...values.map((v2) => (0, import_react13.createElement)("option", { key: v2, value: v2 }, t(v2))));
   const nodeName = (node) => {
     if (node.positionId && node.source?.module === "worldbook" && node.name?.startsWith("worldbook:")) {
@@ -25334,8 +25700,8 @@ function AssemblyPanelContent({ selectionTarget, sessionId, sessionLabel, onCrea
           ["tavern.text", "dsh.text"].includes(rule.kind) && (0, import_react13.createElement)("p", null, t(rule.kind === "tavern.text" ? "tavernParserHelp" : "dshParserHelp")),
           (0, import_react13.createElement)("label", null, t("name"), (0, import_react13.createElement)("input", { value: rule.name ?? "", onChange: (e) => editRule(rule.id, { name: e.target.value }) })),
           (0, import_react13.createElement)("label", null, t("text"), (0, import_react13.createElement)("textarea", { value: rule.text, onChange: (e) => editRule(rule.id, { text: e.target.value }) })),
-          button2("remove", () => edit({ rules: draft.rules.filter((r) => r.id !== rule.id) }))
-        ) : (0, import_react13.createElement)("div", { className: "dta-fields" }, moduleGuide(rule.kind), rule.kind === "phi" ? (0, import_react13.createElement)("label", null, t("additional-phi"), (0, import_react13.createElement)("textarea", { value: rule.text, onChange: (e) => editRule(rule.id, { text: e.target.value }) })) : !["native-system", "history", "input", "preset", "character", "persona", "worldbook"].includes(rule.kind) && button2("remove", () => edit({ rules: draft.rules.filter((r) => r.id !== rule.id) }))),
+          button3("remove", () => edit({ rules: draft.rules.filter((r) => r.id !== rule.id) }))
+        ) : (0, import_react13.createElement)("div", { className: "dta-fields" }, moduleGuide(rule.kind), rule.kind === "phi" ? (0, import_react13.createElement)("label", null, t("additional-phi"), (0, import_react13.createElement)("textarea", { value: rule.text, onChange: (e) => editRule(rule.id, { text: e.target.value }) })) : !["native-system", "history", "input", "preset", "character", "persona", "worldbook"].includes(rule.kind) && button3("remove", () => edit({ rules: draft.rules.filter((r) => r.id !== rule.id) }))),
         !sourceDescriptor2(rule.kind) && (0, import_react13.createElement)("small", { role: "status" }, t("missingSource")),
         (0, import_react13.createElement)("small", null, t(nativeDraft ? "nativeRetentionHint" : "audit"))
       )
@@ -25400,21 +25766,21 @@ function AssemblyPanelContent({ selectionTarget, sessionId, sessionLabel, onCrea
           setDirty(false);
           setPreview(null);
         });
-      } }), button2("import", () => file.current.click()), button2("export", () => run(download), !draft), button2("create", async () => {
+      } }), button3("import", () => file.current.click()), button3("export", () => run(download), !draft), button3("create", async () => {
         if (await discard()) {
           setDraft({ ...structuredClone(items2.find((p) => p.id === defaultId3) ?? items2[0] ?? BUILTINS[0]), builtin: false, id: void 0, name: t("title") });
           setDirty(true);
           setPreview(null);
         }
       })),
-      status && (error ? (0, import_react13.createElement)(AssemblyError, { message: status, locale }) : (0, import_react13.createElement)("div", { role: "status", className: "dta-notice" }, status)),
+      status2 && (error ? (0, import_react13.createElement)(AssemblyError, { message: status2, locale }) : (0, import_react13.createElement)("div", { role: "status", className: "dta-notice" }, status2)),
       validationFailure && validationFailure.id === draft?.id && (0, import_react13.createElement)(AssemblyError, {
         locale,
         "data-assembly-validation-error": true,
         context: validationFailure.candidate === draft ? locale === 0 ? "\u5F53\u524D\u8D44\u6E90\u88C5\u914D\u6821\u9A8C\u5931\u8D25\u3002" : "Current-resource validation failed." : locale === 0 ? "\u914D\u7F6E\u5DF2\u4FEE\u6539\u6216\u4FDD\u5B58\uFF0C\u5C1A\u672A\u901A\u8FC7\u91CD\u65B0\u6821\u9A8C\u3002" : "Configuration changed or saved; revalidation is required.",
         message: validationFailure.message
       }),
-      !draft ? (0, import_react13.createElement)("div", null, !error && (0, import_react13.createElement)("p", null, t("loading")), error && button2("retry", () => setReload((n) => n + 1))) : (0, import_react13.createElement)(
+      !draft ? (0, import_react13.createElement)("div", null, !error && (0, import_react13.createElement)("p", null, t("loading")), error && button3("retry", () => setReload((n) => n + 1))) : (0, import_react13.createElement)(
         "div",
         null,
         (0, import_react13.createElement)("div", { className: "dta-grid" }, (0, import_react13.createElement)("label", null, t("select"), (0, import_react13.createElement)("select", { value: draft.id ?? "", disabled: busy2, onChange: async (e) => {
@@ -25427,7 +25793,7 @@ function AssemblyPanelContent({ selectionTarget, sessionId, sessionLabel, onCrea
             setError(false);
           }
         } }, !draft.id && (0, import_react13.createElement)("option", { value: "" }, draft.name), ...items2.map((p) => (0, import_react13.createElement)("option", { key: p.id, value: p.id }, p.name)))), (0, import_react13.createElement)("label", null, t("name"), (0, import_react13.createElement)("input", { value: draft.name, disabled: draft.builtin, onChange: (e) => edit({ name: e.target.value }) }))),
-        (0, import_react13.createElement)("div", { className: "dta-toolbar" }, button2("save", () => run(() => save())), button2("copy", () => run(() => save(true))), button2("remove", () => run(async () => {
+        (0, import_react13.createElement)("div", { className: "dta-toolbar" }, button3("save", () => run(() => save())), button3("copy", () => run(() => save(true))), button3("remove", () => run(async () => {
           if (!await confirm(t("confirmDelete"))) return;
           await api2(`/${draft.id}`, "DELETE");
           setItems((i3) => i3.filter((p) => p.id !== draft.id));
@@ -25442,13 +25808,13 @@ function AssemblyPanelContent({ selectionTarget, sessionId, sessionLabel, onCrea
           (0, import_react13.createElement)("label", { className: "dta-toolbar" }, t("backend"), (0, import_react13.createElement)("select", { "aria-label": t("backend"), value: draft.backend ?? "core", onChange: (e) => edit({ backend: e.target.value }) }, (0, import_react13.createElement)("option", { value: "native" }, t("backendNative")), (0, import_react13.createElement)("option", { value: "core" }, t("backendCore")))),
           (0, import_react13.createElement)("div", { className: "dta-notice dta-help" }, draft.layout ? locale === 0 ? "\u62D6\u62FD\u5373\u81EA\u5B9A\u4E49\u4F4D\u7F6E\uFF1B\u5176\u4F59\u5185\u5BB9\u6309\u81EA\u52A8\u4F18\u5148\u7EA7\u5B9A\u4F4D\u3002\u5F53\u524D\u8D44\u6E90\u53EF\u786E\u5B9A\u7684\u4F4D\u7F6E\u4F1A\u540C\u6B65\u66F4\u65B0\uFF0C\u8EAB\u4EFD\u4E0E\u8FD0\u884C\u65F6\u7EA6\u675F\u59CB\u7EC8\u751F\u6548\u3002" : "Dragging sets a custom position; other content follows automatic priority. Definite positions update from current resources, within identity and runtime constraints." : t(adaptiveNative ? draft.placement === "native-slots" ? "nativeSlotsHint" : "nativeRolesHint" : nativeDraft ? "nativeHint" : "coreHint")),
           nativeError && (0, import_react13.createElement)(AssemblyError, { message: nativeError, locale }),
-          (0, import_react13.createElement)("div", { className: "dta-tabs" }, (0, import_react13.createElement)("button", { "aria-pressed": tab === "rules", onClick: () => setTab("rules") }, t("rules")), button2("preview", () => run(async () => {
+          (0, import_react13.createElement)("div", { className: "dta-tabs" }, (0, import_react13.createElement)("button", { "aria-pressed": tab === "rules", onClick: () => setTab("rules") }, t("rules")), button3("preview", () => run(async () => {
             const result = await validateCurrent();
             setPreview(result);
             if (slotMode) setSlotAnalysis({ draft, preview: result });
             setTab("expanded");
           }), Boolean(selectionTarget && (typeof selectionTarget.previewAssembly !== "function" || selectionTarget.editable === false)), void 0, tab === "expanded" && !preview?.actual)),
-          (0, import_react13.createElement)("div", { className: "dta-result-tools" }, button2("actual", () => run(actualRequest), !sessionId)),
+          (0, import_react13.createElement)("div", { className: "dta-result-tools" }, button3("actual", () => run(actualRequest), !sessionId)),
           (0, import_react13.createElement)("div", { className: "dta-legend" }, ...[...new Set(sources.map((s) => s.pluginId))].map((plugin) => (0, import_react13.createElement)("span", { key: plugin, style: { "--assembly-color": sourceColor(plugin) } }, originName(plugin)))),
           tab === "rules" ? (0, import_react13.createElement)("div", null, (0, import_react13.createElement)(ResourcePositionEditor, { strategies, preset: draft, sources, preview: analysis?.preview, resolving: !!draft.layout && !!(sessionId || selectionTarget) && !analysis, resolutionError: analysis?.error, locale, busy: busy2, sourceColor, originName, sourceName, onChange: editLayout }), (0, import_react13.createElement)(
             "details",
@@ -25457,8 +25823,8 @@ function AssemblyPanelContent({ selectionTarget, sessionId, sessionLabel, onCrea
             !draft.layout && (0, import_react13.createElement)("label", { className: "dta-toolbar" }, t("placement"), select(draft.placement, nativeDraft ? ["modules", "native-roles", "native-slots"] : ["modules", "st"], (placement) => edit({ placement }))),
             draft.placement === "st" && (0, import_react13.createElement)("small", null, t("stHelp")),
             ...displayRows.map(ruleRow),
-            modules.length > 0 && (0, import_react13.createElement)("div", { className: "dta-toolbar" }, (0, import_react13.createElement)("label", { htmlFor: "dta-add-source" }, t("addSource")), (0, import_react13.createElement)("select", { id: "dta-add-source", value: modules.some((s) => s.id === addKind) ? addKind : modules[0].id, onChange: (e) => setAddKind(e.target.value) }, ...modules.map((s) => (0, import_react13.createElement)("option", { key: s.id, value: s.id }, `${originName(s.pluginId)} \xB7 ${sourceName(s.id)}`))), button2("add", () => addRule(modules.some((s) => s.id === addKind) ? addKind : modules[0].id))),
-            parsers.length > 0 && (0, import_react13.createElement)("div", { className: "dta-toolbar" }, (0, import_react13.createElement)("label", { htmlFor: "dta-add-parser" }, t("parser")), (0, import_react13.createElement)("select", { id: "dta-add-parser", value: addParser, onChange: (e) => setAddParser(e.target.value) }, ...parsers.map((s) => (0, import_react13.createElement)("option", { key: s.id, value: s.id }, `${originName(s.pluginId)} \xB7 ${sourceName(s.id)}`))), button2("addText", () => addRule(addParser, "text"))),
+            modules.length > 0 && (0, import_react13.createElement)("div", { className: "dta-toolbar" }, (0, import_react13.createElement)("label", { htmlFor: "dta-add-source" }, t("addSource")), (0, import_react13.createElement)("select", { id: "dta-add-source", value: modules.some((s) => s.id === addKind) ? addKind : modules[0].id, onChange: (e) => setAddKind(e.target.value) }, ...modules.map((s) => (0, import_react13.createElement)("option", { key: s.id, value: s.id }, `${originName(s.pluginId)} \xB7 ${sourceName(s.id)}`))), button3("add", () => addRule(modules.some((s) => s.id === addKind) ? addKind : modules[0].id))),
+            parsers.length > 0 && (0, import_react13.createElement)("div", { className: "dta-toolbar" }, (0, import_react13.createElement)("label", { htmlFor: "dta-add-parser" }, t("parser")), (0, import_react13.createElement)("select", { id: "dta-add-parser", value: addParser, onChange: (e) => setAddParser(e.target.value) }, ...parsers.map((s) => (0, import_react13.createElement)("option", { key: s.id, value: s.id }, `${originName(s.pluginId)} \xB7 ${sourceName(s.id)}`))), button3("addText", () => addRule(addParser, "text"))),
             (0, import_react13.createElement)("small", null, t("sourceHelp"))
           )) : (0, import_react13.createElement)("div", null, (0, import_react13.createElement)("div", { className: "dta-notice dta-help" }, t(preview?.actual ? "actualNotice" : preview?.scope === "opening-draft" ? "draftPreviewScope" : preview?.backend === "native" ? "nativePreviewScope" : "previewScope")), !preview ? (0, import_react13.createElement)("p", null, t("empty")) : (0, import_react13.createElement)("div", null, (0, import_react13.createElement)(PositionDecisions, { strategies, preview, sources, locale, sourceName }), ...preview.diagnostics.filter((d2) => ["ASSEMBLY_EMPTY", "ASSEMBLY_SYSTEM_ONLY"].includes(d2.code) && !(preview.scope === "opening-draft" && d2.code === "ASSEMBLY_SYSTEM_ONLY")).map((d2) => (0, import_react13.createElement)("div", { key: d2.code, className: "dta-notice", role: "alert" }, t(d2.code === "ASSEMBLY_EMPTY" ? "emptyRequest" : "systemOnly"))), preview.diagnostics.some((d2) => d2.code === "NATIVE_PLACEMENT_ADJUSTED") && (0, import_react13.createElement)("div", { className: "dta-notice" }, t("nativeOrderChanged")), ...preview.diagnostics.filter((d2) => ["NATIVE_ROLE_ADJUSTED", "NATIVE_DELIVERY_ADJUSTED", "NATIVE_SLOTS_ABSENT", "NATIVE_DEPTH_APPROXIMATED", "NATIVE_DEPTH_BOUNDARY", "WORLD_BOOK_SLOT_MISSING"].includes(d2.code)).map((d2, i3) => (0, import_react13.createElement)("div", { key: `native-adjustment:${i3}`, className: "dta-notice" }, d2.code === "NATIVE_SLOTS_ABSENT" ? t("nativeSlotsAbsent") : d2.code === "WORLD_BOOK_SLOT_MISSING" ? `${d2.name} \xB7 ${t("worldSlotMissing")}: ${d2.anchor}` : d2.code === "NATIVE_DEPTH_BOUNDARY" ? `${d2.name} \xB7 ${t("nativeDepthBoundary")}: ${d2.depth} \u2192 ${t(d2.placement)}` : d2.code === "NATIVE_DEPTH_APPROXIMATED" ? `${d2.name} \xB7 ${t("nativeDepthApproximated")} (${d2.depth})` : `${d2.name} \xB7 ${t(d2.code === "NATIVE_ROLE_ADJUSTED" ? "nativeRoleChanged" : "nativeDeliveryChanged")}: ${d2.from} \u2192 ${d2.to}`)), ...preview.nodes.map(nodeRow), preview.runtimeContextControls?.length > 0 && (0, import_react13.createElement)("div", { className: "dta-notice" }, (0, import_react13.createElement)("strong", null, t("contextPreview")), ...preview.runtimeContextControls.map((c) => (0, import_react13.createElement)("div", { key: c.name }, `${c.name} \xB7 ${t(c.required ? "contextRequired" : c.enabled ? "contextIncluded" : "contextExcluded")}`))), (0, import_react13.createElement)("details", null, (0, import_react13.createElement)("summary", null, `${t(preview.backend === "native" && !preview.actual ? "logicalMessages" : "result")} (${preview.messages.length})`), ...preview.messages.map((m2, i3) => (0, import_react13.createElement)("div", { key: `${m2.id}:${i3}`, className: "dta-child" }, `${i3 + 1} \xB7 ${m2.role}`, (0, import_react13.createElement)("pre", null, (m2.content ?? []).map((b2) => b2.type === "text" ? b2.text : `[${b2.type}]`).join("\n"))))), preview.diagnostics.length > 0 && (0, import_react13.createElement)("details", null, (0, import_react13.createElement)("summary", null, t("diagnostics")), (0, import_react13.createElement)("pre", null, JSON.stringify(preview.diagnostics, null, 2))))),
           (0, import_react13.createElement)("small", { style: { marginTop: 20 } }, t("tools"))
@@ -25471,12 +25837,12 @@ function AssemblyPanelContent({ selectionTarget, sessionId, sessionLabel, onCrea
         }, locale }),
         (0, import_react13.createElement)("h3", { className: "dta-section-title" }, t("applicationSection")),
         (0, import_react13.createElement)("div", { className: "dta-notice" }, `${t("applied")}: ${selection?.name ?? t("legacy")}`, selection?.id && !items2.some((p) => p.id === selection.id) && (0, import_react13.createElement)("small", null, t("withdrawnPreset")), !capable && (0, import_react13.createElement)("small", null, t("unavailable"))),
-        onCreateSession && (0, import_react13.createElement)("div", null, createSessionControls, (0, import_react13.createElement)("div", { className: "dta-toolbar" }, button2("createSession", () => run(async () => {
+        onCreateSession && (0, import_react13.createElement)("div", null, createSessionControls, (0, import_react13.createElement)("div", { className: "dta-toolbar" }, button3("createSession", () => run(async () => {
           const preset = dirty || historyDirty || !draft.id ? await save() : draft;
           if (!mounted.current) return;
           await onCreateSession(preset.id);
         }), !draftAvailable, "primary"))),
-        (0, import_react13.createElement)("div", { className: "dta-toolbar" }, button2("apply", async () => {
+        (0, import_react13.createElement)("div", { className: "dta-toolbar" }, button3("apply", async () => {
           run(async () => {
             await validateCurrent();
             const preset = dirty || historyDirty || !draft.id ? await save() : draft;
@@ -25485,7 +25851,7 @@ function AssemblyPanelContent({ selectionTarget, sessionId, sessionLabel, onCrea
             setStatus(t("appliedStatus"));
             window.dispatchEvent(new window.Event(refreshEvent));
           });
-        }, Boolean(applyBlockedReason), "primary"), button2("reset", async () => {
+        }, Boolean(applyBlockedReason), "primary"), button3("reset", async () => {
           const nextBackend = items2.find((p) => p.id === defaultId3)?.backend ?? "core";
           if (!await (nextBackend === appliedBackend ? discard() : leave())) return;
           run(async () => {
@@ -25499,7 +25865,7 @@ function AssemblyPanelContent({ selectionTarget, sessionId, sessionLabel, onCrea
             setStatus(t("appliedStatus"));
             window.dispatchEvent(new window.Event(refreshEvent));
           });
-        }, !sessionId && !selectionTarget || !capable || selectionTarget?.editable === false), button2("disable", async () => {
+        }, !sessionId && !selectionTarget || !capable || selectionTarget?.editable === false), button3("disable", async () => {
           if (!await changeHistoryBackend("native")) return;
           run(async () => {
             const data3 = await api2("/selection", "PUT", { sessionId, id: null });
@@ -25566,8 +25932,825 @@ var TAVERN_HISTORY_FRAGMENT_PRESETS = Object.freeze([
 var ASSEMBLY_REFRESH_EVENT = "dsh-prompt-assembler:refresh";
 var AssemblyPanel2 = (props) => (0, import_react14.createElement)(AssemblyPanel, { ...props, historyFragmentPresets: TAVERN_HISTORY_FRAGMENT_PRESETS, locale: getClientUiSettings().locale, fetcher: assemblerFetch, apiRoot: "/dsh-prompt-assembler/api/v1/assembly-presets", refreshEvent: ASSEMBLY_REFRESH_EVENT });
 
-// packages/client/src/personality-panel.js
+// packages/client/src/personality-experiences.js
 var import_react17 = require("react");
+
+// packages/client/src/resource-api.js
+function errorMessage(data3, status2) {
+  if (typeof data3?.error === "string") return data3.error;
+  if (typeof data3?.error?.message === "string") return data3.error.message;
+  return `HTTP ${status2}`;
+}
+async function resourceApi(path4, options = {}) {
+  const method = String(options.method ?? "GET").toUpperCase();
+  const response = await tavernFetch(`${API_V1}${path4}`, {
+    ...options,
+    headers: {
+      ...method === "GET" || method === "HEAD" ? {} : { "Content-Type": "application/json" },
+      ...options.headers
+    }
+  });
+  const data3 = await response.json().catch(() => null);
+  if (!response.ok || data3?.ok === false) {
+    const error = new Error(errorMessage(data3, response.status));
+    error.status = response.status;
+    error.code = data3?.code ?? data3?.error?.code;
+    error.details = data3?.details ?? data3?.error?.details;
+    throw error;
+  }
+  return data3;
+}
+
+// packages/client/src/personality-mood-wheel.js
+var import_react15 = require("react");
+
+// packages/personality/src/mood-model.js
+var MOOD_FAMILIES = Object.freeze([
+  { id: "anger", name: "\u6124\u6012", color: "#a9604c", words: ["\u5FAE\u607C", "\u751F\u6C14", "\u66B4\u6012"] },
+  { id: "fear", name: "\u6050\u60E7", color: "#826a91", words: ["\u6709\u4E9B\u6015", "\u5BB3\u6015", "\u60CA\u6050"] },
+  { id: "joy", name: "\u559C\u60A6", color: "#ae7436", words: ["\u6709\u70B9\u9AD8\u5174", "\u559C\u60A6", "\u72C2\u559C"] },
+  { id: "sad", name: "\u60B2\u4F24", color: "#4c7889", words: ["\u6709\u4E9B\u96BE\u8FC7", "\u60B2\u4F24", "\u60B2\u75DB\u6B32\u7EDD"] },
+  { id: "interest", name: "\u5174\u8DA3", color: "#548061", words: ["\u6709\u70B9\u5174\u8DA3", "\u611F\u5174\u8DA3", "\u5174\u8DA3\u6D53\u539A"] },
+  { id: "surprise", name: "\u60CA\u8BB6", color: "#8a8a3d", words: ["\u6709\u4E9B\u610F\u5916", "\u60CA\u8BB6", "\u5927\u5403\u4E00\u60CA"] }
+].map((family) => Object.freeze({ ...family, words: Object.freeze(family.words) })));
+var MOOD_HALF_LIFE_MS = 4 * 60 * 60 * 1e3;
+
+// packages/client/src/personality-mood-wheel.js
+var radii = [54, 113, 172, 232];
+var centers = [0, 83.5, 142.5, 202];
+var point = (radius, angle) => ({ x: 300 + radius * Math.cos(angle * Math.PI / 180), y: 300 + radius * Math.sin(angle * Math.PI / 180) });
+var familyName = (id) => translate("personality.wheel.family." + id);
+var wheelWord = (family, intensity, variant2 = "graded") => translate("personality.wheel.word." + (variant2 === "graded" ? `${family}.${intensity}` : variant2));
+var preserveMoodEntries = (moods) => moods.map((mood) => ({ ...mood, edited: false }));
+function updateWheelMood(moods, family, patch) {
+  const old = moods.find((mood) => mood.family === family);
+  if (patch.intensity === 0) return preserveMoodEntries(moods.filter((mood) => mood.family !== family));
+  const next = { family, variant: "graded", reason: "", ...old, ...patch, edited: true };
+  return old ? moods.map((mood) => mood === old ? next : { ...mood, edited: false }) : [...preserveMoodEntries(moods), next];
+}
+function sectorPath(inner2, outer, a, b2) {
+  const p = point(outer, a), q2 = point(outer, b2), r = point(inner2, b2), s = point(inner2, a);
+  return `M ${p.x} ${p.y} A ${outer} ${outer} 0 0 1 ${q2.x} ${q2.y} L ${r.x} ${r.y} A ${inner2} ${inner2} 0 0 0 ${s.x} ${s.y} Z`;
+}
+function MoodReason({ mood, disabled, onChange }) {
+  const [draft, setDraft] = (0, import_react15.useState)(mood.reason ?? "");
+  const base = (0, import_react15.useRef)(mood.reason ?? "");
+  (0, import_react15.useEffect)(() => {
+    const previous = base.current;
+    setDraft((current4) => current4 === previous ? mood.reason ?? "" : current4);
+    base.current = mood.reason ?? "";
+  }, [mood.reason]);
+  return (0, import_react15.createElement)(
+    "details",
+    { className: "dcc-detail" },
+    (0, import_react15.createElement)("summary", null, translate("personality.wheel.itemReason")),
+    (0, import_react15.createElement)(
+      "div",
+      { className: "dcc-detail-body" },
+      (0, import_react15.createElement)(
+        "label",
+        { className: "dcc-field" },
+        translate("personality.moodReason"),
+        (0, import_react15.createElement)("textarea", { className: "dcc-textarea", maxLength: 500, value: draft, disabled, onChange: (event) => setDraft(event.target.value) })
+      ),
+      (0, import_react15.createElement)("button", { type: "button", className: "dcc-button", disabled: disabled || draft.trim() === (mood.reason ?? ""), onClick: () => onChange(draft.trim()) }, translate("personality.wheel.saveReason"))
+    )
+  );
+}
+var css2 = `
+.dtv-mood-wheel{display:grid;gap:10px}.dtv-mood-wheel-figure{position:relative;width:100%;max-width:460px;justify-self:center}.dtv-mood-wheel-svg{display:block;width:100%;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.dtv-mood-wheel-svg:focus-visible{outline:2px solid var(--dsw-alias-state-business-primary,#2677d9);outline-offset:2px}.dtv-mood-wheel-svg text{fill:var(--dsw-alias-label-primary,#283128);font-family:inherit;pointer-events:none}.dtv-mood-wheel-svg .dtv-wheel-label{font-size:23px;font-weight:600}.dtv-mood-wheel-svg .dtv-wheel-word{font-size:17px}.dtv-mood-wheel-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:18%;height:18%;border-radius:50%;background:var(--dsw-alias-bg-base,#fff);color:var(--dsw-alias-label-secondary,#657064);border:1px solid var(--dsw-alias-border-l2,#cbd3c4);font:inherit;font-size:12px;padding:3px;cursor:pointer}.dtv-mood-wheel-row{border-top:1px solid var(--dsw-alias-border-l1,#d6dacf);padding-top:10px;display:grid;gap:8px}.dtv-mood-wheel-title{display:flex;justify-content:space-between;gap:8px;align-items:center}.dtv-mood-wheel-options{display:flex;gap:6px}.dtv-mood-wheel-option{display:flex;flex:1;gap:5px;min-width:0;align-items:center;justify-content:center;min-height:42px;border:1px solid var(--dsw-alias-border-l2,#cad3c4);border-radius:5px;padding:5px;font-size:12px;cursor:pointer}.dtv-mood-wheel-option:has(:checked){background:var(--dsw-alias-state-business-secondary,#e7efea);border-color:var(--dsw-alias-state-business-primary,#2677d9)}.dtv-mood-wheel-option span{display:flex;flex-direction:column;align-items:center;text-align:center}.dtv-mood-wheel-option small{font-size:10px;color:var(--dsw-alias-label-secondary,#657064)}.dtv-mood-wheel-option input{margin:0;flex-shrink:0}.dtv-mood-wheel-selected{display:flex;gap:6px;flex-wrap:wrap}.dtv-mood-wheel-selected span{padding:3px 7px;border:1px solid var(--dsw-alias-border-l2,#cad3c4);border-radius:4px;font-size:12px}.dtv-mood-resource-actions{display:flex;gap:7px;flex-wrap:wrap}
+`;
+function PersonalityMoodWheel({ moods, disabled, onChange }) {
+  const [focus, setFocus] = (0, import_react15.useState)(0);
+  const [pendingVariant, setPendingVariant] = (0, import_react15.useState)("graded");
+  const [message, setMessage] = (0, import_react15.useState)("");
+  const anger = moods.find((mood) => mood.family === "anger");
+  const variant2 = anger?.variant ?? pendingVariant;
+  const selected = MOOD_FAMILIES.map((family) => moods.find((mood) => mood.family === family.id)).filter(Boolean);
+  const word = (family, intensity) => wheelWord(family, intensity, family === "anger" ? variant2 : "graded");
+  const change = (family, patch) => {
+    if (disabled) return;
+    onChange(updateWheelMood(moods, family, patch));
+  };
+  const choose = (index, intensity) => {
+    setFocus(index);
+    change(MOOD_FAMILIES[index].id, { intensity, ...MOOD_FAMILIES[index].id === "anger" ? { variant: variant2 } : {} });
+  };
+  const cells = [], labels2 = [], dots = [];
+  MOOD_FAMILIES.forEach((family, index) => {
+    const angle = -90 + index * 60, mood = moods.find((item) => item.family === family.id);
+    for (let intensity = 1; intensity <= 3; intensity++) {
+      cells.push((0, import_react15.createElement)("path", { key: `${family.id}/${intensity}`, d: sectorPath(radii[intensity - 1], radii[intensity], angle - 30, angle + 30), fill: family.color, fillOpacity: mood?.intensity === intensity ? 0.36 : [0, 0.09, 0.16, 0.23][intensity], stroke: "var(--dsw-alias-bg-base,#fff)", strokeWidth: 2 }, (0, import_react15.createElement)("title", null, word(family.id, intensity))));
+      const position2 = point(centers[intensity] + 8, angle);
+      const label = word(family.id, intensity), parts = label.length > 12 && label.includes(" ") ? [label.slice(0, label.lastIndexOf(" ")), label.slice(label.lastIndexOf(" ") + 1)] : [label];
+      labels2.push((0, import_react15.createElement)("text", { key: `${family.id}/${intensity}`, x: position2.x, y: position2.y + (parts.length > 1 ? -3 : 6), textAnchor: "middle", className: "dtv-wheel-word" }, parts.map((part, index2) => (0, import_react15.createElement)("tspan", { key: index2, x: position2.x, dy: index2 ? 17 : 0 }, part))));
+    }
+    const position = point(267, angle);
+    labels2.push((0, import_react15.createElement)("text", { key: family.id, x: position.x, y: position.y + 8, textAnchor: "middle", className: "dtv-wheel-label" }, familyName(family.id)));
+    if (mood) {
+      const position2 = point(centers[mood.intensity] - 20, angle - 20);
+      dots.push((0, import_react15.createElement)("circle", { key: family.id, "data-mood-family": family.id, cx: position2.x, cy: position2.y, r: 8, fill: "var(--dsw-alias-bg-base,#fff)", stroke: family.color, strokeWidth: 3, pointerEvents: "none" }));
+    }
+  });
+  return (0, import_react15.createElement)(
+    "section",
+    { className: "dtv-mood-wheel", "aria-label": translate("personality.wheel.title") },
+    (0, import_react15.createElement)("style", null, css2),
+    (0, import_react15.createElement)("p", { className: "dcc-note" }, translate("personality.wheel.help")),
+    (0, import_react15.createElement)("div", { className: "dtv-mood-wheel-selected", role: "status" }, selected.length ? selected.map((mood) => (0, import_react15.createElement)("span", { key: mood.family }, wheelWord(mood.family, mood.intensity, mood.variant), " \xB7 ", translate("personality.wheel.level." + mood.intensity))) : translate("personality.wheel.empty")),
+    (0, import_react15.createElement)(
+      "div",
+      { className: "dtv-mood-wheel-figure" },
+      (0, import_react15.createElement)("svg", { className: "dtv-mood-wheel-svg", viewBox: "0 0 600 600", role: "img", tabIndex: disabled ? -1 : 0, "aria-label": translate("personality.wheel.keyboard", { family: familyName(MOOD_FAMILIES[focus].id) }), "aria-disabled": disabled, onClick: (event) => {
+        if (disabled) return;
+        const box = event.currentTarget.getBoundingClientRect(), x2 = (event.clientX - box.left) * 600 / box.width - 300, y2 = (event.clientY - box.top) * 600 / box.height - 300, radius = Math.hypot(x2, y2);
+        if (radius < 54 || radius > 232) return;
+        const angle = (Math.atan2(y2, x2) * 180 / Math.PI + 480) % 360;
+        choose(Math.floor(angle / 60), radius < 113 ? 1 : radius < 172 ? 2 : 3);
+      }, onKeyDown: (event) => {
+        if (disabled || !["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End", "Delete", "Backspace"].includes(event.key)) return;
+        event.preventDefault();
+        if (["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) {
+          setFocus(event.key === "Home" ? 0 : event.key === "End" ? 5 : (focus + (event.key === "ArrowRight" ? 1 : 5)) % 6);
+          return;
+        }
+        const intensity = moods.find((mood) => mood.family === MOOD_FAMILIES[focus].id)?.intensity ?? 0;
+        choose(focus, event.key === "ArrowUp" ? Math.min(3, intensity + 1) : ["Delete", "Backspace"].includes(event.key) ? 0 : Math.max(0, intensity - 1));
+      } }, cells, labels2, dots),
+      (0, import_react15.createElement)("button", { type: "button", className: "dtv-mood-wheel-center", onClick: () => setMessage(translate("personality.wheel.centerHelp")) }, translate("personality.wheel.center"))
+    ),
+    message && (0, import_react15.createElement)("p", { className: "dcc-note", role: "status" }, message),
+    (0, import_react15.createElement)("button", { type: "button", className: "dcc-button", disabled: disabled || selected.length === 0, onClick: () => onChange(preserveMoodEntries(moods.filter((mood) => !mood.family))) }, translate("personality.wheel.clear")),
+    ...MOOD_FAMILIES.map((family, index) => {
+      const mood = moods.find((item) => item.family === family.id);
+      return (0, import_react15.createElement)(
+        "div",
+        { key: family.id, className: "dtv-mood-wheel-row" },
+        (0, import_react15.createElement)("div", { className: "dtv-mood-wheel-title" }, (0, import_react15.createElement)("strong", null, familyName(family.id)), (0, import_react15.createElement)("button", { type: "button", className: "dcc-button", disabled: disabled || !mood, "aria-label": translate("personality.wheel.clearItem", { family: familyName(family.id) }), onClick: () => change(family.id, { intensity: 0 }) }, translate("personality.wheel.clearAction"))),
+        family.id === "anger" && (0, import_react15.createElement)("label", { className: "dcc-field" }, translate("personality.wheel.nuance"), (0, import_react15.createElement)("select", { className: "dcc-select", value: variant2, disabled, onChange: (event) => {
+          setPendingVariant(event.target.value);
+          if (anger) change("anger", { variant: event.target.value });
+        } }, ...["graded", "unfair", "blocked"].map((value) => (0, import_react15.createElement)("option", { key: value, value }, translate("personality.wheel.variant." + value))))),
+        (0, import_react15.createElement)("div", { className: "dtv-mood-wheel-options", role: "radiogroup", "aria-label": familyName(family.id) }, ...[1, 2, 3].map((intensity) => (0, import_react15.createElement)(
+          "label",
+          { key: intensity, className: "dtv-mood-wheel-option" },
+          (0, import_react15.createElement)("input", { type: "radio", name: `mood-wheel-${family.id}`, checked: mood?.intensity === intensity, disabled, "aria-label": translate("personality.wheel.choose", { word: word(family.id, intensity), level: translate("personality.wheel.level." + intensity) }), onChange: () => choose(index, intensity) }),
+          (0, import_react15.createElement)("span", null, word(family.id, intensity), (0, import_react15.createElement)("small", null, translate("personality.wheel.level." + intensity)))
+        ))),
+        mood && (0, import_react15.createElement)(MoodReason, { key: family.id, mood, disabled, onChange: (reason2) => change(family.id, { reason: reason2 }) })
+      );
+    })
+  );
+}
+
+// packages/client/src/personality-experiences-model.js
+function experienceSources(item) {
+  return (item.refs ?? []).map((ref2) => ref2.kind === "external" ? ref2.origin : ref2).filter(Boolean);
+}
+function experienceGroups(items2, { type = "", diagnostics = false, session = "", from = "", to = "", order = "event" } = {}) {
+  const groups = /* @__PURE__ */ new Map();
+  for (const item of items2) {
+    if (type && item.type !== type) continue;
+    if (!diagnostics && item.status !== "applied") continue;
+    const sources = experienceSources(item);
+    if (session && item.sessionId !== session && !sources.some((ref2) => ref2.sessionId === session)) continue;
+    const at4 = order === "effective" ? item.appliedAt ?? item.at : item.occurredAt ?? item.at;
+    if (from && at4 < (/* @__PURE__ */ new Date(from + "T00:00:00")).getTime()) continue;
+    if (to && at4 >= (/* @__PURE__ */ new Date(to + "T00:00:00")).getTime() + 864e5) continue;
+    const coordinates = sources.map((ref2) => [ref2.sessionId, ref2.sessionCreatedAt, ref2.startSeq, ref2.endSeq]);
+    const hasCoordinates = sources.length && sources.every((ref2) => ref2.sessionId && ref2.startSeq != null && ref2.endSeq != null);
+    const identity = item.experienceId ?? (hasCoordinates ? JSON.stringify(coordinates.toSorted((a, b2) => JSON.stringify(a).localeCompare(JSON.stringify(b2)))) : item.id);
+    const key2 = order === "effective" ? JSON.stringify([identity, at4]) : identity;
+    if (!groups.has(key2)) groups.set(key2, { id: key2, at: at4, items: [] });
+    const group = groups.get(key2);
+    group.items.push(item);
+    group.at = Math.min(group.at, at4);
+  }
+  return [...groups.values()].toSorted((a, b2) => b2.at - a.at || a.id.localeCompare(b2.id));
+}
+function relatedExperiences(group, groups) {
+  const coordinates = (item) => experienceSources(item).filter((ref2) => ref2.sessionId && ref2.startSeq != null && ref2.endSeq != null).map((ref2) => JSON.stringify([ref2.sessionId, ref2.sessionCreatedAt, ref2.startSeq, ref2.endSeq]));
+  const sources = new Set(group.items.flatMap(coordinates));
+  return groups.filter((other) => other.id !== group.id && other.items.some((item) => coordinates(item).some((key2) => sources.has(key2))));
+}
+
+// packages/client/src/experience-schedule.js
+var import_react16 = require("react");
+var minute = 6e4;
+var steps = [1, 2, 5, 10, 15, 30, 60, 120, 180, 360, 720, 1440, 2880, 4320, 10080, 20160, 43200, 86400, 525600];
+var lanes = ["mood", "growth"];
+var clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
+var clock = (at4) => new Date(at4).toLocaleTimeString(getClientUiSettings().locale, { hour: "2-digit", minute: "2-digit", hour12: false });
+var day = (at4) => new Date(at4).toLocaleDateString(getClientUiSettings().locale, { month: "short", day: "numeric" });
+var stamp = (at4) => day(at4) + " " + clock(at4);
+var inset = 40;
+function scheduleMarks(groups, lane, msPerPixel) {
+  const marks = [];
+  for (const group of groups) {
+    const items2 = group.items.filter((item) => item.type === lane);
+    if (!items2.length) continue;
+    const last = marks.at(-1);
+    if (last && last.at - group.at < 70 * msPerPixel) last.groups.push({ ...group, items: items2 });
+    else marks.push({ at: group.at, groups: [{ ...group, items: items2 }] });
+  }
+  return marks;
+}
+function scheduleTicks(newest, oldest, msPerPixel) {
+  const step = (steps.find((n) => n * minute >= 76 * msPerPixel) ?? steps.at(-1)) * minute;
+  const offset2 = new Date(newest).getTimezoneOffset() * minute;
+  const ticks = [];
+  for (let at4 = Math.floor((newest - offset2) / step) * step + offset2; at4 >= oldest; at4 -= step) {
+    ticks.push({ at: at4, major: true, label: step >= 864e5 || clock(at4) === "00:00" ? day(at4) : clock(at4) });
+    if (at4 - step / 2 >= oldest) ticks.push({ at: at4 - step / 2, major: false, label: "" });
+  }
+  return ticks;
+}
+function ExperienceSchedule({ groups, selected, choose, title: title2, label, summary, more, empty: empty3, active }) {
+  const scroll = (0, import_react16.useRef)(null), pending2 = (0, import_react16.useRef)(null);
+  const [now, setNow] = (0, import_react16.useState)(Date.now);
+  const [focus, setFocus] = (0, import_react16.useState)(null);
+  const [size2, setSize] = (0, import_react16.useState)(560);
+  const [top, setTop] = (0, import_react16.useState)(0);
+  const [scale, setScale] = (0, import_react16.useState)(null);
+  const first = groups[0]?.at ?? now, last = groups.at(-1)?.at ?? now;
+  const end = Math.max(now, first);
+  const unit = scale ?? clamp((first - (groups[Math.min(groups.length - 1, 6)]?.at ?? first)) / Math.max(200, size2 - 130), minute / 10, minute * 18);
+  const span = Math.max(size2, (end - last) / unit + inset + size2 * 0.75);
+  const height = Math.min(6e6, span);
+  const ratio = (span - size2) / Math.max(1, height - size2) || 1;
+  const position = (at4) => inset + (end - at4) / unit;
+  const offset2 = top * ratio;
+  const y2 = (at4) => position(at4) - offset2 + top;
+  const ticks = scheduleTicks(end - Math.max(0, offset2 - size2 - inset) * unit, end - (offset2 + 2 * size2) * unit, unit);
+  const [cluster, setCluster] = (0, import_react16.useState)(null);
+  const jump = (at4) => {
+    const el = scroll.current;
+    if (el) {
+      el.scrollTop = Math.max(0, (position(at4) - inset - 12) / ratio);
+      setTop(el.scrollTop);
+    }
+  };
+  const zoom = (factor, anchor = size2 / 2) => {
+    const next = clamp(unit * factor, 1e3, 864e5);
+    if (next === unit) return;
+    pending2.current = { at: end - (offset2 + anchor - inset) * unit, anchor };
+    setScale(next);
+    setCluster(null);
+  };
+  (0, import_react16.useLayoutEffect)(() => {
+    const el = scroll.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(() => {
+      if (el.clientHeight) setSize(el.clientHeight);
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+  (0, import_react16.useEffect)(() => {
+    const timer = setInterval(() => setNow(Date.now()), 6e4);
+    return () => clearInterval(timer);
+  }, []);
+  const previousEnd = (0, import_react16.useRef)(end);
+  (0, import_react16.useLayoutEffect)(() => {
+    const elapsed = end - previousEnd.current;
+    previousEnd.current = end;
+    const el = scroll.current;
+    if (el && elapsed && top > 0 && !pending2.current) {
+      el.scrollTop = (offset2 + elapsed / unit) / ratio;
+      setTop(el.scrollTop);
+    }
+  }, [end]);
+  const initialized = (0, import_react16.useRef)(false);
+  (0, import_react16.useLayoutEffect)(() => {
+    if (!groups.length || !scroll.current) return;
+    if (!initialized.current) {
+      initialized.current = true;
+      setScale(unit);
+      if (position(first) > size2 * 0.7) jump(first);
+    }
+    if (pending2.current) {
+      const { at: at4, anchor } = pending2.current;
+      scroll.current.scrollTop = Math.max(0, (position(at4) - anchor) / ratio);
+      setTop(scroll.current.scrollTop);
+      pending2.current = null;
+    }
+  }, [unit, groups.length, size2]);
+  (0, import_react16.useLayoutEffect)(() => {
+    if (!active || !scroll.current) return;
+    scroll.current.closest?.(".dcc-body")?.scrollTo?.(0, 0);
+    if (!selected) return;
+    const group = groups.find((g) => g.id === selected);
+    if (group && (position(group.at) < offset2 || position(group.at) > offset2 + size2 - 64)) jump(group.at);
+  }, [active, selected]);
+  (0, import_react16.useEffect)(() => {
+    const el = scroll.current;
+    if (!el) return;
+    const wheel = (e) => {
+      if (!(e.ctrlKey || e.metaKey) || !e.deltaY) return;
+      e.preventDefault();
+      zoom(Math.exp(clamp(e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? size2 : 1), -200, 200) / 300), e.clientY - el.getBoundingClientRect().top);
+    };
+    el.addEventListener("wheel", wheel, { passive: false });
+    return () => el.removeEventListener("wheel", wheel);
+  });
+  const control = (text3, fn, props = {}) => (0, import_react16.createElement)("button", { type: "button", onClick: fn, ...props }, text3);
+  const open2 = (g, lane) => {
+    setCluster(null);
+    choose(g.id, lane);
+  };
+  const columns = focus === "mood" ? "var(--ruler) minmax(0,1fr) 60px" : focus === "growth" ? "var(--ruler) 60px minmax(0,1fr)" : "var(--ruler) minmax(0,1fr) minmax(0,1fr)";
+  return (0, import_react16.createElement)(
+    "div",
+    { className: "dtx-schedule", hidden: !active, style: { "--columns": columns } },
+    (0, import_react16.createElement)(
+      "div",
+      { className: "dtx-tools" },
+      (0, import_react16.createElement)("span", null, translate("experiences.rulerHelp")),
+      control(translate("experiences.latest"), () => jump(first), { disabled: !groups.length }),
+      control(translate("experiences.now"), () => jump(end)),
+      control("\u2212", () => zoom(2), { "aria-label": translate("experiences.zoomOut"), disabled: unit >= 864e5 }),
+      control("+", () => zoom(0.5), { "aria-label": translate("experiences.zoomIn"), disabled: unit <= 1e3 })
+    ),
+    (0, import_react16.createElement)(
+      "div",
+      { className: "dtx-frame" },
+      (0, import_react16.createElement)("div", { className: "dtx-head" }, (0, import_react16.createElement)("span", null, translate("experiences.time")), lanes.map((lane) => control(translate("experiences." + lane), () => setFocus(focus === lane ? null : lane), { key: lane, "data-lane": lane, "aria-pressed": focus === lane, title: translate("experiences.focusLane") }))),
+      (0, import_react16.createElement)(
+        "div",
+        {
+          ref: scroll,
+          className: "dtx-scroll",
+          tabIndex: 0,
+          role: "region",
+          "aria-label": translate("experiences.list"),
+          onScroll: (e) => setTop(e.currentTarget.scrollTop),
+          onKeyDown: (e) => {
+            if (["+", "=", "-"].includes(e.key)) {
+              e.preventDefault();
+              zoom(e.key === "-" ? 2 : 0.5);
+            }
+          }
+        },
+        (0, import_react16.createElement)(
+          "div",
+          { className: "dtx-plane", style: { height } },
+          ticks.filter((tick) => position(tick.at) > inset + 48).map((tick) => (0, import_react16.createElement)("div", { key: tick.at, className: "dtx-tick", "data-major": tick.major, style: { top: y2(tick.at) } }, (0, import_react16.createElement)("time", null, tick.label))),
+          (0, import_react16.createElement)("div", { className: "dtx-now", style: { top: y2(end) } }, (0, import_react16.createElement)("time", null, translate("experiences.now"), (0, import_react16.createElement)("br"), day(end), (0, import_react16.createElement)("br"), clock(end))),
+          (0, import_react16.createElement)("div", { className: "dtx-columns" }, (0, import_react16.createElement)("div", null), lanes.map((lane) => (0, import_react16.createElement)(
+            "div",
+            { key: lane, className: "dtx-lane", "data-lane": lane, "data-focus": focus === lane },
+            scheduleMarks(groups, lane, unit).filter((mark) => position(mark.at) >= offset2 - size2 && position(mark.at) <= offset2 + 2 * size2).map((mark) => {
+              const g = mark.groups[0], item = g.items[0], count = mark.groups.length;
+              const text3 = title2(item), state = label(item);
+              return (0, import_react16.createElement)(
+                "button",
+                {
+                  type: "button",
+                  key: g.id,
+                  className: "dtv-experience-row",
+                  "data-muted": item.revoked || item.status !== "applied",
+                  "aria-current": mark.groups.some((x2) => x2.id === selected),
+                  "aria-label": [stamp(mark.at), text3, state, count > 1 ? translate("experiences.bundle", { count }) : ""].join(" "),
+                  title: text3,
+                  style: { top: y2(mark.at) },
+                  onClick: () => count > 1 ? setCluster({ groups: mark.groups, lane }) : open2(g, lane)
+                },
+                (0, import_react16.createElement)("span", { className: "dtx-meta" }, (0, import_react16.createElement)("time", null, clock(mark.at)), (0, import_react16.createElement)("span", null, state), count > 1 && (0, import_react16.createElement)("b", null, "\xD7" + count)),
+                (0, import_react16.createElement)("strong", null, text3),
+                (0, import_react16.createElement)("small", null, summary(item))
+              );
+            })
+          ))),
+          !groups.length && (0, import_react16.createElement)("div", { className: "dtx-empty" }, empty3)
+        )
+      ),
+      groups.length > 0 && (0, import_react16.createElement)("div", { className: "dtx-foot" }, stamp(end - Math.max(0, offset2 - inset) * unit), more),
+      cluster && (0, import_react16.createElement)(
+        "div",
+        { className: "dtx-cluster" },
+        control(translate("experiences.back"), () => setCluster(null)),
+        (0, import_react16.createElement)("h3", null, translate("experiences.bundle", { count: cluster.groups.length })),
+        cluster.groups.map((g) => {
+          const item = g.items[0];
+          const source = item.sessionId || item.refs?.[0]?.sessionId;
+          const time = new Date(g.at).toLocaleString(getClientUiSettings().locale, { hour12: false });
+          return control([time, title2(item), summary(item), source].filter(Boolean).join("  \xB7  "), () => open2(g, cluster.lane), { key: g.id });
+        })
+      )
+    )
+  );
+}
+
+// packages/client/src/personality-experiences.js
+var path = "/personalities/experiences";
+var date = (at4) => Number.isFinite(at4) ? new Date(at4).toLocaleString(getClientUiSettings().locale) : translate("experiences.unknown");
+var statusKeys = /* @__PURE__ */ new Set(["applied", "unchanged", "skipped", "failed", "pending", "rejected", "candidate", "deferred"]);
+var status = (value) => translate(`experiences.status.${statusKeys.has(value) ? value : "unknown"}`);
+var button = (label, onClick, disabled = false, primary = false) => (0, import_react17.createElement)("button", { type: "button", className: "dcc-button" + (primary ? " dcc-primary" : ""), onClick, disabled }, translate(label));
+var reasonCodes = /* @__PURE__ */ new Set(["selection-or-revision-changed", "automatic-disabled", "manual-mood-active", "unrelated-repair", "no-meaningful-change", "repair-or-clarification", "automatic-assessment", "no-completed-human-turn", "repeated-pending-event", "host-stopped", "assessment-failed", "reference-unavailable", "source-error", "original-unavailable", "source-version-unavailable", "assessment-rejected", "stale-growth-assessment", "same-self-understanding", "growth-save-failed", "no-grounded-change", "manual-edit", "resource-import", "resource-bind", "resource-binding", "growth-waiting", "whole-revision-rollback", "growth-effect-unavailable", "growth-effect-not-withdrawn", "growth-field-changed", "growth-dependent-revision", "revision-changed", "already-reviewed", "assessment-budget", "repeated-event", "PERSONALITY_ASSESSMENT_SCHEMA", "INVALID_EVOLUTION"]);
+var reason = (value) => reasonCodes.has(value) ? translate("experiences.reason." + value) : value;
+var moodName = (mood) => mood.family ? wheelWord(mood.family, mood.intensity, mood.variant) : mood.feeling;
+var moodSummary = (value) => Array.isArray(value) ? value.map((mood) => `${moodName(mood)} ${mood.intensity}/${mood.family ? 3 : 5}`).join(" \xB7 ") || translate("experiences.neutral") : null;
+var title = (item) => {
+  if (item.type === "mood" && item.status === "applied" && Array.isArray(item.before) && Array.isArray(item.after)) return `${moodSummary(item.before)} \u2192 ${moodSummary(item.after)}`;
+  if (item.type === "growth" && item.status === "applied") return (typeof item.after === "string" ? item.after : item.after?.after) || reason(item.reason) || translate("experiences.noReason");
+  return reason(item.reason) || translate("experiences.noReason");
+};
+function Value({ value }) {
+  if (value == null) return (0, import_react17.createElement)("p", { className: "dcc-note" }, translate("experiences.unknown"));
+  if (Array.isArray(value)) return value.length ? (0, import_react17.createElement)("ul", { className: "dtv-experience-value-list" }, value.map((entry, index) => (0, import_react17.createElement)("li", { key: index }, (0, import_react17.createElement)(Value, { value: entry })))) : (0, import_react17.createElement)("p", { className: "dcc-note" }, translate("personality.noMood"));
+  if (typeof value !== "object") return (0, import_react17.createElement)("p", null, String(value) || translate("common.none"));
+  if (value.family || value.feeling) return (0, import_react17.createElement)(
+    "div",
+    null,
+    (0, import_react17.createElement)("strong", null, value.family ? wheelWord(value.family, value.intensity, value.variant) : value.feeling),
+    (0, import_react17.createElement)("p", { className: "dcc-note" }, translate("experiences.intensity", { intensity: value.intensity, max: value.family ? 3 : 5 })),
+    value.reason && (0, import_react17.createElement)("p", null, reason(value.reason))
+  );
+  const fields2 = { after: "personality.after", before: "personality.before", behavior: "personality.behavior", boundary: "personality.boundary", personality: "character.field.personality", description: "character.field.description", reason: "personality.reason", moods: "experiences.mood", manual: "experiences.manual", event: "experiences.automatic" };
+  const entries2 = Object.entries(value).filter(([key2]) => fields2[key2]);
+  return entries2.length ? (0, import_react17.createElement)("dl", null, entries2.map(([key2, entry]) => (0, import_react17.createElement)("div", { key: key2 }, (0, import_react17.createElement)("dt", null, translate(fields2[key2])), (0, import_react17.createElement)("dd", null, (0, import_react17.createElement)(Value, { value: entry }))))) : (0, import_react17.createElement)("p", { className: "dcc-note" }, translate("experiences.unknown"));
+}
+function Values({ before, after }) {
+  return (0, import_react17.createElement)("div", { className: "dtv-experience-values" }, ...[["before", before], ["after", after]].map(([key2, value]) => (0, import_react17.createElement)(
+    "div",
+    { key: key2 },
+    (0, import_react17.createElement)("strong", null, translate("experiences." + key2)),
+    (0, import_react17.createElement)(Value, { value })
+  )));
+}
+function ExperiencePreview({ preview, busy: busy2, cancel, confirm }) {
+  return (0, import_react17.createElement)(
+    "section",
+    { className: "dtv-experience-preview", "aria-label": translate("experiences.preview"), tabIndex: -1 },
+    (0, import_react17.createElement)("h3", null, translate(preview.action === "restore" ? "experiences.restoreTitle" : "experiences.undoTitle")),
+    (0, import_react17.createElement)(Values, preview),
+    preview.blocked && (0, import_react17.createElement)("p", { role: "alert", className: "dcc-status", "data-error": true }, reason(preview.blocked)),
+    (0, import_react17.createElement)("h4", null, translate("experiences.affected")),
+    preview.affected?.length ? (0, import_react17.createElement)("ul", null, preview.affected.map((item) => (0, import_react17.createElement)("li", { key: item.id }, reason(item.reason) || item.id))) : (0, import_react17.createElement)("p", null, translate("experiences.noAffected")),
+    Boolean(preview.cards?.length) && (0, import_react17.createElement)("p", null, translate("experiences.sharedCards", { cards: preview.cards.join(", ") })),
+    (0, import_react17.createElement)("p", { className: "dcc-note" }, translate("experiences.futureOnly")),
+    (0, import_react17.createElement)("div", { className: "dcc-actions" }, button("common.cancel", cancel, busy2), button(preview.action === "restore" ? "experiences.confirmRestore" : "experiences.confirmUndo", confirm, busy2 || Boolean(preview.blocked), true))
+  );
+}
+function PersonalityExperiences({ sessionId, personalityId, initialScope = personalityId ? "personality" : "session", openSession, close: close2 }) {
+  const [scope, setScope] = (0, import_react17.useState)(initialScope);
+  const [card, setCard] = (0, import_react17.useState)(personalityId ?? "");
+  const [items2, setItems] = (0, import_react17.useState)([]);
+  const [cursor, setCursor] = (0, import_react17.useState)(null);
+  const [filters, setFilters] = (0, import_react17.useState)({ type: "", diagnostics: false, session: "", from: "", to: "", order: "event" });
+  const [selected, setSelected] = (0, import_react17.useState)(null);
+  const [lane, setLane] = (0, import_react17.useState)(null);
+  const inspect = (id, type) => {
+    setSelected(id);
+    setLane(type);
+    setPreview(null);
+    setSource(null);
+    setNotice("");
+  };
+  (0, import_react17.useEffect)(() => {
+    if (lane) detail.current?.focus();
+  }, [selected, lane]);
+  const [busy2, setBusy] = (0, import_react17.useState)(false);
+  const [error, setError] = (0, import_react17.useState)("");
+  const [loaded, setLoaded] = (0, import_react17.useState)(false);
+  const [refresh, setRefresh] = (0, import_react17.useState)(0);
+  const [preview, setPreview] = (0, import_react17.useState)(null);
+  const [source, setSource] = (0, import_react17.useState)(null);
+  const [visited, setVisited] = (0, import_react17.useState)(false);
+  const [notice, setNotice] = (0, import_react17.useState)("");
+  const life = (0, import_react17.useRef)(0), lock = (0, import_react17.useRef)(false), detail = (0, import_react17.useRef)(null), sourceNode = (0, import_react17.useRef)(null), previewNode = (0, import_react17.useRef)(null);
+  const sourceTitle = (0, import_react17.useId)();
+  const previousTarget = (0, import_react17.useRef)(null);
+  const target = scope === "session" ? sessionId && `sessionId=${encodeURIComponent(sessionId)}` : card && `personalityId=${encodeURIComponent(card)}`;
+  (0, import_react17.useEffect)(() => {
+    const generation = ++life.current, controller2 = new AbortController();
+    if (previousTarget.current !== target) {
+      setItems([]);
+      setCursor(null);
+      setLoaded(false);
+      setSelected(null);
+      setLane(null);
+      previousTarget.current = target;
+    }
+    setPreview(null);
+    setSource(null);
+    if (!target) {
+      setLoaded(true);
+      return;
+    }
+    setBusy(true);
+    resourceApi(`${path}?${target}&limit=100`, { signal: controller2.signal }).then((result) => {
+      if (generation !== life.current) return;
+      setItems(result.items);
+      setCursor(result.nextCursor ?? null);
+      setLoaded(true);
+    }).catch((failure) => {
+      if (!controller2.signal.aborted && generation === life.current) setError(failure.message);
+    }).finally(() => {
+      if (generation === life.current) setBusy(false);
+    });
+    return () => {
+      ++life.current;
+      controller2.abort();
+    };
+  }, [target, refresh]);
+  (0, import_react17.useEffect)(() => {
+    const reload = () => setRefresh((value) => value + 1);
+    window.addEventListener(CLIENT_REFRESH_EVENT, reload);
+    return () => window.removeEventListener(CLIENT_REFRESH_EVENT, reload);
+  }, []);
+  (0, import_react17.useEffect)(() => {
+    if (!card && items2.length) setCard(items2.find((item) => item.personalityId)?.personalityId ?? "");
+  }, [items2, card]);
+  (0, import_react17.useEffect)(() => {
+    if (preview) previewNode.current?.focus();
+  }, [preview]);
+  (0, import_react17.useEffect)(() => {
+    if (source) sourceNode.current?.focus();
+  }, [source]);
+  const run = async (operation) => {
+    if (lock.current) return;
+    lock.current = true;
+    setBusy(true);
+    setError("");
+    const generation = life.current;
+    try {
+      await operation(() => generation === life.current);
+    } catch (failure) {
+      if (generation === life.current) {
+        setError(reason(failure.code) || failure.message);
+        setPreview(null);
+        if (failure.status === 409) setRefresh((value) => value + 1);
+      }
+    } finally {
+      lock.current = false;
+      if (generation === life.current) setBusy(false);
+    }
+  };
+  const more = () => run(async (current4) => {
+    const result = await resourceApi(`${path}?${target}&limit=100&beforeId=${encodeURIComponent(cursor)}`);
+    if (current4()) {
+      setItems((previous) => [...previous, ...result.items.filter((item) => !previous.some((row) => row.id === item.id))]);
+      setCursor(result.nextCursor ?? null);
+    }
+  });
+  const groups = experienceGroups(items2, filters), group = groups.find((row) => row.id === selected) ?? groups[0];
+  const related = group ? relatedExperiences(group, groups) : [];
+  const cards = [...new Set([card, ...items2.map((item) => item.personalityId)].filter(Boolean))];
+  const sessions = [...new Set(items2.flatMap((item) => [item.sessionId, ...experienceSources(item).map((ref2) => ref2.sessionId)]).filter(Boolean))];
+  const change = (key2, value) => {
+    setFilters((previous) => ({ ...previous, [key2]: value }));
+    setPreview(null);
+    setSource(null);
+    setNotice("");
+    setLane(null);
+  };
+  const readSource = (item, index) => run(async (current4) => {
+    const result = await resourceApi(`${path}/source`, { method: "POST", body: JSON.stringify({ id: item.id, index }) });
+    if (current4()) {
+      setSource({ ...result, itemId: item.id });
+      setPreview(null);
+    }
+  });
+  const prepare = (item) => run(async (current4) => {
+    const result = await resourceApi(`${path}/preview`, { method: "POST", body: JSON.stringify({ id: item.id }) });
+    if (current4()) {
+      setPreview({ ...result, id: item.id });
+      setSource(null);
+    }
+  });
+  const apply5 = () => run(async (current4) => {
+    await resourceApi(`${path}/apply`, { method: "POST", body: JSON.stringify({ id: preview.id, token: preview.token }) });
+    if (current4()) {
+      setNotice(translate(preview.action === "restore" ? "experiences.restored" : "experiences.undone"));
+      setPreview(null);
+      setRefresh((value) => value + 1);
+      window.dispatchEvent(new Event(CLIENT_REFRESH_EVENT));
+    }
+  });
+  const visit3 = async (id) => {
+    try {
+      await openSession(id);
+      setVisited(true);
+    } catch (failure) {
+      setError(failure.message);
+    }
+  };
+  const filterSelect = (key2, label, choices) => (0, import_react17.createElement)("label", { className: "dcc-field" }, translate(label), (0, import_react17.createElement)("select", { className: "dcc-select", value: filters[key2], onChange: (event) => change(key2, event.target.value) }, choices.map(([value, text3]) => (0, import_react17.createElement)("option", { key: value, value }, text3))));
+  return (0, import_react17.createElement)(
+    "section",
+    { className: "dcc-panel dtv-experiences", "aria-label": translate("experiences.title") },
+    (0, import_react17.createElement)("header", { className: "dcc-header" }, (0, import_react17.createElement)("h2", { className: "dcc-title" }, translate("experiences.title")), button("common.refresh", () => {
+      setError("");
+      setNotice("");
+      setRefresh((value) => value + 1);
+    }, busy2), close2 && (0, import_react17.createElement)("button", { type: "button", className: "dcc-close", onClick: close2, "aria-label": translate("panel.close", { title: translate("experiences.title") }) }, "\xD7")),
+    (0, import_react17.createElement)(
+      "div",
+      { className: "dcc-body" },
+      (0, import_react17.createElement)(
+        "nav",
+        { className: "dtx-scopes", "aria-label": translate("experiences.scope") },
+        ...["session", "personality"].map((value) => (0, import_react17.createElement)("button", { key: value, className: "dcc-button", type: "button", "aria-pressed": scope === value, disabled: busy2 || (value === "session" ? !sessionId : !card), onClick: () => {
+          setScope(value);
+          setLane(null);
+        } }, translate("experiences." + value)))
+      ),
+      (0, import_react17.createElement)(
+        "details",
+        { className: "dtx-options" },
+        (0, import_react17.createElement)("summary", null, translate("experiences.filters")),
+        (0, import_react17.createElement)("p", { className: "dcc-note" }, translate(scope === "session" ? "experiences.sessionHelp" : "experiences.personalityHelp")),
+        filters.order === "event" && items2.some((item) => !Number.isFinite(item.occurredAt)) && (0, import_react17.createElement)("p", { className: "dcc-note" }, translate("experiences.unknownEventTime")),
+        !target && (0, import_react17.createElement)("p", { role: "status" }, translate("experiences.noTarget")),
+        cards.length > 1 && (0, import_react17.createElement)("label", { className: "dcc-field" }, translate("nav.personality"), (0, import_react17.createElement)("select", { className: "dcc-select", value: card, disabled: busy2, onChange: (event) => setCard(event.target.value) }, cards.map((id) => (0, import_react17.createElement)("option", { key: id, value: id }, items2.find((item) => item.personalityId === id)?.personalityName || id)))),
+        (0, import_react17.createElement)(
+          "div",
+          { className: "dtv-experience-filters" },
+          filterSelect("type", "experiences.type", [["", translate("experiences.all")], ["mood", translate("experiences.mood")], ["growth", translate("experiences.growth")]]),
+          filterSelect("session", "experiences.sessionFilter", [["", translate("experiences.all")], ...sessions.map((id) => [id, id])]),
+          filterSelect("order", "experiences.order", [["event", translate("experiences.eventTime")], ["effective", translate("experiences.effectiveTime")]]),
+          ...["from", "to"].map((key2) => (0, import_react17.createElement)("label", { key: key2, className: "dcc-field" }, translate("experiences." + key2), (0, import_react17.createElement)("input", { type: "date", className: "dcc-input", value: filters[key2], onChange: (event) => change(key2, event.target.value) })))
+        )
+      ),
+      (0, import_react17.createElement)("label", { className: "dcc-check dtx-diagnostics", title: translate("experiences.diagnostics") }, (0, import_react17.createElement)("input", { type: "checkbox", checked: filters.diagnostics, onChange: (event) => change("diagnostics", event.target.checked) }), translate("experiences.showDiagnostics")),
+      error && (0, import_react17.createElement)("p", { role: "alert", className: "dcc-status", "data-error": true }, error),
+      (0, import_react17.createElement)("p", { className: "dcc-note", role: "status" }, busy2 ? translate("common.loading") : notice),
+      visited && (0, import_react17.createElement)("div", { className: "dcc-status" }, translate("experiences.kept"), sessionId && button("experiences.returnSession", () => visit3(sessionId))),
+      (0, import_react17.createElement)(ExperienceSchedule, {
+        key: JSON.stringify([target, filters]),
+        groups,
+        selected,
+        active: !lane || !group,
+        choose: inspect,
+        title,
+        summary: (item) => {
+          const changed = Array.isArray(item.after) && item.after.find((value) => !item.before?.some((old) => old.family === value.family && old.updatedAt === value.updatedAt && old.reason === value.reason));
+          return changed?.reason || (item.status === "applied" ? reason(item.reason) : item.personalityName);
+        },
+        label: (item) => item.revoked ? translate("experiences.revoked") : item.review ? translate("experiences.review") : item.faded ? translate("experiences.expired") : status(item.status),
+        empty: loaded && translate("experiences.empty"),
+        more: cursor && button("experiences.more", more, busy2)
+      }),
+      lane && group && (0, import_react17.createElement)(
+        "section",
+        { ref: detail, tabIndex: -1, className: "dtv-experience-detail", "aria-label": translate("experiences.detail") },
+        (0, import_react17.createElement)("div", { className: "dtx-return" }, button("experiences.toScale", () => {
+          setLane(null);
+          setSource(null);
+          setPreview(null);
+        }), (0, import_react17.createElement)("time", null, date(group.at))),
+        group.items.toSorted((a, b2) => Number(b2.type === lane) - Number(a.type === lane)).map((item) => (0, import_react17.createElement)(
+          "article",
+          { key: item.id, className: "dtv-experience-impact" },
+          (0, import_react17.createElement)("h4", null, translate("experiences." + item.type), " \xB7 ", item.personalityName || item.personalityId),
+          (0, import_react17.createElement)("p", null, reason(item.reason) || translate("experiences.noReason")),
+          (0, import_react17.createElement)("p", { className: "dcc-note" }, item.revoked ? translate("experiences.revoked") : status(item.status), item.review && " \xB7 " + translate("experiences.review")),
+          (item.before != null || item.after != null) && (0, import_react17.createElement)(Values, { before: item.before, after: item.after }),
+          (0, import_react17.createElement)("p", { className: "dcc-note" }, translate("experiences.assessedAt", { at: date(item.at) })),
+          (0, import_react17.createElement)("p", { className: "dcc-note" }, translate("experiences.delivery"), ": ", item.delivery ? translate("experiences.deliveredAt", { session: item.delivery.sessionId ?? "\u2014", turn: item.delivery.turn ?? "\u2014", step: item.delivery.step ?? "\u2014", at: date(item.delivery.at) }) : translate("experiences.unverified")),
+          (0, import_react17.createElement)("p", { className: "dcc-note" }, translate("experiences.deliveryHelp")),
+          item.faded && (0, import_react17.createElement)("p", { className: "dcc-note" }, translate("experiences.faded")),
+          (0, import_react17.createElement)("h4", null, translate("experiences.sources")),
+          (item.refs ?? []).length ? item.refs.map((ref2, index) => (0, import_react17.createElement)("div", { key: index }, (0, import_react17.createElement)("button", { type: "button", className: "dcc-button", disabled: busy2, onClick: () => readSource(item, index) }, translate("experiences.readSource", { session: (ref2.kind === "external" ? ref2.origin : ref2)?.sessionId ?? ref2.source ?? translate("experiences.unknown"), start: (ref2.kind === "external" ? ref2.origin : ref2)?.startSeq ?? "\u2014", end: (ref2.kind === "external" ? ref2.origin : ref2)?.endSeq ?? "\u2014" })))) : (0, import_react17.createElement)("p", { className: "dcc-note" }, translate("experiences.noSource")),
+          item.canUndo && button(item.revoked ? "experiences.restore" : "experiences.undo", () => prepare(item), busy2),
+          Boolean(item.operations?.length) && (0, import_react17.createElement)("details", null, (0, import_react17.createElement)("summary", null, translate("experiences.operations")), (0, import_react17.createElement)("ul", null, item.operations.map((op2, index) => (0, import_react17.createElement)("li", { key: index }, date(op2.at), " \xB7 ", op2.action === "undo" ? translate("experiences.revoked") : op2.action === "restore" ? translate("experiences.restored") : op2.action))))
+        )),
+        Boolean(related.length) && (0, import_react17.createElement)(
+          "nav",
+          { className: "dtv-experience-related", "aria-label": translate("experiences.related") },
+          (0, import_react17.createElement)("h4", null, translate("experiences.related")),
+          (0, import_react17.createElement)("p", { className: "dcc-note" }, translate("experiences.sharedEvidence")),
+          related.map((other) => (0, import_react17.createElement)("button", { key: other.id, type: "button", className: "dcc-button", onClick: () => inspect(other.id, other.items[0].type) }, other.items.map(title).join(" / ")))
+        )
+      ),
+      source && (0, import_react17.createElement)(
+        "section",
+        { ref: sourceNode, tabIndex: -1, className: "dtv-experience-preview", "aria-labelledby": sourceTitle },
+        (0, import_react17.createElement)("h3", { id: sourceTitle }, translate("experiences.sourcePreview")),
+        (0, import_react17.createElement)("p", null, translate("experiences.sourceLocation", { session: source.sessionId ?? "\u2014", turn: source.turn ?? translate("experiences.unknown") })),
+        (0, import_react17.createElement)("pre", { className: "dtv-experience-original" }, source.text),
+        (0, import_react17.createElement)("p", { className: "dcc-note" }, translate("experiences.openHelp")),
+        (0, import_react17.createElement)("div", { className: "dcc-actions" }, button("experiences.back", () => setSource(null)), openSession && source.sessionId && button("experiences.openSession", () => visit3(source.sessionId)))
+      ),
+      preview && (0, import_react17.createElement)("div", { ref: previewNode, tabIndex: -1 }, (0, import_react17.createElement)(ExperiencePreview, { preview, busy: busy2, cancel: () => setPreview(null), confirm: apply5 }))
+    )
+  );
+}
+async function openExperienceSource(ctx, sessionId) {
+  await ctx.uiWorkspace.openSession(sessionId);
+  ctx.get?.("uiConversation")?.binding(sessionId)?.activate("chat");
+}
+function SessionExperiences({ sessionId, actions, openSource, activateChat }) {
+  const visit3 = (id) => {
+    if (id !== sessionId) return openSource(id);
+    activateChat(id);
+    actions.setView("chat");
+  };
+  return (0, import_react17.createElement)(
+    "div",
+    { className: "dtv-experience-view" },
+    (0, import_react17.createElement)(PersonalityExperiences, { key: sessionId, sessionId, initialScope: "session", openSession: visit3 })
+  );
+}
+function registerExperienceView(ctx, findConversationStore2) {
+  ctx.slots.inject("conversation.view", () => ctx.slots.register({
+    name: "conversation.view",
+    id: "tavern-experiences",
+    order: 21,
+    label: () => translate("experiences.tab"),
+    store: findConversationStore2(ctx.slots),
+    inject: () => ({
+      openSource: (id) => openExperienceSource(ctx, id),
+      activateChat: (id) => ctx.get?.("uiConversation")?.binding(id)?.activate("chat")
+    })
+  }, SessionExperiences));
+}
+
+// packages/client/src/personality-experiences-styles.js
+var experiencesCss = `
+.dtv-experiences{width:min(1040px,calc(100vw - 24px));max-width:calc(100vw - 24px)}
+.dtv-experience-view{position:relative;flex:1 1 0;min-height:0;min-width:0;container-type:inline-size}
+.dtv-experience-view .dtv-experiences{position:absolute;inset:0;width:100%;max-width:none;height:100%;border:0;box-shadow:none}
+.dtv-experience-view .dcc-body{flex:1;width:100%;max-width:1140px;margin-inline:auto;box-sizing:border-box}
+.dtv-experiences .dcc-body{display:block;overflow:auto}
+.dtv-experiences .dcc-actions{display:flex;flex-wrap:wrap;gap:8px;margin-block:12px}
+.dtv-experiences .dcc-header{gap:10px}.dtv-experiences .dcc-title{margin:0;flex:1}
+.dtv-experiences .dcc-button[aria-pressed=true]{font-weight:700;border-color:var(--dsw-alias-state-business-primary,#2677d9);background:color-mix(in srgb,var(--dsw-alias-state-business-primary,#2677d9) 12%,var(--dsw-alias-bg-base,#fff))}
+.dtv-experience-filters{display:flex;flex-wrap:wrap;gap:10px;margin-block:16px}.dtv-experience-filters>.dcc-field{flex:1 1 125px;min-width:0}
+.dtv-experiences h3{font-size:16px;margin:0 0 12px}.dtv-experiences h4{font-size:14px;margin:18px 0 8px}.dtv-experiences p{line-height:1.65;overflow-wrap:anywhere}
+.dtv-experience-impact{padding-bottom:20px;margin-bottom:20px;border-bottom:1px solid var(--dsw-alias-border-l2,#d8dee8)}
+.dtv-experience-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-block:14px}
+.dtv-experience-values strong{font-size:12px}.dtv-experiences pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:12px;line-height:1.7;max-height:300px;overflow:auto;background:var(--dsw-alias-bg-l1,#f2f4f7);padding:12px;border-radius:8px}
+.dtv-experience-preview{padding:20px;border:1px solid var(--dsw-alias-border-l2,#d8dee8);border-radius:12px;margin-top:20px}
+.dtv-experiences :is(button,input,select,[tabindex]):focus-visible{outline:2px solid var(--dsw-alias-state-business-primary,#2677d9);outline-offset:2px}
+.dtv-experiences button:disabled{cursor:default;opacity:.55}.dtv-experiences ::selection{background:color-mix(in srgb,var(--dsw-alias-state-business-primary,#2677d9) 25%,transparent)}
+.dtv-experiences{--paper:var(--dsw-alias-bg-base,#fff);--ink:var(--dsw-alias-label-primary,#19212b);--soft:var(--dsw-alias-label-secondary,#606872);--line:var(--dsw-alias-border-l1,#e6e8ec);--blue:var(--dsw-alias-state-business-primary,#4075e9);container-type:inline-size}
+.dtv-experiences .dcc-body{display:flex;flex:1;flex-direction:column;gap:10px;padding:0 16px 16px}
+.dtv-experiences .dcc-body>*{flex-shrink:0}
+.dtv-experiences .dcc-body>p:empty{display:none}
+.dtx-scopes{display:flex;gap:20px;border-bottom:1px solid var(--line)}
+.dtv-experiences .dtx-scopes .dcc-button{position:relative;border:0;border-radius:0;padding:10px 0;background:none;color:var(--soft);font-size:14px}
+.dtv-experiences .dtx-scopes .dcc-button[aria-pressed=true]{color:var(--blue);font-weight:600}
+.dtx-scopes [aria-pressed=true]::after{content:'';position:absolute;inset:auto 0 -1px;height:2px;background:currentColor}
+.dtx-options{font-size:12px;color:var(--soft)}
+.dtx-options summary{cursor:pointer;width:fit-content;margin-left:auto;line-height:24px}
+.dtx-options[open] summary{margin-bottom:12px}
+.dtx-diagnostics{color:var(--soft);align-items:center;line-height:24px;width:fit-content;max-width:calc(100% - 100px)}
+.dtx-options:not([open])+.dtx-diagnostics{margin-top:-34px}
+.dtx-diagnostics input{accent-color:var(--blue);margin:0}
+.dtx-schedule:not([hidden]){display:flex;flex:1 0 300px;min-height:300px;flex-direction:column;gap:10px;min-width:0;--ruler:68px;font-size:13px}
+.dtx-tools,.dtx-foot,.dtx-return{display:flex;align-items:center;gap:6px;color:var(--soft);font-size:12px}
+.dtx-tools>span{margin-right:auto}
+.dtx-schedule button{font:inherit;color:inherit;cursor:pointer;min-width:0}
+.dtx-tools button,.dtx-cluster button{border:1px solid var(--line);border-radius:6px;background:var(--paper);padding:5px 9px;min-height:29px;min-width:30px}
+.dtx-tools button:hover,.dtx-cluster button:hover,.dtx-head button:hover{background:var(--dsw-alias-bg-hover,#eef1f7)}
+.dtx-frame{position:relative;display:flex;flex:1;min-height:0;flex-direction:column;border:1px solid color-mix(in srgb,var(--soft) 40%,var(--paper));border-radius:10px;overflow:hidden}
+.dtx-head,.dtx-columns{display:grid;grid-template-columns:var(--columns);transition:grid-template-columns .2s ease}
+.dtx-head{flex:none;min-height:40px;border-bottom:1px solid var(--line);overflow:hidden;scrollbar-gutter:stable}
+.dtx-head>span{align-self:center;text-align:center;font-size:11px;color:var(--soft)}
+.dtx-schedule [data-lane=mood]{--accent:#498bf6}
+.dtx-schedule [data-lane=growth]{--accent:#8554dc}
+.dtx-head button,.dtx-lane{border:0;border-inline-start:1px solid var(--line);background:transparent}
+.dtx-head button{font-weight:550;display:flex;gap:6px;align-items:center;justify-content:center;padding:0}
+.dtx-head button:before{content:'';background:var(--accent);width:7px;height:7px;border-radius:50%}
+.dtx-head button[aria-pressed=true]{box-shadow:inset 0 -2px var(--accent);background:color-mix(in srgb,var(--accent) 6%,var(--paper))}
+.dtx-scroll{flex:1;min-height:0;overflow:auto;scrollbar-gutter:stable;overscroll-behavior:contain;overflow-anchor:none}
+.dtx-plane,.dtx-lane{position:relative}
+.dtx-columns{position:absolute;inset:0;pointer-events:none}
+.dtx-lane{container-type:inline-size}
+.dtx-lane[data-focus=true]{background:color-mix(in srgb,var(--accent) 2%,transparent)}
+.dtx-tick,.dtx-now{position:absolute;inset-inline:0;border-top:1px solid color-mix(in srgb,var(--line) 55%,transparent);pointer-events:none}
+.dtx-tick[data-major=true]{border-color:color-mix(in srgb,var(--soft) 22%,var(--paper))}
+.dtx-now{border-color:var(--blue);color:var(--blue)}
+.dtx-plane time{font-variant-numeric:tabular-nums}
+.dtx-tick time,.dtx-now time{display:block;width:calc(var(--ruler) - 12px);padding-inline:6px;font-size:11px;line-height:15px}
+.dtx-tick time{transform:translateY(-50%);background:var(--paper)}
+.dtx-now time{padding-top:3px}
+.dtx-lane .dtv-experience-row{position:absolute;inset-inline:5px;box-sizing:border-box;pointer-events:auto;display:flex;flex-direction:column;align-items:stretch;gap:1px;height:64px;padding:6px 9px;text-align:start;border:1px solid color-mix(in srgb,var(--accent) 27%,var(--line));border-inline-start:3px solid var(--accent);border-radius:5px;background:color-mix(in srgb,var(--accent) 8%,var(--paper));overflow:hidden;color:var(--ink)}
+.dtx-lane .dtv-experience-row[data-muted=true]{border-style:dashed;border-inline-start-style:solid;background:var(--paper);color:var(--soft)}
+.dtx-lane .dtv-experience-row:is(:hover,[aria-current=true]){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--paper))}
+.dtx-meta{display:flex;gap:8px;align-items:center;color:var(--soft);font-size:11px;line-height:15px}
+.dtx-meta b{margin-left:auto;color:var(--ink)}
+.dtx-lane small{font-size:12px;color:var(--soft);line-height:16px}
+.dtx-lane small,.dtx-lane strong,.dtx-meta span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dtx-lane strong{font-weight:500;font-size:13px;line-height:20px}
+.dtx-empty{position:absolute;top:25%;left:var(--ruler);right:0;text-align:center;color:var(--soft);padding:10px;background:var(--paper)}
+.dtx-foot{padding:6px 10px;border-top:1px solid var(--line);justify-content:space-between;font-variant-numeric:tabular-nums}
+.dtx-foot button{min-height:25px;padding:2px 8px}
+.dtx-cluster{position:absolute;inset:0;background:var(--paper);padding:16px;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.dtx-cluster button{text-align:start;overflow-wrap:anywhere}
+.dtx-return{justify-content:space-between;padding-block:8px}
+.dtv-experience-detail,.dtv-experience-preview{width:min(100%,760px);box-sizing:border-box;margin-inline:auto}
+.dtv-experience-detail .dcc-button{overflow-wrap:anywhere;text-align:start}
+@container(max-width:700px){.dtv-experience-values{grid-template-columns:minmax(0,1fr)}.dtv-experience-filters>.dcc-field{flex-basis:40%}.dtv-experience-preview{padding:14px}.dtx-tools{flex-wrap:wrap}.dtx-tools>span{flex-basis:100%}.dtx-schedule:not([hidden]){--ruler:53px}.dtv-experiences .dcc-body{padding-inline:10px}.dtx-head button{font-size:12px}}
+@container(max-width:100px){.dtx-meta span,.dtx-meta b,.dtx-lane small{display:none}.dtx-lane .dtv-experience-row{padding-inline:3px;inset-inline:2px}}
+@media(prefers-reduced-motion:reduce){.dtx-head,.dtx-columns{transition:none}}
+`;
+
+// packages/client/src/personality-panel.js
+var import_react20 = require("react");
 
 // packages/character/src/client-state.js
 function characterGreetingOptions(character) {
@@ -25651,141 +26834,268 @@ function characterEditorPatch(draft) {
   };
 }
 
-// packages/client/src/resource-api.js
-function errorMessage(data3, status) {
-  if (typeof data3?.error === "string") return data3.error;
-  if (typeof data3?.error?.message === "string") return data3.error.message;
-  return `HTTP ${status}`;
-}
-async function resourceApi(path3, options = {}) {
-  const method = String(options.method ?? "GET").toUpperCase();
-  const response = await tavernFetch(`${API_V1}${path3}`, {
-    ...options,
-    headers: {
-      ...method === "GET" || method === "HEAD" ? {} : { "Content-Type": "application/json" },
-      ...options.headers
-    }
-  });
-  const data3 = await response.json().catch(() => null);
-  if (!response.ok || data3?.ok === false) {
-    const error = new Error(errorMessage(data3, response.status));
-    error.status = response.status;
-    error.code = data3?.code ?? data3?.error?.code;
-    error.details = data3?.details ?? data3?.error?.details;
-    throw error;
-  }
-  return data3;
-}
-
 // packages/client/src/personality-mood.js
-var import_react15 = require("react");
+var import_react18 = require("react");
 var empty2 = Object.freeze({ feeling: "", intensity: 3, reason: "" });
-function PersonalityMood({ sessionId, personalityId }) {
-  const [state, setState] = (0, import_react15.useState)(null);
-  const [draft, setDraft] = (0, import_react15.useState)(empty2);
-  const [busy2, setBusy] = (0, import_react15.useState)(false);
-  const [error, setError] = (0, import_react15.useState)("");
-  const writes = (0, import_react15.useRef)(0);
-  const read = (signal) => resourceApi(`/personality-mood?sessionId=${encodeURIComponent(sessionId)}`, { signal });
-  const receive = (result) => {
+var collection = (result) => result.moods ?? (result.mood ? [result.mood] : []);
+var legacyMood = (result) => collection(result).find((mood) => !mood.family);
+function PersonalityMood({ sessionId, personalityId, loadModels }) {
+  const [state, setState] = (0, import_react18.useState)(null);
+  const [draft, setDraft] = (0, import_react18.useState)(empty2);
+  const [editing, setEditing] = (0, import_react18.useState)(null);
+  const [copyName, setCopyName] = (0, import_react18.useState)("");
+  const [busy2, setBusy] = (0, import_react18.useState)(false);
+  const [error, setError] = (0, import_react18.useState)("");
+  const [notice, setNotice] = (0, import_react18.useState)("");
+  const [models, setModels] = (0, import_react18.useState)(null);
+  const [modelError, setModelError] = (0, import_react18.useState)("");
+  const file = (0, import_react18.useRef)(null);
+  const scope = (0, import_react18.useRef)(null);
+  const snapshot = (0, import_react18.useRef)(null);
+  const identity = `${sessionId}\0${personalityId}`;
+  if (scope.current?.identity !== identity) scope.current = { identity, epoch: 0, writes: 0, lock: false };
+  const owner = scope.current;
+  const current4 = (epoch) => scope.current === owner && owner.epoch === epoch;
+  const query = `/personality-mood?sessionId=${encodeURIComponent(sessionId)}&personalityId=${encodeURIComponent(personalityId)}`;
+  const read = (signal) => resourceApi(query, { signal });
+  const receive = (result, resetDraft = false) => {
     if (result.personalityId !== personalityId) {
+      snapshot.current = null;
       setState(null);
       setError(translate("personality.bindingChanged"));
-      return;
+      return false;
     }
-    setState(result);
-    setDraft(result.mood ?? empty2);
+    const next = { ...result, sessionId };
+    snapshot.current = next;
+    setState(next);
+    if (resetDraft) {
+      const mood = legacyMood(result);
+      setDraft(mood ?? empty2);
+      setEditing(mood?.feeling ?? null);
+    }
+    return true;
   };
-  (0, import_react15.useEffect)(() => {
-    const controller2 = new AbortController();
+  (0, import_react18.useEffect)(() => {
+    let active = true;
+    setModels(null);
+    setModelError("");
+    if (loadModels) Promise.resolve().then(loadModels).then((result) => {
+      if (!result.ok) throw new Error(result.error.message);
+      if (active) {
+        setModels(result.value);
+        if (result.value.failures?.length) setModelError(translate("personality.judgeCatalogPartial"));
+      }
+    }).catch((failure) => {
+      if (active) setModelError(failure.message);
+    });
+    return () => {
+      active = false;
+    };
+  }, [loadModels]);
+  (0, import_react18.useEffect)(() => {
+    const controller2 = new AbortController(), epoch = ++owner.epoch;
     let timer, request2 = 0, initialized = false;
+    snapshot.current = null;
     setState(null);
+    setDraft(empty2);
+    setEditing(null);
+    setCopyName("");
+    setBusy(false);
     setError("");
+    setNotice("");
     const refresh = async () => {
       clearTimeout(timer);
       if (document.hidden) return;
-      const current4 = ++request2;
-      const generation = writes.current;
+      const latest = ++request2, generation = owner.writes;
       try {
         const result = await read(controller2.signal);
-        if (controller2.signal.aborted || request2 !== current4 || generation !== writes.current) return;
-        if (!initialized) {
-          receive(result);
-          initialized = true;
-        } else if (result.personalityId === personalityId) setState(result);
-        else {
-          setState(null);
-          setError(translate("personality.bindingChanged"));
-        }
+        if (!current4(epoch) || controller2.signal.aborted || request2 !== latest || generation !== owner.writes || owner.lock) return;
+        const resourceChanged = snapshot.current?.resourceId !== result.resourceId;
+        if (receive(result, !initialized || resourceChanged)) initialized = true;
       } catch (failure) {
-        if (!controller2.signal.aborted) setError(failure.message);
+        if (current4(epoch) && !controller2.signal.aborted && request2 === latest) setError(failure.message);
+      } finally {
+        if (current4(epoch) && !controller2.signal.aborted && request2 === latest) timer = setTimeout(refresh, 3e3);
       }
-      if (!controller2.signal.aborted) timer = setTimeout(refresh, 3e3);
     };
     refresh();
     window.addEventListener(CLIENT_REFRESH_EVENT, refresh);
     document.addEventListener("visibilitychange", refresh);
     return () => {
+      owner.epoch++;
       controller2.abort();
       clearTimeout(timer);
       window.removeEventListener(CLIENT_REFRESH_EVENT, refresh);
       document.removeEventListener("visibilitychange", refresh);
     };
   }, [sessionId, personalityId]);
-  async function commit(fields2) {
-    writes.current++;
+  async function run(operation) {
+    if (owner.lock || snapshot.current?.sessionId !== sessionId || snapshot.current?.personalityId !== personalityId) return;
+    const epoch = owner.epoch;
+    owner.lock = true;
+    owner.writes++;
     setBusy(true);
     setError("");
+    setNotice("");
     try {
-      const result = await resourceApi("/personality-mood", { method: "POST", body: JSON.stringify({ sessionId, personalityId, expectedRevision: state.revision, expectedReplyRevision: state.reply?.revision, ...fields2 }) });
-      if (Object.hasOwn(fields2, "skipNextReply") && result.personalityId === personalityId) setState(result);
-      else receive(result);
+      await operation(() => current4(epoch));
     } catch (failure) {
+      if (!current4(epoch)) return;
       if (failure.status === 409) {
         try {
           const latest = await read();
-          if (latest.personalityId === personalityId) setState(latest);
-          else setState(null);
+          if (current4(epoch)) receive(latest);
         } catch {
-          setState(null);
+          if (current4(epoch)) {
+            snapshot.current = null;
+            setState(null);
+          }
         }
       }
-      setError(failure.message);
+      if (current4(epoch)) setError(failure.message);
     } finally {
-      setBusy(false);
+      owner.lock = false;
+      if (current4(epoch)) setBusy(false);
     }
   }
-  return (0, import_react15.createElement)(
+  async function post(fields2, active) {
+    if (!active()) return null;
+    const saved = snapshot.current;
+    return resourceApi("/personality-mood", { method: "POST", body: JSON.stringify({ sessionId, personalityId, expectedRevision: saved.revision, expectedReplyRevision: saved.reply?.revision, ...fields2 }) });
+  }
+  const commit = (fields2, { resetDraft = false, message } = {}) => run(async (active) => {
+    const result = await post(fields2, active);
+    if (active() && result && receive(result, resetDraft) && message) setNotice(translate(message));
+  });
+  const saveFree = () => {
+    const mood = { feeling: draft.feeling.trim(), intensity: draft.intensity, reason: draft.reason.trim(), edited: true };
+    if (state.moods) commit({ moods: [...preserveMoodEntries(collection(state).filter((item) => item.family || item.feeling !== editing)), mood] }, { resetDraft: true });
+    else commit({ mood }, { resetDraft: true });
+  };
+  const clearFree = (feeling) => {
+    if (state.moods) commit({ moods: preserveMoodEntries(collection(state).filter((item) => item.family || item.feeling !== feeling)) }, { resetDraft: true });
+    else commit({ mood: null }, { resetDraft: true });
+  };
+  const bind = (resourceId) => commit({ action: "bind", resourceId }, { resetDraft: true, message: "personality.wheel.bound" });
+  const importFile = (input) => run(async (active) => {
+    if (input.size > 2 * 1024 * 1024 + 16 * 1024) throw new Error(translate("personality.wheel.fileTooLarge"));
+    const resource2 = JSON.parse(await input.text());
+    if (!active()) return;
+    const result = await post({ action: "import", resource: resource2, ...copyName.trim() ? { name: copyName.trim() } : {} }, active);
+    if (active() && result && receive(result, true)) {
+      setCopyName("");
+      setNotice(translate("personality.wheel.imported"));
+    }
+  });
+  const download = () => run(async (active) => {
+    const { resourceId, revision } = snapshot.current;
+    const resource2 = await resourceApi(query + "&export=1&resourceId=" + encodeURIComponent(resourceId) + "&expectedRevision=" + encodeURIComponent(revision));
+    if (!active() || snapshot.current?.resourceId !== resourceId) return;
+    const url = URL.createObjectURL(new Blob([JSON.stringify(resource2)], { type: "application/json" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = (resource2.name || "mood").replace(/[\\/:*?"<>|\u0000-\u001f]/g, "-") + ".json";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1e3);
+  });
+  const ready = state?.personalityId === personalityId && state.sessionId === sessionId;
+  const moods = ready ? collection(state) : [];
+  const freeMoods = moods.filter((mood) => !mood.family);
+  const resources = state?.resources ?? (state?.resourceId ? [{ id: state.resourceId, name: state.resourceName }] : []);
+  const resourceLabel = (resource2) => resources.filter((item) => item.name === resource2.name).length > 1 ? translate("personality.wheel.resourceOption", { name: resource2.name, id: (resource2.id ?? resource2.resourceId).slice(-8) }) : resource2.name;
+  const modelValue = state?.assessmentModel ? JSON.stringify(state.assessmentModel) : "";
+  const modelOptions = (models?.groups ?? []).flatMap((group) => group.models.map((model) => ({ value: JSON.stringify({ provider: group.id, model: model.id }), label: `${group.name} \xB7 ${model.name}` })));
+  const missingModel = modelValue && !modelOptions.some((option) => option.value === modelValue);
+  return (0, import_react18.createElement)(
     "section",
     { className: "dcc-card" },
-    error && (0, import_react15.createElement)("p", { role: "alert", className: "dcc-status", "data-error": true }, error),
-    state ? (0, import_react15.createElement)(
+    error && (0, import_react18.createElement)("p", { role: "alert", className: "dcc-status", "data-error": true }, error),
+    notice && (0, import_react18.createElement)("p", { role: "status", className: "dcc-status" }, notice),
+    ready ? (0, import_react18.createElement)(
       "div",
       { className: "dcc-detail-body" },
-      (0, import_react15.createElement)("p", { className: "dcc-meta" }, state.mood ? translate("personality.currentMood", { feeling: state.mood.feeling, intensity: state.mood.intensity }) : translate("personality.noMood")),
-      (0, import_react15.createElement)("p", { className: "dcc-note" }, translate("personality.moodScope")),
-      state.reply && (0, import_react15.createElement)(
+      (0, import_react18.createElement)("label", { className: "dcc-check" }, (0, import_react18.createElement)("input", { type: "checkbox", checked: state.automatic, disabled: busy2, onChange: (event) => commit({ automatic: event.target.checked }) }), translate("personality.automaticMood")),
+      (0, import_react18.createElement)(
+        "label",
+        { className: "dcc-field" },
+        translate("personality.moodJudgeModel"),
+        (0, import_react18.createElement)(
+          "select",
+          { className: "dcc-select", value: modelValue, disabled: busy2, onChange: (event) => commit({ assessmentModel: event.target.value ? JSON.parse(event.target.value) : null }) },
+          (0, import_react18.createElement)("option", { value: "" }, translate("personality.moodJudgeFollowSession")),
+          missingModel && (0, import_react18.createElement)("option", { value: modelValue, disabled: true }, translate("personality.judgeUnavailable", state.assessmentModel)),
+          modelOptions.map((option) => (0, import_react18.createElement)("option", { key: option.value, value: option.value }, option.label))
+        )
+      ),
+      (!loadModels || modelError || !models) && (0, import_react18.createElement)("p", { className: "dcc-note", role: "status" }, modelError || translate(loadModels ? "common.loading" : "personality.judgeCatalogUnavailable")),
+      (0, import_react18.createElement)("p", { className: "dcc-meta" }, moods.length ? moods.map((mood) => mood.family ? wheelWord(mood.family, mood.intensity, mood.variant) : mood.feeling).join(" \xB7 ") : translate("personality.noMood")),
+      (0, import_react18.createElement)("p", { className: "dcc-note" }, translate("personality.moodScope")),
+      state.reply && (0, import_react18.createElement)(
         "div",
         { className: "dcc-detail-body" },
-        (0, import_react15.createElement)("p", { role: "status", className: "dcc-note" }, translate(state.reply.status === "active" ? "personality.moodReplyActive" : state.reply.skipNextReply ? "personality.moodReplyPending" : "personality.moodReplyScope")),
-        (0, import_react15.createElement)("button", { type: "button", className: "dcc-button", disabled: busy2 || state.reply.status === "active", onClick: () => commit({ skipNextReply: !state.reply.skipNextReply }) }, translate(state.reply.status === "active" ? "personality.skipMoodActive" : state.reply.skipNextReply ? "personality.cancelSkipMood" : "personality.skipMoodReply"))
+        (0, import_react18.createElement)("p", { role: "status", className: "dcc-note" }, translate(state.reply.status === "active" ? "personality.moodReplyActive" : state.reply.skipNextReply ? "personality.moodReplyPending" : "personality.moodReplyScope")),
+        (0, import_react18.createElement)("button", { type: "button", className: "dcc-button", disabled: busy2 || state.reply.status === "active", onClick: () => commit({ skipNextReply: !state.reply.skipNextReply }) }, translate(state.reply.status === "active" ? "personality.skipMoodActive" : state.reply.skipNextReply ? "personality.cancelSkipMood" : "personality.skipMoodReply"))
       ),
-      (0, import_react15.createElement)("label", { className: "dcc-field" }, translate("personality.feeling"), (0, import_react15.createElement)("input", { className: "dcc-input", maxLength: 80, disabled: busy2, value: draft.feeling, onChange: (event) => setDraft({ ...draft, feeling: event.target.value }) })),
-      (0, import_react15.createElement)("label", { className: "dcc-field" }, translate("personality.intensity", { intensity: draft.intensity }), (0, import_react15.createElement)("input", { type: "range", min: 1, max: 5, disabled: busy2, value: draft.intensity, onChange: (event) => setDraft({ ...draft, intensity: Number(event.target.value) }) })),
-      (0, import_react15.createElement)("label", { className: "dcc-field" }, translate("personality.moodReason"), (0, import_react15.createElement)("textarea", { className: "dcc-textarea", maxLength: 500, disabled: busy2, value: draft.reason, onChange: (event) => setDraft({ ...draft, reason: event.target.value }) })),
-      (0, import_react15.createElement)(
+      state.resourceId && (0, import_react18.createElement)(
         "div",
-        { className: "dcc-actions" },
-        (0, import_react15.createElement)("button", { className: "dcc-button dcc-primary", disabled: busy2 || !draft.feeling.trim() || !draft.reason.trim(), onClick: () => commit({ mood: { feeling: draft.feeling.trim(), intensity: draft.intensity, reason: draft.reason.trim() } }) }, translate("personality.setMood")),
-        (0, import_react15.createElement)("button", { className: "dcc-button", disabled: busy2 || !state.mood, onClick: () => commit({ mood: null }) }, translate("personality.clearMood"))
+        { className: "dcc-detail-body" },
+        (0, import_react18.createElement)("label", { className: "dcc-field" }, translate("personality.wheel.resource"), (0, import_react18.createElement)(
+          "select",
+          { className: "dcc-select", value: state.resourceId, disabled: busy2, onChange: (event) => bind(event.target.value) },
+          resources.map((resource2) => (0, import_react18.createElement)("option", { key: resource2.id ?? resource2.resourceId, value: resource2.id ?? resource2.resourceId }, resourceLabel(resource2)))
+        )),
+        (0, import_react18.createElement)("p", { className: "dcc-note" }, translate("personality.wheel.resourceHelp")),
+        (0, import_react18.createElement)("button", { type: "button", className: "dcc-button", disabled: busy2, onClick: download }, translate("personality.wheel.download"))
       ),
-      (0, import_react15.createElement)("label", { className: "dcc-check" }, (0, import_react15.createElement)("input", { type: "checkbox", checked: state.automatic, disabled: busy2, onChange: (event) => commit({ automatic: event.target.checked }) }), translate("personality.automaticMood"))
-    ) : !error && (0, import_react15.createElement)("p", { role: "status" }, translate("common.loading"))
+      (0, import_react18.createElement)(PersonalityMoodWheel, { key: state.resourceId ?? personalityId, moods, disabled: busy2, onChange: (next) => commit({ moods: next }) }),
+      (0, import_react18.createElement)(
+        "details",
+        { className: "dcc-detail", open: freeMoods.length > 0 },
+        (0, import_react18.createElement)("summary", null, translate("personality.wheel.freeForm")),
+        (0, import_react18.createElement)(
+          "div",
+          { className: "dcc-detail-body" },
+          freeMoods.length > 1 && (0, import_react18.createElement)("div", { className: "dcc-actions" }, freeMoods.map((mood) => (0, import_react18.createElement)("button", { key: mood.feeling, type: "button", className: "dcc-button", disabled: busy2, "aria-pressed": editing === mood.feeling, onClick: () => {
+            setDraft(mood);
+            setEditing(mood.feeling);
+          } }, mood.feeling))),
+          (0, import_react18.createElement)("button", { type: "button", className: "dcc-button", disabled: busy2, onClick: () => {
+            setDraft(empty2);
+            setEditing(null);
+          } }, translate("personality.wheel.newFree")),
+          (0, import_react18.createElement)("label", { className: "dcc-field" }, translate("personality.feeling"), (0, import_react18.createElement)("input", { className: "dcc-input", maxLength: 80, disabled: busy2, value: draft.feeling, onChange: (event) => setDraft({ ...draft, feeling: event.target.value }) })),
+          (0, import_react18.createElement)("label", { className: "dcc-field" }, translate("personality.intensity", { intensity: draft.intensity }), (0, import_react18.createElement)("input", { type: "range", min: 1, max: 5, disabled: busy2, value: draft.intensity, onChange: (event) => setDraft({ ...draft, intensity: Number(event.target.value) }) })),
+          (0, import_react18.createElement)("label", { className: "dcc-field" }, translate("personality.moodReason"), (0, import_react18.createElement)("textarea", { className: "dcc-textarea", maxLength: 500, disabled: busy2, value: draft.reason, onChange: (event) => setDraft({ ...draft, reason: event.target.value }) })),
+          (0, import_react18.createElement)(
+            "div",
+            { className: "dcc-actions" },
+            (0, import_react18.createElement)("button", { type: "button", className: "dcc-button dcc-primary", disabled: busy2 || !draft.feeling.trim() || !draft.reason.trim(), onClick: saveFree }, translate("personality.setMood")),
+            (0, import_react18.createElement)("button", { type: "button", className: "dcc-button", disabled: busy2 || !editing, onClick: () => clearFree(editing) }, translate("personality.clearMood"))
+          )
+        )
+      ),
+      state.resourceId && (0, import_react18.createElement)(
+        "details",
+        { className: "dcc-detail" },
+        (0, import_react18.createElement)("summary", null, translate("personality.wheel.importCopy")),
+        (0, import_react18.createElement)(
+          "div",
+          { className: "dcc-detail-body" },
+          (0, import_react18.createElement)("label", { className: "dcc-field" }, translate("personality.wheel.copyName"), (0, import_react18.createElement)("input", { className: "dcc-input", maxLength: 200, value: copyName, disabled: busy2, onChange: (event) => setCopyName(event.target.value) })),
+          (0, import_react18.createElement)("button", { type: "button", className: "dcc-button", disabled: busy2, onClick: () => file.current?.click() }, translate("common.importJson")),
+          (0, import_react18.createElement)("input", { ref: file, hidden: true, type: "file", accept: ".json,application/json", "aria-label": translate("personality.wheel.file"), onChange: (event) => {
+            const input = event.target.files?.[0];
+            event.target.value = "";
+            if (input) importFile(input);
+          } })
+        )
+      )
+    ) : !error && (0, import_react18.createElement)("p", { role: "status" }, translate("common.loading"))
   );
 }
 
 // packages/client/src/personality-evolution.js
-var import_react16 = require("react");
+var import_react19 = require("react");
 
 // packages/personality/src/evolution-prompt.js
 var DEFAULT_EVOLUTION_INSTRUCTIONS = [
@@ -25810,14 +27120,14 @@ Mandatory assessment protocol (takes precedence over the criteria above):
 ${EVOLUTION_ASSESSMENT_PROTOCOL}`;
 
 // packages/client/src/personality-evolution.js
-function Evidence({ path: path3, revision, evidence }) {
-  const [result, setResult] = (0, import_react16.useState)(null);
-  const [busy2, setBusy] = (0, import_react16.useState)(false);
+function Evidence({ path: path4, revision, evidence }) {
+  const [result, setResult] = (0, import_react19.useState)(null);
+  const [busy2, setBusy] = (0, import_react19.useState)(false);
   if (!evidence) return null;
   const load = async () => {
     setBusy(true);
     try {
-      const data3 = await resourceApi(`${path3}/${revision}/evidence`);
+      const data3 = await resourceApi(`${path4}/${revision}/evidence`);
       setResult(data3.evidence);
     } catch (error) {
       setResult({ available: false, reason: error.message });
@@ -25832,48 +27142,48 @@ function Evidence({ path: path3, revision, evidence }) {
     "source-version-unavailable": "personality.sourceVersionUnavailable"
   };
   const refs = evidence.items?.length ? evidence.items : [evidence];
-  return (0, import_react16.createElement)(
+  return (0, import_react19.createElement)(
     "div",
     { className: "dcc-note" },
     refs.map((ref2, index) => {
       const origin2 = ref2.kind === "external" ? ref2.origin : ref2;
-      return (0, import_react16.createElement)(
+      return (0, import_react19.createElement)(
         "div",
         { key: index },
-        ref2.kind === "external" && (0, import_react16.createElement)("p", null, translate("personality.externalEvidence", { source: ref2.source, id: ref2.id, version: ref2.version ?? "\u2014" })),
-        origin2 && (0, import_react16.createElement)("p", null, translate("personality.originalEvidence", { session: origin2.sessionId, start: origin2.startSeq, end: origin2.endSeq }))
+        ref2.kind === "external" && (0, import_react19.createElement)("p", null, translate("personality.externalEvidence", { source: ref2.source, id: ref2.id, version: ref2.version ?? "\u2014" })),
+        origin2 && (0, import_react19.createElement)("p", null, translate("personality.originalEvidence", { session: origin2.sessionId, start: origin2.startSeq, end: origin2.endSeq }))
       );
     }),
-    (0, import_react16.createElement)("button", { className: "dcc-button", type: "button", disabled: busy2, onClick: load }, translate("personality.readEvidence")),
-    result && (0, import_react16.createElement)("p", { className: "dcc-status", style: { whiteSpace: "pre-wrap" }, role: "status" }, result.available ? result.text : translate("personality.evidenceUnavailable", { reason: reasonLabels2[result.reason] ? translate(reasonLabels2[result.reason]) : result.reason || "\u2014" }))
+    (0, import_react19.createElement)("button", { className: "dcc-button", type: "button", disabled: busy2, onClick: load }, translate("personality.readEvidence")),
+    result && (0, import_react19.createElement)("p", { className: "dcc-status", style: { whiteSpace: "pre-wrap" }, role: "status" }, result.available ? result.text : translate("personality.evidenceUnavailable", { reason: reasonLabels2[result.reason] ? translate(reasonLabels2[result.reason]) : result.reason || "\u2014" }))
   );
 }
-function PersonalityEvolution({ personalityId, focusRevision, observedRevision, loadModels }) {
-  const path3 = `/personalities/${encodeURIComponent(personalityId)}/evolution`;
-  const [snapshot, setSnapshot] = (0, import_react16.useState)(null);
-  const [error, setError] = (0, import_react16.useState)("");
-  const [busy2, setBusy] = (0, import_react16.useState)(false);
-  const [selected, setSelected] = (0, import_react16.useState)(focusRevision ?? null);
-  const [refresh, setRefresh] = (0, import_react16.useState)(0);
-  const [models, setModels] = (0, import_react16.useState)(null);
-  const [modelError, setModelError] = (0, import_react16.useState)("");
-  const [instructions, setInstructions] = (0, import_react16.useState)("");
-  (0, import_react16.useEffect)(() => {
+function PersonalityEvolution({ personalityId, focusRevision, observedRevision, loadModels, openTimeline }) {
+  const path4 = `/personalities/${encodeURIComponent(personalityId)}/evolution`;
+  const [snapshot, setSnapshot] = (0, import_react19.useState)(null);
+  const [error, setError] = (0, import_react19.useState)("");
+  const [busy2, setBusy] = (0, import_react19.useState)(false);
+  const [selected, setSelected] = (0, import_react19.useState)(focusRevision ?? null);
+  const [refresh, setRefresh] = (0, import_react19.useState)(0);
+  const [models, setModels] = (0, import_react19.useState)(null);
+  const [modelError, setModelError] = (0, import_react19.useState)("");
+  const [instructions, setInstructions] = (0, import_react19.useState)("");
+  (0, import_react19.useEffect)(() => {
     const controller2 = new AbortController();
-    resourceApi(path3, { signal: controller2.signal }).then(({ evolution }) => {
+    resourceApi(path4, { signal: controller2.signal }).then(({ evolution }) => {
       if (!controller2.signal.aborted) setSnapshot(evolution);
     }, (failure) => {
       if (!controller2.signal.aborted) setError(failure.message);
     });
     return () => controller2.abort();
-  }, [path3, refresh, focusRevision, observedRevision]);
-  (0, import_react16.useEffect)(() => {
+  }, [path4, refresh, focusRevision, observedRevision]);
+  (0, import_react19.useEffect)(() => {
     setSelected(focusRevision ?? null);
   }, [focusRevision]);
-  (0, import_react16.useEffect)(() => {
+  (0, import_react19.useEffect)(() => {
     if (snapshot) setInstructions(snapshot.config.assessmentInstructions || DEFAULT_EVOLUTION_INSTRUCTIONS);
   }, [snapshot?.config.assessmentInstructions]);
-  (0, import_react16.useEffect)(() => {
+  (0, import_react19.useEffect)(() => {
     let active = true;
     setModels(null);
     setModelError("");
@@ -25894,7 +27204,7 @@ function PersonalityEvolution({ personalityId, focusRevision, observedRevision, 
     setBusy(true);
     setError("");
     try {
-      const { evolution } = await resourceApi(op2 ? `${path3}/${op2}` : path3, {
+      const { evolution } = await resourceApi(op2 ? `${path4}/${op2}` : path4, {
         method: op2 ? "POST" : "PUT",
         body: JSON.stringify({ ...payload, expectedRevision: snapshot.revision, operationId: [...crypto.getRandomValues(new Uint32Array(4))].map((n) => n.toString(16).padStart(8, "0")).join("") })
       });
@@ -25908,7 +27218,7 @@ function PersonalityEvolution({ personalityId, focusRevision, observedRevision, 
       setBusy(false);
     }
   };
-  if (!snapshot) return (0, import_react16.createElement)("p", { role: error ? "alert" : "status" }, error || translate("common.loading"));
+  if (!snapshot) return (0, import_react19.createElement)("p", { role: error ? "alert" : "status" }, error || translate("common.loading"));
   const history = snapshot.history;
   const row = history.find((item) => item.revision === selected) ?? history.at(-1);
   const currentRevision = history.at(-1)?.revision;
@@ -25918,112 +27228,115 @@ function PersonalityEvolution({ personalityId, focusRevision, observedRevision, 
   const modelOptions = (models?.groups ?? []).flatMap((group) => group.models.map((model) => ({ value: JSON.stringify({ provider: group.id, model: model.id }), label: `${group.name} \xB7 ${model.name}` })));
   const missingModel = modelValue && !modelOptions.some((option) => option.value === modelValue);
   const savedInstructions = snapshot.config.assessmentInstructions || DEFAULT_EVOLUTION_INSTRUCTIONS;
-  return (0, import_react16.createElement)(
+  return (0, import_react19.createElement)(
     "div",
     { className: "dcc-card" },
-    (0, import_react16.createElement)("label", { className: "dcc-check" }, (0, import_react16.createElement)("input", { type: "checkbox", checked: snapshot.config.enabled, disabled: busy2, onChange: (event) => configure({ enabled: event.target.checked }) }), translate("personality.learning")),
-    (0, import_react16.createElement)(
+    openTimeline && (0, import_react19.createElement)("button", { type: "button", className: "dcc-button", disabled: busy2, onClick: () => {
+      if (instructions === savedInstructions || window.confirm(translate("personality.discard"))) openTimeline();
+    } }, translate("experiences.title")),
+    (0, import_react19.createElement)("label", { className: "dcc-check" }, (0, import_react19.createElement)("input", { type: "checkbox", checked: snapshot.config.enabled, disabled: busy2, onChange: (event) => configure({ enabled: event.target.checked }) }), translate("personality.learning")),
+    (0, import_react19.createElement)(
       "label",
       { className: "dcc-field" },
       translate("personality.reference"),
-      (0, import_react16.createElement)(
+      (0, import_react19.createElement)(
         "select",
         { className: "dcc-select", value: snapshot.config.referenceSource, disabled: busy2, onChange: (event) => configure({ referenceSource: event.target.value }) },
-        [.../* @__PURE__ */ new Set([...snapshot.availableSources, snapshot.config.referenceSource])].map((source) => (0, import_react16.createElement)("option", { key: source, value: source }, originLabel(source)))
+        [.../* @__PURE__ */ new Set([...snapshot.availableSources, snapshot.config.referenceSource])].map((source) => (0, import_react19.createElement)("option", { key: source, value: source }, originLabel(source)))
       )
     ),
-    (0, import_react16.createElement)(
+    (0, import_react19.createElement)(
       "label",
       { className: "dcc-field" },
       translate("personality.interval"),
-      (0, import_react16.createElement)(
+      (0, import_react19.createElement)(
         "select",
         { className: "dcc-select", value: snapshot.config.assessmentInterval ?? 4, disabled: busy2, onChange: (event) => configure({ assessmentInterval: Number(event.target.value) }) },
-        Array.from({ length: 8 }, (_2, i3) => (0, import_react16.createElement)("option", { key: i3, value: i3 + 1 }, String(i3 + 1)))
+        Array.from({ length: 8 }, (_2, i3) => (0, import_react19.createElement)("option", { key: i3, value: i3 + 1 }, String(i3 + 1)))
       )
     ),
-    (0, import_react16.createElement)(
+    (0, import_react19.createElement)(
       "label",
       { className: "dcc-field" },
       translate("personality.refreshMode"),
-      (0, import_react16.createElement)(
+      (0, import_react19.createElement)(
         "select",
         { className: "dcc-select", value: snapshot.config.refreshMode ?? "immediate", disabled: busy2, onChange: (event) => configure({ refreshMode: event.target.value }) },
-        (0, import_react16.createElement)("option", { value: "immediate" }, translate("personality.immediate")),
-        (0, import_react16.createElement)("option", { value: "session-compaction" }, translate("personality.compaction"))
+        (0, import_react19.createElement)("option", { value: "immediate" }, translate("personality.immediate")),
+        (0, import_react19.createElement)("option", { value: "session-compaction" }, translate("personality.compaction"))
       )
     ),
-    (0, import_react16.createElement)(
+    (0, import_react19.createElement)(
       "label",
       { className: "dcc-field" },
       translate("personality.judgeModel"),
-      (0, import_react16.createElement)(
+      (0, import_react19.createElement)(
         "select",
         { className: "dcc-select", value: modelValue, disabled: busy2, onChange: (event) => configure({ assessmentModel: event.target.value ? JSON.parse(event.target.value) : null }) },
-        (0, import_react16.createElement)("option", { value: "" }, translate("personality.judgeFollowTurn")),
-        missingModel && (0, import_react16.createElement)("option", { value: modelValue, disabled: true }, translate("personality.judgeUnavailable", snapshot.config.assessmentModel)),
-        modelOptions.map((option) => (0, import_react16.createElement)("option", { key: option.value, value: option.value }, option.label))
+        (0, import_react19.createElement)("option", { value: "" }, translate("personality.judgeFollowTurn")),
+        missingModel && (0, import_react19.createElement)("option", { value: modelValue, disabled: true }, translate("personality.judgeUnavailable", snapshot.config.assessmentModel)),
+        modelOptions.map((option) => (0, import_react19.createElement)("option", { key: option.value, value: option.value }, option.label))
       )
     ),
-    (0, import_react16.createElement)("p", { className: "dcc-note" }, translate("personality.judgeModelHelp")),
-    (!loadModels || modelError || !models && loadModels) && (0, import_react16.createElement)("p", { className: "dcc-note", role: "status" }, modelError || translate(loadModels ? "common.loading" : "personality.judgeCatalogUnavailable")),
-    (0, import_react16.createElement)(
+    (0, import_react19.createElement)("p", { className: "dcc-note" }, translate("personality.judgeModelHelp")),
+    (!loadModels || modelError || !models && loadModels) && (0, import_react19.createElement)("p", { className: "dcc-note", role: "status" }, modelError || translate(loadModels ? "common.loading" : "personality.judgeCatalogUnavailable")),
+    (0, import_react19.createElement)(
       "label",
       { className: "dcc-field" },
       translate("personality.judgeInstructions"),
-      (0, import_react16.createElement)("textarea", { className: "dcc-textarea", rows: 10, maxLength: 6e3, value: instructions, disabled: busy2, onChange: (event) => setInstructions(event.target.value) })
+      (0, import_react19.createElement)("textarea", { className: "dcc-textarea", rows: 10, maxLength: 6e3, value: instructions, disabled: busy2, onChange: (event) => setInstructions(event.target.value) })
     ),
-    (0, import_react16.createElement)("p", { className: "dcc-note" }, translate("personality.judgeInstructionsHelp")),
-    (0, import_react16.createElement)(
+    (0, import_react19.createElement)("p", { className: "dcc-note" }, translate("personality.judgeInstructionsHelp")),
+    (0, import_react19.createElement)(
       "div",
       { className: "dcc-actions" },
-      (0, import_react16.createElement)("button", { className: "dcc-button", type: "button", disabled: busy2 || instructions === savedInstructions, onClick: () => {
+      (0, import_react19.createElement)("button", { className: "dcc-button", type: "button", disabled: busy2 || instructions === savedInstructions, onClick: () => {
         const value = instructions.trim();
         setInstructions(value || DEFAULT_EVOLUTION_INSTRUCTIONS);
         configure({ assessmentInstructions: value === DEFAULT_EVOLUTION_INSTRUCTIONS ? "" : value });
       } }, translate("personality.judgeSave")),
-      (0, import_react16.createElement)("button", { className: "dcc-button", type: "button", disabled: busy2 || !snapshot.config.assessmentInstructions && instructions === DEFAULT_EVOLUTION_INSTRUCTIONS, onClick: () => {
+      (0, import_react19.createElement)("button", { className: "dcc-button", type: "button", disabled: busy2 || !snapshot.config.assessmentInstructions && instructions === DEFAULT_EVOLUTION_INSTRUCTIONS, onClick: () => {
         setInstructions(DEFAULT_EVOLUTION_INSTRUCTIONS);
         configure({ assessmentInstructions: "" });
       } }, translate("personality.judgeReset"))
     ),
-    (0, import_react16.createElement)(
+    (0, import_react19.createElement)(
       "details",
       { className: "dcc-note" },
-      (0, import_react16.createElement)("summary", null, translate("personality.judgeActualPrompt")),
-      (0, import_react16.createElement)("pre", { style: { whiteSpace: "pre-wrap", overflowWrap: "anywhere" } }, evolutionAssessmentSystem(snapshot.config.assessmentInstructions))
+      (0, import_react19.createElement)("summary", null, translate("personality.judgeActualPrompt")),
+      (0, import_react19.createElement)("pre", { style: { whiteSpace: "pre-wrap", overflowWrap: "anywhere" } }, evolutionAssessmentSystem(snapshot.config.assessmentInstructions))
     ),
-    (0, import_react16.createElement)(
+    (0, import_react19.createElement)(
       "p",
       { className: "dcc-note" },
       translate("personality.pendingCount", { count: snapshot.pendingCount ?? 0 }),
       snapshot.deferredCount > 0 && " \xB7 " + translate("personality.deferredCount", { count: snapshot.deferredCount })
     ),
-    (0, import_react16.createElement)("p", { className: "dcc-note" }, translate("personality.learningScope")),
-    (0, import_react16.createElement)("button", { className: "dcc-button", type: "button", disabled: busy2, onClick: () => setRefresh((value) => value + 1) }, translate("common.refresh")),
-    error && (0, import_react16.createElement)("p", { role: "alert", className: "dcc-status", "data-error": true }, error),
-    row ? (0, import_react16.createElement)(
+    (0, import_react19.createElement)("p", { className: "dcc-note" }, translate("personality.learningScope")),
+    (0, import_react19.createElement)("button", { className: "dcc-button", type: "button", disabled: busy2, onClick: () => setRefresh((value) => value + 1) }, translate("common.refresh")),
+    error && (0, import_react19.createElement)("p", { role: "alert", className: "dcc-status", "data-error": true }, error),
+    row ? (0, import_react19.createElement)(
       "section",
       { className: "dcc-card" },
-      (0, import_react16.createElement)(
+      (0, import_react19.createElement)(
         "label",
         { className: "dcc-field" },
         translate("personality.history"),
-        (0, import_react16.createElement)(
+        (0, import_react19.createElement)(
           "select",
           { className: "dcc-select", value: row.revision, disabled: busy2, onChange: (event) => setSelected(Number(event.target.value)) },
-          history.toReversed().map((item) => (0, import_react16.createElement)("option", { key: item.revision, value: item.revision }, translate(item.kind === "rollback" ? "personality.historyRollback" : "personality.historyRevision", { version: item.revision })))
+          history.toReversed().map((item) => (0, import_react19.createElement)("option", { key: item.revision, value: item.revision }, translate(item.kind === "rollback" ? "personality.historyRollback" : "personality.historyRevision", { version: item.revision })))
         )
       ),
-      ...[["before", "personality.before"], ["after", "personality.after"], ["behavior", "personality.behavior"], ["boundary", "personality.boundary"], ["reason", "personality.reason"]].filter(([key2]) => row[key2]).map(([key2, label]) => (0, import_react16.createElement)("div", { key: key2, className: "dcc-field" }, (0, import_react16.createElement)("strong", { className: "dcc-label" }, translate(label)), (0, import_react16.createElement)("span", { className: "dcc-note" }, row[key2]))),
-      (0, import_react16.createElement)(Evidence, { key: row.revision, path: path3, revision: row.revision, evidence: row.evidence }),
-      (0, import_react16.createElement)(
+      ...[["before", "personality.before"], ["after", "personality.after"], ["behavior", "personality.behavior"], ["boundary", "personality.boundary"], ["reason", "personality.reason"]].filter(([key2]) => row[key2]).map(([key2, label]) => (0, import_react19.createElement)("div", { key: key2, className: "dcc-field" }, (0, import_react19.createElement)("strong", { className: "dcc-label" }, translate(label)), (0, import_react19.createElement)("span", { className: "dcc-note" }, row[key2]))),
+      (0, import_react19.createElement)(Evidence, { key: row.revision, path: path4, revision: row.revision, evidence: row.evidence }),
+      (0, import_react19.createElement)(
         "div",
         { className: "dcc-actions" },
-        (0, import_react16.createElement)("button", { className: "dcc-button", disabled: busy2 || row.revision === currentRevision, onClick: () => modify("rollback", { targetRevision: row.revision }) }, translate("personality.restoreRevision")),
-        (0, import_react16.createElement)("button", { className: "dcc-button", disabled: busy2 || snapshot.current === null, onClick: () => modify("rollback", { targetRevision: 0 }) }, translate("personality.restoreBaseline"))
+        (0, import_react19.createElement)("button", { className: "dcc-button", disabled: busy2 || row.revision === currentRevision, onClick: () => modify("rollback", { targetRevision: row.revision }) }, translate("personality.restoreRevision")),
+        (0, import_react19.createElement)("button", { className: "dcc-button", disabled: busy2 || snapshot.current === null, onClick: () => modify("rollback", { targetRevision: 0 }) }, translate("personality.restoreBaseline"))
       )
-    ) : (0, import_react16.createElement)("p", { className: "dcc-note" }, translate("personality.baseline"))
+    ) : (0, import_react19.createElement)("p", { className: "dcc-note" }, translate("personality.baseline"))
   );
 }
 
@@ -26045,8 +27358,8 @@ var optionalFields = [
   ["creatorNotes", "character.field.creatorNotes"]
 ];
 function usePersonalitySelection(sessionId, visible, menuOpen = false) {
-  const [selection, setSelection] = (0, import_react17.useState)(null);
-  (0, import_react17.useEffect)(() => {
+  const [selection, setSelection] = (0, import_react20.useState)(null);
+  (0, import_react20.useEffect)(() => {
     if (!visible || !sessionId) return;
     let latest = 0, timer;
     const controller2 = new AbortController();
@@ -26078,7 +27391,7 @@ function usePersonalitySelection(sessionId, visible, menuOpen = false) {
   return selection?.sessionId === sessionId ? selection : null;
 }
 function PersonalityUpdateNotice({ selection, onOpen }) {
-  const [seen, setSeen] = (0, import_react17.useState)({});
+  const [seen, setSeen] = (0, import_react20.useState)({});
   const notice = selection?.notice;
   if (!notice) return null;
   const key2 = `${PLUGIN_ID}:personality-notice:${notice.personalityId}`;
@@ -26095,45 +27408,45 @@ function PersonalityUpdateNotice({ selection, onOpen }) {
     } catch {
     }
   };
-  return (0, import_react17.createElement)(
+  return (0, import_react20.createElement)(
     "div",
     { className: "dtv-personality-notice", role: "status" },
-    (0, import_react17.createElement)(
+    (0, import_react20.createElement)(
       "button",
       { type: "button", className: "dtv-button", onClick: () => {
         if (onOpen(notice)) dismiss();
       } },
       translate("personality.notice", { name: selection.personality?.name || notice.personalityId })
     ),
-    (0, import_react17.createElement)("button", { type: "button", className: "dtv-close", onClick: dismiss, "aria-label": translate("personality.dismiss") }, "\u2715")
+    (0, import_react20.createElement)("button", { type: "button", className: "dtv-close", onClick: dismiss, "aria-label": translate("personality.dismiss") }, "\u2715")
   );
 }
-function button(label, onClick, disabled, primary = false) {
-  return (0, import_react17.createElement)("button", { type: "button", className: "dcc-button" + (primary ? " dcc-primary" : ""), disabled, onClick }, translate(label));
+function button2(label, onClick, disabled, primary = false) {
+  return (0, import_react20.createElement)("button", { type: "button", className: "dcc-button" + (primary ? " dcc-primary" : ""), disabled, onClick }, translate(label));
 }
-function PersonalityPanel({ sessionId, selection, workspaceId, workspaces = [], openPersonalitySession, noticeTarget, close: close2, registerBeforeLeave, loadModels }) {
-  const [items2, setItems] = (0, import_react17.useState)([]);
-  const [detail, setDetail] = (0, import_react17.useState)(null);
-  const [draft, setDraft] = (0, import_react17.useState)(null);
-  const [page, setPage] = (0, import_react17.useState)(noticeTarget ? "evolution" : "card");
-  const [busy2, setBusy] = (0, import_react17.useState)(true);
-  const [error, setError] = (0, import_react17.useState)("");
-  const [characters, setCharacters] = (0, import_react17.useState)(null);
-  const [copyId, setCopyId] = (0, import_react17.useState)("");
-  const [workspaceChoice, setWorkspaceChoice] = (0, import_react17.useState)("");
+function PersonalityPanel({ sessionId, selection, workspaceId, workspaces = [], openPersonalitySession, noticeTarget, close: close2, registerBeforeLeave, loadModels, onOpenExperiences }) {
+  const [items2, setItems] = (0, import_react20.useState)([]);
+  const [detail, setDetail] = (0, import_react20.useState)(null);
+  const [draft, setDraft] = (0, import_react20.useState)(null);
+  const [page, setPage] = (0, import_react20.useState)(noticeTarget ? "evolution" : "card");
+  const [busy2, setBusy] = (0, import_react20.useState)(true);
+  const [error, setError] = (0, import_react20.useState)("");
+  const [characters, setCharacters] = (0, import_react20.useState)(null);
+  const [copyId, setCopyId] = (0, import_react20.useState)("");
+  const [workspaceChoice, setWorkspaceChoice] = (0, import_react20.useState)("");
   const targetWorkspace = workspaceChoice || workspaceId || "";
   const mayOpenSession = !sessionId && typeof openPersonalitySession === "function" && Boolean(targetWorkspace);
-  const [notice, setNotice] = (0, import_react17.useState)("");
-  const file = (0, import_react17.useRef)(null);
-  const mounted = (0, import_react17.useRef)(false);
-  const lock = (0, import_react17.useRef)(false);
+  const [notice, setNotice] = (0, import_react20.useState)("");
+  const file = (0, import_react20.useRef)(null);
+  const mounted = (0, import_react20.useRef)(false);
+  const lock = (0, import_react20.useRef)(false);
   const dirty = characterEditorDirty(draft, characterEditorDraft(detail));
   const selectedId = selection?.personalityId;
   const show = (next) => {
     setDetail(next);
     setDraft(characterEditorDraft(next));
   };
-  (0, import_react17.useEffect)(() => {
+  (0, import_react20.useEffect)(() => {
     mounted.current = true;
     const controller2 = new AbortController();
     const options = { signal: controller2.signal };
@@ -26158,8 +27471,8 @@ function PersonalityPanel({ sessionId, selection, workspaceId, workspaces = [], 
       controller2.abort();
     };
   }, []);
-  (0, import_react17.useEffect)(() => registerBeforeLeave?.(() => !lock.current && (!dirty || window.confirm(translate("personality.discard")))), [registerBeforeLeave, dirty]);
-  (0, import_react17.useEffect)(() => {
+  (0, import_react20.useEffect)(() => registerBeforeLeave?.(() => !lock.current && (!dirty || window.confirm(translate("personality.discard")))), [registerBeforeLeave, dirty]);
+  (0, import_react20.useEffect)(() => {
     if (!dirty) return;
     const warn2 = (event) => {
       event.preventDefault();
@@ -26246,11 +27559,11 @@ function PersonalityPanel({ sessionId, selection, workspaceId, workspaces = [], 
       }
     }, "personality.deleted");
   };
-  const field = ([key2, label]) => (0, import_react17.createElement)(
+  const field = ([key2, label]) => (0, import_react20.createElement)(
     "label",
     { key: key2, className: "dcc-field" },
-    (0, import_react17.createElement)("span", { className: "dcc-label" }, translate(label)),
-    (0, import_react17.createElement)(key2 === "name" || key2 === "nickname" ? "input" : "textarea", {
+    (0, import_react20.createElement)("span", { className: "dcc-label" }, translate(label)),
+    (0, import_react20.createElement)(key2 === "name" || key2 === "nickname" ? "input" : "textarea", {
       className: key2 === "name" || key2 === "nickname" ? "dcc-input" : "dcc-textarea",
       disabled: busy2,
       value: draft[key2],
@@ -26259,26 +27572,26 @@ function PersonalityPanel({ sessionId, selection, workspaceId, workspaces = [], 
   );
   const selectionReady = Boolean(selection && !selection.error);
   const activeName = selection?.personality?.name ?? items2.find((item) => item.id === selectedId)?.name ?? selectedId;
-  return (0, import_react17.createElement)(
+  return (0, import_react20.createElement)(
     "section",
     { className: "dcc-panel dtv-personality-panel", "aria-label": translate("nav.personality") },
-    (0, import_react17.createElement)(
+    (0, import_react20.createElement)(
       "header",
       { className: "dcc-header" },
-      (0, import_react17.createElement)("div", { className: "dcc-title" }, translate("nav.personality")),
-      (0, import_react17.createElement)("button", { className: "dcc-close", type: "button", onClick: close2, "aria-label": translate("panel.close", { title: translate("nav.personality") }) }, "\u2715")
+      (0, import_react20.createElement)("div", { className: "dcc-title" }, translate("nav.personality")),
+      (0, import_react20.createElement)("button", { className: "dcc-close", type: "button", onClick: close2, "aria-label": translate("panel.close", { title: translate("nav.personality") }) }, "\u2715")
     ),
-    (0, import_react17.createElement)(
+    (0, import_react20.createElement)(
       "div",
       { className: "dcc-body" },
-      (0, import_react17.createElement)("p", { className: "dcc-meta" }, !sessionId ? translate("personality.noSession") : translate("personality.current", { name: activeName || translate(selectionReady ? "common.none" : selection?.error ? "common.unavailable" : "common.loading") })),
-      (0, import_react17.createElement)("div", { className: "dcc-actions" }, button("character.import", () => file.current.click(), busy2), button("personality.create", create2, busy2)),
-      (0, import_react17.createElement)("input", { ref: file, hidden: true, type: "file", accept: ".json,.png,application/json,image/png", onChange: (event) => {
+      (0, import_react20.createElement)("p", { className: "dcc-meta" }, !sessionId ? translate("personality.noSession") : translate("personality.current", { name: activeName || translate(selectionReady ? "common.none" : selection?.error ? "common.unavailable" : "common.loading") })),
+      (0, import_react20.createElement)("div", { className: "dcc-actions" }, button2("character.import", () => file.current.click(), busy2), button2("personality.create", create2, busy2)),
+      (0, import_react20.createElement)("input", { ref: file, hidden: true, type: "file", accept: ".json,.png,application/json,image/png", onChange: (event) => {
         const input = event.target.files?.[0];
         event.target.value = "";
         if (input && canLeaveCard()) run(() => importFile(input, input.name), "personality.imported");
       } }),
-      (0, import_react17.createElement)(
+      (0, import_react20.createElement)(
         "details",
         { className: "dcc-detail", onToggle: (event) => {
           if (!event.currentTarget.open || characters !== null) return;
@@ -26291,53 +27604,53 @@ function PersonalityPanel({ sessionId, selection, workspaceId, workspaces = [], 
             if (mounted.current) setError(failure.message);
           });
         } },
-        (0, import_react17.createElement)("summary", null, translate("personality.copySection")),
-        (0, import_react17.createElement)(
+        (0, import_react20.createElement)("summary", null, translate("personality.copySection")),
+        (0, import_react20.createElement)(
           "div",
           { className: "dcc-detail-body" },
-          (0, import_react17.createElement)(
+          (0, import_react20.createElement)(
             "select",
             { className: "dcc-select", "aria-label": translate("nav.character"), value: copyId, disabled: busy2 || !characters?.length, onChange: (event) => setCopyId(event.target.value) },
-            (characters ?? []).map((item) => (0, import_react17.createElement)("option", { key: item.id, value: item.id }, item.name))
+            (characters ?? []).map((item) => (0, import_react20.createElement)("option", { key: item.id, value: item.id }, item.name))
           ),
-          characters?.length === 0 && (0, import_react17.createElement)("p", { className: "dcc-meta" }, translate("character.libraryEmpty")),
-          button("personality.copy", copyCharacter, busy2 || !copyId)
+          characters?.length === 0 && (0, import_react20.createElement)("p", { className: "dcc-meta" }, translate("character.libraryEmpty")),
+          button2("personality.copy", copyCharacter, busy2 || !copyId)
         )
       ),
-      (0, import_react17.createElement)(
+      (0, import_react20.createElement)(
         "label",
         { className: "dcc-field" },
-        (0, import_react17.createElement)("span", { className: "dcc-label" }, translate("personality.library")),
-        (0, import_react17.createElement)(
+        (0, import_react20.createElement)("span", { className: "dcc-label" }, translate("personality.library")),
+        (0, import_react20.createElement)(
           "select",
           { className: "dcc-select", value: detail?.id ?? "", disabled: busy2 || !items2.length, onChange: (event) => browse(event.target.value) },
-          !items2.length && (0, import_react17.createElement)("option", { value: "" }, translate("personality.empty")),
-          items2.map((item) => (0, import_react17.createElement)("option", { key: item.id, value: item.id }, item.name))
+          !items2.length && (0, import_react20.createElement)("option", { value: "" }, translate("personality.empty")),
+          items2.map((item) => (0, import_react20.createElement)("option", { key: item.id, value: item.id }, item.name))
         )
       ),
-      !sessionId && openPersonalitySession && (0, import_react17.createElement)(
+      !sessionId && openPersonalitySession && (0, import_react20.createElement)(
         "label",
         { className: "dcc-field" },
         translate("personality.workspace"),
-        (0, import_react17.createElement)(
+        (0, import_react20.createElement)(
           "select",
           { className: "dcc-select", value: targetWorkspace, disabled: busy2, onChange: (event) => setWorkspaceChoice(event.target.value) },
-          (0, import_react17.createElement)("option", { value: "" }, translate("personality.chooseWorkspace")),
-          workspaces.map((item) => (0, import_react17.createElement)("option", { key: item.workspaceId, value: item.workspaceId }, item.title || item.cwd || item.workspaceId))
+          (0, import_react20.createElement)("option", { value: "" }, translate("personality.chooseWorkspace")),
+          workspaces.map((item) => (0, import_react20.createElement)("option", { key: item.workspaceId, value: item.workspaceId }, item.title || item.cwd || item.workspaceId))
         )
       ),
-      (0, import_react17.createElement)(
+      (0, import_react20.createElement)(
         "div",
         { className: "dcc-actions" },
-        button(mayOpenSession ? "personality.bindNew" : "personality.bind", () => bind(detail.id), busy2 || dirty || !detail || !mayOpenSession && (!sessionId || !selectionReady) || detail.id === selectedId, true),
-        button("personality.unbind", () => bind(null), busy2 || !sessionId || !selectedId || !selectionReady)
+        button2(mayOpenSession ? "personality.bindNew" : "personality.bind", () => bind(detail.id), busy2 || dirty || !detail || !mayOpenSession && (!sessionId || !selectionReady) || detail.id === selectedId, true),
+        button2("personality.unbind", () => bind(null), busy2 || !sessionId || !selectedId || !selectionReady)
       ),
-      (error || selection?.error) && (0, import_react17.createElement)("div", { className: "dcc-status", role: "alert", "data-error": true }, error || selection.error),
-      notice && (0, import_react17.createElement)("div", { className: "dcc-status", role: "status" }, notice),
-      detail && (0, import_react17.createElement)(
+      (error || selection?.error) && (0, import_react20.createElement)("div", { className: "dcc-status", role: "alert", "data-error": true }, error || selection.error),
+      notice && (0, import_react20.createElement)("div", { className: "dcc-status", role: "status" }, notice),
+      detail && (0, import_react20.createElement)(
         "nav",
         { className: "dtv-personality-tabs", "aria-label": translate("nav.personality") },
-        ...["card", "evolution", "mood"].map((id) => (0, import_react17.createElement)("button", {
+        ...["card", "evolution", "mood"].map((id) => (0, import_react20.createElement)("button", {
           key: id,
           type: "button",
           className: "dcc-button",
@@ -26346,21 +27659,22 @@ function PersonalityPanel({ sessionId, selection, workspaceId, workspaces = [], 
           onClick: () => setPage(id)
         }, translate("personality.tab." + id)))
       ),
-      detail && page === "evolution" && (0, import_react17.createElement)(PersonalityEvolution, {
+      detail && page === "evolution" && (0, import_react20.createElement)(PersonalityEvolution, {
         key: detail.id,
         personalityId: detail.id,
         loadModels,
+        openTimeline: onOpenExperiences && (() => onOpenExperiences({ personalityId: detail.id, sessionId, initialScope: "personality" })),
         observedRevision: selectedId === detail.id ? selection?.notice?.revision : null,
         focusRevision: noticeTarget?.personalityId === detail.id ? noticeTarget.revision : null
       }),
-      detail && page === "mood" && (sessionId && selectedId === detail.id ? (0, import_react17.createElement)(PersonalityMood, { key: `${sessionId}/${detail.id}`, sessionId, personalityId: detail.id }) : (0, import_react17.createElement)("p", { className: "dcc-note" }, translate("personality.moodNeedsSelection"))),
-      draft && page === "card" && (0, import_react17.createElement)(
+      detail && page === "mood" && (sessionId && selectedId === detail.id ? (0, import_react20.createElement)(PersonalityMood, { key: `${sessionId}/${detail.id}`, sessionId, personalityId: detail.id, loadModels }) : (0, import_react20.createElement)("p", { className: "dcc-note" }, translate("personality.moodNeedsSelection"))),
+      draft && page === "card" && (0, import_react20.createElement)(
         "div",
         { className: "dcc-card" },
         textFields.map(field),
-        (0, import_react17.createElement)("details", { className: "dcc-detail" }, (0, import_react17.createElement)("summary", null, translate("personality.additional")), (0, import_react17.createElement)("div", { className: "dcc-detail-body" }, optionalFields.map(field))),
-        (0, import_react17.createElement)("div", { className: "dcc-actions" }, ...[["json", "common.exportJson"], ["png", "character.exportPng"]].map(([type, label]) => (0, import_react17.createElement)("a", { key: type, className: "dcc-button", "data-disabled": busy2 || dirty, href: busy2 || dirty ? void 0 : `${API_V1}${resourcePath(detail.id)}/${type}`, download: "" }, translate(label)))),
-        (0, import_react17.createElement)("div", { className: "dcc-footer" }, button("common.saveChanges", save, busy2 || !dirty, true), button("personality.delete", remove, busy2))
+        (0, import_react20.createElement)("details", { className: "dcc-detail" }, (0, import_react20.createElement)("summary", null, translate("personality.additional")), (0, import_react20.createElement)("div", { className: "dcc-detail-body" }, optionalFields.map(field))),
+        (0, import_react20.createElement)("div", { className: "dcc-actions" }, ...[["json", "common.exportJson"], ["png", "character.exportPng"]].map(([type, label]) => (0, import_react20.createElement)("a", { key: type, className: "dcc-button", "data-disabled": busy2 || dirty, href: busy2 || dirty ? void 0 : `${API_V1}${resourcePath(detail.id)}/${type}`, download: "" }, translate(label)))),
+        (0, import_react20.createElement)("div", { className: "dcc-footer" }, button2("common.saveChanges", save, busy2 || !dirty, true), button2("personality.delete", remove, busy2))
       )
     )
   );
@@ -26557,11 +27871,11 @@ function installPersonalityInheritance(ctx) {
 }
 
 // packages/client/src/index.js
-var import_react46 = require("react");
+var import_react49 = require("react");
 
 // packages/preset/src/client.js
-var import_react18 = require("react");
-var h18 = createLocalizedElement(import_react18.createElement);
+var import_react21 = require("react");
+var h21 = createLocalizedElement(import_react21.createElement);
 function announceTavernRefresh() {
   window.dispatchEvent(new CustomEvent(CLIENT_REFRESH_EVENT, { detail: { source: "preset" } }));
 }
@@ -26575,7 +27889,7 @@ var ST_NUMBER_FIELDS = [
   ["repetition_penalty", "preset.sampling.repetitionPenalty"],
   ["seed", "preset.sampling.seed"]
 ];
-var css2 = `
+var css3 = `
 .dtt-root{height:100%;display:flex;flex-direction:column;background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);font-family:Inter,var(--dsw-font-family),sans-serif}
 .dtt-header{height:52px;box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid var(--dsw-alias-border-l2);flex:none}
 .dtt-title{font-size:16px;font-weight:650;flex:1;min-width:0}.dtt-active{font-size:13px;color:var(--dsw-alias-state-success);margin-left:7px}
@@ -26588,9 +27902,9 @@ var css2 = `
 .dtt-prompts{display:flex;flex-direction:column;gap:7px}.dtt-prompt{border:1px solid var(--dsw-alias-border-l1);border-radius:8px;overflow:hidden;transition:border-color .12s,box-shadow .12s}.dtt-prompt[data-dragging=true]{height:4px;min-height:4px;margin:5px 10px;border:0;border-radius:999px;background:var(--dsw-alias-state-business-primary);box-shadow:0 0 0 1px color-mix(in srgb,var(--dsw-alias-state-business-primary) 25%,transparent)}.dtt-prompt[data-dragging=true]>*{opacity:0}.dtt-drop-placeholder{box-sizing:border-box;height:42px;border:2px dashed var(--dsw-alias-state-business-primary);border-radius:8px;background:color-mix(in srgb,var(--dsw-alias-state-business-primary) 7%,transparent);display:flex;align-items:center;justify-content:center;color:var(--dsw-alias-state-business-primary);font-size:12px;font-weight:600;pointer-events:none}.dtt-prompt-summary{display:flex;align-items:center;gap:7px;padding:8px;cursor:pointer;font-size:13px}.dtt-prompt-summary::marker{color:var(--dsw-alias-label-tertiary)}.dtt-drag{border:0;background:transparent;color:var(--dsw-alias-label-tertiary);cursor:grab;padding:1px 2px;font-size:15px;line-height:1;touch-action:none;user-select:none}.dtt-drag:active{cursor:grabbing}.dtt-prompt-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dtt-role{font-size:12px;color:var(--dsw-alias-label-tertiary);text-transform:uppercase}.dtt-prompt-body{padding:0 9px 9px;display:flex;flex-direction:column;gap:8px}.dtt-row-actions{display:flex;gap:6px}.dtt-row-actions .dtt-button{height:30px;padding:0 8px;flex:1}
 .dtt-footer{position:sticky;bottom:-12px;margin:0 -12px -12px;padding:10px 12px;background:var(--dsw-alias-bg-base);border-top:1px solid var(--dsw-alias-border-l2);display:grid;grid-template-columns:1fr auto;gap:8px}
 `;
-async function resourceApi2(path3, options = {}) {
+async function resourceApi2(path4, options = {}) {
   const method = String(options.method ?? "GET").toUpperCase();
-  const response = await tavernFetch(`${API_V1}${path3}`, {
+  const response = await tavernFetch(`${API_V1}${path4}`, {
     ...options,
     headers: {
       ...method === "GET" || method === "HEAD" ? {} : { "Content-Type": "application/json" },
@@ -26605,15 +27919,15 @@ function body(value) {
   return JSON.stringify(value);
 }
 function Field2({ label, children }) {
-  return h18(
+  return h21(
     "label",
     { className: "dtt-field" },
-    h18("span", { className: "dtt-label" }, label),
+    h21("span", { className: "dtt-label" }, label),
     children
   );
 }
 function NumberField({ label, value, onChange, min, step = "any" }) {
-  return h18(Field2, { label }, h18("input", {
+  return h21(Field2, { label }, h21("input", {
     className: "dtt-input",
     type: "number",
     value: value ?? "",
@@ -26623,17 +27937,17 @@ function NumberField({ label, value, onChange, min, step = "any" }) {
   }));
 }
 function PromptEditor({ prompt, index, dragging, onPatch, onPointerDown, onPointerMove, onPointerUp, onPointerCancel, onDelete }) {
-  return h18(
+  return h21(
     "details",
     {
       className: "dtt-prompt",
       "data-prompt-index": index,
       "data-dragging": dragging || void 0
     },
-    h18(
+    h21(
       "summary",
       { className: "dtt-prompt-summary" },
-      h18("button", {
+      h21("button", {
         className: "dtt-drag",
         type: "button",
         title: uiMessage("preset.dragOrder"),
@@ -26648,7 +27962,7 @@ function PromptEditor({ prompt, index, dragging, onPatch, onPointerDown, onPoint
         onPointerUp,
         onPointerCancel
       }, "\u283F"),
-      h18("input", {
+      h21("input", {
         type: "checkbox",
         checked: prompt.enabled === true,
         disabled: prompt.marker === true,
@@ -26656,18 +27970,18 @@ function PromptEditor({ prompt, index, dragging, onPatch, onPointerDown, onPoint
         onClick: (event) => event.stopPropagation(),
         onChange: (event) => onPatch({ enabled: event.target.checked })
       }),
-      h18("span", { className: "dtt-prompt-name" }, rawText(prompt.name || prompt.identifier)),
-      h18("span", { className: "dtt-role" }, rawText(prompt.marker ? "marker" : prompt.role))
+      h21("span", { className: "dtt-prompt-name" }, rawText(prompt.name || prompt.identifier)),
+      h21("span", { className: "dtt-role" }, rawText(prompt.marker ? "marker" : prompt.role))
     ),
-    h18(
+    h21(
       "div",
       { className: "dtt-prompt-body" },
-      h18(Field2, { label: uiMessage("common.name") }, h18("input", {
+      h21(Field2, { label: uiMessage("common.name") }, h21("input", {
         className: "dtt-input",
         value: prompt.name,
         onChange: (event) => onPatch({ name: event.target.value })
       })),
-      h18(Field2, { label: uiMessage("common.role") }, h18(
+      h21(Field2, { label: uiMessage("common.role") }, h21(
         "select",
         {
           className: "dtt-select",
@@ -26675,26 +27989,26 @@ function PromptEditor({ prompt, index, dragging, onPatch, onPointerDown, onPoint
           disabled: prompt.marker === true,
           onChange: (event) => onPatch({ role: event.target.value })
         },
-        h18("option", { value: "system" }, uiMessage("preset.role.system")),
-        h18("option", { value: "user" }, uiMessage("preset.role.user")),
-        h18("option", { value: "assistant" }, uiMessage("preset.role.assistant"))
+        h21("option", { value: "system" }, uiMessage("preset.role.system")),
+        h21("option", { value: "user" }, uiMessage("preset.role.user")),
+        h21("option", { value: "assistant" }, uiMessage("preset.role.assistant"))
       )),
-      h18(Field2, { label: uiMessage("common.content") }, h18("textarea", {
+      h21(Field2, { label: uiMessage("common.content") }, h21("textarea", {
         className: "dtt-textarea",
         value: prompt.content,
         disabled: prompt.marker === true,
         onChange: (event) => onPatch({ content: event.target.value })
       })),
-      h18(
+      h21(
         "div",
         { className: "dtt-row-actions" },
-        h18("button", { className: "dtt-button dtt-danger", type: "button", onClick: onDelete }, uiMessage("common.delete"))
+        h21("button", { className: "dtt-button dtt-danger", type: "button", onClick: onDelete }, uiMessage("common.delete"))
       )
     )
   );
 }
 function DropPlaceholder() {
-  return h18("div", {
+  return h21("div", {
     className: "dtt-drop-placeholder",
     "aria-hidden": true
   }, uiMessage("preset.dropHere"));
@@ -26709,21 +28023,21 @@ function insertionBoundary(event) {
 function PresetSidebar({ bindingTarget, closePanel, openPanel, sessionId, sessionBlank, autoOpen = true }) {
   const api2 = bindingTarget?.request ?? resourceApi2;
   const canBind = bindingTarget ? bindingTarget.editable : Boolean(sessionId);
-  const [catalog2, setCatalog] = (0, import_react18.useState)(null);
-  const [draft, setDraft] = (0, import_react18.useState)(null);
-  const [busy2, setBusy] = (0, import_react18.useState)(false);
-  const [status, setStatus] = (0, import_react18.useState)({ error: false, key: "common.loading" });
-  const [advanced, setAdvanced] = (0, import_react18.useState)(false);
-  const [dragFrom, setDragFrom] = (0, import_react18.useState)(null);
-  const [dropIndex, setDropIndex] = (0, import_react18.useState)(null);
-  const fileRef = (0, import_react18.useRef)(null);
-  const refreshGeneration = (0, import_react18.useRef)(0);
-  (0, import_react18.useEffect)(() => {
+  const [catalog2, setCatalog] = (0, import_react21.useState)(null);
+  const [draft, setDraft] = (0, import_react21.useState)(null);
+  const [busy2, setBusy] = (0, import_react21.useState)(false);
+  const [status2, setStatus] = (0, import_react21.useState)({ error: false, key: "common.loading" });
+  const [advanced, setAdvanced] = (0, import_react21.useState)(false);
+  const [dragFrom, setDragFrom] = (0, import_react21.useState)(null);
+  const [dropIndex, setDropIndex] = (0, import_react21.useState)(null);
+  const fileRef = (0, import_react21.useRef)(null);
+  const refreshGeneration = (0, import_react21.useRef)(0);
+  (0, import_react21.useEffect)(() => {
     if (!autoOpen) return void 0;
     const timers = [0, 200, 800].map((delay) => window.setTimeout(openPanel, delay));
     return () => timers.forEach((timer) => window.clearTimeout(timer));
   }, [autoOpen]);
-  const run = (0, import_react18.useCallback)(async (operation, successKey) => {
+  const run = (0, import_react21.useCallback)(async (operation, successKey) => {
     setBusy(true);
     try {
       const result = await operation();
@@ -26736,7 +28050,7 @@ function PresetSidebar({ bindingTarget, closePanel, openPanel, sessionId, sessio
       setBusy(false);
     }
   }, []);
-  const refresh = (0, import_react18.useCallback)(async (preferredId) => {
+  const refresh = (0, import_react21.useCallback)(async (preferredId) => {
     const generation = ++refreshGeneration.current;
     const query = !bindingTarget && sessionId ? `?sessionId=${encodeURIComponent(sessionId)}` : "";
     const data3 = await api2(`/presets${query}`);
@@ -26747,7 +28061,7 @@ function PresetSidebar({ bindingTarget, closePanel, openPanel, sessionId, sessio
     setDraft(detail);
     return true;
   }, [sessionId, bindingTarget]);
-  (0, import_react18.useEffect)(() => {
+  (0, import_react21.useEffect)(() => {
     refreshGeneration.current += 1;
     setCatalog(null);
     setDraft(null);
@@ -26757,7 +28071,7 @@ function PresetSidebar({ bindingTarget, closePanel, openPanel, sessionId, sessio
       refreshGeneration.current += 1;
     };
   }, [refresh, run, sessionId, bindingTarget]);
-  (0, import_react18.useEffect)(() => {
+  (0, import_react21.useEffect)(() => {
     const onRefresh = (event) => {
       if (event.detail?.source === "preset") return;
       run(() => refresh(), "preset.status.refreshed");
@@ -26765,11 +28079,11 @@ function PresetSidebar({ bindingTarget, closePanel, openPanel, sessionId, sessio
     window.addEventListener(CLIENT_REFRESH_EVENT, onRefresh);
     return () => window.removeEventListener(CLIENT_REFRESH_EVENT, onRefresh);
   }, [refresh, run]);
-  const browse = (0, import_react18.useCallback)((id) => run(async () => {
+  const browse = (0, import_react21.useCallback)((id) => run(async () => {
     const detail = await api2(`/presets/${encodeURIComponent(id)}`);
     setDraft(detail.preset);
   }, "preset.status.detailsLoaded"), [run]);
-  const bind = (0, import_react18.useCallback)(() => run(async () => {
+  const bind = (0, import_react21.useCallback)(() => run(async () => {
     if (!canBind) throw uiError("preset.error.needSession");
     if (draft === null) throw uiError("preset.error.needPreset");
     if (catalog2?.selectedId !== draft.id && catalog2?.selectedId !== null && sessionBlank === false && !window.confirm(unwrapText(uiMessage("preset.confirmHistoricalSwitch")))) return;
@@ -26777,18 +28091,18 @@ function PresetSidebar({ bindingTarget, closePanel, openPanel, sessionId, sessio
     await refresh(draft.id);
     announceTavernRefresh();
   }, "preset.status.bound"), [catalog2?.selectedId, draft, refresh, run, sessionBlank, sessionId, bindingTarget]);
-  const unbind = (0, import_react18.useCallback)(() => run(async () => {
+  const unbind = (0, import_react21.useCallback)(() => run(async () => {
     if (!canBind) throw uiError("preset.error.noSessionToUnbind");
     await api2("/select", { method: "POST", body: body({ id: null, sessionId }) });
     await refresh(draft?.id);
     announceTavernRefresh();
   }, "preset.status.unbound"), [draft?.id, refresh, run, sessionId, bindingTarget]);
-  const createPreset = (0, import_react18.useCallback)(() => run(async () => {
+  const createPreset = (0, import_react21.useCallback)(() => run(async () => {
     const created = await api2("/presets", { method: "POST", body: body({ name: translate("preset.defaultName") }) });
     await refresh(created.preset.id);
     announceTavernRefresh();
   }, "preset.status.created"), [refresh, run]);
-  const importFile = (0, import_react18.useCallback)((file) => run(async () => {
+  const importFile = (0, import_react21.useCallback)((file) => run(async () => {
     let imported;
     try {
       const content = await file.text();
@@ -26806,7 +28120,7 @@ function PresetSidebar({ bindingTarget, closePanel, openPanel, sessionId, sessio
     announceTavernRefresh();
     if (fileRef.current !== null) fileRef.current.value = "";
   }, "preset.status.imported"), [refresh, run]);
-  const save = (0, import_react18.useCallback)(() => run(async () => {
+  const save = (0, import_react21.useCallback)(() => run(async () => {
     const result = await api2(`/presets/${encodeURIComponent(draft.id)}`, {
       method: "PUT",
       body: body({ name: draft.name, systemPromptMode: draft.systemPromptMode, sampling: draft.sampling, prompts: draft.prompts })
@@ -26815,7 +28129,7 @@ function PresetSidebar({ bindingTarget, closePanel, openPanel, sessionId, sessio
     await refresh(result.preset.id);
     announceTavernRefresh();
   }, "preset.status.saved"), [draft, refresh, run]);
-  const remove = (0, import_react18.useCallback)(() => run(async () => {
+  const remove = (0, import_react21.useCallback)(() => run(async () => {
     if (!window.confirm(unwrapText(uiMessage("preset.confirmDelete", { name: draft.name })))) return;
     await api2(`/presets/${encodeURIComponent(draft.id)}`, { method: "DELETE" });
     await refresh();
@@ -26855,25 +28169,25 @@ function PresetSidebar({ bindingTarget, closePanel, openPanel, sessionId, sessio
     }]
   }));
   const closeLabel = uiMessage("panel.close", { title: unwrapText(uiMessage("preset.title")) });
-  return h18(
+  return h21(
     "div",
     { className: "dtt-root" },
-    h18(
+    h21(
       "div",
       { className: "dtt-header" },
-      h18("div", { className: "dtt-title" }, uiMessage("preset.title"), catalog2?.selectedId ? h18("span", { className: "dtt-active" }, uiMessage("preset.active")) : null),
-      h18("button", { className: "dtt-icon", type: "button", title: closeLabel, "aria-label": closeLabel, onClick: closePanel }, "\u2715")
+      h21("div", { className: "dtt-title" }, uiMessage("preset.title"), catalog2?.selectedId ? h21("span", { className: "dtt-active" }, uiMessage("preset.active")) : null),
+      h21("button", { className: "dtt-icon", type: "button", title: closeLabel, "aria-label": closeLabel, onClick: closePanel }, "\u2715")
     ),
-    h18(
+    h21(
       "div",
       { className: "dtt-body" },
-      h18(
+      h21(
         "div",
         { className: "dtt-toolbar" },
-        h18("button", { className: "dtt-button", type: "button", disabled: busy2, onClick: () => fileRef.current?.click() }, uiMessage("preset.importStJson")),
-        draft === null ? null : h18("a", { className: "dtt-button", href: `${API_V1}/presets/${encodeURIComponent(draft.id)}/export`, download: "" }, uiMessage("common.exportJson")),
-        h18("button", { className: "dtt-button", type: "button", disabled: busy2, onClick: createPreset }, uiMessage("preset.create")),
-        h18("input", {
+        h21("button", { className: "dtt-button", type: "button", disabled: busy2, onClick: () => fileRef.current?.click() }, uiMessage("preset.importStJson")),
+        draft === null ? null : h21("a", { className: "dtt-button", href: `${API_V1}/presets/${encodeURIComponent(draft.id)}/export`, download: "" }, uiMessage("common.exportJson")),
+        h21("button", { className: "dtt-button", type: "button", disabled: busy2, onClick: createPreset }, uiMessage("preset.create")),
+        h21("input", {
           ref: fileRef,
           hidden: true,
           type: "file",
@@ -26885,7 +28199,7 @@ function PresetSidebar({ bindingTarget, closePanel, openPanel, sessionId, sessio
           }
         })
       ),
-      h18(Field2, { label: uiMessage("preset.browse") }, h18(
+      h21(Field2, { label: uiMessage("preset.browse") }, h21(
         "select",
         {
           className: "dtt-select",
@@ -26893,57 +28207,57 @@ function PresetSidebar({ bindingTarget, closePanel, openPanel, sessionId, sessio
           disabled: busy2 || catalog2 === null || catalog2.presets.length === 0,
           onChange: (event) => browse(event.target.value)
         },
-        ...catalog2?.presets.length ? [] : [h18("option", { key: "empty", value: "" }, uiMessage("preset.libraryEmpty"))],
-        ...(catalog2?.presets ?? []).map((preset) => h18("option", { key: preset.id, value: preset.id }, rawText(`${preset.name} (${preset.enabledPromptCount}/${preset.promptCount})`)))
+        ...catalog2?.presets.length ? [] : [h21("option", { key: "empty", value: "" }, uiMessage("preset.libraryEmpty"))],
+        ...(catalog2?.presets ?? []).map((preset) => h21("option", { key: preset.id, value: preset.id }, rawText(`${preset.name} (${preset.enabledPromptCount}/${preset.promptCount})`)))
       )),
-      catalog2 === null ? null : catalog2.selectedId === null ? h18("p", { className: "dtt-note" }, uiMessage(bindingTarget ? "play.draft.unboundPreset" : "preset.unboundNote")) : h18("p", { className: "dtt-note" }, uiMessage(bindingTarget ? "play.draft.boundPreset" : "preset.currentSessionBound", { name: catalog2.presets.find((item) => item.id === catalog2.selectedId)?.name ?? catalog2.selectedId })),
-      draft !== null && draft.id !== catalog2?.selectedId ? h18("div", { className: "dtt-status", "data-warning": true }, uiMessage(bindingTarget ? "play.draft.browsingPreset" : "preset.browsingUnbound", { name: draft.name })) : null,
-      h18(
+      catalog2 === null ? null : catalog2.selectedId === null ? h21("p", { className: "dtt-note" }, uiMessage(bindingTarget ? "play.draft.unboundPreset" : "preset.unboundNote")) : h21("p", { className: "dtt-note" }, uiMessage(bindingTarget ? "play.draft.boundPreset" : "preset.currentSessionBound", { name: catalog2.presets.find((item) => item.id === catalog2.selectedId)?.name ?? catalog2.selectedId })),
+      draft !== null && draft.id !== catalog2?.selectedId ? h21("div", { className: "dtt-status", "data-warning": true }, uiMessage(bindingTarget ? "play.draft.browsingPreset" : "preset.browsingUnbound", { name: draft.name })) : null,
+      h21(
         "div",
         { className: "dtt-actions" },
-        h18("button", { className: "dtt-button dtt-button-primary", type: "button", disabled: busy2 || !canBind || draft === null, onClick: bind }, bindingTarget ? uiMessage("play.draft.bind") : catalog2?.selectedId === draft?.id ? uiMessage("preset.bindUpdate") : uiMessage("preset.bind")),
-        h18("button", { className: "dtt-button", type: "button", disabled: busy2 || !canBind || catalog2?.selectedId == null, onClick: unbind }, uiMessage(bindingTarget ? "play.draft.unbind" : "preset.unbind"))
+        h21("button", { className: "dtt-button dtt-button-primary", type: "button", disabled: busy2 || !canBind || draft === null, onClick: bind }, bindingTarget ? uiMessage("play.draft.bind") : catalog2?.selectedId === draft?.id ? uiMessage("preset.bindUpdate") : uiMessage("preset.bind")),
+        h21("button", { className: "dtt-button", type: "button", disabled: busy2 || !canBind || catalog2?.selectedId == null, onClick: unbind }, uiMessage(bindingTarget ? "play.draft.unbind" : "preset.unbind"))
       ),
-      h18("div", { className: "dtt-status", "data-error": status.error || void 0, role: "status", "aria-live": "polite" }, statusText(status)),
-      draft === null ? h18("p", { className: "dtt-note" }, catalog2 === null ? uiMessage("preset.loading") : uiMessage("preset.emptyHint")) : h18(
+      h21("div", { className: "dtt-status", "data-error": status2.error || void 0, role: "status", "aria-live": "polite" }, statusText(status2)),
+      draft === null ? h21("p", { className: "dtt-note" }, catalog2 === null ? uiMessage("preset.loading") : uiMessage("preset.emptyHint")) : h21(
         "div",
         { className: "dtt-section" },
-        h18("div", { className: "dtt-section-title" }, uiMessage("preset.basicSettings")),
-        h18(Field2, { label: uiMessage("preset.name") }, h18("input", {
+        h21("div", { className: "dtt-section-title" }, uiMessage("preset.basicSettings")),
+        h21(Field2, { label: uiMessage("preset.name") }, h21("input", {
           className: "dtt-input",
           value: draft.name,
           onChange: (event) => setDraft((current4) => ({ ...current4, name: event.target.value }))
         })),
-        h18(
+        h21(
           "div",
           { className: "dtt-grid" },
-          h18(NumberField, { label: uiMessage("preset.temperature"), value: draft.sampling.temperature, onChange: (temperature) => patchSampling({ temperature }), min: 0 }),
-          h18(NumberField, { label: uiMessage("preset.maxTokens"), value: draft.sampling.maxTokens, onChange: (maxTokens) => patchSampling({ maxTokens }), min: 1, step: 1 })
+          h21(NumberField, { label: uiMessage("preset.temperature"), value: draft.sampling.temperature, onChange: (temperature) => patchSampling({ temperature }), min: 0 }),
+          h21(NumberField, { label: uiMessage("preset.maxTokens"), value: draft.sampling.maxTokens, onChange: (maxTokens) => patchSampling({ maxTokens }), min: 1, step: 1 })
         ),
-        h18("p", { className: "dtt-note", role: "note" }, uiMessage("preset.reasoningEffortNative")),
-        h18("button", { className: "dtt-button", type: "button", onClick: () => setAdvanced((value) => !value) }, advanced ? uiMessage("preset.advancedHide") : uiMessage("preset.advancedShow")),
-        advanced ? h18("div", { className: "dtt-grid" }, ...ST_NUMBER_FIELDS.map(([key2, messageKey]) => h18(NumberField, {
+        h21("p", { className: "dtt-note", role: "note" }, uiMessage("preset.reasoningEffortNative")),
+        h21("button", { className: "dtt-button", type: "button", onClick: () => setAdvanced((value) => !value) }, advanced ? uiMessage("preset.advancedHide") : uiMessage("preset.advancedShow")),
+        advanced ? h21("div", { className: "dtt-grid" }, ...ST_NUMBER_FIELDS.map(([key2, messageKey]) => h21(NumberField, {
           key: key2,
           label: uiMessage(messageKey),
           value: draft.sampling.st?.[key2],
           onChange: (value) => patchSt(key2, value)
         }))) : null,
-        advanced ? h18("p", { className: "dtt-note" }, uiMessage("preset.advancedNote")) : null,
-        h18(
+        advanced ? h21("p", { className: "dtt-note" }, uiMessage("preset.advancedNote")) : null,
+        h21(
           "div",
           { className: "dtt-section" },
-          h18(
+          h21(
             "div",
             { className: "dtt-section-title" },
-            h18("span", null, uiMessage("preset.prompts", { count: draft.prompts.length })),
-            h18("button", { className: "dtt-button", type: "button", onClick: addPrompt }, uiMessage("preset.addPrompt"))
+            h21("span", null, uiMessage("preset.prompts", { count: draft.prompts.length })),
+            h21("button", { className: "dtt-button", type: "button", onClick: addPrompt }, uiMessage("preset.addPrompt"))
           ),
-          h18(
+          h21(
             "div",
             { className: "dtt-prompts" },
             ...draft.prompts.flatMap((prompt, index) => [
-              dragFrom !== null && dropIndex === index ? h18(DropPlaceholder, { key: `drop-${index}` }) : null,
-              h18(PromptEditor, {
+              dragFrom !== null && dropIndex === index ? h21(DropPlaceholder, { key: `drop-${index}` }) : null,
+              h21(PromptEditor, {
                 key: `${prompt.identifier}-${index}`,
                 prompt,
                 index,
@@ -26976,43 +28290,43 @@ function PresetSidebar({ bindingTarget, closePanel, openPanel, sessionId, sessio
                 onDelete: () => deletePrompt(index)
               })
             ]),
-            dragFrom !== null && dropIndex === draft.prompts.length ? h18(DropPlaceholder, { key: "drop-end" }) : null
+            dragFrom !== null && dropIndex === draft.prompts.length ? h21(DropPlaceholder, { key: "drop-end" }) : null
           )
         ),
-        h18(
+        h21(
           "div",
           { className: "dtt-footer" },
-          h18("button", { className: "dtt-button dtt-button-primary", type: "button", disabled: busy2, onClick: save }, busy2 ? uiMessage("common.working") : uiMessage("common.saveChanges")),
-          h18("button", { className: "dtt-button dtt-danger", type: "button", disabled: busy2, onClick: remove }, uiMessage("common.delete"))
+          h21("button", { className: "dtt-button dtt-button-primary", type: "button", disabled: busy2, onClick: save }, busy2 ? uiMessage("common.working") : uiMessage("common.saveChanges")),
+          h21("button", { className: "dtt-button dtt-danger", type: "button", disabled: busy2, onClick: remove }, uiMessage("common.delete"))
         )
       )
     )
   );
 }
 function installPresetStyles() {
-  installTavernStyle(PLUGIN_ID, css2);
+  installTavernStyle(PLUGIN_ID, css3);
 }
 
 // packages/character/src/client.js
-var import_react19 = require("react");
-var h19 = createLocalizedElement(import_react19.createElement);
+var import_react22 = require("react");
+var h22 = createLocalizedElement(import_react22.createElement);
 var RUN_SKIPPED = /* @__PURE__ */ Symbol("run-skipped");
 function announceTavernRefresh2() {
   window.dispatchEvent(new CustomEvent(CLIENT_REFRESH_EVENT, { detail: { source: "character" } }));
 }
-var css3 = `
+var css4 = `
 .dcc-panel{position:absolute;top:0;right:0;bottom:0;width:min(440px,calc(100vw - 56px));pointer-events:auto;border-left:1px solid var(--dsw-alias-border-l2);box-shadow:var(--ds-shadow-3,-8px 0 28px rgba(0,0,0,.18));background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);display:flex;flex-direction:column;font-family:Inter,var(--dsw-font-family),sans-serif}.dcc-header{height:52px;box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid var(--dsw-alias-border-l2);flex:none}.dcc-title{font-size:16px;font-weight:650;flex:1}.dcc-close{border:0;background:transparent;color:var(--dsw-alias-label-tertiary);cursor:pointer;border-radius:7px;padding:6px 8px;font-size:14px}.dcc-body{min-height:0;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:12px}.dcc-toolbar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.dcc-actions,.dcc-footer{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dcc-browse{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.dcc-button{min-height:36px;border:1px solid var(--dsw-alias-border-l2);border-radius:8px;background:var(--dsw-alias-button-secondary-fill,var(--dsw-alias-bg-base));color:var(--dsw-alias-label-primary);cursor:pointer;padding:7px 10px;font-size:13px;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box}.dcc-button:hover:not(:disabled):not([data-disabled=true]){background:var(--dsw-alias-interactive-bg-hover)}.dcc-button:disabled,.dcc-button[data-disabled=true]{opacity:.5;cursor:default;pointer-events:none}.dcc-primary{background:var(--dsw-alias-state-business-primary);color:white;border-color:transparent}.dcc-danger{color:var(--dsw-alias-state-error)}.dcc-field{display:flex;flex-direction:column;gap:5px}.dcc-label{font-size:12px;color:var(--dsw-alias-label-tertiary);font-weight:600}.dcc-select,.dcc-input,.dcc-textarea{box-sizing:border-box;width:100%;border:1px solid var(--dsw-alias-border-l2);border-radius:7px;background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);font:inherit;font-size:13px}.dcc-select,.dcc-input{height:36px;padding:0 9px}.dcc-textarea{min-height:88px;resize:vertical;padding:8px;line-height:1.5}.dcc-note,.dcc-meta{font-size:13px;line-height:1.5;color:var(--dsw-alias-label-tertiary);margin:0;overflow-wrap:anywhere}.dcc-status{font-size:13px;line-height:1.45;border-radius:7px;padding:7px 9px;background:var(--dsw-specific-tip);overflow-wrap:anywhere}.dcc-status[data-error=true]{color:var(--dsw-alias-state-error)}.dcc-status[data-warning=true]{color:var(--dsw-alias-state-warning,var(--dsw-alias-label-primary))}.dcc-card{border-top:1px solid var(--dsw-alias-border-l1);padding-top:12px;display:flex;flex-direction:column;gap:10px}.dcc-card-head{display:flex;gap:11px}.dcc-card-head>div{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:5px}.dcc-avatar{width:76px;height:100px;object-fit:cover;border-radius:9px;border:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-container);flex:none}.dcc-card-title{font-size:16px;font-weight:650;margin:0}.dcc-check{display:flex;gap:7px;align-items:flex-start;font-size:13px;line-height:1.4}.dcc-detail{border:1px solid var(--dsw-alias-border-l1);border-radius:8px;padding:8px}.dcc-detail summary{cursor:pointer;font-size:13px;font-weight:600}.dcc-detail-body{display:flex;flex-direction:column;gap:8px;margin-top:8px}.dcc-diags{margin:7px 0 0;padding-left:18px;font-size:13px;line-height:1.5}.dcc-greetings{display:flex;flex-direction:column;gap:8px}.dcc-greeting-item{border:1px solid var(--dsw-alias-border-l1);border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:6px}.dcc-greeting-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.dcc-footer{position:sticky;bottom:-12px;margin:0 -12px -12px;padding:10px 12px;background:var(--dsw-alias-bg-base);border-top:1px solid var(--dsw-alias-border-l2)}.dcc-modal-backdrop{position:fixed;inset:0;z-index:2147483500;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.42);pointer-events:auto}.dcc-modal{width:min(520px,calc(100vw - 32px));max-height:min(640px,calc(100vh - 40px));overflow:auto;border:1px solid var(--dsw-alias-border-l2);border-radius:12px;background:var(--dsw-alias-bg-base);box-shadow:var(--ds-shadow-4,0 18px 56px rgba(0,0,0,.32));padding:18px;display:flex;flex-direction:column;gap:12px}.dcc-modal h3,.dcc-modal p{margin:0}.dcc-modal-list{margin:0;padding-left:20px;font-size:13px;line-height:1.5}.dcc-modal-actions{display:flex;justify-content:flex-end;gap:8px}
 `;
 function Field3({ label, children }) {
-  return h19("label", { className: "dcc-field" }, h19("span", { className: "dcc-label" }, label), children);
+  return h22("label", { className: "dcc-field" }, h22("span", { className: "dcc-label" }, label), children);
 }
 function DiagnosticList({ titleKey, items: items2 }) {
   if (!Array.isArray(items2) || items2.length === 0) return null;
-  return h19(
+  return h22(
     "details",
     { className: "dcc-detail" },
-    h19("summary", null, uiMessage(titleKey, { count: items2.length })),
-    h19("ul", { className: "dcc-diags" }, ...items2.map((item, index) => h19("li", { key: `${item.code}-${index}` }, rawText(`${item.message}${item.path ? ` [${item.path}]` : ""}`))))
+    h22("summary", null, uiMessage(titleKey, { count: items2.length })),
+    h22("ul", { className: "dcc-diags" }, ...items2.map((item, index) => h22("li", { key: `${item.code}-${index}` }, rawText(`${item.message}${item.path ? ` [${item.path}]` : ""}`))))
   );
 }
 function patchDraft(setter, field, value) {
@@ -27021,28 +28335,28 @@ function patchDraft(setter, field, value) {
 function CharacterPanel({ bindingTarget, sessionId, sessionBlank, hasConversationHistory, detachPlaythroughSession, close: close2 }) {
   const api2 = bindingTarget?.request ?? resourceApi;
   const canBind = bindingTarget ? bindingTarget.editable : Boolean(sessionId);
-  const [catalog2, setCatalog] = (0, import_react19.useState)(null);
-  const [detail, setDetail] = (0, import_react19.useState)(null);
-  const [draft, setDraft] = (0, import_react19.useState)(null);
-  const [savedDraft, setSavedDraft] = (0, import_react19.useState)(null);
-  const [selection, setSelection] = (0, import_react19.useState)(null);
-  const [binding, setBinding] = (0, import_react19.useState)(null);
-  const [busy2, setBusy] = (0, import_react19.useState)(false);
-  const [detachPrompt, setDetachPrompt] = (0, import_react19.useState)(null);
-  const [status, setStatus] = (0, import_react19.useState)({ error: false, key: "common.loading" });
-  const fileRef = (0, import_react19.useRef)(null);
-  const refreshGeneration = (0, import_react19.useRef)(0);
-  const dirtyRef = (0, import_react19.useRef)(false);
+  const [catalog2, setCatalog] = (0, import_react22.useState)(null);
+  const [detail, setDetail] = (0, import_react22.useState)(null);
+  const [draft, setDraft] = (0, import_react22.useState)(null);
+  const [savedDraft, setSavedDraft] = (0, import_react22.useState)(null);
+  const [selection, setSelection] = (0, import_react22.useState)(null);
+  const [binding, setBinding] = (0, import_react22.useState)(null);
+  const [busy2, setBusy] = (0, import_react22.useState)(false);
+  const [detachPrompt, setDetachPrompt] = (0, import_react22.useState)(null);
+  const [status2, setStatus] = (0, import_react22.useState)({ error: false, key: "common.loading" });
+  const fileRef = (0, import_react22.useRef)(null);
+  const refreshGeneration = (0, import_react22.useRef)(0);
+  const dirtyRef = (0, import_react22.useRef)(false);
   const dirty = characterEditorDirty(draft, savedDraft);
   dirtyRef.current = dirty;
-  const applyCharacter = (0, import_react19.useCallback)((character, currentSelection) => {
+  const applyCharacter = (0, import_react22.useCallback)((character, currentSelection) => {
     const nextDraft = characterEditorDraft(character);
     setDetail(character);
     setDraft(nextDraft);
     setSavedDraft(nextDraft === null ? null : structuredClone(nextDraft));
     setBinding(currentSelection?.characterCardId === character?.id ? currentSelection : character === null ? null : defaultCharacterSelection(character.id));
   }, []);
-  const run = (0, import_react19.useCallback)(async (operation, successKey) => {
+  const run = (0, import_react22.useCallback)(async (operation, successKey) => {
     setBusy(true);
     try {
       const result = await operation();
@@ -27055,7 +28369,7 @@ function CharacterPanel({ bindingTarget, sessionId, sessionBlank, hasConversatio
       setBusy(false);
     }
   }, []);
-  const loadDetail = (0, import_react19.useCallback)(async (id) => {
+  const loadDetail = (0, import_react22.useCallback)(async (id) => {
     const generation = ++refreshGeneration.current;
     if (id === null || id === void 0 || id === "") {
       applyCharacter(null, null);
@@ -27065,7 +28379,7 @@ function CharacterPanel({ bindingTarget, sessionId, sessionBlank, hasConversatio
     if (generation !== refreshGeneration.current) return;
     applyCharacter(data3.character, selection);
   }, [applyCharacter, selection]);
-  const refresh = (0, import_react19.useCallback)(async (preferredId) => {
+  const refresh = (0, import_react22.useCallback)(async (preferredId) => {
     const generation = ++refreshGeneration.current;
     const list2 = await api2("/characters");
     let currentSelection = null;
@@ -27085,13 +28399,13 @@ function CharacterPanel({ bindingTarget, sessionId, sessionBlank, hasConversatio
     if (generation !== refreshGeneration.current) return;
     applyCharacter(data3.character, currentSelection);
   }, [applyCharacter, sessionId, bindingTarget]);
-  (0, import_react19.useEffect)(() => {
+  (0, import_react22.useEffect)(() => {
     run(() => refresh(), "character.status.loaded");
     return () => {
       refreshGeneration.current += 1;
     };
   }, [refresh, run]);
-  (0, import_react19.useEffect)(() => {
+  (0, import_react22.useEffect)(() => {
     const onRefresh = (event) => {
       if (event.detail?.source === "character") return;
       if (dirtyRef.current) {
@@ -27103,7 +28417,7 @@ function CharacterPanel({ bindingTarget, sessionId, sessionBlank, hasConversatio
     window.addEventListener(CLIENT_REFRESH_EVENT, onRefresh);
     return () => window.removeEventListener(CLIENT_REFRESH_EVENT, onRefresh);
   }, [detail?.id, refresh, run]);
-  (0, import_react19.useEffect)(() => {
+  (0, import_react22.useEffect)(() => {
     if (!dirty) return void 0;
     const warn2 = (event) => {
       event.preventDefault();
@@ -27112,7 +28426,7 @@ function CharacterPanel({ bindingTarget, sessionId, sessionBlank, hasConversatio
     window.addEventListener("beforeunload", warn2);
     return () => window.removeEventListener("beforeunload", warn2);
   }, [dirty]);
-  const create2 = (0, import_react19.useCallback)(() => {
+  const create2 = (0, import_react22.useCallback)(() => {
     if (dirty && !window.confirm(unwrapText(uiMessage("character.confirmDiscardForCreate")))) return;
     run(async () => {
       const data3 = await api2("/characters", { method: "POST", body: JSON.stringify({ name: translate("character.defaultName") }) });
@@ -27120,7 +28434,7 @@ function CharacterPanel({ bindingTarget, sessionId, sessionBlank, hasConversatio
       announceTavernRefresh2();
     }, "character.status.created");
   }, [dirty, refresh, run]);
-  const importFile = (0, import_react19.useCallback)((file) => run(async () => {
+  const importFile = (0, import_react22.useCallback)((file) => run(async () => {
     let data3;
     try {
       data3 = await resourceApi(`/characters/import?filename=${encodeURIComponent(file.name)}`, {
@@ -27138,7 +28452,7 @@ function CharacterPanel({ bindingTarget, sessionId, sessionBlank, hasConversatio
     announceTavernRefresh2();
     if (fileRef.current !== null) fileRef.current.value = "";
   }, "character.status.imported"), [refresh, run]);
-  const save = (0, import_react19.useCallback)(() => run(async () => {
+  const save = (0, import_react22.useCallback)(() => run(async () => {
     if (detail === null || draft === null) return;
     const data3 = await api2(`/characters/${encodeURIComponent(detail.id)}`, {
       method: "PATCH",
@@ -27161,7 +28475,7 @@ function CharacterPanel({ bindingTarget, sessionId, sessionBlank, hasConversatio
     });
     announceTavernRefresh2();
   }, "character.status.saved"), [detail, draft, run]);
-  const requestSelection = (0, import_react19.useCallback)(async (request2, action, { prompt = true } = {}) => {
+  const requestSelection = (0, import_react22.useCallback)(async (request2, action, { prompt = true } = {}) => {
     try {
       return await api2("/character-selection", {
         method: "POST",
@@ -27176,7 +28490,7 @@ function CharacterPanel({ bindingTarget, sessionId, sessionBlank, hasConversatio
       throw error;
     }
   }, [bindingTarget]);
-  const applySelectionResult = (0, import_react19.useCallback)(async (data3, action) => {
+  const applySelectionResult = (0, import_react22.useCallback)(async (data3, action) => {
     if (action === "unbind") {
       await refresh(detail?.id);
     } else {
@@ -27185,7 +28499,7 @@ function CharacterPanel({ bindingTarget, sessionId, sessionBlank, hasConversatio
     }
     announceTavernRefresh2();
   }, [detail?.id, refresh, sessionId, bindingTarget]);
-  const bind = (0, import_react19.useCallback)(() => run(async () => {
+  const bind = (0, import_react22.useCallback)(() => run(async () => {
     if (!canBind) throw uiError("character.error.needSession");
     if (dirty) throw uiError("character.error.saveFirst");
     if (selection?.characterCardId !== binding?.characterCardId) {
@@ -27196,13 +28510,13 @@ function CharacterPanel({ bindingTarget, sessionId, sessionBlank, hasConversatio
     if (data3 === RUN_SKIPPED) return RUN_SKIPPED;
     await applySelectionResult(data3, "bind");
   }, "character.status.bound"), [applySelectionResult, binding, dirty, hasConversationHistory, requestSelection, run, selection, sessionBlank, sessionId, bindingTarget]);
-  const unbind = (0, import_react19.useCallback)(() => run(async () => {
+  const unbind = (0, import_react22.useCallback)(() => run(async () => {
     if (!canBind) throw uiError("character.error.noSessionToUnbind");
     const data3 = await requestSelection({ sessionId, characterCardId: null }, "unbind");
     if (data3 === RUN_SKIPPED) return RUN_SKIPPED;
     await applySelectionResult(data3, "unbind");
   }, "character.status.unbound"), [applySelectionResult, requestSelection, run, sessionId, bindingTarget]);
-  const confirmDetach = (0, import_react19.useCallback)(() => {
+  const confirmDetach = (0, import_react22.useCallback)(() => {
     if (detachPrompt === null) return;
     run(async () => {
       if (typeof detachPlaythroughSession !== "function") throw new Error(unwrapText(uiMessage("character.detachUnavailable")));
@@ -27214,13 +28528,13 @@ function CharacterPanel({ bindingTarget, sessionId, sessionBlank, hasConversatio
       setDetachPrompt(null);
     }, detachPrompt.action === "unbind" ? "character.status.unbound" : "character.status.bound");
   }, [applySelectionResult, detachPlaythroughSession, detachPrompt, requestSelection, run]);
-  const remove = (0, import_react19.useCallback)(() => run(async () => {
+  const remove = (0, import_react22.useCallback)(() => run(async () => {
     if (detail === null || !window.confirm(unwrapText(uiMessage("character.confirmDelete", { name: detail.name })))) return;
     await api2(`/characters/${encodeURIComponent(detail.id)}`, { method: "DELETE" });
     await refresh(null);
     announceTavernRefresh2();
   }, "character.status.deleted"), [detail, refresh, run]);
-  const chooseCharacter = (0, import_react19.useCallback)((id) => {
+  const chooseCharacter = (0, import_react22.useCallback)((id) => {
     if (dirty && !window.confirm(unwrapText(uiMessage("character.confirmDiscardForSwitch")))) return;
     run(() => loadDetail(id), "character.status.detailsLoaded");
   }, [dirty, loadDetail, run]);
@@ -27234,34 +28548,34 @@ function CharacterPanel({ bindingTarget, sessionId, sessionBlank, hasConversatio
   const activeName = selection === null ? translate("nav.character.empty") : catalog2?.characters.find((item) => item.id === selection.characterCardId)?.name ?? selection.characterCardId;
   const closeLabel = uiMessage("panel.close", { title: unwrapText(uiMessage("character.title")) });
   const avatarSrc = detail === null ? null : `${API_V1}/characters/${encodeURIComponent(detail.id)}/png`;
-  return h19(
+  return h22(
     "div",
     { className: "dcc-panel" },
-    h19(
+    h22(
       "div",
       { className: "dcc-header" },
-      h19("div", { className: "dcc-title" }, uiMessage("character.title")),
-      h19("button", { className: "dcc-close", type: "button", title: closeLabel, "aria-label": closeLabel, onClick: requestClose }, "\u2715")
+      h22("div", { className: "dcc-title" }, uiMessage("character.title")),
+      h22("button", { className: "dcc-close", type: "button", title: closeLabel, "aria-label": closeLabel, onClick: requestClose }, "\u2715")
     ),
-    h19(
+    h22(
       "div",
       { className: "dcc-body" },
-      h19(
+      h22(
         "div",
         { className: "dcc-toolbar" },
-        h19("button", { className: "dcc-button", type: "button", disabled: busy2, onClick: () => fileRef.current?.click() }, uiMessage("character.import")),
-        h19("a", { className: "dcc-button", "data-disabled": detail === null || busy2 ? true : void 0, href: detail === null ? void 0 : `${API_V1}/characters/${encodeURIComponent(detail.id)}/json`, download: "" }, uiMessage("common.exportJson")),
-        h19("button", { className: "dcc-button", type: "button", disabled: busy2, onClick: create2 }, uiMessage("character.create")),
-        h19("input", { ref: fileRef, hidden: true, type: "file", accept: ".json,.png,application/json,image/png", onChange: (event) => {
+        h22("button", { className: "dcc-button", type: "button", disabled: busy2, onClick: () => fileRef.current?.click() }, uiMessage("character.import")),
+        h22("a", { className: "dcc-button", "data-disabled": detail === null || busy2 ? true : void 0, href: detail === null ? void 0 : `${API_V1}/characters/${encodeURIComponent(detail.id)}/json`, download: "" }, uiMessage("common.exportJson")),
+        h22("button", { className: "dcc-button", type: "button", disabled: busy2, onClick: create2 }, uiMessage("character.create")),
+        h22("input", { ref: fileRef, hidden: true, type: "file", accept: ".json,.png,application/json,image/png", onChange: (event) => {
           const file = event.target.files?.[0];
           event.target.value = "";
           if (file !== void 0) importFile(file);
         } })
       ),
-      h19(Field3, { label: uiMessage("character.browse") }, h19(
+      h22(Field3, { label: uiMessage("character.browse") }, h22(
         "div",
         { className: "dcc-browse" },
-        h19(
+        h22(
           "select",
           {
             className: "dcc-select",
@@ -27269,108 +28583,108 @@ function CharacterPanel({ bindingTarget, sessionId, sessionBlank, hasConversatio
             disabled: busy2 || catalog2 === null || catalog2.characters.length === 0,
             onChange: (event) => chooseCharacter(event.target.value)
           },
-          ...catalog2?.characters.length ? [] : [h19("option", { key: "empty", value: "" }, uiMessage("character.libraryEmpty"))],
-          ...(catalog2?.characters ?? []).map((item) => h19("option", { key: item.id, value: item.id }, rawText(item.name)))
+          ...catalog2?.characters.length ? [] : [h22("option", { key: "empty", value: "" }, uiMessage("character.libraryEmpty"))],
+          ...(catalog2?.characters ?? []).map((item) => h22("option", { key: item.id, value: item.id }, rawText(item.name)))
         ),
-        h19("button", { className: "dcc-button", type: "button", disabled: busy2, onClick: () => {
+        h22("button", { className: "dcc-button", type: "button", disabled: busy2, onClick: () => {
           if (dirty && !window.confirm(unwrapText(uiMessage("character.confirmDiscardRefresh")))) return;
           run(() => refresh(detail?.id), "character.status.libraryRefreshed");
         } }, uiMessage("common.refresh"))
       )),
-      bindingTarget && h19("p", { className: "dcc-note" }, uiMessage("play.draft.characterHint")),
-      h19(
+      bindingTarget && h22("p", { className: "dcc-note" }, uiMessage("play.draft.characterHint")),
+      h22(
         "div",
         { className: "dcc-actions" },
-        h19("button", { className: "dcc-button dcc-primary", type: "button", disabled: busy2 || !canBind || bindingTarget && detail?.id !== selection?.characterCardId || detail === null || dirty || boundHere && !bindingDirty, onClick: bind }, dirty ? uiMessage("character.saveFirst") : boundHere ? bindingDirty ? uiMessage("character.bindUpdate") : uiMessage("character.bindingAppliedButton") : uiMessage("character.bind")),
-        h19("button", { className: "dcc-button", type: "button", disabled: busy2 || !canBind || Boolean(bindingTarget) || selection === null, onClick: unbind }, uiMessage("character.unbind"))
+        h22("button", { className: "dcc-button dcc-primary", type: "button", disabled: busy2 || !canBind || bindingTarget && detail?.id !== selection?.characterCardId || detail === null || dirty || boundHere && !bindingDirty, onClick: bind }, dirty ? uiMessage("character.saveFirst") : boundHere ? bindingDirty ? uiMessage("character.bindUpdate") : uiMessage("character.bindingAppliedButton") : uiMessage("character.bind")),
+        h22("button", { className: "dcc-button", type: "button", disabled: busy2 || !canBind || Boolean(bindingTarget) || selection === null, onClick: unbind }, uiMessage("character.unbind"))
       ),
-      h19("p", { className: "dcc-note" }, uiMessage("character.sessionBinding", {
+      h22("p", { className: "dcc-note" }, uiMessage("character.sessionBinding", {
         session: bindingTarget?.label || sessionId || translate("common.none"),
         name: activeName
       })),
-      h19("div", { className: "dcc-status", "data-error": status.error || void 0, role: "status", "aria-live": "polite" }, statusText(status)),
-      dirty ? h19("div", { className: "dcc-status", "data-warning": true, role: "status" }, uiMessage("character.dirty")) : detail === null ? null : h19("p", { className: "dcc-note" }, uiMessage("character.savedNote")),
-      boundHere ? bindingDirty ? h19("div", { className: "dcc-status", "data-warning": true, role: "status" }, uiMessage("character.bindingUnsaved")) : h19("p", { className: "dcc-note" }, uiMessage("character.bindingApplied")) : null,
-      detail === null || draft === null ? h19("p", { className: "dcc-note" }, catalog2 === null ? uiMessage("character.loading") : uiMessage("character.emptyHint")) : h19(
+      h22("div", { className: "dcc-status", "data-error": status2.error || void 0, role: "status", "aria-live": "polite" }, statusText(status2)),
+      dirty ? h22("div", { className: "dcc-status", "data-warning": true, role: "status" }, uiMessage("character.dirty")) : detail === null ? null : h22("p", { className: "dcc-note" }, uiMessage("character.savedNote")),
+      boundHere ? bindingDirty ? h22("div", { className: "dcc-status", "data-warning": true, role: "status" }, uiMessage("character.bindingUnsaved")) : h22("p", { className: "dcc-note" }, uiMessage("character.bindingApplied")) : null,
+      detail === null || draft === null ? h22("p", { className: "dcc-note" }, catalog2 === null ? uiMessage("character.loading") : uiMessage("character.emptyHint")) : h22(
         "div",
         { className: "dcc-card" },
-        h19(
+        h22(
           "div",
           { className: "dcc-card-head" },
-          h19("img", { className: "dcc-avatar", src: avatarSrc, alt: uiMessage("character.imageAlt", { name: detail.name }) }),
-          h19(
+          h22("img", { className: "dcc-avatar", src: avatarSrc, alt: uiMessage("character.imageAlt", { name: detail.name }) }),
+          h22(
             "div",
             null,
-            h19("h3", { className: "dcc-card-title" }, rawText(detail.name)),
-            h19("p", { className: "dcc-meta" }, rawText(`${detail.source.format}${detail.source.specVersion ? ` \xB7 ${detail.source.specVersion}` : ""} \xB7 ${detail.source.container}`)),
-            h19("p", { className: "dcc-meta" }, rawText(`${draft.creator || translate("common.unknownAuthor")}${draft.characterVersion ? ` \xB7 ${draft.characterVersion}` : ""}`)),
-            h19("a", { className: "dcc-button", href: `${API_V1}/characters/${encodeURIComponent(detail.id)}/png`, download: "" }, uiMessage("character.exportPng"))
+            h22("h3", { className: "dcc-card-title" }, rawText(detail.name)),
+            h22("p", { className: "dcc-meta" }, rawText(`${detail.source.format}${detail.source.specVersion ? ` \xB7 ${detail.source.specVersion}` : ""} \xB7 ${detail.source.container}`)),
+            h22("p", { className: "dcc-meta" }, rawText(`${draft.creator || translate("common.unknownAuthor")}${draft.characterVersion ? ` \xB7 ${draft.characterVersion}` : ""}`)),
+            h22("a", { className: "dcc-button", href: `${API_V1}/characters/${encodeURIComponent(detail.id)}/png`, download: "" }, uiMessage("character.exportPng"))
           )
         ),
-        h19(Field3, { label: uiMessage("common.name") }, h19("input", {
+        h22(Field3, { label: uiMessage("common.name") }, h22("input", {
           className: "dcc-input",
           value: draft.name,
           maxLength: 200,
           onChange: (event) => patchDraft(setDraft, "name", event.target.value)
         })),
-        h19(Field3, { label: uiMessage("character.field.nickname") }, h19("input", {
+        h22(Field3, { label: uiMessage("character.field.nickname") }, h22("input", {
           className: "dcc-input",
           value: draft.nickname,
           onChange: (event) => patchDraft(setDraft, "nickname", event.target.value)
         })),
-        h19(Field3, { label: uiMessage("character.field.creator") }, h19("input", {
+        h22(Field3, { label: uiMessage("character.field.creator") }, h22("input", {
           className: "dcc-input",
           value: draft.creator,
           onChange: (event) => patchDraft(setDraft, "creator", event.target.value)
         })),
-        h19(Field3, { label: uiMessage("character.field.characterVersion") }, h19("input", {
+        h22(Field3, { label: uiMessage("character.field.characterVersion") }, h22("input", {
           className: "dcc-input",
           value: draft.characterVersion,
           onChange: (event) => patchDraft(setDraft, "characterVersion", event.target.value)
         })),
-        h19(Field3, { label: uiMessage("character.field.tags") }, h19("input", {
+        h22(Field3, { label: uiMessage("character.field.tags") }, h22("input", {
           className: "dcc-input",
           value: draft.tagsText,
           placeholder: uiMessage("character.tagsPlaceholder"),
           onChange: (event) => patchDraft(setDraft, "tagsText", event.target.value)
         })),
-        h19(Field3, { label: uiMessage("character.greeting") }, h19("select", {
+        h22(Field3, { label: uiMessage("character.greeting") }, h22("select", {
           className: "dcc-select",
           value: greetingIndex,
           onChange: (event) => setBinding((current4) => ({ ...current4, character: { ...current4.character, greetingIndex: Number(event.target.value) } }))
-        }, ...greetings.map((item) => h19("option", { key: item.index, value: item.index }, uiMessage(item.labelKey, item.labelValues))))),
-        h19("label", { className: "dcc-check" }, h19("input", { type: "checkbox", checked: binding?.character?.preferCharacterSystemPrompt !== false, onChange: (event) => setBinding((current4) => ({ ...current4, character: { ...current4.character, preferCharacterSystemPrompt: event.target.checked } })) }), h19("span", null, uiMessage("character.preferSystem"))),
-        h19("label", { className: "dcc-check" }, h19("input", { type: "checkbox", checked: binding?.character?.preferCharacterPostHistory !== false, onChange: (event) => setBinding((current4) => ({ ...current4, character: { ...current4.character, preferCharacterPostHistory: event.target.checked } })) }), h19("span", null, uiMessage("character.preferPostHistory"))),
-        h19("p", { className: "dcc-note" }, uiMessage("rp.permission.settingsHint")),
-        h19("p", { className: "dcc-note" }, uiMessage("character.moduleNote")),
-        h19(
+        }, ...greetings.map((item) => h22("option", { key: item.index, value: item.index }, uiMessage(item.labelKey, item.labelValues))))),
+        h22("label", { className: "dcc-check" }, h22("input", { type: "checkbox", checked: binding?.character?.preferCharacterSystemPrompt !== false, onChange: (event) => setBinding((current4) => ({ ...current4, character: { ...current4.character, preferCharacterSystemPrompt: event.target.checked } })) }), h22("span", null, uiMessage("character.preferSystem"))),
+        h22("label", { className: "dcc-check" }, h22("input", { type: "checkbox", checked: binding?.character?.preferCharacterPostHistory !== false, onChange: (event) => setBinding((current4) => ({ ...current4, character: { ...current4.character, preferCharacterPostHistory: event.target.checked } })) }), h22("span", null, uiMessage("character.preferPostHistory"))),
+        h22("p", { className: "dcc-note" }, uiMessage("rp.permission.settingsHint")),
+        h22("p", { className: "dcc-note" }, uiMessage("character.moduleNote")),
+        h22(
           "details",
           { className: "dcc-detail", open: true },
-          h19("summary", null, uiMessage("character.field.firstMessage")),
-          h19("div", { className: "dcc-detail-body" }, h19("textarea", {
+          h22("summary", null, uiMessage("character.field.firstMessage")),
+          h22("div", { className: "dcc-detail-body" }, h22("textarea", {
             className: "dcc-textarea",
             value: draft.firstMessage,
             onChange: (event) => patchDraft(setDraft, "firstMessage", event.target.value)
           }))
         ),
-        h19(
+        h22(
           "details",
           { className: "dcc-detail", open: true },
-          h19("summary", null, uiMessage("character.alternateGreetings")),
-          h19(
+          h22("summary", null, uiMessage("character.alternateGreetings")),
+          h22(
             "div",
             { className: "dcc-detail-body" },
-            h19(
+            h22(
               "div",
               { className: "dcc-greetings" },
-              ...draft.alternateGreetings.map((text3, index) => h19(
+              ...draft.alternateGreetings.map((text3, index) => h22(
                 "div",
                 { className: "dcc-greeting-item", key: `alt-${index}` },
-                h19(
+                h22(
                   "div",
                   { className: "dcc-greeting-head" },
-                  h19("span", { className: "dcc-label" }, uiMessage("character.greeting.alternate", { index: index + 1 })),
-                  h19("button", {
+                  h22("span", { className: "dcc-label" }, uiMessage("character.greeting.alternate", { index: index + 1 })),
+                  h22("button", {
                     className: "dcc-button dcc-danger",
                     type: "button",
                     disabled: busy2,
@@ -27380,7 +28694,7 @@ function CharacterPanel({ bindingTarget, sessionId, sessionBlank, hasConversatio
                     })
                   }, uiMessage("common.delete"))
                 ),
-                h19("textarea", {
+                h22("textarea", {
                   className: "dcc-textarea",
                   value: text3,
                   onChange: (event) => setDraft((current4) => {
@@ -27392,7 +28706,7 @@ function CharacterPanel({ bindingTarget, sessionId, sessionBlank, hasConversatio
                 })
               ))
             ),
-            h19("button", {
+            h22("button", {
               className: "dcc-button",
               type: "button",
               disabled: busy2,
@@ -27403,89 +28717,89 @@ function CharacterPanel({ bindingTarget, sessionId, sessionBlank, hasConversatio
             }, uiMessage("character.addGreeting"))
           )
         ),
-        h19(
+        h22(
           "details",
           { className: "dcc-detail" },
-          h19("summary", null, uiMessage("character.field.creatorNotes")),
-          h19("div", { className: "dcc-detail-body" }, h19("textarea", { className: "dcc-textarea", value: draft.creatorNotes, onChange: (event) => patchDraft(setDraft, "creatorNotes", event.target.value) }))
+          h22("summary", null, uiMessage("character.field.creatorNotes")),
+          h22("div", { className: "dcc-detail-body" }, h22("textarea", { className: "dcc-textarea", value: draft.creatorNotes, onChange: (event) => patchDraft(setDraft, "creatorNotes", event.target.value) }))
         ),
-        h19(
+        h22(
           "details",
           { className: "dcc-detail" },
-          h19("summary", null, uiMessage("character.field.description")),
-          h19("div", { className: "dcc-detail-body" }, h19("textarea", { className: "dcc-textarea", value: draft.description, onChange: (event) => patchDraft(setDraft, "description", event.target.value) }))
+          h22("summary", null, uiMessage("character.field.description")),
+          h22("div", { className: "dcc-detail-body" }, h22("textarea", { className: "dcc-textarea", value: draft.description, onChange: (event) => patchDraft(setDraft, "description", event.target.value) }))
         ),
-        h19(
+        h22(
           "details",
           { className: "dcc-detail" },
-          h19("summary", null, uiMessage("character.field.personality")),
-          h19("div", { className: "dcc-detail-body" }, h19("textarea", { className: "dcc-textarea", value: draft.personality, onChange: (event) => patchDraft(setDraft, "personality", event.target.value) }))
+          h22("summary", null, uiMessage("character.field.personality")),
+          h22("div", { className: "dcc-detail-body" }, h22("textarea", { className: "dcc-textarea", value: draft.personality, onChange: (event) => patchDraft(setDraft, "personality", event.target.value) }))
         ),
-        h19(
+        h22(
           "details",
           { className: "dcc-detail" },
-          h19("summary", null, uiMessage("character.field.scenario")),
-          h19("div", { className: "dcc-detail-body" }, h19("textarea", { className: "dcc-textarea", value: draft.scenario, onChange: (event) => patchDraft(setDraft, "scenario", event.target.value) }))
+          h22("summary", null, uiMessage("character.field.scenario")),
+          h22("div", { className: "dcc-detail-body" }, h22("textarea", { className: "dcc-textarea", value: draft.scenario, onChange: (event) => patchDraft(setDraft, "scenario", event.target.value) }))
         ),
-        h19(
+        h22(
           "details",
           { className: "dcc-detail" },
-          h19("summary", null, uiMessage("character.field.messageExamples")),
-          h19("div", { className: "dcc-detail-body" }, h19("textarea", { className: "dcc-textarea", value: draft.messageExample, onChange: (event) => patchDraft(setDraft, "messageExample", event.target.value) }))
+          h22("summary", null, uiMessage("character.field.messageExamples")),
+          h22("div", { className: "dcc-detail-body" }, h22("textarea", { className: "dcc-textarea", value: draft.messageExample, onChange: (event) => patchDraft(setDraft, "messageExample", event.target.value) }))
         ),
-        h19(
+        h22(
           "details",
           { className: "dcc-detail" },
-          h19("summary", null, uiMessage("character.field.systemPrompt")),
-          h19("div", { className: "dcc-detail-body" }, h19("textarea", { className: "dcc-textarea", value: draft.systemPrompt, onChange: (event) => patchDraft(setDraft, "systemPrompt", event.target.value) }))
+          h22("summary", null, uiMessage("character.field.systemPrompt")),
+          h22("div", { className: "dcc-detail-body" }, h22("textarea", { className: "dcc-textarea", value: draft.systemPrompt, onChange: (event) => patchDraft(setDraft, "systemPrompt", event.target.value) }))
         ),
-        h19(
+        h22(
           "details",
           { className: "dcc-detail" },
-          h19("summary", null, uiMessage("character.field.postHistory")),
-          h19("div", { className: "dcc-detail-body" }, h19("textarea", { className: "dcc-textarea", value: draft.postHistoryInstructions, onChange: (event) => patchDraft(setDraft, "postHistoryInstructions", event.target.value) }))
+          h22("summary", null, uiMessage("character.field.postHistory")),
+          h22("div", { className: "dcc-detail-body" }, h22("textarea", { className: "dcc-textarea", value: draft.postHistoryInstructions, onChange: (event) => patchDraft(setDraft, "postHistoryInstructions", event.target.value) }))
         ),
-        detail.data.characterBook !== null ? h19("div", { className: "dcc-status" }, uiMessage("character.embeddedBook", { count: Array.isArray(detail.data.characterBook.entries) ? detail.data.characterBook.entries.length : translate("common.unknown") })) : null,
-        h19(DiagnosticList, { titleKey: "character.warnings", items: detail.compatibility.warnings }),
-        h19(DiagnosticList, { titleKey: "character.unsupported", items: detail.compatibility.unsupportedFeatures }),
-        detail.compatibility.unknownMacroNames.length > 0 ? h19("div", { className: "dcc-status" }, uiMessage("character.unknownMacros", { names: detail.compatibility.unknownMacroNames.join(", ") })) : null,
-        h19(
+        detail.data.characterBook !== null ? h22("div", { className: "dcc-status" }, uiMessage("character.embeddedBook", { count: Array.isArray(detail.data.characterBook.entries) ? detail.data.characterBook.entries.length : translate("common.unknown") })) : null,
+        h22(DiagnosticList, { titleKey: "character.warnings", items: detail.compatibility.warnings }),
+        h22(DiagnosticList, { titleKey: "character.unsupported", items: detail.compatibility.unsupportedFeatures }),
+        detail.compatibility.unknownMacroNames.length > 0 ? h22("div", { className: "dcc-status" }, uiMessage("character.unknownMacros", { names: detail.compatibility.unknownMacroNames.join(", ") })) : null,
+        h22(
           "div",
           { className: "dcc-footer" },
-          h19("button", { className: "dcc-button dcc-primary", type: "button", disabled: busy2 || !dirty, onClick: save }, dirty ? uiMessage("character.saveResource") : uiMessage("character.resourceSaved")),
-          h19("button", { className: "dcc-button dcc-danger", type: "button", disabled: busy2, onClick: remove }, uiMessage("character.delete"))
+          h22("button", { className: "dcc-button dcc-primary", type: "button", disabled: busy2 || !dirty, onClick: save }, dirty ? uiMessage("character.saveResource") : uiMessage("character.resourceSaved")),
+          h22("button", { className: "dcc-button dcc-danger", type: "button", disabled: busy2, onClick: remove }, uiMessage("character.delete"))
         )
       )
     ),
-    detachPrompt === null ? null : h19(
+    detachPrompt === null ? null : h22(
       "div",
       { className: "dcc-modal-backdrop", role: "presentation" },
-      h19(
+      h22(
         "div",
         { className: "dcc-modal", role: "dialog", "aria-modal": true, "aria-labelledby": "dcc-detach-title" },
-        h19("h3", { id: "dcc-detach-title" }, uiMessage("character.detachTitle")),
-        h19("p", { className: "dcc-note" }, uiMessage("character.detachDescription")),
-        h19("ul", { className: "dcc-modal-list" }, ...detachPrompt.conflicts.map((conflict) => h19("li", { key: conflict.playthroughId }, uiMessage("character.detachItem", {
+        h22("h3", { id: "dcc-detach-title" }, uiMessage("character.detachTitle")),
+        h22("p", { className: "dcc-note" }, uiMessage("character.detachDescription")),
+        h22("ul", { className: "dcc-modal-list" }, ...detachPrompt.conflicts.map((conflict) => h22("li", { key: conflict.playthroughId }, uiMessage("character.detachItem", {
           title: conflict.playthroughTitle,
           count: conflict.descendantSessionCount
         })))),
-        h19(
+        h22(
           "div",
           { className: "dcc-modal-actions" },
-          h19("button", { className: "dcc-button", type: "button", disabled: busy2, onClick: () => setDetachPrompt(null) }, uiMessage("common.cancel")),
-          h19("button", { className: "dcc-button dcc-danger", type: "button", disabled: busy2, onClick: confirmDetach }, uiMessage("character.detachConfirm"))
+          h22("button", { className: "dcc-button", type: "button", disabled: busy2, onClick: () => setDetachPrompt(null) }, uiMessage("common.cancel")),
+          h22("button", { className: "dcc-button dcc-danger", type: "button", disabled: busy2, onClick: confirmDetach }, uiMessage("character.detachConfirm"))
         )
       )
     )
   );
 }
 function installCharacterStyles() {
-  installTavernStyle(`${PLUGIN_ID}-character`, css3);
+  installTavernStyle(`${PLUGIN_ID}-character`, css4);
 }
 
 // packages/world-book-library/src/client.js
-var import_react20 = require("react");
-var h20 = createLocalizedElement(import_react20.createElement);
+var import_react23 = require("react");
+var h23 = createLocalizedElement(import_react23.createElement);
 var POSITIONS = [
   ["before_character_definition", "world.position.beforeCharacter"],
   ["after_character_definition", "world.position.afterCharacter"],
@@ -27496,18 +28810,18 @@ var POSITIONS = [
   ["after_example_messages", "world.position.afterExamples"],
   ["outlet", "world.position.outlet"]
 ];
-var css4 = `
+var css5 = `
 .dwb-panel{position:absolute;top:0;right:0;bottom:0;width:min(500px,calc(100vw - 56px));pointer-events:auto;border-left:1px solid var(--dsw-alias-border-l2);box-shadow:var(--ds-shadow-3,-8px 0 28px rgba(0,0,0,.18));background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);display:flex;flex-direction:column;font-family:Inter,var(--dsw-font-family),sans-serif}.dwb-header{height:52px;box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid var(--dsw-alias-border-l2);flex:none}.dwb-title{font-size:16px;font-weight:650;flex:1}.dwb-close{border:0;background:transparent;color:var(--dsw-alias-label-tertiary);cursor:pointer;border-radius:7px;padding:6px 8px;font-size:14px}.dwb-body{min-height:0;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:11px}.dwb-toolbar{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.dwb-actions{display:flex;gap:7px;flex-wrap:wrap}.dwb-button{min-height:36px;border:1px solid var(--dsw-alias-border-l2);border-radius:8px;background:var(--dsw-alias-button-secondary-fill,var(--dsw-alias-bg-base));color:var(--dsw-alias-label-primary);cursor:pointer;padding:7px 10px;font-size:13px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}.dwb-button:disabled,.dwb-button[data-disabled=true]{opacity:.5;cursor:default;pointer-events:none}.dwb-primary{background:var(--dsw-alias-state-business-primary);color:white;border-color:transparent}.dwb-danger{color:var(--dsw-alias-state-error)}.dwb-field{display:flex;flex-direction:column;gap:4px}.dwb-label{font-size:12px;font-weight:620;color:var(--dsw-alias-label-tertiary)}.dwb-input,.dwb-select,.dwb-textarea{box-sizing:border-box;width:100%;border:1px solid var(--dsw-alias-border-l2);border-radius:7px;background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);font:inherit;font-size:13px;padding:7px 8px}.dwb-input,.dwb-select{height:36px}.dwb-textarea{min-height:110px;resize:vertical;line-height:1.5}.dwb-note,.dwb-meta{font-size:13px;line-height:1.5;color:var(--dsw-alias-label-tertiary);margin:0;overflow-wrap:anywhere}.dwb-status{font-size:13px;line-height:1.45;border-radius:7px;padding:8px 10px;background:var(--dsw-specific-tip);overflow-wrap:anywhere}.dwb-status[data-error=true]{color:var(--dsw-alias-state-error)}.dwb-status[data-warning=true]{color:var(--dsw-alias-state-warning,#b46b00)}.dwb-section-title{font-size:15px;font-weight:700;margin:5px 0 0}.dwb-resource{border:1px solid var(--dsw-alias-border-l1);border-radius:9px;padding:10px;display:flex;flex-direction:column;gap:8px}.dwb-resource-title{font-size:14px;font-weight:650}.dwb-bindings{display:grid;grid-template-columns:1fr 1fr;gap:5px}.dwb-check{display:flex;gap:6px;align-items:flex-start;font-size:12px;line-height:1.45}.dwb-entry{border:1px solid var(--dsw-alias-border-l1);border-radius:8px;overflow:hidden;transition:border-color .12s,box-shadow .12s}.dwb-entry[data-dragging=true]{height:4px;min-height:4px;margin:5px 10px;border:0;border-radius:999px;background:var(--dsw-alias-state-business-primary);box-shadow:0 0 0 1px color-mix(in srgb,var(--dsw-alias-state-business-primary) 25%,transparent)}.dwb-entry[data-dragging=true]>*{opacity:0}.dwb-entry>summary{list-style:none;cursor:pointer;padding:8px;display:flex;align-items:center;gap:7px;font-size:13px}.dwb-entry>summary::-webkit-details-marker{display:none}.dwb-drag{border:0;background:transparent;color:var(--dsw-alias-label-tertiary);cursor:grab;padding:1px 2px;font-size:15px;line-height:1;touch-action:none;user-select:none}.dwb-drag:active{cursor:grabbing}.dwb-drop-placeholder{box-sizing:border-box;height:42px;border:2px dashed var(--dsw-alias-state-business-primary);border-radius:8px;background:color-mix(in srgb,var(--dsw-alias-state-business-primary) 7%,transparent);display:flex;align-items:center;justify-content:center;color:var(--dsw-alias-state-business-primary);font-size:12px;font-weight:600;pointer-events:none}.dwb-entry-name{font-weight:620;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dwb-entry-state{margin-left:auto;flex:none;color:var(--dsw-alias-label-tertiary);font-size:12px}.dwb-entry-body{border-top:1px solid var(--dsw-alias-border-l1);padding:8px;display:flex;flex-direction:column;gap:8px}.dwb-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.dwb-checks{display:flex;flex-wrap:wrap;gap:10px}.dwb-list{margin:0;padding-left:18px;font-size:13px;line-height:1.5}.dwb-footer{position:sticky;bottom:-12px;margin:0 -12px -12px;padding:10px 12px;background:var(--dsw-alias-bg-base);border-top:1px solid var(--dsw-alias-border-l2);display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .dwb-source-section{border:1px solid var(--dsw-alias-border-l2);border-radius:11px;padding:10px;background:color-mix(in srgb,var(--dsw-specific-tip) 35%,transparent);display:flex;flex-direction:column;gap:9px}.dwb-source-section>.dwb-section-title{margin:0}.dwb-source-section>.dwb-resource{background:var(--dsw-alias-bg-base)}.dwb-source-list{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px}.dwb-source-book{padding-left:2px}.dwb-source-book-row{display:flex;align-items:center;justify-content:space-between;gap:8px}.dwb-source-book-name{min-width:0;font-size:13px;font-weight:620;overflow-wrap:anywhere}.dwb-source-badge{flex:none;border:1px solid var(--dsw-alias-border-l1);border-radius:999px;padding:2px 7px;font-size:11px;line-height:1.35;color:var(--dsw-alias-label-tertiary);background:var(--dsw-specific-tip)}.dwb-user-bindings{grid-template-columns:1fr}.dwb-user-binding-row{display:flex;align-items:center;gap:7px}.dwb-user-binding-row>.dwb-check{align-items:center;flex:1;min-width:0}.dwb-user-binding-row .dwb-source-badge{margin-left:auto}.dwb-inline-edit{min-height:30px;padding:4px 8px;flex:none}.dwb-browse{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px}
 `;
-function errorMessage2(data3, status) {
+function errorMessage2(data3, status2) {
   if (typeof data3?.error?.message === "string") return data3.error.message;
   if (typeof data3?.error === "string") return data3.error;
-  return `HTTP ${status}`;
+  return `HTTP ${status2}`;
 }
-async function resourceApi3(path3, options = {}) {
+async function resourceApi3(path4, options = {}) {
   const method = String(options.method ?? "GET").toUpperCase();
-  const response = await tavernFetch(`${API_V1}${path3}`, {
+  const response = await tavernFetch(`${API_V1}${path4}`, {
     ...options,
     headers: {
       ...method === "GET" || method === "HEAD" ? {} : { "Content-Type": "application/json" },
@@ -27519,7 +28833,7 @@ async function resourceApi3(path3, options = {}) {
   return data3;
 }
 function Field4({ label, children }) {
-  return h20("label", { className: "dwb-field" }, h20("span", { className: "dwb-label" }, label), children);
+  return h23("label", { className: "dwb-field" }, h23("span", { className: "dwb-label" }, label), children);
 }
 function parseKeywords(value) {
   return value.split(/[,，]/u).map((item) => item.trim()).filter(Boolean);
@@ -27533,11 +28847,11 @@ function reconcileKeywordEditorText(current4, keywords3) {
   return sameKeywords(parseKeywords(current4), normalized) ? current4 : normalized.join(", ");
 }
 function KeywordInput({ keywords: keywords3, onChange }) {
-  const [text3, setText] = (0, import_react20.useState)(() => Array.isArray(keywords3) ? keywords3.join(", ") : "");
-  (0, import_react20.useEffect)(() => {
+  const [text3, setText] = (0, import_react23.useState)(() => Array.isArray(keywords3) ? keywords3.join(", ") : "");
+  (0, import_react23.useEffect)(() => {
     setText((current4) => reconcileKeywordEditorText(current4, keywords3));
   }, [keywords3]);
-  return h20("input", {
+  return h23("input", {
     className: "dwb-input",
     value: text3,
     onChange: (event) => {
@@ -27567,7 +28881,7 @@ function reorderWorldBookEntriesAtBoundary(entries2, from, boundary, orderKey = 
   }));
 }
 function EntryDropPlaceholder() {
-  return h20("div", { className: "dwb-drop-placeholder", "aria-hidden": true }, uiMessage("preset.dropHere"));
+  return h23("div", { className: "dwb-drop-placeholder", "aria-hidden": true }, uiMessage("preset.dropHere"));
 }
 function entryInsertionBoundary(event, kind) {
   const target = document.elementFromPoint(event.clientX, event.clientY)?.closest("[data-world-entry-index]");
@@ -27577,7 +28891,7 @@ function entryInsertionBoundary(event, kind) {
   return event.clientY < bounds.top + bounds.height / 2 ? index : index + 1;
 }
 function EntryDragButton({ busy: busy2, dragging, onPointerDown, onPointerMove, onPointerUp, onPointerCancel }) {
-  return h20("button", {
+  return h23("button", {
     className: "dwb-drag",
     type: "button",
     disabled: busy2,
@@ -27599,10 +28913,10 @@ var entryRole = (entry) => {
   return typeof value === "number" ? ["system", "user", "assistant"][value] ?? "system" : value;
 };
 function EntryPlacementFields({ depth, role: role2, atDepth, onDepth, onRole }) {
-  return h20(
+  return h23(
     "div",
     { className: "dwb-grid" },
-    atDepth ? h20(Field4, { label: uiMessage("world.entry.depth") }, h20("input", {
+    atDepth ? h23(Field4, { label: uiMessage("world.entry.depth") }, h23("input", {
       className: "dwb-input",
       type: "number",
       min: 0,
@@ -27613,10 +28927,10 @@ function EntryPlacementFields({ depth, role: role2, atDepth, onDepth, onRole }) 
         if (event.target.value !== "" && Number.isSafeInteger(value) && value >= 0) onDepth(value);
       }
     })) : null,
-    h20(Field4, { label: uiMessage("world.entry.role") }, h20(
+    h23(Field4, { label: uiMessage("world.entry.role") }, h23(
       "select",
       { className: "dwb-select", value: role2, onChange: (event) => onRole(event.target.value) },
-      ...["system", "user", "assistant"].map((value) => h20("option", { key: value, value }, rawText(value)))
+      ...["system", "user", "assistant"].map((value) => h23("option", { key: value, value }, rawText(value)))
     ))
   );
 }
@@ -27625,57 +28939,57 @@ function EmbeddedEntryEditor({ entry, index, update, remove, dragKind, dragging,
   const secondaryKeys = Array.isArray(entry.secondary_keys) ? entry.secondary_keys : [];
   const position = embeddedPosition(entry);
   const depth = entry.depth ?? entry.extensions?.depth ?? 4;
-  return h20(
+  return h23(
     "details",
     { className: "dwb-entry", "data-world-entry-kind": dragKind, "data-world-entry-index": index, "data-dragging": dragging || void 0 },
-    h20(
+    h23(
       "summary",
       null,
-      h20(EntryDragButton, { dragging, ...dragHandlers }),
-      h20("input", { type: "checkbox", checked: entry.enabled === true, onClick: (event) => event.stopPropagation(), onChange: (event) => patch({ enabled: event.target.checked }) }),
-      h20("span", { className: "dwb-entry-name" }, entry.comment || entry.name ? rawText(entry.comment || entry.name) : uiMessage("world.entry.fallback", { id: entry.id ?? index })),
-      position === 4 ? h20("span", { className: "dwb-source-badge" }, uiMessage("world.entry.depthBadge", { depth, role: entryRole(entry) })) : null,
-      h20("span", { className: "dwb-entry-state" }, entry.constant ? uiMessage("world.entry.constant") : (entry.keys ?? []).length > 0 ? rawText(entry.keys.join(", ")) : uiMessage("world.entry.noKeywords"))
+      h23(EntryDragButton, { dragging, ...dragHandlers }),
+      h23("input", { type: "checkbox", checked: entry.enabled === true, onClick: (event) => event.stopPropagation(), onChange: (event) => patch({ enabled: event.target.checked }) }),
+      h23("span", { className: "dwb-entry-name" }, entry.comment || entry.name ? rawText(entry.comment || entry.name) : uiMessage("world.entry.fallback", { id: entry.id ?? index })),
+      position === 4 ? h23("span", { className: "dwb-source-badge" }, uiMessage("world.entry.depthBadge", { depth, role: entryRole(entry) })) : null,
+      h23("span", { className: "dwb-entry-state" }, entry.constant ? uiMessage("world.entry.constant") : (entry.keys ?? []).length > 0 ? rawText(entry.keys.join(", ")) : uiMessage("world.entry.noKeywords"))
     ),
-    h20(
+    h23(
       "div",
       { className: "dwb-entry-body" },
-      h20(Field4, { label: uiMessage("world.entry.title") }, h20("input", { className: "dwb-input", value: entry.comment ?? entry.name ?? "", onChange: (event) => patch({ comment: event.target.value }) })),
-      h20(Field4, { label: uiMessage("world.entry.primaryKeys") }, h20(KeywordInput, { keywords: entry.keys, onChange: (keys2) => patch({ keys: keys2 }) })),
-      h20(Field4, { label: uiMessage("world.entry.secondaryKeys") }, h20(KeywordInput, { keywords: secondaryKeys, onChange: (keys2) => patch({ secondary_keys: keys2, selective: keys2.length > 0 }) })),
-      secondaryKeys.length > 0 ? h20(Field4, { label: uiMessage("world.entry.secondaryLogicShort") }, h20(
+      h23(Field4, { label: uiMessage("world.entry.title") }, h23("input", { className: "dwb-input", value: entry.comment ?? entry.name ?? "", onChange: (event) => patch({ comment: event.target.value }) })),
+      h23(Field4, { label: uiMessage("world.entry.primaryKeys") }, h23(KeywordInput, { keywords: entry.keys, onChange: (keys2) => patch({ keys: keys2 }) })),
+      h23(Field4, { label: uiMessage("world.entry.secondaryKeys") }, h23(KeywordInput, { keywords: secondaryKeys, onChange: (keys2) => patch({ secondary_keys: keys2, selective: keys2.length > 0 }) })),
+      secondaryKeys.length > 0 ? h23(Field4, { label: uiMessage("world.entry.secondaryLogicShort") }, h23(
         "select",
         {
           className: "dwb-select",
           value: entry.selectiveLogic ?? entry.extensions?.selectiveLogic ?? "and_any",
           onChange: (event) => patch({ selectiveLogic: event.target.value, selective: true, extensions: { ...entry.extensions ?? {}, selectiveLogic: event.target.value } })
         },
-        h20("option", { value: "and_any" }, uiMessage("world.logic.andAny")),
-        h20("option", { value: "and_all" }, uiMessage("world.logic.andAll")),
-        h20("option", { value: "not_any" }, uiMessage("world.logic.notAny")),
-        h20("option", { value: "not_all" }, uiMessage("world.logic.notAll"))
+        h23("option", { value: "and_any" }, uiMessage("world.logic.andAny")),
+        h23("option", { value: "and_all" }, uiMessage("world.logic.andAll")),
+        h23("option", { value: "not_any" }, uiMessage("world.logic.notAny")),
+        h23("option", { value: "not_all" }, uiMessage("world.logic.notAll"))
       )) : null,
-      h20(Field4, { label: uiMessage("world.entry.body") }, h20("textarea", { className: "dwb-textarea", value: entry.content ?? "", onChange: (event) => patch({ content: event.target.value }) })),
-      h20(
+      h23(Field4, { label: uiMessage("world.entry.body") }, h23("textarea", { className: "dwb-textarea", value: entry.content ?? "", onChange: (event) => patch({ content: event.target.value }) })),
+      h23(
         "div",
         { className: "dwb-grid" },
-        h20(Field4, { label: uiMessage("world.entry.position") }, h20("select", { className: "dwb-select", value: position, onChange: (event) => {
+        h23(Field4, { label: uiMessage("world.entry.position") }, h23("select", { className: "dwb-select", value: position, onChange: (event) => {
           const value = Number(event.target.value);
           patch({ position: value === 0 ? "before_char" : value === 1 ? "after_char" : entry.position, extensions: { ...entry.extensions ?? {}, position: value } });
-        } }, ...POSITIONS.map(([_value, key2], value) => h20("option", { key: value, value }, uiMessage(key2))))),
-        h20(Field4, { label: uiMessage("world.entry.order") }, h20("input", { className: "dwb-input", type: "number", value: entry.insertion_order ?? 100, onChange: (event) => patch({ insertion_order: Number(event.target.value) }) })),
-        h20(Field4, { label: uiMessage("world.entry.probability") }, h20("input", { className: "dwb-input", type: "number", min: 0, max: 100, value: entry.probability ?? entry.extensions?.probability ?? 100, onChange: (event) => patch({ probability: Number(event.target.value), extensions: { ...entry.extensions ?? {}, probability: Number(event.target.value), useProbability: true } }) }))
+        } }, ...POSITIONS.map(([_value, key2], value) => h23("option", { key: value, value }, uiMessage(key2))))),
+        h23(Field4, { label: uiMessage("world.entry.order") }, h23("input", { className: "dwb-input", type: "number", value: entry.insertion_order ?? 100, onChange: (event) => patch({ insertion_order: Number(event.target.value) }) })),
+        h23(Field4, { label: uiMessage("world.entry.probability") }, h23("input", { className: "dwb-input", type: "number", min: 0, max: 100, value: entry.probability ?? entry.extensions?.probability ?? 100, onChange: (event) => patch({ probability: Number(event.target.value), extensions: { ...entry.extensions ?? {}, probability: Number(event.target.value), useProbability: true } }) }))
       ),
-      h20(EntryPlacementFields, { depth, role: entryRole(entry), atDepth: position === 4, onDepth: (value) => patch({ depth: value, extensions: { ...entry.extensions ?? {}, depth: value } }), onRole: (value) => patch({ role: value, extensions: { ...entry.extensions ?? {}, role: ["system", "user", "assistant"].indexOf(value) } }) }),
-      position !== 7 ? h20("p", { className: "dwb-note" }, uiMessage(position === 4 ? "world.depthHint" : "world.slotHint")) : null,
-      h20(
+      h23(EntryPlacementFields, { depth, role: entryRole(entry), atDepth: position === 4, onDepth: (value) => patch({ depth: value, extensions: { ...entry.extensions ?? {}, depth: value } }), onRole: (value) => patch({ role: value, extensions: { ...entry.extensions ?? {}, role: ["system", "user", "assistant"].indexOf(value) } }) }),
+      position !== 7 ? h23("p", { className: "dwb-note" }, uiMessage(position === 4 ? "world.depthHint" : "world.slotHint")) : null,
+      h23(
         "div",
         { className: "dwb-checks" },
-        h20("label", { className: "dwb-check" }, h20("input", { type: "checkbox", checked: entry.constant === true, onChange: (event) => patch({ constant: event.target.checked }) }), uiMessage("world.entry.constant")),
-        h20("label", { className: "dwb-check" }, h20("input", { type: "checkbox", checked: (entry.case_sensitive ?? entry.extensions?.case_sensitive) === true, onChange: (event) => patch({ case_sensitive: event.target.checked, extensions: { ...entry.extensions ?? {}, case_sensitive: event.target.checked } }) }), uiMessage("world.entry.caseSensitive")),
-        h20("label", { className: "dwb-check" }, h20("input", { type: "checkbox", checked: (entry.match_whole_words ?? entry.extensions?.match_whole_words) === true, onChange: (event) => patch({ match_whole_words: event.target.checked, extensions: { ...entry.extensions ?? {}, match_whole_words: event.target.checked } }) }), uiMessage("world.entry.wholeWord"))
+        h23("label", { className: "dwb-check" }, h23("input", { type: "checkbox", checked: entry.constant === true, onChange: (event) => patch({ constant: event.target.checked }) }), uiMessage("world.entry.constant")),
+        h23("label", { className: "dwb-check" }, h23("input", { type: "checkbox", checked: (entry.case_sensitive ?? entry.extensions?.case_sensitive) === true, onChange: (event) => patch({ case_sensitive: event.target.checked, extensions: { ...entry.extensions ?? {}, case_sensitive: event.target.checked } }) }), uiMessage("world.entry.caseSensitive")),
+        h23("label", { className: "dwb-check" }, h23("input", { type: "checkbox", checked: (entry.match_whole_words ?? entry.extensions?.match_whole_words) === true, onChange: (event) => patch({ match_whole_words: event.target.checked, extensions: { ...entry.extensions ?? {}, match_whole_words: event.target.checked } }) }), uiMessage("world.entry.wholeWord"))
       ),
-      h20("div", { className: "dwb-actions" }, h20("button", { className: "dwb-button dwb-danger", type: "button", onClick: () => remove(index) }, uiMessage("world.entry.delete")))
+      h23("div", { className: "dwb-actions" }, h23("button", { className: "dwb-button dwb-danger", type: "button", onClick: () => remove(index) }, uiMessage("world.entry.delete")))
     )
   );
 }
@@ -27743,120 +29057,120 @@ function ResourceWorldBookBindingEditor({
   currentKey,
   noneKey
 }) {
-  if (resource2 === null || resource2 === void 0) return h20("p", { className: "dwb-note" }, uiMessage(noneKey));
+  if (resource2 === null || resource2 === void 0) return h23("p", { className: "dwb-note" }, uiMessage(noneKey));
   const books = orderedBindingCatalog(catalog2, selection);
   const dirty = !sameOrderedIds(selection, appliedSelection);
-  return h20(
+  return h23(
     "div",
     { className: "dwb-resource" },
-    h20("div", { className: "dwb-resource-title" }, uiMessage(currentKey, { name: resource2.name || resource2.id })),
-    books.length > 0 ? h20("div", { className: "dwb-bindings dwb-user-bindings" }, ...books.map((book) => {
+    h23("div", { className: "dwb-resource-title" }, uiMessage(currentKey, { name: resource2.name || resource2.id })),
+    books.length > 0 ? h23("div", { className: "dwb-bindings dwb-user-bindings" }, ...books.map((book) => {
       const checked = selection.includes(book.id);
       const wasApplied = appliedSelection.includes(book.id);
       const badge = checked && !wasApplied ? uiMessage("world.resource.pendingAdd") : !checked && wasApplied ? uiMessage("world.resource.pendingRemove") : null;
-      return h20(
+      return h23(
         "div",
         { className: "dwb-user-binding-row", key: book.id },
-        h20(
+        h23(
           "label",
           { className: "dwb-check" },
-          h20("input", {
+          h23("input", {
             type: "checkbox",
             checked,
             onChange: (event) => setSelection((current4) => event.target.checked ? [...current4, book.id] : current4.filter((id) => id !== book.id))
           }),
-          h20("span", { className: "dwb-source-book-name" }, rawText(book.name)),
-          badge === null ? null : h20("span", { className: "dwb-source-badge" }, badge)
+          h23("span", { className: "dwb-source-book-name" }, rawText(book.name)),
+          badge === null ? null : h23("span", { className: "dwb-source-badge" }, badge)
         ),
-        checked || wasApplied ? h20("button", { className: "dwb-button dwb-inline-edit", type: "button", disabled: busy2, onClick: () => edit(book.id) }, uiMessage("world.resource.editContent")) : null
+        checked || wasApplied ? h23("button", { className: "dwb-button dwb-inline-edit", type: "button", disabled: busy2, onClick: () => edit(book.id) }, uiMessage("world.resource.editContent")) : null
       );
-    })) : h20("p", { className: "dwb-note" }, uiMessage("world.resource.libraryEmpty")),
-    dirty ? h20("div", { className: "dwb-status", "data-warning": true }, uiMessage("world.resource.unsaved")) : h20("p", { className: "dwb-note" }, selection.length === 0 ? uiMessage("world.resource.empty") : uiMessage("world.resource.saved")),
-    h20(
+    })) : h23("p", { className: "dwb-note" }, uiMessage("world.resource.libraryEmpty")),
+    dirty ? h23("div", { className: "dwb-status", "data-warning": true }, uiMessage("world.resource.unsaved")) : h23("p", { className: "dwb-note" }, selection.length === 0 ? uiMessage("world.resource.empty") : uiMessage("world.resource.saved")),
+    h23(
       "div",
       { className: "dwb-actions" },
-      h20("button", { className: "dwb-button dwb-primary", type: "button", disabled: busy2 || !dirty, onClick: save }, dirty ? uiMessage("world.resource.save") : uiMessage("world.resource.saveApplied")),
-      h20("button", { className: "dwb-button", type: "button", disabled: busy2 || selection.length === 0, onClick: () => setSelection([]) }, uiMessage("world.resource.clear"))
+      h23("button", { className: "dwb-button dwb-primary", type: "button", disabled: busy2 || !dirty, onClick: save }, dirty ? uiMessage("world.resource.save") : uiMessage("world.resource.saveApplied")),
+      h23("button", { className: "dwb-button", type: "button", disabled: busy2 || selection.length === 0, onClick: () => setSelection([]) }, uiMessage("world.resource.clear"))
     )
   );
 }
 function EntryEditor({ entry, index, update, remove, dragKind, dragging, dragHandlers }) {
   const patch = (value) => update(index, value);
   const secondary = Array.isArray(entry.secondaryKeys) ? entry.secondaryKeys : [];
-  return h20(
+  return h23(
     "details",
     { className: "dwb-entry", "data-world-entry-kind": dragKind, "data-world-entry-index": index, "data-dragging": dragging || void 0 },
-    h20(
+    h23(
       "summary",
       null,
-      h20(EntryDragButton, { dragging, ...dragHandlers }),
-      h20("input", { type: "checkbox", checked: entry.enabled === true, onClick: (event) => event.stopPropagation(), onChange: (event) => patch({ enabled: event.target.checked }) }),
-      h20("span", { className: "dwb-entry-name" }, entry.comment ? rawText(entry.comment) : uiMessage("world.entry.fallback", { id: entry.uid ?? index })),
-      entry.position === "at_depth" ? h20("span", { className: "dwb-source-badge" }, uiMessage("world.entry.depthBadge", { depth: entry.depth ?? 4, role: entryRole(entry) })) : null,
-      h20("span", { className: "dwb-entry-state" }, entry.constant ? uiMessage("world.entry.constant") : (entry.keys ?? []).length > 0 ? rawText(entry.keys.join(", ")) : uiMessage("world.entry.noKeywords"))
+      h23(EntryDragButton, { dragging, ...dragHandlers }),
+      h23("input", { type: "checkbox", checked: entry.enabled === true, onClick: (event) => event.stopPropagation(), onChange: (event) => patch({ enabled: event.target.checked }) }),
+      h23("span", { className: "dwb-entry-name" }, entry.comment ? rawText(entry.comment) : uiMessage("world.entry.fallback", { id: entry.uid ?? index })),
+      entry.position === "at_depth" ? h23("span", { className: "dwb-source-badge" }, uiMessage("world.entry.depthBadge", { depth: entry.depth ?? 4, role: entryRole(entry) })) : null,
+      h23("span", { className: "dwb-entry-state" }, entry.constant ? uiMessage("world.entry.constant") : (entry.keys ?? []).length > 0 ? rawText(entry.keys.join(", ")) : uiMessage("world.entry.noKeywords"))
     ),
-    h20(
+    h23(
       "div",
       { className: "dwb-entry-body" },
-      h20(Field4, { label: uiMessage("world.entry.title") }, h20("input", { className: "dwb-input", value: entry.comment ?? "", onChange: (event) => patch({ comment: event.target.value }) })),
-      h20(Field4, { label: uiMessage("world.entry.primaryKeys") }, h20(KeywordInput, { keywords: entry.keys, onChange: (keys2) => patch({ keys: keys2 }) })),
-      h20(Field4, { label: uiMessage("world.entry.secondaryKeys") }, h20(KeywordInput, { keywords: secondary, onChange: (keys2) => patch({ secondaryKeys: keys2, selective: keys2.length > 0 }) })),
-      secondary.length > 0 ? h20(Field4, { label: uiMessage("world.entry.secondaryLogicShort") }, h20(
+      h23(Field4, { label: uiMessage("world.entry.title") }, h23("input", { className: "dwb-input", value: entry.comment ?? "", onChange: (event) => patch({ comment: event.target.value }) })),
+      h23(Field4, { label: uiMessage("world.entry.primaryKeys") }, h23(KeywordInput, { keywords: entry.keys, onChange: (keys2) => patch({ keys: keys2 }) })),
+      h23(Field4, { label: uiMessage("world.entry.secondaryKeys") }, h23(KeywordInput, { keywords: secondary, onChange: (keys2) => patch({ secondaryKeys: keys2, selective: keys2.length > 0 }) })),
+      secondary.length > 0 ? h23(Field4, { label: uiMessage("world.entry.secondaryLogicShort") }, h23(
         "select",
         { className: "dwb-select", value: entry.selectiveLogic ?? "and_any", onChange: (event) => patch({ selectiveLogic: event.target.value, selective: true }) },
-        h20("option", { value: "and_any" }, uiMessage("world.logic.andAny")),
-        h20("option", { value: "and_all" }, uiMessage("world.logic.andAll")),
-        h20("option", { value: "not_any" }, uiMessage("world.logic.notAny")),
-        h20("option", { value: "not_all" }, uiMessage("world.logic.notAll"))
+        h23("option", { value: "and_any" }, uiMessage("world.logic.andAny")),
+        h23("option", { value: "and_all" }, uiMessage("world.logic.andAll")),
+        h23("option", { value: "not_any" }, uiMessage("world.logic.notAny")),
+        h23("option", { value: "not_all" }, uiMessage("world.logic.notAll"))
       )) : null,
-      h20(Field4, { label: uiMessage("world.entry.body") }, h20("textarea", { className: "dwb-textarea", value: entry.content ?? "", onChange: (event) => patch({ content: event.target.value }) })),
-      h20(
+      h23(Field4, { label: uiMessage("world.entry.body") }, h23("textarea", { className: "dwb-textarea", value: entry.content ?? "", onChange: (event) => patch({ content: event.target.value }) })),
+      h23(
         "div",
         { className: "dwb-grid" },
-        h20(Field4, { label: uiMessage("world.entry.position") }, h20("select", { className: "dwb-select", value: entry.position, onChange: (event) => patch({ position: event.target.value }) }, ...POSITIONS.map(([value, key2]) => h20("option", { key: value, value }, uiMessage(key2))))),
-        h20(Field4, { label: uiMessage("world.entry.order") }, h20("input", { className: "dwb-input", type: "number", value: entry.insertionOrder ?? 100, onChange: (event) => patch({ insertionOrder: Number(event.target.value) }) })),
-        h20(Field4, { label: uiMessage("world.entry.probability") }, h20("input", { className: "dwb-input", type: "number", min: 0, max: 100, value: entry.probability ?? 100, onChange: (event) => patch({ probability: Number(event.target.value), useProbability: true }) }))
+        h23(Field4, { label: uiMessage("world.entry.position") }, h23("select", { className: "dwb-select", value: entry.position, onChange: (event) => patch({ position: event.target.value }) }, ...POSITIONS.map(([value, key2]) => h23("option", { key: value, value }, uiMessage(key2))))),
+        h23(Field4, { label: uiMessage("world.entry.order") }, h23("input", { className: "dwb-input", type: "number", value: entry.insertionOrder ?? 100, onChange: (event) => patch({ insertionOrder: Number(event.target.value) }) })),
+        h23(Field4, { label: uiMessage("world.entry.probability") }, h23("input", { className: "dwb-input", type: "number", min: 0, max: 100, value: entry.probability ?? 100, onChange: (event) => patch({ probability: Number(event.target.value), useProbability: true }) }))
       ),
-      h20(EntryPlacementFields, { depth: entry.depth ?? 4, role: entryRole(entry), atDepth: entry.position === "at_depth", onDepth: (depth) => patch({ depth }), onRole: (role2) => patch({ role: role2 }) }),
-      entry.position !== "outlet" ? h20("p", { className: "dwb-note" }, uiMessage(entry.position === "at_depth" ? "world.depthHint" : "world.slotHint")) : null,
-      h20(
+      h23(EntryPlacementFields, { depth: entry.depth ?? 4, role: entryRole(entry), atDepth: entry.position === "at_depth", onDepth: (depth) => patch({ depth }), onRole: (role2) => patch({ role: role2 }) }),
+      entry.position !== "outlet" ? h23("p", { className: "dwb-note" }, uiMessage(entry.position === "at_depth" ? "world.depthHint" : "world.slotHint")) : null,
+      h23(
         "div",
         { className: "dwb-checks" },
-        h20("label", { className: "dwb-check" }, h20("input", { type: "checkbox", checked: entry.constant === true, onChange: (event) => patch({ constant: event.target.checked }) }), uiMessage("world.entry.constant")),
-        h20("label", { className: "dwb-check" }, h20("input", { type: "checkbox", checked: entry.caseSensitive === true, onChange: (event) => patch({ caseSensitive: event.target.checked }) }), uiMessage("world.entry.caseSensitive")),
-        h20("label", { className: "dwb-check" }, h20("input", { type: "checkbox", checked: entry.matchWholeWords === true, onChange: (event) => patch({ matchWholeWords: event.target.checked }) }), uiMessage("world.entry.wholeWord"))
+        h23("label", { className: "dwb-check" }, h23("input", { type: "checkbox", checked: entry.constant === true, onChange: (event) => patch({ constant: event.target.checked }) }), uiMessage("world.entry.constant")),
+        h23("label", { className: "dwb-check" }, h23("input", { type: "checkbox", checked: entry.caseSensitive === true, onChange: (event) => patch({ caseSensitive: event.target.checked }) }), uiMessage("world.entry.caseSensitive")),
+        h23("label", { className: "dwb-check" }, h23("input", { type: "checkbox", checked: entry.matchWholeWords === true, onChange: (event) => patch({ matchWholeWords: event.target.checked }) }), uiMessage("world.entry.wholeWord"))
       ),
-      h20("div", { className: "dwb-actions" }, h20("button", { className: "dwb-button dwb-danger", type: "button", onClick: () => remove(index) }, uiMessage("world.entry.delete")))
+      h23("div", { className: "dwb-actions" }, h23("button", { className: "dwb-button dwb-danger", type: "button", onClick: () => remove(index) }, uiMessage("world.entry.delete")))
     )
   );
 }
 function WorldBookPanel({ bindingTarget, sessionId, close: close2 }) {
   const api2 = bindingTarget?.request ?? resourceApi3;
   const canBind = bindingTarget ? bindingTarget.editable : Boolean(sessionId);
-  const [catalog2, setCatalog] = (0, import_react20.useState)(null);
-  const [document2, setDocument] = (0, import_react20.useState)(null);
-  const [draft, setDraft] = (0, import_react20.useState)(null);
-  const [selection, setSelection] = (0, import_react20.useState)([]);
-  const [appliedSelection, setAppliedSelection] = (0, import_react20.useState)([]);
-  const [userSelection, setUserSelection] = (0, import_react20.useState)([]);
-  const [appliedUserSelection, setAppliedUserSelection] = (0, import_react20.useState)([]);
-  const [presetSelection, setPresetSelection] = (0, import_react20.useState)([]);
-  const [appliedPresetSelection, setAppliedPresetSelection] = (0, import_react20.useState)([]);
-  const [characterSelection, setCharacterSelection] = (0, import_react20.useState)([]);
-  const [appliedCharacterSelection, setAppliedCharacterSelection] = (0, import_react20.useState)([]);
-  const [active, setActive] = (0, import_react20.useState)(null);
-  const [embeddedCharacterId, setEmbeddedCharacterId] = (0, import_react20.useState)(null);
-  const [embeddedDraft, setEmbeddedDraft] = (0, import_react20.useState)(null);
-  const [embeddedDirty, setEmbeddedDirty] = (0, import_react20.useState)(false);
-  const [dirty, setDirty] = (0, import_react20.useState)(false);
-  const [busy2, setBusy] = (0, import_react20.useState)(false);
-  const [status, setStatus] = (0, import_react20.useState)({ error: false, key: "common.loading" });
-  const [entryDrag, setEntryDrag] = (0, import_react20.useState)(null);
-  const [entryDropIndex, setEntryDropIndex] = (0, import_react20.useState)(null);
-  const fileRef = (0, import_react20.useRef)(null);
-  const standaloneEditorRef = (0, import_react20.useRef)(null);
-  const generation = (0, import_react20.useRef)(0);
-  const run = (0, import_react20.useCallback)(async (operation, success, values) => {
+  const [catalog2, setCatalog] = (0, import_react23.useState)(null);
+  const [document2, setDocument] = (0, import_react23.useState)(null);
+  const [draft, setDraft] = (0, import_react23.useState)(null);
+  const [selection, setSelection] = (0, import_react23.useState)([]);
+  const [appliedSelection, setAppliedSelection] = (0, import_react23.useState)([]);
+  const [userSelection, setUserSelection] = (0, import_react23.useState)([]);
+  const [appliedUserSelection, setAppliedUserSelection] = (0, import_react23.useState)([]);
+  const [presetSelection, setPresetSelection] = (0, import_react23.useState)([]);
+  const [appliedPresetSelection, setAppliedPresetSelection] = (0, import_react23.useState)([]);
+  const [characterSelection, setCharacterSelection] = (0, import_react23.useState)([]);
+  const [appliedCharacterSelection, setAppliedCharacterSelection] = (0, import_react23.useState)([]);
+  const [active, setActive] = (0, import_react23.useState)(null);
+  const [embeddedCharacterId, setEmbeddedCharacterId] = (0, import_react23.useState)(null);
+  const [embeddedDraft, setEmbeddedDraft] = (0, import_react23.useState)(null);
+  const [embeddedDirty, setEmbeddedDirty] = (0, import_react23.useState)(false);
+  const [dirty, setDirty] = (0, import_react23.useState)(false);
+  const [busy2, setBusy] = (0, import_react23.useState)(false);
+  const [status2, setStatus] = (0, import_react23.useState)({ error: false, key: "common.loading" });
+  const [entryDrag, setEntryDrag] = (0, import_react23.useState)(null);
+  const [entryDropIndex, setEntryDropIndex] = (0, import_react23.useState)(null);
+  const fileRef = (0, import_react23.useRef)(null);
+  const standaloneEditorRef = (0, import_react23.useRef)(null);
+  const generation = (0, import_react23.useRef)(0);
+  const run = (0, import_react23.useCallback)(async (operation, success, values) => {
     setBusy(true);
     try {
       const value = await operation();
@@ -27874,7 +29188,7 @@ function WorldBookPanel({ bindingTarget, sessionId, close: close2 }) {
       setBusy(false);
     }
   }, []);
-  const refresh = (0, import_react20.useCallback)(async (preferredId) => {
+  const refresh = (0, import_react23.useCallback)(async (preferredId) => {
     const currentGeneration = ++generation.current;
     const list2 = await api2("/world-books");
     const selected = bindingTarget || sessionId ? await api2(`/world-book-selection?sessionId=${encodeURIComponent(sessionId)}`) : { selection: { worldBookIds: [] } };
@@ -27919,7 +29233,7 @@ function WorldBookPanel({ bindingTarget, sessionId, close: close2 }) {
     setDraft(structuredClone(detail.worldBook.book));
     setDirty(false);
   }, [document2?.id, sessionId, bindingTarget]);
-  (0, import_react20.useEffect)(() => {
+  (0, import_react23.useEffect)(() => {
     run(() => refresh(), "world.status.loaded");
     const onRefresh = () => run(() => refresh(), "world.status.refreshed");
     window.addEventListener(CLIENT_REFRESH_EVENT, onRefresh);
@@ -28101,83 +29415,83 @@ function WorldBookPanel({ bindingTarget, sessionId, close: close2 }) {
     ...catalogBooks.filter((book) => !userSelection.includes(book.id))
   ];
   const closeLabel = uiMessage("panel.close", { title: unwrapText(uiMessage("world.title")) });
-  return h20(
+  return h23(
     "div",
     { className: "dwb-panel" },
-    h20("div", { className: "dwb-header" }, h20("div", { className: "dwb-title" }, uiMessage("world.title")), h20("button", { className: "dwb-close", type: "button", onClick: close2, title: closeLabel, "aria-label": closeLabel }, "\u2715")),
-    h20(
+    h23("div", { className: "dwb-header" }, h23("div", { className: "dwb-title" }, uiMessage("world.title")), h23("button", { className: "dwb-close", type: "button", onClick: close2, title: closeLabel, "aria-label": closeLabel }, "\u2715")),
+    h23(
       "div",
       { className: "dwb-body" },
-      h20(
+      h23(
         "div",
         { className: "dwb-toolbar" },
-        h20("button", { className: "dwb-button", type: "button", disabled: busy2, onClick: () => fileRef.current?.click() }, uiMessage("world.importJson")),
-        h20("a", { className: "dwb-button", "data-disabled": document2 === null || busy2 ? true : void 0, href: document2 === null ? void 0 : `${API_V1}/world-books/${encodeURIComponent(document2.id)}/json`, download: "" }, uiMessage("common.exportJson")),
-        h20("button", { className: "dwb-button", type: "button", disabled: busy2, onClick: create2 }, uiMessage("world.create")),
-        h20("input", { ref: fileRef, hidden: true, type: "file", accept: ".json,application/json", onChange: (event) => {
+        h23("button", { className: "dwb-button", type: "button", disabled: busy2, onClick: () => fileRef.current?.click() }, uiMessage("world.importJson")),
+        h23("a", { className: "dwb-button", "data-disabled": document2 === null || busy2 ? true : void 0, href: document2 === null ? void 0 : `${API_V1}/world-books/${encodeURIComponent(document2.id)}/json`, download: "" }, uiMessage("common.exportJson")),
+        h23("button", { className: "dwb-button", type: "button", disabled: busy2, onClick: create2 }, uiMessage("world.create")),
+        h23("input", { ref: fileRef, hidden: true, type: "file", accept: ".json,application/json", onChange: (event) => {
           const file = event.target.files?.[0];
           event.target.value = "";
           if (file !== void 0) importFile(file);
         } })
       ),
-      h20(Field4, { label: uiMessage("world.browse") }, h20(
+      h23(Field4, { label: uiMessage("world.browse") }, h23(
         "div",
         { className: "dwb-browse" },
-        h20(
+        h23(
           "select",
           { className: "dwb-select", value: document2?.id ?? "", disabled: busy2 || !catalog2?.worldBooks.length, onChange: (event) => {
             if (!dirty || window.confirm(unwrapText(uiMessage("world.confirmDiscardChanges")))) load(event.target.value);
           } },
-          ...catalog2?.worldBooks.length ? [] : [h20("option", { key: "empty", value: "" }, uiMessage("world.catalogEmpty"))],
-          ...(catalog2?.worldBooks ?? []).map((item) => h20("option", { key: item.id, value: item.id }, rawText(item.name)))
+          ...catalog2?.worldBooks.length ? [] : [h23("option", { key: "empty", value: "" }, uiMessage("world.catalogEmpty"))],
+          ...(catalog2?.worldBooks ?? []).map((item) => h23("option", { key: item.id, value: item.id }, rawText(item.name)))
         ),
-        h20("button", { className: "dwb-button", type: "button", disabled: busy2, onClick: () => {
+        h23("button", { className: "dwb-button", type: "button", disabled: busy2, onClick: () => {
           if (!dirty || window.confirm(unwrapText(uiMessage("world.confirmDiscardChanges")))) run(() => refresh(), "world.status.refreshed");
         } }, uiMessage("common.refresh"))
       )),
-      h20(
+      h23(
         "section",
         { className: "dwb-source-section", "data-source": "standalone" },
-        h20("h2", { className: "dwb-section-title" }, uiMessage("world.standalone")),
-        h20(
+        h23("h2", { className: "dwb-section-title" }, uiMessage("world.standalone")),
+        h23(
           "div",
           { className: "dwb-resource" },
-          h20("div", { className: "dwb-resource-title" }, uiMessage("world.sessionBinding")),
-          catalog2?.worldBooks.length ? h20("div", { className: "dwb-bindings" }, ...catalog2.worldBooks.map((item) => h20(
+          h23("div", { className: "dwb-resource-title" }, uiMessage("world.sessionBinding")),
+          catalog2?.worldBooks.length ? h23("div", { className: "dwb-bindings" }, ...catalog2.worldBooks.map((item) => h23(
             "label",
             { className: "dwb-check", key: item.id },
-            h20("input", { type: "checkbox", checked: selection.includes(item.id), onChange: (event) => setSelection((current4) => event.target.checked ? [...current4, item.id] : current4.filter((id) => id !== item.id)) }),
+            h23("input", { type: "checkbox", checked: selection.includes(item.id), onChange: (event) => setSelection((current4) => event.target.checked ? [...current4, item.id] : current4.filter((id) => id !== item.id)) }),
             uiMessage("world.catalogItem", { name: item.name, count: item.entryCount })
-          ))) : h20("p", { className: "dwb-note" }, uiMessage("world.libraryEmpty")),
-          selectionDirty ? h20("div", { className: "dwb-status", "data-warning": true }, uiMessage("world.bindingUnsaved")) : h20("p", { className: "dwb-note" }, uiMessage("world.bindingApplied")),
-          h20(
+          ))) : h23("p", { className: "dwb-note" }, uiMessage("world.libraryEmpty")),
+          selectionDirty ? h23("div", { className: "dwb-status", "data-warning": true }, uiMessage("world.bindingUnsaved")) : h23("p", { className: "dwb-note" }, uiMessage("world.bindingApplied")),
+          h23(
             "div",
             { className: "dwb-actions" },
-            h20("button", { className: "dwb-button dwb-primary", type: "button", disabled: busy2 || !canBind || !selectionDirty, onClick: saveSelection }, selectionDirty ? uiMessage("world.applyBinding") : uiMessage("world.bindingAppliedButton")),
-            h20("button", { className: "dwb-button", type: "button", disabled: busy2 || !canBind || selection.length === 0, onClick: () => setSelection([]) }, uiMessage("world.clearPending"))
+            h23("button", { className: "dwb-button dwb-primary", type: "button", disabled: busy2 || !canBind || !selectionDirty, onClick: saveSelection }, selectionDirty ? uiMessage("world.applyBinding") : uiMessage("world.bindingAppliedButton")),
+            h23("button", { className: "dwb-button", type: "button", disabled: busy2 || !canBind || selection.length === 0, onClick: () => setSelection([]) }, uiMessage("world.clearPending"))
           )
         ),
-        h20("p", { className: "dwb-note" }, uiMessage("world.currentSession", { session: bindingTarget?.label || sessionId || translate("common.none") })),
-        h20("div", { className: "dwb-status", "data-error": status.error || void 0, role: "status", "aria-live": "polite" }, statusText(status)),
-        draft === null ? null : h20(
+        h23("p", { className: "dwb-note" }, uiMessage("world.currentSession", { session: bindingTarget?.label || sessionId || translate("common.none") })),
+        h23("div", { className: "dwb-status", "data-error": status2.error || void 0, role: "status", "aria-live": "polite" }, statusText(status2)),
+        draft === null ? null : h23(
           "div",
           { className: "dwb-resource", ref: standaloneEditorRef },
-          h20(Field4, { label: uiMessage("world.bookName") }, h20("input", { className: "dwb-input", value: draft.name ?? "", onChange: (event) => {
+          h23(Field4, { label: uiMessage("world.bookName") }, h23("input", { className: "dwb-input", value: draft.name ?? "", onChange: (event) => {
             setDraft((current4) => ({ ...current4, name: event.target.value }));
             setDirty(true);
           } })),
-          h20("p", { className: "dwb-meta" }, uiMessage("world.documentMeta", { count: entries2.length })),
-          h20(
+          h23("p", { className: "dwb-meta" }, uiMessage("world.documentMeta", { count: entries2.length })),
+          h23(
             "div",
             { className: "dwb-actions" },
-            h20("button", { className: "dwb-button", type: "button", onClick: () => {
+            h23("button", { className: "dwb-button", type: "button", onClick: () => {
               setDraft((current4) => ({ ...current4, entries: [...current4.entries, createWorldBookEntry(current4.entries)] }));
               setDirty(true);
             } }, uiMessage("world.addEntry"))
           ),
           ...entries2.flatMap((entry, index) => [
-            entryDrag?.kind === "standalone" && entryDropIndex === index ? h20(EntryDropPlaceholder, { key: `standalone-drop-${index}` }) : null,
-            h20(EntryEditor, {
+            entryDrag?.kind === "standalone" && entryDropIndex === index ? h23(EntryDropPlaceholder, { key: `standalone-drop-${index}` }) : null,
+            h23(EntryEditor, {
               key: `${String(document2.id)}-${String(entry.uid)}-${index}`,
               entry,
               index,
@@ -28193,60 +29507,60 @@ function WorldBookPanel({ bindingTarget, sessionId, close: close2 }) {
               dragHandlers: entryDragHandlers("standalone", index)
             })
           ]),
-          entryDrag?.kind === "standalone" && entryDropIndex === entries2.length ? h20(EntryDropPlaceholder, { key: "standalone-drop-end" }) : null,
-          h20(
+          entryDrag?.kind === "standalone" && entryDropIndex === entries2.length ? h23(EntryDropPlaceholder, { key: "standalone-drop-end" }) : null,
+          h23(
             "div",
             { className: "dwb-footer" },
-            h20("button", { className: "dwb-button dwb-primary", type: "button", disabled: busy2 || !dirty, onClick: save }, dirty ? uiMessage("common.saveChanges") : uiMessage("common.saved")),
-            h20("button", { className: "dwb-button dwb-danger", type: "button", disabled: busy2, onClick: remove }, uiMessage("world.deleteStandalone"))
+            h23("button", { className: "dwb-button dwb-primary", type: "button", disabled: busy2 || !dirty, onClick: save }, dirty ? uiMessage("common.saveChanges") : uiMessage("common.saved")),
+            h23("button", { className: "dwb-button dwb-danger", type: "button", disabled: busy2, onClick: remove }, uiMessage("world.deleteStandalone"))
           )
         )
       ),
-      h20(
+      h23(
         "section",
         { className: "dwb-source-section", "data-source": "user" },
-        h20("h2", { className: "dwb-section-title" }, uiMessage("world.user.title")),
-        userSource.user === null ? h20("p", { className: "dwb-note" }, uiMessage("world.user.none")) : h20(
+        h23("h2", { className: "dwb-section-title" }, uiMessage("world.user.title")),
+        userSource.user === null ? h23("p", { className: "dwb-note" }, uiMessage("world.user.none")) : h23(
           "div",
           { className: "dwb-resource" },
-          h20("div", { className: "dwb-resource-title" }, uiMessage("world.user.current", { name: userSource.user.name || userSource.user.id })),
-          userCatalog.length ? h20("div", { className: "dwb-bindings dwb-user-bindings" }, ...userCatalog.map((book) => {
+          h23("div", { className: "dwb-resource-title" }, uiMessage("world.user.current", { name: userSource.user.name || userSource.user.id })),
+          userCatalog.length ? h23("div", { className: "dwb-bindings dwb-user-bindings" }, ...userCatalog.map((book) => {
             const checked = userSelection.includes(book.id);
             const wasApplied = appliedUserSelection.includes(book.id);
             const badge = checked && !wasApplied ? uiMessage("world.user.pendingAdd") : !checked && wasApplied ? uiMessage("world.user.pendingRemove") : checked && selection.includes(book.id) ? uiMessage("world.user.duplicate") : checked ? uiMessage("world.user.appended") : null;
-            return h20(
+            return h23(
               "div",
               { className: "dwb-user-binding-row", key: book.id },
-              h20(
+              h23(
                 "label",
                 { className: "dwb-check" },
-                h20("input", {
+                h23("input", {
                   type: "checkbox",
                   checked,
                   onChange: (event) => setUserSelection((current4) => event.target.checked ? [...current4, book.id] : current4.filter((id) => id !== book.id))
                 }),
-                h20("span", { className: "dwb-source-book-name" }, rawText(book.name)),
-                badge === null ? null : h20("span", { className: "dwb-source-badge" }, badge)
+                h23("span", { className: "dwb-source-book-name" }, rawText(book.name)),
+                badge === null ? null : h23("span", { className: "dwb-source-badge" }, badge)
               ),
-              checked || wasApplied ? h20("button", { className: "dwb-button dwb-inline-edit", type: "button", disabled: busy2, onClick: () => editUserBook(book.id) }, uiMessage("world.user.editContent")) : null
+              checked || wasApplied ? h23("button", { className: "dwb-button dwb-inline-edit", type: "button", disabled: busy2, onClick: () => editUserBook(book.id) }, uiMessage("world.user.editContent")) : null
             );
-          })) : h20("p", { className: "dwb-note" }, uiMessage("world.user.libraryEmpty")),
-          userSelectionDirty ? h20("div", { className: "dwb-status", "data-warning": true }, uiMessage("world.user.unsaved")) : h20("p", { className: "dwb-note" }, userSource.books.length === 0 ? uiMessage("world.user.empty") : uiMessage("world.user.saved")),
-          h20(
+          })) : h23("p", { className: "dwb-note" }, uiMessage("world.user.libraryEmpty")),
+          userSelectionDirty ? h23("div", { className: "dwb-status", "data-warning": true }, uiMessage("world.user.unsaved")) : h23("p", { className: "dwb-note" }, userSource.books.length === 0 ? uiMessage("world.user.empty") : uiMessage("world.user.saved")),
+          h23(
             "div",
             { className: "dwb-actions" },
-            h20("button", { className: "dwb-button dwb-primary", type: "button", disabled: busy2 || !userSelectionDirty, onClick: saveUserSelection }, userSelectionDirty ? uiMessage("world.user.save") : uiMessage("world.user.saveApplied")),
-            h20("button", { className: "dwb-button", type: "button", disabled: busy2 || userSelection.length === 0, onClick: () => setUserSelection([]) }, uiMessage("world.user.clear"))
+            h23("button", { className: "dwb-button dwb-primary", type: "button", disabled: busy2 || !userSelectionDirty, onClick: saveUserSelection }, userSelectionDirty ? uiMessage("world.user.save") : uiMessage("world.user.saveApplied")),
+            h23("button", { className: "dwb-button", type: "button", disabled: busy2 || userSelection.length === 0, onClick: () => setUserSelection([]) }, uiMessage("world.user.clear"))
           ),
-          h20("p", { className: "dwb-note" }, uiMessage("world.user.order")),
-          h20("p", { className: "dwb-note" }, uiMessage("world.user.editHint"))
+          h23("p", { className: "dwb-note" }, uiMessage("world.user.order")),
+          h23("p", { className: "dwb-note" }, uiMessage("world.user.editHint"))
         )
       ),
-      h20(
+      h23(
         "section",
         { className: "dwb-source-section", "data-source": "preset" },
-        h20("h2", { className: "dwb-section-title" }, uiMessage("world.preset.title")),
-        h20(ResourceWorldBookBindingEditor, {
+        h23("h2", { className: "dwb-section-title" }, uiMessage("world.preset.title")),
+        h23(ResourceWorldBookBindingEditor, {
           resource: active?.resources?.preset ?? null,
           catalog: catalog2,
           selection: presetSelection,
@@ -28259,11 +29573,11 @@ function WorldBookPanel({ bindingTarget, sessionId, close: close2 }) {
           noneKey: "world.preset.none"
         })
       ),
-      h20(
+      h23(
         "section",
         { className: "dwb-source-section", "data-source": "character" },
-        h20("h2", { className: "dwb-section-title" }, uiMessage("world.characterBound")),
-        h20(ResourceWorldBookBindingEditor, {
+        h23("h2", { className: "dwb-section-title" }, uiMessage("world.characterBound")),
+        h23(ResourceWorldBookBindingEditor, {
           resource: active?.resources?.characterCard ?? null,
           catalog: catalog2,
           selection: characterSelection,
@@ -28275,25 +29589,25 @@ function WorldBookPanel({ bindingTarget, sessionId, close: close2 }) {
           currentKey: "world.character.current",
           noneKey: "world.character.none"
         }),
-        embeddedDraft !== null ? h20(
+        embeddedDraft !== null ? h23(
           "div",
           { className: "dwb-resource" },
-          h20("div", { className: "dwb-resource-title" }, embeddedDraft.name || embedded[0]?.name ? rawText(embeddedDraft.name || embedded[0]?.name) : uiMessage("world.embeddedTitle")),
-          h20("p", { className: "dwb-note" }, uiMessage("world.embeddedMeta", { count: embeddedEntries.length })),
-          h20(
+          h23("div", { className: "dwb-resource-title" }, embeddedDraft.name || embedded[0]?.name ? rawText(embeddedDraft.name || embedded[0]?.name) : uiMessage("world.embeddedTitle")),
+          h23("p", { className: "dwb-note" }, uiMessage("world.embeddedMeta", { count: embeddedEntries.length })),
+          h23(
             "div",
             { className: "dwb-actions" },
-            h20("button", { className: "dwb-button", type: "button", onClick: () => {
+            h23("button", { className: "dwb-button", type: "button", onClick: () => {
               const ids = embeddedEntries.map((entry) => Number(entry.id)).filter(Number.isSafeInteger);
               const id = ids.length === 0 ? 0 : Math.max(...ids) + 1;
               setEmbeddedDraft((current4) => ({ ...structuredClone(current4), entries: [...current4.entries, { id, keys: [], secondary_keys: [], comment: translate("world.entry.untitled", { id }), content: "", enabled: true, constant: false, selective: false, insertion_order: 100, position: "after_char", extensions: { position: 1, probability: 100, useProbability: true } }] }));
               setEmbeddedDirty(true);
             } }, uiMessage("world.addEmbeddedEntry")),
-            h20("button", { className: "dwb-button dwb-primary", type: "button", disabled: busy2 || !embeddedDirty, onClick: saveEmbedded }, embeddedDirty ? uiMessage("world.saveEmbedded") : uiMessage("world.embeddedSaved"))
+            h23("button", { className: "dwb-button dwb-primary", type: "button", disabled: busy2 || !embeddedDirty, onClick: saveEmbedded }, embeddedDirty ? uiMessage("world.saveEmbedded") : uiMessage("world.embeddedSaved"))
           ),
           ...embeddedEntries.flatMap((entry, index) => [
-            entryDrag?.kind === "embedded" && entryDropIndex === index ? h20(EntryDropPlaceholder, { key: `embedded-drop-${index}` }) : null,
-            h20(EmbeddedEntryEditor, {
+            entryDrag?.kind === "embedded" && entryDropIndex === index ? h23(EntryDropPlaceholder, { key: `embedded-drop-${index}` }) : null,
+            h23(EmbeddedEntryEditor, {
               key: `${String(embeddedCharacterId)}-${String(entry.id)}-${index}`,
               entry,
               index,
@@ -28316,30 +29630,30 @@ function WorldBookPanel({ bindingTarget, sessionId, close: close2 }) {
               dragHandlers: entryDragHandlers("embedded", index)
             })
           ]),
-          entryDrag?.kind === "embedded" && entryDropIndex === embeddedEntries.length ? h20(EntryDropPlaceholder, { key: "embedded-drop-end" }) : null
-        ) : embeddedCharacterId === null ? h20("p", { className: "dwb-note" }, uiMessage("world.embeddedNoCharacter")) : h20(
+          entryDrag?.kind === "embedded" && entryDropIndex === embeddedEntries.length ? h23(EntryDropPlaceholder, { key: "embedded-drop-end" }) : null
+        ) : embeddedCharacterId === null ? h23("p", { className: "dwb-note" }, uiMessage("world.embeddedNoCharacter")) : h23(
           "div",
           { className: "dwb-resource" },
-          h20("div", { className: "dwb-resource-title" }, uiMessage("world.embeddedTitle")),
-          h20("p", { className: "dwb-note" }, uiMessage("world.embeddedEmpty")),
-          h20(
+          h23("div", { className: "dwb-resource-title" }, uiMessage("world.embeddedTitle")),
+          h23("p", { className: "dwb-note" }, uiMessage("world.embeddedEmpty")),
+          h23(
             "div",
             { className: "dwb-actions" },
-            h20("button", { className: "dwb-button dwb-primary", type: "button", disabled: busy2, onClick: createEmbedded }, uiMessage("world.createEmbedded"))
+            h23("button", { className: "dwb-button dwb-primary", type: "button", disabled: busy2, onClick: createEmbedded }, uiMessage("world.createEmbedded"))
           )
         )
       ),
-      diagnostics.length > 0 ? h20("details", { className: "dwb-resource" }, h20("summary", { className: "dwb-resource-title" }, uiMessage("world.diagnostics", { count: diagnostics.length })), h20("ul", { className: "dwb-list" }, ...diagnostics.map((item, index) => h20("li", { key: `${item.code}-${index}` }, rawText(item.message))))) : null,
-      h20("p", { className: "dwb-note" }, uiMessage("world.matcherNote"))
+      diagnostics.length > 0 ? h23("details", { className: "dwb-resource" }, h23("summary", { className: "dwb-resource-title" }, uiMessage("world.diagnostics", { count: diagnostics.length })), h23("ul", { className: "dwb-list" }, ...diagnostics.map((item, index) => h23("li", { key: `${item.code}-${index}` }, rawText(item.message))))) : null,
+      h23("p", { className: "dwb-note" }, uiMessage("world.matcherNote"))
     )
   );
 }
 function installWorldBookStyles() {
-  installTavernStyle(`${PLUGIN_ID}-world-book`, css4);
+  installTavernStyle(`${PLUGIN_ID}-world-book`, css5);
 }
 
 // packages/client/src/avatar-input.js
-var import_react21 = require("react");
+var import_react24 = require("react");
 
 // packages/presentation/avatar.js
 var MAX_AVATAR_LENGTH = 128 * 1024;
@@ -28415,20 +29729,20 @@ async function readAvatar(file) {
   }
 }
 function AvatarInput({ value, onChange, disabled = false }) {
-  const [error, setError] = (0, import_react21.useState)("");
-  const generation = (0, import_react21.useRef)(0);
-  (0, import_react21.useEffect)(() => () => {
+  const [error, setError] = (0, import_react24.useState)("");
+  const generation = (0, import_react24.useRef)(0);
+  (0, import_react24.useEffect)(() => () => {
     generation.current++;
   }, []);
-  return (0, import_react21.createElement)(
+  return (0, import_react24.createElement)(
     "div",
     { className: "dtv-avatar-input" },
-    (0, import_react21.createElement)(
+    (0, import_react24.createElement)(
       "label",
       null,
       translate("appearance.avatar"),
-      value ? (0, import_react21.createElement)("img", { src: value, alt: "", width: 64, height: 64, style: { objectFit: "cover", borderRadius: 12, display: "block" } }) : null,
-      (0, import_react21.createElement)("input", { type: "file", accept: "image/png,image/jpeg,image/webp", disabled, onChange: async (event) => {
+      value ? (0, import_react24.createElement)("img", { src: value, alt: "", width: 64, height: 64, style: { objectFit: "cover", borderRadius: 12, display: "block" } }) : null,
+      (0, import_react24.createElement)("input", { type: "file", accept: "image/png,image/jpeg,image/webp", disabled, onChange: async (event) => {
         const file = event.target.files?.[0];
         event.target.value = "";
         if (!file) return;
@@ -28444,17 +29758,17 @@ function AvatarInput({ value, onChange, disabled = false }) {
         }
       } })
     ),
-    (0, import_react21.createElement)("button", { type: "button", disabled: disabled || !value, onClick: () => {
+    (0, import_react24.createElement)("button", { type: "button", disabled: disabled || !value, onClick: () => {
       generation.current++;
       onChange(null);
     } }, translate("appearance.clearImage")),
-    (0, import_react21.createElement)("small", { style: { display: "block" } }, translate("appearance.imageHint")),
-    error ? (0, import_react21.createElement)("p", { role: "alert" }, error) : null
+    (0, import_react24.createElement)("small", { style: { display: "block" } }, translate("appearance.imageHint")),
+    error ? (0, import_react24.createElement)("p", { role: "alert" }, error) : null
   );
 }
 
 // packages/user/src/client.js
-var import_react22 = require("react");
+var import_react25 = require("react");
 
 // packages/user/src/client-state.js
 function sameOrderedIds2(left, right) {
@@ -28469,16 +29783,16 @@ function userPanelDirty(draft, saved, worldBookIds, appliedWorldBookIds) {
 }
 
 // packages/user/src/client.js
-var h22 = createLocalizedElement(import_react22.createElement);
-var css5 = `
+var h25 = createLocalizedElement(import_react25.createElement);
+var css6 = `
 .dtu-panel{position:absolute;top:0;right:0;bottom:0;width:min(440px,calc(100vw - 56px));pointer-events:auto;border-left:1px solid var(--dsw-alias-border-l2);box-shadow:var(--ds-shadow-3,-8px 0 28px rgba(0,0,0,.18));background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);display:flex;flex-direction:column;font-family:Inter,var(--dsw-font-family),sans-serif}.dtu-header{height:52px;box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid var(--dsw-alias-border-l2);flex:none}.dtu-title{font-size:16px;font-weight:650;flex:1}.dtu-close{border:0;background:transparent;color:var(--dsw-alias-label-tertiary);cursor:pointer;border-radius:7px;padding:6px 8px;font-size:14px}.dtu-body{min-height:0;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:12px}.dtu-toolbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.dtu-actions,.dtu-footer{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dtu-browse{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.dtu-button{min-height:36px;border:1px solid var(--dsw-alias-border-l2);border-radius:8px;background:var(--dsw-alias-button-secondary-fill,var(--dsw-alias-bg-base));color:var(--dsw-alias-label-primary);cursor:pointer;padding:7px 10px;font-size:13px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}.dtu-button:hover:not(:disabled){background:var(--dsw-alias-interactive-bg-hover)}.dtu-button:disabled,.dtu-button[data-disabled=true]{opacity:.5;cursor:default;pointer-events:none}.dtu-primary{background:var(--dsw-alias-state-business-primary);color:white;border-color:transparent}.dtu-danger{color:var(--dsw-alias-state-error)}.dtu-field{display:flex;flex-direction:column;gap:5px}.dtu-label{font-size:12px;color:var(--dsw-alias-label-tertiary);font-weight:600}.dtu-input,.dtu-textarea,.dtu-select{box-sizing:border-box;width:100%;border:1px solid var(--dsw-alias-border-l2);border-radius:7px;background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);font:inherit;font-size:13px;padding:8px 9px}.dtu-input,.dtu-select{height:36px}.dtu-textarea{min-height:220px;line-height:1.5;resize:vertical}.dtu-note{font-size:13px;line-height:1.5;color:var(--dsw-alias-label-tertiary);margin:0;overflow-wrap:anywhere}.dtu-status{font-size:13px;line-height:1.45;border-radius:7px;padding:7px 9px;background:var(--dsw-specific-tip);overflow-wrap:anywhere}.dtu-status[data-error=true]{color:var(--dsw-alias-state-error)}.dtu-status[data-warning=true]{color:var(--dsw-alias-state-warning,var(--dsw-alias-label-primary))}.dtu-editor{border-top:1px solid var(--dsw-alias-border-l1);padding-top:12px;display:flex;flex-direction:column;gap:10px}.dtu-bindings{display:flex;flex-direction:column;gap:8px;border:1px solid var(--dsw-alias-border-l1);border-radius:8px;padding:9px}.dtu-check{display:flex;align-items:flex-start;gap:8px;font-size:13px;line-height:1.4}.dtu-section-title{font-size:14px;margin:4px 0 0}.dtu-footer{position:sticky;bottom:-12px;margin:0 -12px -12px;padding:10px 12px;background:var(--dsw-alias-bg-base);border-top:1px solid var(--dsw-alias-border-l2)}
 `;
-function errorMessage3(data3, status) {
-  return data3?.error?.message ?? data3?.error ?? `HTTP ${status}`;
+function errorMessage3(data3, status2) {
+  return data3?.error?.message ?? data3?.error ?? `HTTP ${status2}`;
 }
-async function resourceApi4(path3, options = {}) {
+async function resourceApi4(path4, options = {}) {
   const method = String(options.method ?? "GET").toUpperCase();
-  const response = await tavernFetch(`${API_V1}${path3}`, {
+  const response = await tavernFetch(`${API_V1}${path4}`, {
     ...options,
     headers: {
       ...method === "GET" || method === "HEAD" ? {} : { "Content-Type": "application/json" },
@@ -28490,7 +29804,7 @@ async function resourceApi4(path3, options = {}) {
   return data3;
 }
 function Field5({ label, children }) {
-  return h22("label", { className: "dtu-field" }, h22("span", { className: "dtu-label" }, label), children);
+  return h25("label", { className: "dtu-field" }, h25("span", { className: "dtu-label" }, label), children);
 }
 function notifyRefresh() {
   window.dispatchEvent(new Event(CLIENT_REFRESH_EVENT));
@@ -28498,25 +29812,25 @@ function notifyRefresh() {
 function UserPanel({ bindingTarget, sessionId, sessionBlank, close: close2 }) {
   const api2 = bindingTarget?.request ?? resourceApi4;
   const canBind = bindingTarget ? bindingTarget.editable : Boolean(sessionId);
-  const [users, setUsers] = (0, import_react22.useState)(null);
-  const [draft, setDraft] = (0, import_react22.useState)(null);
-  const [savedDraft, setSavedDraft] = (0, import_react22.useState)(null);
-  const [worldBooks, setWorldBooks] = (0, import_react22.useState)(null);
-  const [worldBookIds, setWorldBookIds] = (0, import_react22.useState)([]);
-  const [appliedWorldBookIds, setAppliedWorldBookIds] = (0, import_react22.useState)([]);
-  const [selectedUserId, setSelectedUserId] = (0, import_react22.useState)(null);
-  const [busy2, setBusy] = (0, import_react22.useState)(false);
-  const [status, setStatus] = (0, import_react22.useState)({ error: false, key: "common.loading" });
-  const fileRef = (0, import_react22.useRef)(null);
-  const generation = (0, import_react22.useRef)(0);
-  const draftId = (0, import_react22.useRef)(null);
-  const dirtyRef = (0, import_react22.useRef)(false);
+  const [users, setUsers] = (0, import_react25.useState)(null);
+  const [draft, setDraft] = (0, import_react25.useState)(null);
+  const [savedDraft, setSavedDraft] = (0, import_react25.useState)(null);
+  const [worldBooks, setWorldBooks] = (0, import_react25.useState)(null);
+  const [worldBookIds, setWorldBookIds] = (0, import_react25.useState)([]);
+  const [appliedWorldBookIds, setAppliedWorldBookIds] = (0, import_react25.useState)([]);
+  const [selectedUserId, setSelectedUserId] = (0, import_react25.useState)(null);
+  const [busy2, setBusy] = (0, import_react25.useState)(false);
+  const [status2, setStatus] = (0, import_react25.useState)({ error: false, key: "common.loading" });
+  const fileRef = (0, import_react25.useRef)(null);
+  const generation = (0, import_react25.useRef)(0);
+  const draftId = (0, import_react25.useRef)(null);
+  const dirtyRef = (0, import_react25.useRef)(false);
   draftId.current = draft?.id ?? null;
   const dirty = userPanelDirty(draft, savedDraft, worldBookIds, appliedWorldBookIds);
   dirtyRef.current = dirty;
   const resourceDirty = userResourceDirty(draft, savedDraft);
   const bindingDirty = !sameOrderedIds2(worldBookIds, appliedWorldBookIds);
-  const run = (0, import_react22.useCallback)(async (operation, success, values) => {
+  const run = (0, import_react25.useCallback)(async (operation, success, values) => {
     setBusy(true);
     try {
       const result = await operation();
@@ -28534,7 +29848,7 @@ function UserPanel({ bindingTarget, sessionId, sessionBlank, close: close2 }) {
       setBusy(false);
     }
   }, []);
-  const refresh = (0, import_react22.useCallback)(async (preferredId) => {
+  const refresh = (0, import_react25.useCallback)(async (preferredId) => {
     const current4 = ++generation.current;
     const [catalog2, worldBookCatalog, binding] = await Promise.all([
       api2("/users"),
@@ -28556,7 +29870,7 @@ function UserPanel({ bindingTarget, sessionId, sessionBlank, close: close2 }) {
     setWorldBookIds(ids);
     setAppliedWorldBookIds(ids);
   }, [sessionId, bindingTarget]);
-  (0, import_react22.useEffect)(() => {
+  (0, import_react25.useEffect)(() => {
     run(() => refresh(), "user.status.loaded");
     const onRefresh = () => {
       if (dirtyRef.current) {
@@ -28571,7 +29885,7 @@ function UserPanel({ bindingTarget, sessionId, sessionBlank, close: close2 }) {
       window.removeEventListener(CLIENT_REFRESH_EVENT, onRefresh);
     };
   }, [refresh, run]);
-  (0, import_react22.useEffect)(() => {
+  (0, import_react25.useEffect)(() => {
     if (!dirty) return void 0;
     const warn2 = (event) => {
       event.preventDefault();
@@ -28580,7 +29894,7 @@ function UserPanel({ bindingTarget, sessionId, sessionBlank, close: close2 }) {
     window.addEventListener("beforeunload", warn2);
     return () => window.removeEventListener("beforeunload", warn2);
   }, [dirty]);
-  const create2 = (0, import_react22.useCallback)(() => {
+  const create2 = (0, import_react25.useCallback)(() => {
     if (dirty && !window.confirm(unwrapText(uiMessage("user.confirmDiscardForCreate")))) return;
     run(async () => {
       const data3 = await api2("/users", { method: "POST", body: JSON.stringify({ name: translate("user.defaultName"), description: "" }) });
@@ -28589,7 +29903,7 @@ function UserPanel({ bindingTarget, sessionId, sessionBlank, close: close2 }) {
       notifyRefresh();
     }, "user.status.created");
   }, [dirty, refresh, run]);
-  const importFile = (0, import_react22.useCallback)((file) => {
+  const importFile = (0, import_react25.useCallback)((file) => {
     if (dirty && !window.confirm(unwrapText(uiMessage("user.confirmDiscardForCreate")))) return;
     run(async () => {
       try {
@@ -28605,7 +29919,7 @@ function UserPanel({ bindingTarget, sessionId, sessionBlank, close: close2 }) {
       }
     }, "user.status.imported");
   }, [dirty, refresh, run]);
-  const save = (0, import_react22.useCallback)(() => run(async () => {
+  const save = (0, import_react25.useCallback)(() => run(async () => {
     if (draft === null) return;
     const data3 = await api2(`/users/${encodeURIComponent(draft.id)}`, {
       method: "PATCH",
@@ -28617,7 +29931,7 @@ function UserPanel({ bindingTarget, sessionId, sessionBlank, close: close2 }) {
     setUsers((current4) => current4?.map((user) => user.id === data3.user.id ? data3.user : user) ?? current4);
     notifyRefresh();
   }, "user.status.saved"), [draft, run]);
-  const saveWorldBooks = (0, import_react22.useCallback)(() => run(async () => {
+  const saveWorldBooks = (0, import_react25.useCallback)(() => run(async () => {
     if (draft === null) return;
     const data3 = await api2(`/users/${encodeURIComponent(draft.id)}/world-books`, {
       method: "PUT",
@@ -28628,11 +29942,11 @@ function UserPanel({ bindingTarget, sessionId, sessionBlank, close: close2 }) {
     setAppliedWorldBookIds(ids);
     notifyRefresh();
   }, "user.status.worldBooksSaved"), [draft, run, worldBookIds]);
-  const chooseUser = (0, import_react22.useCallback)((id) => {
+  const chooseUser = (0, import_react25.useCallback)((id) => {
     if (dirty && !window.confirm(unwrapText(uiMessage("user.confirmDiscardForSwitch")))) return;
     run(() => refresh(id), "user.status.userLoaded");
   }, [dirty, refresh, run]);
-  const bind = (0, import_react22.useCallback)(() => run(async () => {
+  const bind = (0, import_react25.useCallback)(() => run(async () => {
     if (!canBind || draft === null) throw uiError("user.error.needSession");
     if (selectedUserId !== draft.id && sessionBlank === false && !window.confirm(unwrapText(uiMessage("user.confirmHistoricalSwitch")))) return;
     const data3 = await api2("/user-selection", {
@@ -28642,13 +29956,13 @@ function UserPanel({ bindingTarget, sessionId, sessionBlank, close: close2 }) {
     setSelectedUserId(data3.selection.userId);
     notifyRefresh();
   }, "user.status.bound"), [draft, run, selectedUserId, sessionBlank, sessionId, bindingTarget]);
-  const unbind = (0, import_react22.useCallback)(() => run(async () => {
+  const unbind = (0, import_react25.useCallback)(() => run(async () => {
     if (!canBind) throw uiError("user.error.noSessionToUnbind");
     await api2("/user-selection", { method: "POST", body: JSON.stringify({ sessionId, userId: null }) });
     setSelectedUserId(null);
     notifyRefresh();
   }, "user.status.unbound"), [run, sessionId, bindingTarget]);
-  const remove = (0, import_react22.useCallback)(() => run(async () => {
+  const remove = (0, import_react25.useCallback)(() => run(async () => {
     if (draft === null || !window.confirm(unwrapText(uiMessage("user.confirmDelete", { name: draft.name })))) return;
     await api2(`/users/${encodeURIComponent(draft.id)}`, { method: "DELETE", body: "{}" });
     draftId.current = null;
@@ -28665,35 +29979,35 @@ function UserPanel({ bindingTarget, sessionId, sessionBlank, close: close2 }) {
   ].filter(Boolean);
   const dirtyText = uiMessage("user.dirty", { parts: dirtyParts.join(translate("common.listSeparator")) });
   const closeLabel = uiMessage("panel.close", { title: unwrapText(uiMessage("user.title")) });
-  return h22(
+  return h25(
     "div",
     { className: "dtu-panel" },
-    h22(
+    h25(
       "div",
       { className: "dtu-header" },
-      h22("div", { className: "dtu-title" }, uiMessage("user.title")),
-      h22("button", { className: "dtu-close", type: "button", title: closeLabel, "aria-label": closeLabel, onClick: requestClose }, "\u2715")
+      h25("div", { className: "dtu-title" }, uiMessage("user.title")),
+      h25("button", { className: "dtu-close", type: "button", title: closeLabel, "aria-label": closeLabel, onClick: requestClose }, "\u2715")
     ),
-    h22(
+    h25(
       "div",
       { className: "dtu-body" },
-      h22(
+      h25(
         "div",
         { className: "dtu-toolbar" },
-        h22("button", { className: "dtu-button", type: "button", disabled: busy2, onClick: () => fileRef.current?.click() }, uiMessage("common.importJson")),
-        h22("a", { className: "dtu-button", "data-disabled": draft === null || busy2 ? true : void 0, "aria-disabled": draft === null || busy2 ? true : void 0, href: draft === null || busy2 ? void 0 : `${API_V1}/users/${encodeURIComponent(draft.id)}/export`, download: "" }, uiMessage("common.exportJson")),
-        h22("button", { className: "dtu-button", type: "button", disabled: busy2, onClick: create2 }, uiMessage("user.create")),
-        h22("input", { ref: fileRef, hidden: true, type: "file", accept: ".json,application/json", onChange: (event) => {
+        h25("button", { className: "dtu-button", type: "button", disabled: busy2, onClick: () => fileRef.current?.click() }, uiMessage("common.importJson")),
+        h25("a", { className: "dtu-button", "data-disabled": draft === null || busy2 ? true : void 0, "aria-disabled": draft === null || busy2 ? true : void 0, href: draft === null || busy2 ? void 0 : `${API_V1}/users/${encodeURIComponent(draft.id)}/export`, download: "" }, uiMessage("common.exportJson")),
+        h25("button", { className: "dtu-button", type: "button", disabled: busy2, onClick: create2 }, uiMessage("user.create")),
+        h25("input", { ref: fileRef, hidden: true, type: "file", accept: ".json,application/json", onChange: (event) => {
           const file = event.target.files?.[0];
           event.target.value = "";
           if (file !== void 0) importFile(file);
         } })
       ),
-      h22("p", { className: "dtu-note" }, uiMessage("user.transferNote")),
-      h22(Field5, { label: uiMessage("user.browse") }, h22(
+      h25("p", { className: "dtu-note" }, uiMessage("user.transferNote")),
+      h25(Field5, { label: uiMessage("user.browse") }, h25(
         "div",
         { className: "dtu-browse" },
-        h22(
+        h25(
           "select",
           {
             className: "dtu-select",
@@ -28701,63 +30015,63 @@ function UserPanel({ bindingTarget, sessionId, sessionBlank, close: close2 }) {
             disabled: busy2 || users === null || users.length === 0,
             onChange: (event) => chooseUser(event.target.value)
           },
-          ...users?.length ? [] : [h22("option", { key: "empty", value: "" }, uiMessage("user.libraryEmpty"))],
-          ...(users ?? []).map((user) => h22("option", { key: user.id, value: user.id }, rawText(user.name)))
+          ...users?.length ? [] : [h25("option", { key: "empty", value: "" }, uiMessage("user.libraryEmpty"))],
+          ...(users ?? []).map((user) => h25("option", { key: user.id, value: user.id }, rawText(user.name)))
         ),
-        h22("button", { className: "dtu-button", type: "button", disabled: busy2, onClick: () => {
+        h25("button", { className: "dtu-button", type: "button", disabled: busy2, onClick: () => {
           if (!dirty || window.confirm(unwrapText(uiMessage("user.confirmDiscardRefresh")))) run(() => refresh(draft?.id), "user.status.refreshed");
         } }, uiMessage("common.refresh"))
       )),
-      h22(
+      h25(
         "div",
         { className: "dtu-actions" },
-        h22("button", { className: "dtu-button dtu-primary", type: "button", disabled: busy2 || !canBind || draft === null || dirty, onClick: bind }, dirty ? uiMessage("user.saveFirst") : selectedUserId === draft?.id ? uiMessage("user.refreshBinding") : uiMessage("user.bind")),
-        h22("button", { className: "dtu-button", type: "button", disabled: busy2 || !canBind || selectedUserId === null, onClick: unbind }, uiMessage("user.unbind"))
+        h25("button", { className: "dtu-button dtu-primary", type: "button", disabled: busy2 || !canBind || draft === null || dirty, onClick: bind }, dirty ? uiMessage("user.saveFirst") : selectedUserId === draft?.id ? uiMessage("user.refreshBinding") : uiMessage("user.bind")),
+        h25("button", { className: "dtu-button", type: "button", disabled: busy2 || !canBind || selectedUserId === null, onClick: unbind }, uiMessage("user.unbind"))
       ),
-      h22("p", { className: "dtu-note" }, uiMessage("user.sessionBinding", { session: bindingTarget?.label || sessionId || translate("common.none"), name: activeName })),
-      h22("div", { className: "dtu-status", "data-error": status.error || void 0, role: "status", "aria-live": "polite" }, statusText(status)),
-      dirty ? h22("div", { className: "dtu-status", "data-warning": true, role: "status" }, dirtyText) : h22("p", { className: "dtu-note" }, uiMessage("user.savedNote")),
-      draft === null ? h22("p", { className: "dtu-note" }, users === null ? uiMessage("user.loading") : uiMessage("user.emptyHint")) : h22(
+      h25("p", { className: "dtu-note" }, uiMessage("user.sessionBinding", { session: bindingTarget?.label || sessionId || translate("common.none"), name: activeName })),
+      h25("div", { className: "dtu-status", "data-error": status2.error || void 0, role: "status", "aria-live": "polite" }, statusText(status2)),
+      dirty ? h25("div", { className: "dtu-status", "data-warning": true, role: "status" }, dirtyText) : h25("p", { className: "dtu-note" }, uiMessage("user.savedNote")),
+      draft === null ? h25("p", { className: "dtu-note" }, users === null ? uiMessage("user.loading") : uiMessage("user.emptyHint")) : h25(
         "div",
         { className: "dtu-editor" },
-        h22(Field5, { label: uiMessage("user.name", { macro: "{{user}}" }) }, h22("input", { className: "dtu-input", value: draft.name, maxLength: 200, onChange: (event) => setDraft((current4) => ({ ...current4, name: event.target.value })) })),
-        h22(AvatarInput, { key: draft.id, disabled: busy2, value: draft.avatar, onChange: (avatar) => setDraft((current4) => ({ ...current4, avatar })) }),
-        h22(Field5, { label: uiMessage("user.description") }, h22("textarea", { className: "dtu-textarea", value: draft.description, maxLength: 1e5, onChange: (event) => setDraft((current4) => ({ ...current4, description: event.target.value })) })),
-        h22("h2", { className: "dtu-section-title" }, uiMessage("user.worldBooksTitle")),
-        h22("p", { className: "dtu-note" }, uiMessage("user.worldBooksHint")),
-        worldBooks?.length ? h22("div", { className: "dtu-bindings" }, ...worldBooks.map((book) => h22(
+        h25(Field5, { label: uiMessage("user.name", { macro: "{{user}}" }) }, h25("input", { className: "dtu-input", value: draft.name, maxLength: 200, onChange: (event) => setDraft((current4) => ({ ...current4, name: event.target.value })) })),
+        h25(AvatarInput, { key: draft.id, disabled: busy2, value: draft.avatar, onChange: (avatar) => setDraft((current4) => ({ ...current4, avatar })) }),
+        h25(Field5, { label: uiMessage("user.description") }, h25("textarea", { className: "dtu-textarea", value: draft.description, maxLength: 1e5, onChange: (event) => setDraft((current4) => ({ ...current4, description: event.target.value })) })),
+        h25("h2", { className: "dtu-section-title" }, uiMessage("user.worldBooksTitle")),
+        h25("p", { className: "dtu-note" }, uiMessage("user.worldBooksHint")),
+        worldBooks?.length ? h25("div", { className: "dtu-bindings" }, ...worldBooks.map((book) => h25(
           "label",
           { className: "dtu-check", key: book.id },
-          h22("input", {
+          h25("input", {
             type: "checkbox",
             checked: worldBookIds.includes(book.id),
             onChange: (event) => setWorldBookIds((current4) => event.target.checked ? [...current4, book.id] : current4.filter((id) => id !== book.id))
           }),
-          h22("span", null, uiMessage("world.catalogItem", { name: book.name, count: book.entryCount }))
-        ))) : h22("p", { className: "dtu-note" }, worldBooks === null ? uiMessage("user.worldBooksLoading") : uiMessage("user.worldBooksEmpty")),
-        h22(
+          h25("span", null, uiMessage("world.catalogItem", { name: book.name, count: book.entryCount }))
+        ))) : h25("p", { className: "dtu-note" }, worldBooks === null ? uiMessage("user.worldBooksLoading") : uiMessage("user.worldBooksEmpty")),
+        h25(
           "div",
           { className: "dtu-actions" },
-          h22("button", { className: "dtu-button dtu-primary", type: "button", disabled: busy2 || !bindingDirty, onClick: saveWorldBooks }, bindingDirty ? uiMessage("user.saveWorldBooks") : uiMessage("user.worldBooksSaved")),
-          h22("button", { className: "dtu-button", type: "button", disabled: busy2 || worldBookIds.length === 0, onClick: () => setWorldBookIds([]) }, uiMessage("user.clearPending"))
+          h25("button", { className: "dtu-button dtu-primary", type: "button", disabled: busy2 || !bindingDirty, onClick: saveWorldBooks }, bindingDirty ? uiMessage("user.saveWorldBooks") : uiMessage("user.worldBooksSaved")),
+          h25("button", { className: "dtu-button", type: "button", disabled: busy2 || worldBookIds.length === 0, onClick: () => setWorldBookIds([]) }, uiMessage("user.clearPending"))
         ),
-        h22("p", { className: "dtu-note" }, uiMessage("user.identityNote")),
-        h22(
+        h25("p", { className: "dtu-note" }, uiMessage("user.identityNote")),
+        h25(
           "div",
           { className: "dtu-footer" },
-          h22("button", { className: "dtu-button dtu-primary", type: "button", disabled: busy2 || !resourceDirty, onClick: save }, resourceDirty ? uiMessage("user.saveResource") : uiMessage("user.resourceSaved")),
-          h22("button", { className: "dtu-button dtu-danger", type: "button", disabled: busy2, onClick: remove }, uiMessage("user.delete"))
+          h25("button", { className: "dtu-button dtu-primary", type: "button", disabled: busy2 || !resourceDirty, onClick: save }, resourceDirty ? uiMessage("user.saveResource") : uiMessage("user.resourceSaved")),
+          h25("button", { className: "dtu-button dtu-danger", type: "button", disabled: busy2, onClick: remove }, uiMessage("user.delete"))
         )
       )
     )
   );
 }
 function installUserStyles() {
-  installTavernStyle(`${PLUGIN_ID}-user`, css5);
+  installTavernStyle(`${PLUGIN_ID}-user`, css6);
 }
 
 // packages/tavern-trace/src/mvu-view.js
-var import_react23 = require("react");
+var import_react26 = require("react");
 
 // packages/tavern-trace/src/mvu-data.js
 var pointer = (key2) => String(key2).replace(/~/g, "~0").replace(/\//g, "~1");
@@ -28772,7 +30086,7 @@ function flattenVariables(value, parts = [], result = []) {
 function variableChanges(before, after, available = true) {
   const old = new Map(available ? flattenVariables(before).map((row) => [row.path, row.value]) : []);
   const next = new Map(flattenVariables(after).map((row) => [row.path, row.value]));
-  return [.../* @__PURE__ */ new Set([...old.keys(), ...next.keys()])].filter((path3) => !available || !old.has(path3) || !next.has(path3) || !equal(old.get(path3), next.get(path3))).map((path3) => ({ path: path3, beforeKnown: available, beforePresent: old.has(path3), afterPresent: next.has(path3), before: old.get(path3), after: next.get(path3) }));
+  return [.../* @__PURE__ */ new Set([...old.keys(), ...next.keys()])].filter((path4) => !available || !old.has(path4) || !next.has(path4) || !equal(old.get(path4), next.get(path4))).map((path4) => ({ path: path4, beforeKnown: available, beforePresent: old.has(path4), afterPresent: next.has(path4), before: old.get(path4), after: next.get(path4) }));
 }
 function editVariable(content, parts, text3) {
   const value = JSON.parse(text3), copy2 = structuredClone(content);
@@ -28851,7 +30165,7 @@ async function mvuRequest(action, { scope, id, signal, body: body2 } = {}, fetch
 }
 
 // packages/tavern-trace/src/mvu-view.js
-var h23 = createLocalizedElement(import_react23.createElement);
+var h26 = createLocalizedElement(import_react26.createElement);
 var PAGE_SIZE = 20;
 var valueText = (value) => JSON.stringify(value, null, 2);
 var sourceLabel = (source) => source?.turn === 0 ? translate("trace.mvu.opening") : Number.isSafeInteger(source?.turn) ? translate("trace.mvu.turn", { turn: source.turn }) : translate("trace.mvu.notRecorded");
@@ -28865,101 +30179,101 @@ function eventStatus(event) {
   return event.phases.length ? "started" : "unknown";
 }
 function CellValue({ present, known = true, value }) {
-  return known ? present ? h23("pre", { className: "dtmvu-value" }, rawText(valueText(value))) : translate("trace.mvu.absent") : translate("trace.mvu.notRecorded");
+  return known ? present ? h26("pre", { className: "dtmvu-value" }, rawText(valueText(value))) : translate("trace.mvu.absent") : translate("trace.mvu.notRecorded");
 }
 function MvuEventsTable({ events }) {
-  return events.length ? h23(
+  return events.length ? h26(
     "div",
     { className: "dtmvu-scroll" },
-    h23(
+    h26(
       "table",
       { className: "dtmvu-table", "aria-label": translate("trace.mvu.events") },
-      h23("thead", null, h23("tr", null, ...["trigger", "result", "changes", "reason"].map((key2) => h23("th", { key: key2, scope: "col" }, uiMessage(`trace.mvu.${key2}`))))),
-      h23("tbody", null, ...events.map((event) => h23(
+      h26("thead", null, h26("tr", null, ...["trigger", "result", "changes", "reason"].map((key2) => h26("th", { key: key2, scope: "col" }, uiMessage(`trace.mvu.${key2}`))))),
+      h26("tbody", null, ...events.map((event) => h26(
         "tr",
         { key: event.key ?? event.eventId },
-        h23(
+        h26(
           "td",
           null,
           rawText(eventName(event)),
-          h23("div", { className: "dttrace-meta" }, rawText(sourceLabel(event))),
-          event.cause ? h23("div", { className: "dttrace-meta" }, rawText(event.cause)) : null,
-          h23("details", null, h23("summary", null, uiMessage("trace.mvu.eventId")), rawText(event.eventId))
+          h26("div", { className: "dttrace-meta" }, rawText(sourceLabel(event))),
+          event.cause ? h26("div", { className: "dttrace-meta" }, rawText(event.cause)) : null,
+          h26("details", null, h26("summary", null, uiMessage("trace.mvu.eventId")), rawText(event.eventId))
         ),
-        h23(
+        h26(
           "td",
           { "data-result": eventStatus(event) },
           uiMessage(`trace.mvu.status.${eventStatus(event)}`),
-          event.revision !== void 0 ? h23("div", { className: "dttrace-meta" }, rawText(`r${event.revision}`)) : null
+          event.revision !== void 0 ? h26("div", { className: "dttrace-meta" }, rawText(`r${event.revision}`)) : null
         ),
-        h23(
+        h26(
           "td",
           null,
-          event.changes.length ? h23(
+          event.changes.length ? h26(
             "details",
             null,
-            h23("summary", null, uiMessage("trace.mvu.changeCount", { count: event.changes.length })),
-            h23(
+            h26("summary", null, uiMessage("trace.mvu.changeCount", { count: event.changes.length })),
+            h26(
               "table",
               { className: "dtmvu-table" },
-              h23("thead", null, h23("tr", null, ...["path", "before", "after"].map((key2) => h23("th", { key: key2, scope: "col" }, uiMessage(`trace.mvu.${key2}`))))),
-              h23("tbody", null, ...event.changes.map((change) => h23(
+              h26("thead", null, h26("tr", null, ...["path", "before", "after"].map((key2) => h26("th", { key: key2, scope: "col" }, uiMessage(`trace.mvu.${key2}`))))),
+              h26("tbody", null, ...event.changes.map((change) => h26(
                 "tr",
                 { key: change.path },
-                h23("td", null, rawText(change.path)),
-                h23("td", null, h23(CellValue, { known: change.beforeKnown, present: change.beforePresent, value: change.before })),
-                h23("td", null, h23(CellValue, { present: change.afterPresent, value: change.after }))
+                h26("td", null, rawText(change.path)),
+                h26("td", null, h26(CellValue, { known: change.beforeKnown, present: change.beforePresent, value: change.before })),
+                h26("td", null, h26(CellValue, { present: change.afterPresent, value: change.after }))
               )))
             )
           ) : uiMessage(event.version ? event.comparisonAvailable ? "trace.mvu.noChange" : "trace.mvu.noBefore" : "trace.mvu.noStateChange"),
-          event.version?.variables?.update_diagnostics?.length ? h23(
+          event.version?.variables?.update_diagnostics?.length ? h26(
             "details",
             null,
-            h23("summary", null, uiMessage("trace.mvu.diagnostics")),
-            h23("ul", null, ...event.version.variables.update_diagnostics.map((item, index) => h23("li", { key: index }, rawText(item.code))))
+            h26("summary", null, uiMessage("trace.mvu.diagnostics")),
+            h26("ul", null, ...event.version.variables.update_diagnostics.map((item, index) => h26("li", { key: index }, rawText(item.code))))
           ) : null
         ),
-        h23("td", null, event.reason ? rawText(event.reason) : uiMessage("common.none"))
+        h26("td", null, event.reason ? rawText(event.reason) : uiMessage("common.none"))
       )))
     )
-  ) : h23("p", { className: "dttrace-note" }, uiMessage("trace.mvu.noEvents"));
+  ) : h26("p", { className: "dttrace-note" }, uiMessage("trace.mvu.noEvents"));
 }
 function MvuVariablesTable({ rows, editable, editing, saving, onEdit, onText, onSave, onCancel }) {
-  return h23("div", { className: "dtmvu-scroll" }, h23(
+  return h26("div", { className: "dtmvu-scroll" }, h26(
     "table",
     { className: "dtmvu-table dtmvu-variables", "aria-label": translate("trace.mvu.variables") },
-    h23("colgroup", null, ...["path", "value", "type", "updated", "edit"].map((key2) => h23("col", { key: key2, className: `dtmvu-col-${key2}` }))),
-    h23("thead", null, h23("tr", null, ...["path", "value", "type", "lastUpdate", "edit"].map((key2) => h23("th", { key: key2, scope: "col" }, uiMessage(`trace.mvu.${key2}`))))),
-    h23("tbody", null, rows.length ? rows.map((row) => h23(
+    h26("colgroup", null, ...["path", "value", "type", "updated", "edit"].map((key2) => h26("col", { key: key2, className: `dtmvu-col-${key2}` }))),
+    h26("thead", null, h26("tr", null, ...["path", "value", "type", "lastUpdate", "edit"].map((key2) => h26("th", { key: key2, scope: "col" }, uiMessage(`trace.mvu.${key2}`))))),
+    h26("tbody", null, rows.length ? rows.map((row) => h26(
       "tr",
       { key: row.path },
-      h23("td", null, rawText(row.path)),
-      h23("td", null, editing?.path === row.path ? h23("textarea", { className: "dtmvu-input", "aria-label": translate("trace.mvu.jsonValue", { path: row.path }), value: editing.text, autoFocus: true, disabled: saving, onChange: (event) => onText(event.target.value) }) : h23("pre", { className: "dtmvu-value" }, rawText(valueText(row.value)))),
-      h23("td", null, rawText(row.type)),
-      h23("td", null, rawText(sourceLabel(row.updated))),
-      h23("td", { className: "dtmvu-row-actions" }, editing?.path === row.path ? h23(
+      h26("td", null, rawText(row.path)),
+      h26("td", null, editing?.path === row.path ? h26("textarea", { className: "dtmvu-input", "aria-label": translate("trace.mvu.jsonValue", { path: row.path }), value: editing.text, autoFocus: true, disabled: saving, onChange: (event) => onText(event.target.value) }) : h26("pre", { className: "dtmvu-value" }, rawText(valueText(row.value)))),
+      h26("td", null, rawText(row.type)),
+      h26("td", null, rawText(sourceLabel(row.updated))),
+      h26("td", { className: "dtmvu-row-actions" }, editing?.path === row.path ? h26(
         "div",
         { className: "dtmvu-actions" },
-        h23("button", { type: "button", className: "dttrace-button", disabled: saving || !editable, onClick: onSave }, uiMessage("trace.mvu.save")),
-        h23("button", { type: "button", className: "dttrace-button", disabled: saving, onClick: onCancel }, uiMessage("common.cancel"))
-      ) : editable ? h23("button", { type: "button", className: "dttrace-button", "aria-label": translate("trace.mvu.editValue", { path: row.path }), disabled: saving || !!editing, onClick: () => onEdit(row) }, uiMessage("trace.mvu.edit")) : uiMessage("trace.mvu.readOnly"))
-    )) : h23("tr", null, h23("td", { colSpan: 5, className: "dtmvu-empty" }, uiMessage("trace.mvu.noMatches"))))
+        h26("button", { type: "button", className: "dttrace-button", disabled: saving || !editable, onClick: onSave }, uiMessage("trace.mvu.save")),
+        h26("button", { type: "button", className: "dttrace-button", disabled: saving, onClick: onCancel }, uiMessage("common.cancel"))
+      ) : editable ? h26("button", { type: "button", className: "dttrace-button", "aria-label": translate("trace.mvu.editValue", { path: row.path }), disabled: saving || !!editing, onClick: () => onEdit(row) }, uiMessage("trace.mvu.edit")) : uiMessage("trace.mvu.readOnly"))
+    )) : h26("tr", null, h26("td", { colSpan: 5, className: "dtmvu-empty" }, uiMessage("trace.mvu.noMatches"))))
   ));
 }
 function ResourceVariables({ item, scope, turn, latest, running, refresh }) {
   const { record, versions, facts } = item;
   const round = roundSnapshot(versions, turn);
   const currentAvailable = latest && !record.legacy && !record.sourceError && record.capabilities?.edit !== false;
-  const [selectedKey, setSelectedKey] = (0, import_react23.useState)(() => currentAvailable ? "current" : "");
-  const [current4, setCurrent] = (0, import_react23.useState)(null);
-  const [editing, setEditing] = (0, import_react23.useState)(null);
-  const [saving, setSaving] = (0, import_react23.useState)(false);
-  const [notice, setNotice] = (0, import_react23.useState)("");
-  const [error, setError] = (0, import_react23.useState)("");
-  const [query, setQuery] = (0, import_react23.useState)("");
-  const [page, setPage] = (0, import_react23.useState)(0);
-  const lifetime = (0, import_react23.useRef)(null);
-  (0, import_react23.useEffect)(() => {
+  const [selectedKey, setSelectedKey] = (0, import_react26.useState)(() => currentAvailable ? "current" : "");
+  const [current4, setCurrent] = (0, import_react26.useState)(null);
+  const [editing, setEditing] = (0, import_react26.useState)(null);
+  const [saving, setSaving] = (0, import_react26.useState)(false);
+  const [notice, setNotice] = (0, import_react26.useState)("");
+  const [error, setError] = (0, import_react26.useState)("");
+  const [query, setQuery] = (0, import_react26.useState)("");
+  const [page, setPage] = (0, import_react26.useState)(0);
+  const lifetime = (0, import_react26.useRef)(null);
+  (0, import_react26.useEffect)(() => {
     const controller2 = new AbortController();
     lifetime.current = controller2;
     return () => controller2.abort();
@@ -28992,10 +30306,10 @@ function ResourceVariables({ item, scope, turn, latest, running, refresh }) {
       if (!signal.aborted) setSaving(false);
     }
   };
-  (0, import_react23.useEffect)(() => {
+  (0, import_react26.useEffect)(() => {
     if (currentMode) readCurrent();
   }, [selectedKey, scope.sessionId, record.id]);
-  (0, import_react23.useEffect)(() => {
+  (0, import_react26.useEffect)(() => {
     if (currentAvailable && staleCurrent && !editing && !saving && !running) readCurrent();
   }, [currentAvailable, staleCurrent, !!editing, saving, running]);
   const save = async () => {
@@ -29027,52 +30341,52 @@ function ResourceVariables({ item, scope, turn, latest, running, refresh }) {
     setNotice("");
     setPage(0);
   };
-  return h23(
+  return h26(
     "div",
     { className: "dtmvu-resource dttrace-card" },
-    h23(
+    h26(
       "div",
       { className: "dtmvu-heading" },
-      h23(
+      h26(
         "div",
         { className: "dtmvu-identity" },
-        h23("strong", null, rawText(record.name)),
-        h23("div", { className: "dttrace-meta" }, rawText(record.id)),
-        h23("div", { className: "dttrace-meta", "data-management-mode": record.managementMode }, uiMessage(`trace.mvu.management.${record.managementMode ?? "unknown"}`))
+        h26("strong", null, rawText(record.name)),
+        h26("div", { className: "dttrace-meta" }, rawText(record.id)),
+        h26("div", { className: "dttrace-meta", "data-management-mode": record.managementMode }, uiMessage(`trace.mvu.management.${record.managementMode ?? "unknown"}`))
       ),
-      h23("label", { className: "dtmvu-source" }, uiMessage("trace.mvu.snapshot"), h23(
+      h26("label", { className: "dtmvu-source" }, uiMessage("trace.mvu.snapshot"), h26(
         "select",
         { className: "dtmvu-select", value: selectedKey, disabled: saving || !!editing, onChange: (event) => choose(event.target.value) },
-        currentAvailable || currentMode ? h23("option", { value: "current" }, uiMessage("trace.mvu.current")) : null,
-        h23("option", { value: "" }, uiMessage("trace.mvu.roundSnapshot")),
-        ...versions.filter((version3) => versionTurn(version3) === turn || turn === 1 && versionTurn(version3) === 0).map((version3) => h23("option", { key: version3.key, value: version3.key }, rawText(`r${version3.revision} \xB7 ${sourceLabel({ turn: versionTurn(version3) })} \xB7 ${version3.source.inherited ? translate("trace.mvu.event.inherited_snapshot") : version3.source.manual ? translate(version3.source.card ? "trace.mvu.event.card_variable_update" : "trace.mvu.event.manual_update") : translate("trace.mvu.event.assistant_message_committed")}`)))
+        currentAvailable || currentMode ? h26("option", { value: "current" }, uiMessage("trace.mvu.current")) : null,
+        h26("option", { value: "" }, uiMessage("trace.mvu.roundSnapshot")),
+        ...versions.filter((version3) => versionTurn(version3) === turn || turn === 1 && versionTurn(version3) === 0).map((version3) => h26("option", { key: version3.key, value: version3.key }, rawText(`r${version3.revision} \xB7 ${sourceLabel({ turn: versionTurn(version3) })} \xB7 ${version3.source.inherited ? translate("trace.mvu.event.inherited_snapshot") : version3.source.manual ? translate(version3.source.card ? "trace.mvu.event.card_variable_update" : "trace.mvu.event.manual_update") : translate("trace.mvu.event.assistant_message_committed")}`)))
       ))
     ),
-    h23(
+    h26(
       "p",
       { className: "dttrace-note" },
       uiMessage(currentMode ? "trace.mvu.currentNotice" : "trace.mvu.historicalNotice"),
       content ? rawText(` \xB7 r${current4?.revision ?? selected.revision}`) : null
     ),
-    h23("details", { className: "dtmvu-help dttrace-note" }, h23("summary", null, uiMessage("trace.mvu.snapshotHelp")), h23("p", null, uiMessage("trace.mvu.snapshotHelpText"))),
-    record.sourceError ? h23("p", { className: "dttrace-status", "data-error": true }, rawText(record.sourceError)) : null,
-    current4 && (!latest || running) ? h23("p", { className: "dttrace-status" }, uiMessage("trace.mvu.editingStopped")) : null,
-    staleCurrent && editing ? h23("p", { role: "status", className: "dttrace-status" }, uiMessage("trace.mvu.currentChanged", { revision: record.revision, draftRevision: currentRevision })) : null,
-    error ? h23("p", { role: "alert", className: "dttrace-status", "data-error": true }, rawText(error)) : null,
-    notice ? h23("p", { role: "status", className: "dttrace-status" }, rawText(notice)) : null,
-    content ? h23(
+    h26("details", { className: "dtmvu-help dttrace-note" }, h26("summary", null, uiMessage("trace.mvu.snapshotHelp")), h26("p", null, uiMessage("trace.mvu.snapshotHelpText"))),
+    record.sourceError ? h26("p", { className: "dttrace-status", "data-error": true }, rawText(record.sourceError)) : null,
+    current4 && (!latest || running) ? h26("p", { className: "dttrace-status" }, uiMessage("trace.mvu.editingStopped")) : null,
+    staleCurrent && editing ? h26("p", { role: "status", className: "dttrace-status" }, uiMessage("trace.mvu.currentChanged", { revision: record.revision, draftRevision: currentRevision })) : null,
+    error ? h26("p", { role: "alert", className: "dttrace-status", "data-error": true }, rawText(error)) : null,
+    notice ? h26("p", { role: "status", className: "dttrace-status" }, rawText(notice)) : null,
+    content ? h26(
       "div",
       null,
-      h23(
+      h26(
         "div",
         { className: "dtmvu-toolbar" },
-        h23("label", { className: "dtmvu-filter" }, uiMessage("trace.mvu.filter"), h23("input", { className: "dtmvu-input", value: query, disabled: saving || !!editing, onChange: (event) => {
+        h26("label", { className: "dtmvu-filter" }, uiMessage("trace.mvu.filter"), h26("input", { className: "dtmvu-input", value: query, disabled: saving || !!editing, onChange: (event) => {
           setQuery(event.target.value);
           setPage(0);
         } })),
-        currentMode ? h23("button", { type: "button", className: "dttrace-button", disabled: saving || !!editing, onClick: readCurrent }, uiMessage("common.refresh")) : null
+        currentMode ? h26("button", { type: "button", className: "dttrace-button", disabled: saving || !!editing, onClick: readCurrent }, uiMessage("common.refresh")) : null
       ),
-      h23(MvuVariablesTable, {
+      h26(MvuVariablesTable, {
         rows: filtered.slice(shownPage * PAGE_SIZE, (shownPage + 1) * PAGE_SIZE),
         editable,
         editing,
@@ -29086,35 +30400,35 @@ function ResourceVariables({ item, scope, turn, latest, running, refresh }) {
         onSave: save,
         onCancel: () => setEditing(null)
       }),
-      h23(
+      h26(
         "div",
         { className: "dtmvu-pagination" },
-        h23("span", { className: "dttrace-meta", role: "status" }, uiMessage("trace.mvu.pageInfo", { page: shownPage + 1, pages, count: filtered.length, pageSize: PAGE_SIZE })),
-        h23(
+        h26("span", { className: "dttrace-meta", role: "status" }, uiMessage("trace.mvu.pageInfo", { page: shownPage + 1, pages, count: filtered.length, pageSize: PAGE_SIZE })),
+        h26(
           "div",
           { className: "dtmvu-actions" },
-          h23("button", { type: "button", className: "dttrace-button", disabled: saving || !!editing || shownPage === 0, onClick: () => setPage(shownPage - 1) }, uiMessage("trace.mvu.previous")),
-          h23("button", { type: "button", className: "dttrace-button", disabled: saving || !!editing || shownPage + 1 >= pages, onClick: () => setPage(shownPage + 1) }, uiMessage("trace.mvu.next"))
+          h26("button", { type: "button", className: "dttrace-button", disabled: saving || !!editing || shownPage === 0, onClick: () => setPage(shownPage - 1) }, uiMessage("trace.mvu.previous")),
+          h26("button", { type: "button", className: "dttrace-button", disabled: saving || !!editing || shownPage + 1 >= pages, onClick: () => setPage(shownPage + 1) }, uiMessage("trace.mvu.next"))
         )
       )
-    ) : h23(
+    ) : h26(
       "div",
       { className: "dtmvu-actions" },
-      h23("p", { className: "dttrace-note" }, uiMessage(currentMode ? saving ? "trace.reading" : "trace.mvu.currentUnavailable" : "trace.mvu.noSnapshot")),
-      currentMode && !saving ? h23("button", { type: "button", className: "dttrace-button", onClick: readCurrent }, uiMessage("common.refresh")) : null
+      h26("p", { className: "dttrace-note" }, uiMessage(currentMode ? saving ? "trace.reading" : "trace.mvu.currentUnavailable" : "trace.mvu.noSnapshot")),
+      currentMode && !saving ? h26("button", { type: "button", className: "dttrace-button", onClick: readCurrent }, uiMessage("common.refresh")) : null
     ),
-    h23("div", { className: "dttrace-section-title" }, uiMessage("trace.mvu.events")),
-    h23(MvuEventsTable, { events: roundEvents(versions, facts.records, turn) }),
-    h23("p", { className: "dttrace-note" }, uiMessage("trace.mvu.retention", { count: facts.maxRecords })),
-    facts.unavailable ? h23("p", { className: "dttrace-status", "data-error": true }, uiMessage("trace.mvu.factsUnavailable")) : null
+    h26("div", { className: "dttrace-section-title" }, uiMessage("trace.mvu.events")),
+    h26(MvuEventsTable, { events: roundEvents(versions, facts.records, turn) }),
+    h26("p", { className: "dttrace-note" }, uiMessage("trace.mvu.retention", { count: facts.maxRecords })),
+    facts.unavailable ? h26("p", { className: "dttrace-status", "data-error": true }, uiMessage("trace.mvu.factsUnavailable")) : null
   );
 }
 function MvuRoundSection({ sessionId, turn, latest, running, lastVisibleSeq }) {
-  const [data3, setData] = (0, import_react23.useState)(null), [error, setError] = (0, import_react23.useState)(""), [version3, setVersion] = (0, import_react23.useState)(0);
-  const [opened, setOpened] = (0, import_react23.useState)(false);
-  const cache = (0, import_react23.useRef)(/* @__PURE__ */ new Map());
+  const [data3, setData] = (0, import_react26.useState)(null), [error, setError] = (0, import_react26.useState)(""), [version3, setVersion] = (0, import_react26.useState)(0);
+  const [opened, setOpened] = (0, import_react26.useState)(false);
+  const cache = (0, import_react26.useRef)(/* @__PURE__ */ new Map());
   const refresh = () => setVersion((value) => value + 1);
-  (0, import_react23.useEffect)(() => {
+  (0, import_react26.useEffect)(() => {
     if (!opened) return;
     const controller2 = new AbortController(), signal = controller2.signal, scope = { authority: "local", sessionId };
     let timer;
@@ -29147,17 +30461,17 @@ function MvuRoundSection({ sessionId, turn, latest, running, lastVisibleSeq }) {
     };
   }, [sessionId, turn, latest, running, lastVisibleSeq, version3, opened]);
   const items2 = data3?.sessionId === sessionId ? data3.items : null;
-  return h23(
+  return h26(
     "details",
     { className: "dttrace-disclosure", open: opened, onToggle: (event) => setOpened(event.currentTarget.open), "data-mvu-turn": turn },
-    h23("summary", null, uiMessage("trace.mvu.title")),
-    opened ? h23(
+    h26("summary", null, uiMessage("trace.mvu.title")),
+    opened ? h26(
       "div",
       { className: "dttrace-disclosure-body" },
-      error ? h23("p", { role: "alert", className: "dttrace-status", "data-error": true }, rawText(error)) : null,
-      !items2 && !error ? h23("p", null, uiMessage("trace.reading")) : null,
-      items2?.length === 0 ? h23("p", { className: "dttrace-note" }, uiMessage("trace.mvu.noResource")) : null,
-      ...(items2 ?? []).map((item) => h23(ResourceVariables, { key: `${sessionId}:${turn}:${item.record.id}`, item, scope: { authority: "local", sessionId }, turn, latest, running, refresh }))
+      error ? h26("p", { role: "alert", className: "dttrace-status", "data-error": true }, rawText(error)) : null,
+      !items2 && !error ? h26("p", null, uiMessage("trace.reading")) : null,
+      items2?.length === 0 ? h26("p", { className: "dttrace-note" }, uiMessage("trace.mvu.noResource")) : null,
+      ...(items2 ?? []).map((item) => h26(ResourceVariables, { key: `${sessionId}:${turn}:${item.record.id}`, item, scope: { authority: "local", sessionId }, turn, latest, running, refresh }))
     ) : null
   );
 }
@@ -29268,10 +30582,10 @@ function recordedPersonalityName(record, result = recordedRequestResult(record))
 }
 
 // packages/tavern-trace/src/client.js
-var import_react24 = require("react");
-var h24 = createLocalizedElement(import_react24.createElement);
+var import_react27 = require("react");
+var h27 = createLocalizedElement(import_react27.createElement);
 var TRACE_API = `${API_V3}/sessions`;
-var css6 = `
+var css7 = `
 ${mvuStyles}
 .dttrace-root{--dttrace-success:color-mix(in srgb,var(--dsw-alias-state-success-primary,var(--dsw-alias-state-success,#2fa36b)) 60%,var(--dsw-alias-label-primary));height:100%;min-height:0;display:flex;flex-direction:column;overflow:hidden;background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);font-family:var(--dsw-font-family),sans-serif;font-size:13px;line-height:1.5}
 .dttrace-root ::selection{background:color-mix(in srgb,var(--dsw-alias-state-business-primary) 22%,transparent)}
@@ -29378,68 +30692,68 @@ function WorldBookAudit({ book, record }) {
   const outcome = worldBookRequestOutcome(record, book);
   const name2 = book.resource?.name || book.resource?.id;
   const decisionCount = translate(book.decisions.length === 1 ? "trace.decisionCount.one" : "trace.decisionCount.other", { count: book.decisions.length });
-  return h24(
+  return h27(
     "div",
     { className: "dttrace-book" },
-    h24("div", { className: "dttrace-section-title" }, name2 ? rawText(name2) : uiMessage("nav.worldBook")),
-    h24("div", { className: "dttrace-meta" }, uiMessage("trace.bookBudget", { used: book.budget.used, limit: book.budget.limit === null ? "" : ` / ${book.budget.limit}`, decisionCount })),
-    h24(
+    h27("div", { className: "dttrace-section-title" }, name2 ? rawText(name2) : uiMessage("nav.worldBook")),
+    h27("div", { className: "dttrace-meta" }, uiMessage("trace.bookBudget", { used: book.budget.used, limit: book.budget.limit === null ? "" : ` / ${book.budget.limit}`, decisionCount })),
+    h27(
       "div",
       { className: "dttrace-meta", "data-worldbook-request": outcome?.applied ? "applied" : outcome?.skipped ? "skipped" : "unrecorded" },
       uiMessage("trace.worldBook.request"),
       " ",
       outcome?.applied ? uiMessage("trace.worldBook.applied") : outcome?.skipped ? null : uiMessage("trace.worldBook.unrecorded"),
-      outcome?.skipped ? h24(
+      outcome?.skipped ? h27(
         "span",
         null,
         outcome.applied ? " \xB7 " : "",
         uiMessage("trace.worldBook.policySkipped"),
         " \xB7 ",
-        rawText(outcome.reasons.map((reason) => reason ?? translate("trace.worldBook.reasonUnrecorded")).join(" / "))
+        rawText(outcome.reasons.map((reason2) => reason2 ?? translate("trace.worldBook.reasonUnrecorded")).join(" / "))
       ) : null
     ),
     ...book.decisions.map((item, index) => {
       const keywordState = keywords2(item);
-      return h24(
+      return h27(
         "div",
         {
           className: "dttrace-decision",
           "data-included": item.decision === "included",
           key: `${item.entryId ?? "entry"}-${index}`
         },
-        h24("div", { className: "dttrace-decision-state" }, item.decision === "included" ? uiMessage("trace.worldBook.candidate") : uiMessage("trace.rejected")),
-        h24(
+        h27("div", { className: "dttrace-decision-state" }, item.decision === "included" ? uiMessage("trace.worldBook.candidate") : uiMessage("trace.rejected")),
+        h27(
           "div",
           null,
-          h24("div", null, item.entryName ? rawText(item.entryName) : uiMessage("world.entry.fallback", { id: String(item.entryId ?? index + 1) })),
-          h24("div", { className: "dttrace-meta" }, reasonLabels[item.reason] ? uiMessage(reasonLabels[item.reason]) : rawText(item.reason))
+          h27("div", null, item.entryName ? rawText(item.entryName) : uiMessage("world.entry.fallback", { id: String(item.entryId ?? index + 1) })),
+          h27("div", { className: "dttrace-meta" }, reasonLabels[item.reason] ? uiMessage(reasonLabels[item.reason]) : rawText(item.reason))
         ),
-        h24(
+        h27(
           "div",
           { className: "dttrace-keywords" },
-          h24("div", null, uiMessage("trace.keywords.configured", { value: unwrapText(keywordState.configured) })),
-          h24("div", null, uiMessage("trace.keywords.matched", { value: unwrapText(keywordState.matched) })),
-          h24("div", { className: "dttrace-meta" }, decisionMeta(item))
+          h27("div", null, uiMessage("trace.keywords.configured", { value: unwrapText(keywordState.configured) })),
+          h27("div", null, uiMessage("trace.keywords.matched", { value: unwrapText(keywordState.matched) })),
+          h27("div", { className: "dttrace-meta" }, decisionMeta(item))
         )
       );
     })
   );
 }
 function resourceCard(labelKey, value, id, known) {
-  return h24(
+  return h27(
     "div",
     { className: "dttrace-card", key: labelKey },
-    h24("div", { className: "dttrace-label" }, uiMessage(labelKey)),
-    h24("div", { className: "dttrace-value" }, value?.name || value?.id || id ? rawText(value?.name || value?.id || id) : uiMessage(known ? "trace.unused" : "trace.v3.notRecorded")),
-    value?.id || id ? h24("div", { className: "dttrace-meta" }, rawText(value?.id || id)) : null
+    h27("div", { className: "dttrace-label" }, uiMessage(labelKey)),
+    h27("div", { className: "dttrace-value" }, value?.name || value?.id || id ? rawText(value?.name || value?.id || id) : uiMessage(known ? "trace.unused" : "trace.v3.notRecorded")),
+    value?.id || id ? h27("div", { className: "dttrace-meta" }, rawText(value?.id || id)) : null
   );
 }
 function summaryCard(labelKey, value) {
-  return h24(
+  return h27(
     "div",
     { className: "dttrace-card" },
-    h24("div", { className: "dttrace-label" }, uiMessage(labelKey)),
-    h24("div", { className: "dttrace-value" }, value)
+    h27("div", { className: "dttrace-label" }, uiMessage(labelKey)),
+    h27("div", { className: "dttrace-value" }, value)
   );
 }
 var referenceReasons = Object.freeze({
@@ -29476,24 +30790,24 @@ function sourceMetadata(source) {
   return rawText(values.join(" \xB7 "));
 }
 function segments(items2, kind, legacySnapshot) {
-  return (items2 ?? []).filter((part) => !part.sources?.some(isPersonalitySource)).map((part, index) => h24(
+  return (items2 ?? []).filter((part) => !part.sources?.some(isPersonalitySource)).map((part, index) => h27(
     "details",
     { key: `${kind}-${index}`, className: "dttrace-book" },
-    h24("summary", null, uiMessage("trace.v3.part", { index: part.index + 1, name: part.name, count: part.characters })),
-    h24("div", { className: "dttrace-meta" }, rawText(`SHA-256 ${part.hash} \xB7 UTF-16 ${part.offsetUtf16 ?? "\u2014"} \xB7 ${part.provenance}`)),
-    legacySnapshot && typeof part.text === "string" ? h24("p", { className: "dttrace-note" }, uiMessage("trace.v4.legacySnapshot")) : null,
-    typeof part.text === "string" ? h24("pre", { style: { whiteSpace: "pre-wrap", overflowWrap: "anywhere", margin: 0 } }, rawText(part.text)) : h24("p", { className: "dttrace-note" }, uiMessage("trace.v4.bodyUnavailable", {
+    h27("summary", null, uiMessage("trace.v3.part", { index: part.index + 1, name: part.name, count: part.characters })),
+    h27("div", { className: "dttrace-meta" }, rawText(`SHA-256 ${part.hash} \xB7 UTF-16 ${part.offsetUtf16 ?? "\u2014"} \xB7 ${part.provenance}`)),
+    legacySnapshot && typeof part.text === "string" ? h27("p", { className: "dttrace-note" }, uiMessage("trace.v4.legacySnapshot")) : null,
+    typeof part.text === "string" ? h27("pre", { style: { whiteSpace: "pre-wrap", overflowWrap: "anywhere", margin: 0 } }, rawText(part.text)) : h27("p", { className: "dttrace-note" }, uiMessage("trace.v4.bodyUnavailable", {
       reason: unwrapText(referenceReason(part.referenceError))
     })),
-    ...(part.sources ?? []).map((source, i3) => h24(
+    ...(part.sources ?? []).map((source, i3) => h27(
       "details",
       { key: i3 },
-      h24("summary", null, rawText(sourceSummary(source))),
-      h24("div", { className: "dttrace-meta" }, sourceMetadata(source)),
-      source.requestedRole !== void 0 && source.requestedRole !== null || source.role !== void 0 && source.role !== null ? h24("div", { className: "dttrace-meta" }, uiMessage("trace.v4.requestedRole", { role: source.requestedRole ?? source.role })) : null,
-      source.textStatus === "not-stored" ? h24("p", { className: "dttrace-note" }, uiMessage("trace.v4.sourceNotStored")) : null,
-      legacySnapshot && typeof source.text === "string" ? h24("p", { className: "dttrace-note" }, uiMessage("trace.v4.legacySnapshot")) : null,
-      typeof source.text === "string" ? h24("pre", { style: { whiteSpace: "pre-wrap", overflowWrap: "anywhere" } }, rawText(source.text)) : null
+      h27("summary", null, rawText(sourceSummary(source))),
+      h27("div", { className: "dttrace-meta" }, sourceMetadata(source)),
+      source.requestedRole !== void 0 && source.requestedRole !== null || source.role !== void 0 && source.role !== null ? h27("div", { className: "dttrace-meta" }, uiMessage("trace.v4.requestedRole", { role: source.requestedRole ?? source.role })) : null,
+      source.textStatus === "not-stored" ? h27("p", { className: "dttrace-note" }, uiMessage("trace.v4.sourceNotStored")) : null,
+      legacySnapshot && typeof source.text === "string" ? h27("p", { className: "dttrace-note" }, uiMessage("trace.v4.legacySnapshot")) : null,
+      typeof source.text === "string" ? h27("pre", { style: { whiteSpace: "pre-wrap", overflowWrap: "anywhere" } }, rawText(source.text)) : null
     ))
   ));
 }
@@ -29527,103 +30841,103 @@ function publicRequestNodes(nodes) {
   return (nodes ?? []).filter((node) => !isPersonalitySource(node.source)).map((node) => ({ ...node, children: publicRequestNodes(node.children) }));
 }
 function requestNodes(nodes) {
-  return (nodes ?? []).map((node, index) => h24(
+  return (nodes ?? []).map((node, index) => h27(
     "details",
     { className: "dttrace-book", key: `${node.id}:${index}` },
-    h24(
+    h27(
       "summary",
       null,
       requestNodeTitle(node, index),
       rawText(` \xB7 ${node.role ?? "\u2014"}`),
-      sourceStatusLabels[node.sourceStatus] ? h24("span", { className: "dttrace-note", style: { display: "block" } }, uiMessage(sourceStatusLabels[node.sourceStatus])) : null
+      sourceStatusLabels[node.sourceStatus] ? h27("span", { className: "dttrace-note", style: { display: "block" } }, uiMessage(sourceStatusLabels[node.sourceStatus])) : null
     ),
-    h24("div", { className: "dttrace-meta" }, rawText(Object.entries(node.source ?? {}).map(([key2, value]) => `${key2}=${value}`).join(" \xB7 "))),
-    typeof node.text === "string" ? h24("pre", { style: preStyle }, rawText(node.text)) : null,
+    h27("div", { className: "dttrace-meta" }, rawText(Object.entries(node.source ?? {}).map(([key2, value]) => `${key2}=${value}`).join(" \xB7 "))),
+    typeof node.text === "string" ? h27("pre", { style: preStyle }, rawText(node.text)) : null,
     ...requestNodes(node.children)
   ));
 }
 function systemModuleCards(nodes) {
-  return (nodes ?? []).map((node, index) => node.children?.length ? h24(
+  return (nodes ?? []).map((node, index) => node.children?.length ? h27(
     "div",
     { className: "dttrace-system-group", key: `${node.id}:${index}` },
-    h24("div", { className: "dttrace-meta" }, requestNodeTitle(node, index)),
+    h27("div", { className: "dttrace-meta" }, requestNodeTitle(node, index)),
     ...systemModuleCards(node.children)
-  ) : h24(
+  ) : h27(
     "details",
     { className: "dttrace-book", key: `${node.id}:${index}`, "data-system-module": node.id },
-    h24(
+    h27(
       "summary",
       null,
       requestNodeTitle(node, index),
-      sourceStatusLabels[node.sourceStatus] ? h24("span", { className: "dttrace-note" }, " \xB7 ", uiMessage(sourceStatusLabels[node.sourceStatus])) : null
+      sourceStatusLabels[node.sourceStatus] ? h27("span", { className: "dttrace-note" }, " \xB7 ", uiMessage(sourceStatusLabels[node.sourceStatus])) : null
     ),
-    h24("div", { className: "dttrace-meta" }, rawText(Object.entries(node.source ?? {}).map(([key2, value]) => `${key2}=${value}`).join(" \xB7 "))),
-    typeof node.text === "string" ? h24("pre", { style: preStyle }, rawText(node.text)) : null
+    h27("div", { className: "dttrace-meta" }, rawText(Object.entries(node.source ?? {}).map(([key2, value]) => `${key2}=${value}`).join(" \xB7 "))),
+    typeof node.text === "string" ? h27("pre", { style: preStyle }, rawText(node.text)) : null
   ));
 }
 function RecordedRequest({ result: recorded }) {
   const result = recorded ? { ...recorded, nodes: publicRequestNodes(recorded.nodes) } : null;
-  return h24(
+  return h27(
     "div",
     { className: "dttrace-section", "data-trace-request": result ? "available" : "unavailable" },
-    h24("p", { className: "dttrace-note" }, uiMessage(result ? "trace.assembler.recorded" : "trace.assembler.unavailable")),
-    result ? h24(
+    h27("p", { className: "dttrace-note" }, uiMessage(result ? "trace.assembler.recorded" : "trace.assembler.unavailable")),
+    result ? h27(
       "div",
       { className: "dttrace-messages" },
-      h24("div", { className: "dttrace-section-title" }, uiMessage("trace.assembler.messages", { count: result.messages.length })),
+      h27("div", { className: "dttrace-section-title" }, uiMessage("trace.assembler.messages", { count: result.messages.length })),
       ...result.messages.map((message, index) => {
         const content = (message.content ?? []).map((block) => block.type === "text" ? block.text : JSON.stringify(block)).join("\n");
         if (message.role === "system") {
           const modules = recordedSystemModules(result, message, index);
-          return h24(
+          return h27(
             "div",
             { className: "dttrace-book dttrace-message", key: index, "data-role": message.role, "data-message-index": index },
-            h24("div", { className: "dttrace-section-title" }, rawText(`${index + 1} \xB7 ${message.role}`)),
-            modules.length ? h24("div", { className: "dttrace-system-modules" }, ...systemModuleCards(modules)) : h24("p", { className: "dttrace-note" }, uiMessage("trace.assembler.modulesUnrecorded")),
-            h24(
+            h27("div", { className: "dttrace-section-title" }, rawText(`${index + 1} \xB7 ${message.role}`)),
+            modules.length ? h27("div", { className: "dttrace-system-modules" }, ...systemModuleCards(modules)) : h27("p", { className: "dttrace-note" }, uiMessage("trace.assembler.modulesUnrecorded")),
+            h27(
               "details",
               { className: "dttrace-disclosure" },
-              h24("summary", null, uiMessage("trace.assembler.systemRaw")),
-              h24("pre", { style: preStyle }, rawText(content))
+              h27("summary", null, uiMessage("trace.assembler.systemRaw")),
+              h27("pre", { style: preStyle }, rawText(content))
             )
           );
         }
         const sources = recordedMessageNodes(result, message, index);
-        return h24(
+        return h27(
           "details",
           { className: "dttrace-book dttrace-message", key: index, "data-role": message.role, "data-message-index": index },
-          h24(
+          h27(
             "summary",
             null,
             rawText(`${index + 1} \xB7 ${message.role}`),
-            sources.length ? h24(
+            sources.length ? h27(
               "span",
               { className: "dttrace-message-sources" },
-              ...sources.map((node, i3) => h24(
+              ...sources.map((node, i3) => h27(
                 "span",
                 { key: i3 },
                 requestNodeTitle(node, result.nodes.indexOf(node)),
-                sourceStatusLabels[node.sourceStatus] ? h24("span", { className: "dttrace-note" }, " \xB7 ", uiMessage(sourceStatusLabels[node.sourceStatus])) : null
+                sourceStatusLabels[node.sourceStatus] ? h27("span", { className: "dttrace-note" }, " \xB7 ", uiMessage(sourceStatusLabels[node.sourceStatus])) : null
               ))
             ) : null
           ),
-          h24("pre", { style: preStyle }, rawText(content))
+          h27("pre", { style: preStyle }, rawText(content))
         );
       })
     ) : null,
-    result ? h24("details", null, h24("summary", null, uiMessage("trace.assembler.sources")), ...requestNodes(result.nodes)) : null,
-    result?.historyPolicy ? h24(
+    result ? h27("details", null, h27("summary", null, uiMessage("trace.assembler.sources")), ...requestNodes(result.nodes)) : null,
+    result?.historyPolicy ? h27(
       "details",
       null,
-      h24("summary", null, uiMessage("trace.assembler.historyPolicy")),
-      h24("pre", { style: preStyle }, rawText(JSON.stringify(result.historyPolicy, null, 2)))
+      h27("summary", null, uiMessage("trace.assembler.historyPolicy")),
+      h27("pre", { style: preStyle }, rawText(JSON.stringify(result.historyPolicy, null, 2)))
     ) : null,
-    result && !result.historyPolicy ? h24("p", { className: "dttrace-note" }, uiMessage("trace.assembler.historyUnrecorded")) : null,
-    result?.diagnostics.length ? h24(
+    result && !result.historyPolicy ? h27("p", { className: "dttrace-note" }, uiMessage("trace.assembler.historyUnrecorded")) : null,
+    result?.diagnostics.length ? h27(
       "details",
       null,
-      h24("summary", null, uiMessage("trace.assembler.diagnostics")),
-      h24("pre", { style: preStyle }, rawText(JSON.stringify(result.diagnostics, null, 2)))
+      h27("summary", null, uiMessage("trace.assembler.diagnostics")),
+      h27("pre", { style: preStyle }, rawText(JSON.stringify(result.diagnostics, null, 2)))
     ) : null
   );
 }
@@ -29643,20 +30957,20 @@ function TraceRecordContent({ record, sessionId, turn, latest = false, running =
   const result = recordedRequestResult(record);
   const personalityState = recordedPersonalityLoadState(record, result);
   const personalityName = personalityState === "loaded" ? recordedPersonalityName(record, result) : null;
-  return h24(
+  return h27(
     "div",
     { className: "dttrace-section" },
-    h24("div", { className: "dttrace-section-title" }, uiMessage("trace.v3.configuration")),
-    h24(
+    h27("div", { className: "dttrace-section-title" }, uiMessage("trace.v3.configuration")),
+    h27(
       "div",
       { className: "dttrace-grid" },
       resourceCard("trace.resource.preset", resources.preset, selection.presetId, resourceKnown("preset", "presetId")),
       resourceCard("trace.resource.character", resources.characterCard, selection.characterCardId, resourceKnown("characterCard", "characterCardId")),
-      h24(
+      h27(
         "div",
         { className: "dttrace-card dttrace-personality", "data-personality-state": personalityState, "data-state": personalityState },
-        h24("div", { className: "dttrace-label" }, uiMessage("trace.resource.personality")),
-        h24("div", { className: "dttrace-value" }, personalityState === "loaded" ? uiMessage("trace.personality.loadedName", { name: personalityName ?? translate("trace.personality.nameUnverifiable") }) : uiMessage(`trace.personality.${personalityState}`))
+        h27("div", { className: "dttrace-label" }, uiMessage("trace.resource.personality")),
+        h27("div", { className: "dttrace-value" }, personalityState === "loaded" ? uiMessage("trace.personality.loadedName", { name: personalityName ?? translate("trace.personality.nameUnverifiable") }) : uiMessage(`trace.personality.${personalityState}`))
       ),
       resourceCard(
         "trace.resource.user",
@@ -29668,25 +30982,25 @@ function TraceRecordContent({ record, sessionId, turn, latest = false, running =
       summaryCard("trace.v3.mode", mode === "append" ? uiMessage("trace.v3.append") : mode === "replace" ? uiMessage("trace.v3.replace") : unavailable()),
       summaryCard("trace.v3.model", record.delivery?.model ? rawText([record.delivery.provider, record.delivery.model].filter(Boolean).join(" / ")) : unavailable())
     ),
-    Number.isSafeInteger(selection.character?.greetingIndex) ? h24("div", { className: "dttrace-meta" }, uiMessage("trace.v3.greeting", { index: selection.character.greetingIndex })) : null,
-    h24("div", { className: "dttrace-meta" }, uiMessage("trace.v3.sampling"), " ", config === void 0 ? unavailable() : Object.keys(config).length ? rawText(Object.entries(config).map(([key2, value]) => `${key2}: ${JSON.stringify(value)}`).join(" \xB7 ")) : uiMessage("trace.v3.noSampling")),
-    record.parameters?.fallbacks?.some((item) => item.code === "DSH_MODEL_SELECTION_OWNS_EFFORT") ? h24("p", { className: "dttrace-note" }, uiMessage("preset.reasoningEffortNative")) : null,
-    record.parameters ? h24(
+    Number.isSafeInteger(selection.character?.greetingIndex) ? h27("div", { className: "dttrace-meta" }, uiMessage("trace.v3.greeting", { index: selection.character.greetingIndex })) : null,
+    h27("div", { className: "dttrace-meta" }, uiMessage("trace.v3.sampling"), " ", config === void 0 ? unavailable() : Object.keys(config).length ? rawText(Object.entries(config).map(([key2, value]) => `${key2}: ${JSON.stringify(value)}`).join(" \xB7 ")) : uiMessage("trace.v3.noSampling")),
+    record.parameters?.fallbacks?.some((item) => item.code === "DSH_MODEL_SELECTION_OWNS_EFFORT") ? h27("p", { className: "dttrace-note" }, uiMessage("preset.reasoningEffortNative")) : null,
+    record.parameters ? h27(
       "details",
       { className: "dttrace-disclosure" },
-      h24("summary", null, uiMessage("trace.parameters.title")),
-      h24(
+      h27("summary", null, uiMessage("trace.parameters.title")),
+      h27(
         "div",
         { className: "dttrace-disclosure-body" },
-        ...["requested", "effective", "fallbacks"].map((key2) => h24(
+        ...["requested", "effective", "fallbacks"].map((key2) => h27(
           "div",
           { key: key2 },
-          h24("strong", null, uiMessage(`trace.parameters.${key2}`)),
-          h24("pre", null, rawText(JSON.stringify(record.parameters[key2], null, 2)))
+          h27("strong", null, uiMessage(`trace.parameters.${key2}`)),
+          h27("pre", null, rawText(JSON.stringify(record.parameters[key2], null, 2)))
         ))
       )
     ) : null,
-    contentNotice && record.contentStatus !== "available" ? h24(
+    contentNotice && record.contentStatus !== "available" ? h27(
       "p",
       { className: "dttrace-note" },
       record.contentStatus === "available" ? null : uiMessage("trace.v3.contentUnavailable"),
@@ -29694,74 +31008,74 @@ function TraceRecordContent({ record, sessionId, turn, latest = false, running =
       contentNotice,
       referenceBacked && record.referenceError ? rawText(` \xB7 ${unwrapText(referenceReason(record.referenceError))}`) : null
     ) : null,
-    h24(
+    h27(
       "details",
       { className: "dttrace-disclosure" },
-      h24("summary", null, uiMessage("trace.v3.worldBookDetails")),
-      h24(
+      h27("summary", null, uiMessage("trace.v3.worldBookDetails")),
+      h27(
         "div",
         { className: "dttrace-disclosure-body" },
-        h24("p", { className: "dttrace-note" }, uiMessage("trace.worldBook.activationNote")),
-        audit.activation ? h24("div", { className: "dttrace-meta" }, audit.activation.pendingMessageCount > 0 ? uiMessage("trace.activationPending", {
+        h27("p", { className: "dttrace-note" }, uiMessage("trace.worldBook.activationNote")),
+        audit.activation ? h27("div", { className: "dttrace-meta" }, audit.activation.pendingMessageCount > 0 ? uiMessage("trace.activationPending", {
           included: audit.activation.includedPendingMessageCount,
           pending: audit.activation.pendingMessageCount,
           truncated: audit.activation.truncated ? translate("trace.truncated") : ""
         }) : uiMessage("trace.historyOnly")) : null,
-        books === void 0 ? h24("p", { className: "dttrace-note" }, unavailable()) : books.length ? books.map((book, index) => h24(WorldBookAudit, { book, record, key: index })) : h24("p", { className: "dttrace-note" }, uiMessage("trace.noSource"))
+        books === void 0 ? h27("p", { className: "dttrace-note" }, unavailable()) : books.length ? books.map((book, index) => h27(WorldBookAudit, { book, record, key: index })) : h27("p", { className: "dttrace-note" }, uiMessage("trace.noSource"))
       )
     ),
-    sessionId && Number.isSafeInteger(turn) ? h24(MvuRoundSection, { sessionId, turn, latest, running, lastVisibleSeq }) : null,
-    h24(
+    sessionId && Number.isSafeInteger(turn) ? h27(MvuRoundSection, { sessionId, turn, latest, running, lastVisibleSeq }) : null,
+    h27(
       "details",
       { className: "dttrace-disclosure" },
-      h24("summary", null, uiMessage("trace.v3.loaderDetails")),
-      h24(
+      h27("summary", null, uiMessage("trace.v3.loaderDetails")),
+      h27(
         "div",
         { className: "dttrace-disclosure-body" },
-        h24(RecordedRequest, { result }),
-        h24(
+        h27(RecordedRequest, { result }),
+        h27(
           "details",
           { className: "dttrace-book" },
-          h24("summary", null, uiMessage("trace.assembler.materials")),
-          h24("p", { className: "dttrace-note" }, uiMessage("trace.assembler.materialsNote")),
-          record.contentStatus === "available" && contentNotice ? h24("p", { className: "dttrace-note" }, contentNotice) : null,
-          referenceBacked ? h24("p", { className: "dttrace-note" }, uiMessage("trace.v4.metadataRetention")) : null,
-          h24("p", { className: "dttrace-note" }, uiMessage(record.delivery?.assemblyVerified ? "trace.v3.verified" : "trace.v3.unverified")),
-          record.sections ? h24("div", { className: "dttrace-section-title" }, uiMessage("trace.v3.sections")) : null,
+          h27("summary", null, uiMessage("trace.assembler.materials")),
+          h27("p", { className: "dttrace-note" }, uiMessage("trace.assembler.materialsNote")),
+          record.contentStatus === "available" && contentNotice ? h27("p", { className: "dttrace-note" }, contentNotice) : null,
+          referenceBacked ? h27("p", { className: "dttrace-note" }, uiMessage("trace.v4.metadataRetention")) : null,
+          h27("p", { className: "dttrace-note" }, uiMessage(record.delivery?.assemblyVerified ? "trace.v3.verified" : "trace.v3.unverified")),
+          record.sections ? h27("div", { className: "dttrace-section-title" }, uiMessage("trace.v3.sections")) : null,
           ...segments(record.sections, "system", legacySnapshot),
-          record.contexts ? h24("div", { className: "dttrace-section-title" }, uiMessage("trace.v3.contexts")) : null,
+          record.contexts ? h27("div", { className: "dttrace-section-title" }, uiMessage("trace.v3.contexts")) : null,
           ...segments(record.contexts, "context", legacySnapshot),
-          !record.sections ? h24("p", { className: "dttrace-note" }, uiMessage("trace.v3.noAssembly")) : null,
-          record.systemMessages ? h24(
+          !record.sections ? h27("p", { className: "dttrace-note" }, uiMessage("trace.v3.noAssembly")) : null,
+          record.systemMessages ? h27(
             "details",
             null,
-            h24("summary", null, uiMessage("trace.v3.actual")),
-            legacySnapshot ? h24("p", { className: "dttrace-note" }, uiMessage("trace.v4.legacySnapshot")) : null,
-            ...record.systemMessages.map((text3, i3) => h24("pre", { key: i3, style: { whiteSpace: "pre-wrap", overflowWrap: "anywhere" } }, rawText(text3)))
+            h27("summary", null, uiMessage("trace.v3.actual")),
+            legacySnapshot ? h27("p", { className: "dttrace-note" }, uiMessage("trace.v4.legacySnapshot")) : null,
+            ...record.systemMessages.map((text3, i3) => h27("pre", { key: i3, style: { whiteSpace: "pre-wrap", overflowWrap: "anywhere" } }, rawText(text3)))
           ) : null,
-          referenceBacked && !Array.isArray(record.systemMessages) ? h24("p", { className: "dttrace-note" }, uiMessage("trace.v4.systemMessagesUnavailable")) : null
+          referenceBacked && !Array.isArray(record.systemMessages) ? h27("p", { className: "dttrace-note" }, uiMessage("trace.v4.systemMessagesUnavailable")) : null
         ),
-        record.selection ? h24(
+        record.selection ? h27(
           "details",
           null,
-          h24("summary", null, uiMessage("trace.v3.bindings")),
-          h24("pre", { style: { whiteSpace: "pre-wrap", overflowWrap: "anywhere" } }, rawText(JSON.stringify(record.selection, null, 2)))
+          h27("summary", null, uiMessage("trace.v3.bindings")),
+          h27("pre", { style: { whiteSpace: "pre-wrap", overflowWrap: "anywhere" } }, rawText(JSON.stringify(record.selection, null, 2)))
         ) : null,
-        audit.diagnostics?.length ? h24(
+        audit.diagnostics?.length ? h27(
           "details",
           null,
-          h24("summary", null, uiMessage("trace.diagnostics", { count: audit.diagnostics.length })),
-          h24("ul", { className: "dttrace-list" }, ...audit.diagnostics.map((item, index) => h24("li", { key: index }, rawText(`${item.code}: ${item.message}`))))
+          h27("summary", null, uiMessage("trace.diagnostics", { count: audit.diagnostics.length })),
+          h27("ul", { className: "dttrace-list" }, ...audit.diagnostics.map((item, index) => h27("li", { key: index }, rawText(`${item.code}: ${item.message}`))))
         ) : null
       )
     )
   );
 }
 function AssemblyRecord({ summary, sessionId, latest, running, lastVisibleSeq }) {
-  const [record, setRecord] = (0, import_react24.useState)(null);
-  const [error, setError] = (0, import_react24.useState)("");
-  const [opened, setOpened] = (0, import_react24.useState)(latest);
-  (0, import_react24.useEffect)(() => {
+  const [record, setRecord] = (0, import_react27.useState)(null);
+  const [error, setError] = (0, import_react27.useState)("");
+  const [opened, setOpened] = (0, import_react27.useState)(latest);
+  (0, import_react27.useEffect)(() => {
     if (!opened) return;
     const controller2 = new AbortController();
     fetch(`${TRACE_API}/${encodeURIComponent(sessionId)}/assemblies/${encodeURIComponent(summary.id)}`, { signal: controller2.signal, cache: "no-store" }).then(async (response) => {
@@ -29778,33 +31092,33 @@ function AssemblyRecord({ summary, sessionId, latest, running, lastVisibleSeq })
     });
     return () => controller2.abort();
   }, [opened, sessionId, summary.id, summary.status]);
-  return h24(
+  return h27(
     "details",
     { className: "dttrace-record", open: opened, onToggle: (e) => setOpened(e.currentTarget.open) },
-    h24(
+    h27(
       "summary",
       null,
-      h24("span", { className: "dttrace-round", title: translate("trace.v3.termsText") }, uiMessage(summary.attempt > 1 ? "trace.roundAttempt" : "trace.round", { turn: summary.turn, step: summary.step, attempt: summary.attempt })),
-      h24("span", { className: "dttrace-badge", title: summary.status, "data-ok": summary.status === "request-observed" }, statusLabels[summary.status] ? uiMessage(statusLabels[summary.status]) : rawText(summary.status)),
-      h24("span", { className: "dttrace-time" }, rawText(formatTime(summary.recordedAt)))
+      h27("span", { className: "dttrace-round", title: translate("trace.v3.termsText") }, uiMessage(summary.attempt > 1 ? "trace.roundAttempt" : "trace.round", { turn: summary.turn, step: summary.step, attempt: summary.attempt })),
+      h27("span", { className: "dttrace-badge", title: summary.status, "data-ok": summary.status === "request-observed" }, statusLabels[summary.status] ? uiMessage(statusLabels[summary.status]) : rawText(summary.status)),
+      h27("span", { className: "dttrace-time" }, rawText(formatTime(summary.recordedAt)))
     ),
-    h24(
+    h27(
       "div",
       { className: "dttrace-content" },
-      error ? h24("p", { className: "dttrace-status", "data-error": true }, rawText(error)) : null,
-      record ? h24(TraceRecordContent, { record, sessionId, turn: summary.turn, latest, running, lastVisibleSeq }) : h24("div", { className: "dttrace-loading", role: "status" }, uiMessage("trace.reading"))
+      error ? h27("p", { className: "dttrace-status", "data-error": true }, rawText(error)) : null,
+      record ? h27(TraceRecordContent, { record, sessionId, turn: summary.turn, latest, running, lastVisibleSeq }) : h27("div", { className: "dttrace-loading", role: "status" }, uiMessage("trace.reading"))
     )
   );
 }
 function TavernTraceView({ sessionId, useSession, useChat }) {
   const lastVisibleSeq = useChat((snapshot) => snapshot.legacy.nodes.at(-1)?.seq ?? -1);
   const running = useSession((snapshot) => snapshot.running);
-  const [data3, setData] = (0, import_react24.useState)(null);
-  const [error, setError] = (0, import_react24.useState)("");
-  const [uiSettings, setUiSettings] = (0, import_react24.useState)(getClientUiSettings);
-  const [refreshVersion, setRefreshVersion] = (0, import_react24.useState)(0);
-  const refresh = (0, import_react24.useCallback)(() => setRefreshVersion((v2) => v2 + 1), []);
-  (0, import_react24.useEffect)(() => {
+  const [data3, setData] = (0, import_react27.useState)(null);
+  const [error, setError] = (0, import_react27.useState)("");
+  const [uiSettings, setUiSettings] = (0, import_react27.useState)(getClientUiSettings);
+  const [refreshVersion, setRefreshVersion] = (0, import_react27.useState)(0);
+  const refresh = (0, import_react27.useCallback)(() => setRefreshVersion((v2) => v2 + 1), []);
+  (0, import_react27.useEffect)(() => {
     const controller2 = new AbortController();
     setData(null);
     const load = async () => {
@@ -29831,49 +31145,49 @@ function TavernTraceView({ sessionId, useSession, useChat }) {
       clearTimeout(timer);
     };
   }, [sessionId, lastVisibleSeq, running, refreshVersion]);
-  (0, import_react24.useEffect)(() => {
+  (0, import_react27.useEffect)(() => {
     const onSettings = (event) => setUiSettings(event.detail ?? getClientUiSettings());
     window.addEventListener(CLIENT_UI_SETTINGS_EVENT, onSettings);
     return () => window.removeEventListener(CLIENT_UI_SETTINGS_EVENT, onSettings);
   }, []);
   const records = [...data3?.records ?? []].reverse();
-  return h24(
+  return h27(
     "div",
     {
       className: "dttrace-root",
       lang: uiSettings.locale,
       style: { "--dtv-trace-scale": String(uiSettings.scale) }
     },
-    h24(
+    h27(
       "div",
       { className: "dttrace-toolbar" },
-      h24("div", { className: "dttrace-title" }, uiMessage("trace.title")),
-      h24("button", { className: "dttrace-button", type: "button", onClick: refresh }, uiMessage("common.refresh"))
+      h27("div", { className: "dttrace-title" }, uiMessage("trace.title")),
+      h27("button", { className: "dttrace-button", type: "button", onClick: refresh }, uiMessage("common.refresh"))
     ),
-    h24(
+    h27(
       "div",
       { className: "dttrace-body" },
-      h24(
+      h27(
         "div",
         { className: "dttrace-scale" },
-        h24(
+        h27(
           "details",
           { className: "dttrace-help" },
-          h24("summary", null, uiMessage("trace.v3.terms")),
-          h24("p", null, uiMessage("trace.v3.intro")),
-          h24("p", null, uiMessage("trace.v3.termsText")),
-          data3 !== null ? h24("p", null, storageStatus(data3.storage)) : null
+          h27("summary", null, uiMessage("trace.v3.terms")),
+          h27("p", null, uiMessage("trace.v3.intro")),
+          h27("p", null, uiMessage("trace.v3.termsText")),
+          data3 !== null ? h27("p", null, storageStatus(data3.storage)) : null
         ),
-        error ? h24("div", { className: "dttrace-status", "data-error": true, role: "alert" }, rawText(error)) : null,
-        data3 === null && !error ? h24("div", { className: "dttrace-loading", role: "status" }, uiMessage("trace.reading")) : null,
-        records.length === 0 && data3 !== null ? h24("div", { className: "dttrace-status" }, uiMessage("trace.empty")) : null,
-        ...records.map((record, index) => h24(AssemblyRecord, { summary: record, sessionId, latest: index === 0, running, lastVisibleSeq, key: `${sessionId}:${record.id}` }))
+        error ? h27("div", { className: "dttrace-status", "data-error": true, role: "alert" }, rawText(error)) : null,
+        data3 === null && !error ? h27("div", { className: "dttrace-loading", role: "status" }, uiMessage("trace.reading")) : null,
+        records.length === 0 && data3 !== null ? h27("div", { className: "dttrace-status" }, uiMessage("trace.empty")) : null,
+        ...records.map((record, index) => h27(AssemblyRecord, { summary: record, sessionId, latest: index === 0, running, lastVisibleSeq, key: `${sessionId}:${record.id}` }))
       )
     )
   );
 }
 function installTavernTraceStyles() {
-  installTavernStyle(`${PLUGIN_ID}-trace`, css6);
+  installTavernStyle(`${PLUGIN_ID}-trace`, css7);
 }
 function registerTavernTraceView(ctx) {
   ctx.slots.inject("conversation.view", () => ctx.slots.register({
@@ -29886,10 +31200,10 @@ function registerTavernTraceView(ctx) {
 }
 
 // packages/session-template/src/client.js
-var import_react25 = require("react");
-var h25 = createLocalizedElement(import_react25.createElement);
-async function api(path3, options = {}) {
-  const response = await tavernFetch(`${API_V1}${path3}`, {
+var import_react28 = require("react");
+var h28 = createLocalizedElement(import_react28.createElement);
+async function api(path4, options = {}) {
+  const response = await tavernFetch(`${API_V1}${path4}`, {
     ...options,
     headers: options.body === void 0 ? options.headers : { "Content-Type": "application/json", ...options.headers }
   });
@@ -29902,11 +31216,11 @@ async function api(path3, options = {}) {
   return data3;
 }
 function PreviewRow({ label, value, missing = false }) {
-  return h25(
+  return h28(
     "div",
     { className: "dtv-preview-row", "data-missing": missing || void 0 },
-    h25("span", { className: "dtv-preview-label" }, label),
-    h25("span", { className: "dtv-preview-value" }, value)
+    h28("span", { className: "dtv-preview-label" }, label),
+    h28("span", { className: "dtv-preview-value" }, value)
   );
 }
 function resourceValue(resource2, emptyKey) {
@@ -29918,33 +31232,33 @@ function TemplatePreview({ template }) {
   const books = Array.isArray(contents.worldBooks) ? contents.worldBooks : [];
   const enabledLabel = character.preferCharacterSystemPrompt === false ? translate("common.disabled") : translate("common.enabled");
   const postHistoryLabel = character.preferCharacterPostHistory === false ? translate("common.disabled") : translate("common.enabled");
-  return h25(
+  return h28(
     "div",
     { className: "dtv-preview" },
-    h25("div", { className: "dtv-preview-title" }, uiMessage("template.preview.title")),
-    h25(PreviewRow, { label: uiMessage("nav.preset"), value: resourceValue(contents.preset, "nav.preset.empty"), missing: contents.preset?.missing }),
-    h25(PreviewRow, { label: uiMessage("nav.character"), value: resourceValue(contents.characterCard, "nav.character.empty"), missing: contents.characterCard?.missing }),
-    contents.characterCard === null || contents.characterCard === void 0 ? null : h25(
+    h28("div", { className: "dtv-preview-title" }, uiMessage("template.preview.title")),
+    h28(PreviewRow, { label: uiMessage("nav.preset"), value: resourceValue(contents.preset, "nav.preset.empty"), missing: contents.preset?.missing }),
+    h28(PreviewRow, { label: uiMessage("nav.character"), value: resourceValue(contents.characterCard, "nav.character.empty"), missing: contents.characterCard?.missing }),
+    contents.characterCard === null || contents.characterCard === void 0 ? null : h28(
       "div",
       { className: "dtv-preview-options" },
-      h25("span", null, uiMessage("template.preview.greeting", { value: Number(character.greetingIndex ?? 0) + 1 })),
-      h25("span", null, uiMessage("template.preview.systemPrompt", { value: enabledLabel })),
-      h25("span", null, uiMessage("template.preview.postHistory", { value: postHistoryLabel }))
+      h28("span", null, uiMessage("template.preview.greeting", { value: Number(character.greetingIndex ?? 0) + 1 })),
+      h28("span", null, uiMessage("template.preview.systemPrompt", { value: enabledLabel })),
+      h28("span", null, uiMessage("template.preview.postHistory", { value: postHistoryLabel }))
     ),
-    h25(PreviewRow, { label: uiMessage("nav.user"), value: resourceValue(contents.user, "nav.user.empty"), missing: contents.user?.missing }),
-    h25(
+    h28(PreviewRow, { label: uiMessage("nav.user"), value: resourceValue(contents.user, "nav.user.empty"), missing: contents.user?.missing }),
+    h28(
       "div",
       { className: "dtv-preview-row dtv-preview-books" },
-      h25("span", { className: "dtv-preview-label" }, uiMessage("template.preview.worldBooks")),
-      books.length === 0 ? h25("span", { className: "dtv-preview-value" }, uiMessage("nav.worldBook.empty")) : h25("ol", { className: "dtv-preview-list" }, ...books.map((book) => h25("li", { key: book.id, "data-missing": book.missing || void 0 }, rawText(book.name || book.id))))
+      h28("span", { className: "dtv-preview-label" }, uiMessage("template.preview.worldBooks")),
+      books.length === 0 ? h28("span", { className: "dtv-preview-value" }, uiMessage("nav.worldBook.empty")) : h28("ol", { className: "dtv-preview-list" }, ...books.map((book) => h28("li", { key: book.id, "data-missing": book.missing || void 0 }, rawText(book.name || book.id))))
     )
   );
 }
 function TemplateEditor({ selection, onChange, catalogs: catalogs2, disabled }) {
   const patch = (value) => onChange((current4) => ({ ...current4, ...value }));
   const nested = (key2, value) => patch({ [key2]: { ...selection[key2], ...value } });
-  const field = (label, control) => h25("label", { className: "dtv-field" }, h25("span", { className: "dtv-label" }, uiMessage(label)), control);
-  const resourceSelect = (key2, label, items2) => field(label, h25(
+  const field = (label, control) => h28("label", { className: "dtv-field" }, h28("span", { className: "dtv-label" }, uiMessage(label)), control);
+  const resourceSelect = (key2, label, items2) => field(label, h28(
     "select",
     {
       className: "dtv-select",
@@ -29952,31 +31266,31 @@ function TemplateEditor({ selection, onChange, catalogs: catalogs2, disabled }) 
       value: selection[key2] ?? "",
       onChange: (event) => patch({ [key2]: event.target.value || null })
     },
-    h25("option", { value: "" }, uiMessage("common.none")),
-    selection[key2] && !items2.some((item) => item.id === selection[key2]) ? h25("option", { value: selection[key2] }, uiMessage("template.missingReference", { id: selection[key2] })) : null,
-    ...items2.map((item) => h25("option", { key: item.id, value: item.id }, rawText(item.name)))
+    h28("option", { value: "" }, uiMessage("common.none")),
+    selection[key2] && !items2.some((item) => item.id === selection[key2]) ? h28("option", { value: selection[key2] }, uiMessage("template.missingReference", { id: selection[key2] })) : null,
+    ...items2.map((item) => h28("option", { key: item.id, value: item.id }, rawText(item.name)))
   ));
-  const toggle = (label, checked, change) => h25(
+  const toggle = (label, checked, change) => h28(
     "label",
     { className: "dtv-check dtv-template-toggle" },
-    h25("input", { type: "checkbox", disabled, checked, onChange: (event) => change(event.target.checked) }),
+    h28("input", { type: "checkbox", disabled, checked, onChange: (event) => change(event.target.checked) }),
     uiMessage(label)
   );
-  const enumSelect = (label, value, choices, change) => field(label, h25("select", {
+  const enumSelect = (label, value, choices, change) => field(label, h28("select", {
     className: "dtv-select",
     disabled,
     value: value ?? "",
     onChange: (event) => change(event.target.value || null)
-  }, ...choices.map(([id, key2]) => h25("option", { key: id, value: id }, uiMessage(key2)))));
+  }, ...choices.map(([id, key2]) => h28("option", { key: id, value: id }, uiMessage(key2)))));
   const availableBooks = catalogs2.worldBooks;
   const orderedBooks = selection.worldBookIds.map((id) => availableBooks.find((book) => book.id === id) ?? { id, name: null });
-  return h25(
+  return h28(
     "div",
     { className: "dtv-resource" },
     resourceSelect("presetId", "nav.preset", catalogs2.presets),
     resourceSelect("characterCardId", "nav.character", catalogs2.characters),
     resourceSelect("userId", "nav.user", catalogs2.users),
-    field("template.edit.greeting", h25("input", {
+    field("template.edit.greeting", h28("input", {
       className: "dtv-input",
       type: "number",
       min: 1,
@@ -29990,21 +31304,21 @@ function TemplateEditor({ selection, onChange, catalogs: catalogs2, disabled }) 
     })),
     toggle("template.edit.systemPrompt", selection.character.preferCharacterSystemPrompt !== false, (value) => nested("character", { preferCharacterSystemPrompt: value })),
     toggle("template.edit.postHistory", selection.character.preferCharacterPostHistory !== false, (value) => nested("character", { preferCharacterPostHistory: value })),
-    h25("div", { className: "dtv-label" }, uiMessage("template.preview.worldBooks")),
-    ...orderedBooks.map((book, index) => h25(
+    h28("div", { className: "dtv-label" }, uiMessage("template.preview.worldBooks")),
+    ...orderedBooks.map((book, index) => h28(
       "div",
       { className: "dtv-preview-row", key: book.id },
-      h25("span", null, book.name === null ? uiMessage("template.missingReference", { id: book.id }) : rawText(book.name)),
-      h25("button", { type: "button", className: "dtv-button", disabled: disabled || index === 0, "aria-label": uiMessage("template.moveBookUp", { name: book.name ?? book.id }), onClick: () => {
+      h28("span", null, book.name === null ? uiMessage("template.missingReference", { id: book.id }) : rawText(book.name)),
+      h28("button", { type: "button", className: "dtv-button", disabled: disabled || index === 0, "aria-label": uiMessage("template.moveBookUp", { name: book.name ?? book.id }), onClick: () => {
         const ids = [...selection.worldBookIds];
         [ids[index - 1], ids[index]] = [ids[index], ids[index - 1]];
         patch({ worldBookIds: ids });
       } }, "\u2191"),
-      h25("button", { type: "button", className: "dtv-button", disabled, "aria-label": uiMessage("template.removeBook", { name: book.name ?? book.id }), onClick: () => patch({ worldBookIds: selection.worldBookIds.filter((id) => id !== book.id) }) }, uiMessage("common.delete"))
+      h28("button", { type: "button", className: "dtv-button", disabled, "aria-label": uiMessage("template.removeBook", { name: book.name ?? book.id }), onClick: () => patch({ worldBookIds: selection.worldBookIds.filter((id) => id !== book.id) }) }, uiMessage("common.delete"))
     )),
-    field("template.addBook", h25("select", { className: "dtv-select", disabled: disabled || selection.worldBookIds.length >= 100, value: "", onChange: (event) => {
+    field("template.addBook", h28("select", { className: "dtv-select", disabled: disabled || selection.worldBookIds.length >= 100, value: "", onChange: (event) => {
       if (event.target.value) patch({ worldBookIds: [...selection.worldBookIds, event.target.value] });
-    } }, h25("option", { value: "" }, uiMessage("common.none")), ...availableBooks.filter((book) => !selection.worldBookIds.includes(book.id)).map((book) => h25("option", { key: book.id, value: book.id }, rawText(book.name))))),
+    } }, h28("option", { value: "" }, uiMessage("common.none")), ...availableBooks.filter((book) => !selection.worldBookIds.includes(book.id)).map((book) => h28("option", { key: book.id, value: book.id }, rawText(book.name))))),
     toggle("template.edit.rpActive", selection.rp.active, (value) => nested("rp", { active: value })),
     toggle("template.edit.followSuppressed", selection.rp.followSuppressed, (value) => nested("rp", { followSuppressed: value })),
     enumSelect("template.edit.rpSource", selection.rp.source, [["", "common.none"], ["command", "template.rp.command"], ["character-follow", "template.rp.characterFollow"]], (value) => nested("rp", { source: value })),
@@ -30012,24 +31326,24 @@ function TemplateEditor({ selection, onChange, catalogs: catalogs2, disabled }) 
   );
 }
 function SessionTemplatePanel({ sessionId, workspaceId, chromeMode = "native", createCleanSession, createConfiguredPlaythrough, registerBeforeLeave, close: close2 }) {
-  const [templates, setTemplates] = (0, import_react25.useState)([]);
-  const [selectedId, setSelectedId] = (0, import_react25.useState)(null);
-  const [name2, setName] = (0, import_react25.useState)(() => translate("template.defaultName"));
-  const [busy2, setBusy] = (0, import_react25.useState)(false);
-  const [selection, setSelection] = (0, import_react25.useState)(null);
-  const [catalogs2, setCatalogs] = (0, import_react25.useState)({ presets: [], characters: [], users: [], worldBooks: [] });
-  const fileRef = (0, import_react25.useRef)(null);
-  const dirtyRef = (0, import_react25.useRef)(false);
-  const [status, setStatus] = (0, import_react25.useState)({ error: false, key: "template.ready" });
+  const [templates, setTemplates] = (0, import_react28.useState)([]);
+  const [selectedId, setSelectedId] = (0, import_react28.useState)(null);
+  const [name2, setName] = (0, import_react28.useState)(() => translate("template.defaultName"));
+  const [busy2, setBusy] = (0, import_react28.useState)(false);
+  const [selection, setSelection] = (0, import_react28.useState)(null);
+  const [catalogs2, setCatalogs] = (0, import_react28.useState)({ presets: [], characters: [], users: [], worldBooks: [] });
+  const fileRef = (0, import_react28.useRef)(null);
+  const dirtyRef = (0, import_react28.useRef)(false);
+  const [status2, setStatus] = (0, import_react28.useState)({ error: false, key: "template.ready" });
   const selected = templates.find((item) => item.id === selectedId) ?? null;
   const dirty = selected !== null && (name2 !== selected.name || JSON.stringify(selection) !== JSON.stringify(selected.selection));
   dirtyRef.current = dirty;
-  const discard = (0, import_react25.useCallback)(() => !dirtyRef.current || window.confirm(unwrapText(uiMessage("template.confirmDiscard"))), []);
-  (0, import_react25.useEffect)(() => registerBeforeLeave?.(discard), [discard, registerBeforeLeave]);
+  const discard = (0, import_react28.useCallback)(() => !dirtyRef.current || window.confirm(unwrapText(uiMessage("template.confirmDiscard"))), []);
+  (0, import_react28.useEffect)(() => registerBeforeLeave?.(discard), [discard, registerBeforeLeave]);
   const requestClose = () => {
     if (typeof registerBeforeLeave === "function" || discard()) close2();
   };
-  const refresh = (0, import_react25.useCallback)(async (force = false) => {
+  const refresh = (0, import_react28.useCallback)(async (force = false) => {
     const [data3, presets, characters, users, books] = await Promise.all([
       api("/session-templates"),
       api("/presets"),
@@ -30045,26 +31359,26 @@ function SessionTemplatePanel({ sessionId, workspaceId, chromeMode = "native", c
     if (active !== void 0) setName(active.name);
     setSelection(active?.selection ?? null);
   }, []);
-  (0, import_react25.useEffect)(() => {
-    refresh().catch((reason) => setStatus({
+  (0, import_react28.useEffect)(() => {
+    refresh().catch((reason2) => setStatus({
       error: true,
-      key: reason.uiKey,
-      values: reason.uiValues,
-      text: reason instanceof Error ? reason.message : String(reason)
+      key: reason2.uiKey,
+      values: reason2.uiValues,
+      text: reason2 instanceof Error ? reason2.message : String(reason2)
     }));
     const onRefresh = () => {
       if (dirtyRef.current) return;
-      refresh().catch((reason) => setStatus({
+      refresh().catch((reason2) => setStatus({
         error: true,
-        key: reason.uiKey,
-        values: reason.uiValues,
-        text: reason instanceof Error ? reason.message : String(reason)
+        key: reason2.uiKey,
+        values: reason2.uiValues,
+        text: reason2 instanceof Error ? reason2.message : String(reason2)
       }));
     };
     window.addEventListener(CLIENT_REFRESH_EVENT, onRefresh);
     return () => window.removeEventListener(CLIENT_REFRESH_EVENT, onRefresh);
   }, [refresh]);
-  const run = (0, import_react25.useCallback)(async (operation, success) => {
+  const run = (0, import_react28.useCallback)(async (operation, success) => {
     setBusy(true);
     try {
       const result = await operation();
@@ -30074,20 +31388,20 @@ function SessionTemplatePanel({ sessionId, workspaceId, chromeMode = "native", c
       await refresh(true);
       window.dispatchEvent(new Event(CLIENT_REFRESH_EVENT));
       return result;
-    } catch (reason) {
-      const diagnostics2 = Array.isArray(reason?.diagnostics) ? reason.diagnostics : [];
+    } catch (reason2) {
+      const diagnostics2 = Array.isArray(reason2?.diagnostics) ? reason2.diagnostics : [];
       setStatus({
         error: true,
-        key: reason.uiKey,
-        values: reason.uiValues,
-        text: diagnostics2[0]?.message ?? (reason instanceof Error ? reason.message : String(reason))
+        key: reason2.uiKey,
+        values: reason2.uiValues,
+        text: diagnostics2[0]?.message ?? (reason2 instanceof Error ? reason2.message : String(reason2))
       });
       return null;
     } finally {
       setBusy(false);
     }
   }, [refresh]);
-  (0, import_react25.useEffect)(() => {
+  (0, import_react28.useEffect)(() => {
     if (!dirty) return void 0;
     const warn2 = (event) => {
       event.preventDefault();
@@ -30168,91 +31482,91 @@ function SessionTemplatePanel({ sessionId, workspaceId, chromeMode = "native", c
   };
   const diagnostics = Array.isArray(selected?.diagnostics) ? selected.diagnostics : [];
   const closeLabel = uiMessage("panel.close", { title: unwrapText(uiMessage("template.title")) });
-  return h25(
+  return h28(
     "div",
     { className: "dtv-panel" },
-    h25(
+    h28(
       "div",
       { className: "dtv-header" },
-      h25("div", { className: "dtv-title" }, uiMessage("template.title")),
-      h25("button", { className: "dtv-close", type: "button", title: closeLabel, "aria-label": closeLabel, onClick: requestClose }, "\u2715")
+      h28("div", { className: "dtv-title" }, uiMessage("template.title")),
+      h28("button", { className: "dtv-close", type: "button", title: closeLabel, "aria-label": closeLabel, onClick: requestClose }, "\u2715")
     ),
-    h25(
+    h28(
       "div",
       { className: "dtv-body" },
-      h25(
+      h28(
         "div",
         { className: "dtv-template-toolbar" },
-        h25("button", { className: "dtv-button", type: "button", disabled: busy2, onClick: createBlank }, uiMessage("template.createBlank")),
-        h25("button", { className: "dtv-button", type: "button", disabled: busy2, onClick: () => fileRef.current?.click() }, uiMessage("common.importJson")),
-        selectedId === null ? null : h25("a", { className: "dtv-button", href: `${API_V1}/session-templates/${encodeURIComponent(selectedId)}/export`, download: "" }, uiMessage("common.exportJson")),
-        h25("input", { ref: fileRef, hidden: true, type: "file", accept: ".json,application/json", onChange: (event) => {
+        h28("button", { className: "dtv-button", type: "button", disabled: busy2, onClick: createBlank }, uiMessage("template.createBlank")),
+        h28("button", { className: "dtv-button", type: "button", disabled: busy2, onClick: () => fileRef.current?.click() }, uiMessage("common.importJson")),
+        selectedId === null ? null : h28("a", { className: "dtv-button", href: `${API_V1}/session-templates/${encodeURIComponent(selectedId)}/export`, download: "" }, uiMessage("common.exportJson")),
+        h28("input", { ref: fileRef, hidden: true, type: "file", accept: ".json,application/json", onChange: (event) => {
           const file = event.target.files?.[0];
           event.target.value = "";
           if (file !== void 0) importFile(file);
         } }),
-        h25("button", { className: "dtv-button", type: "button", disabled: busy2 || !sessionId, onClick: create2 }, uiMessage("template.createFromCurrent")),
-        h25("button", {
+        h28("button", { className: "dtv-button", type: "button", disabled: busy2 || !sessionId, onClick: create2 }, uiMessage("template.createFromCurrent")),
+        h28("button", {
           className: "dtv-button dtv-primary",
           type: "button",
           disabled: busy2 || !sessionId || chromeMode !== "play" && workspaceId === null,
           onClick: () => start("current")
         }, uiMessage(chromeMode === "play" ? "template.startCurrentPlaythrough" : "template.startCurrent"))
       ),
-      h25(
+      h28(
         "label",
         { className: "dtv-field" },
-        h25("span", { className: "dtv-label" }, uiMessage("template.selected")),
-        h25(
+        h28("span", { className: "dtv-label" }, uiMessage("template.selected")),
+        h28(
           "select",
           { className: "dtv-select", value: selectedId ?? "", disabled: busy2, onChange: select },
-          h25("option", { value: "" }, uiMessage("template.noneSelected")),
-          ...templates.map((template) => h25("option", { key: template.id, value: template.id }, rawText(template.name)))
+          h28("option", { value: "" }, uiMessage("template.noneSelected")),
+          ...templates.map((template) => h28("option", { key: template.id, value: template.id }, rawText(template.name)))
         )
       ),
-      h25("p", { className: "dtv-note" }, uiMessage("template.inheritNote")),
-      h25("p", { className: "dtv-note" }, uiMessage("template.transferNote")),
-      dirty ? h25("div", { className: "dtv-status", role: "status" }, uiMessage("template.unsaved")) : null,
-      chromeMode !== "play" && workspaceId === null ? h25("div", { className: "dtv-status", "data-error": true }, uiMessage("template.noWorkspace")) : null,
-      h25("div", { className: "dtv-status", "data-error": status.error || void 0, role: "status" }, statusText(status)),
-      h25("p", { className: "dtv-note" }, uiMessage("template.blankSessionNote")),
-      h25(
+      h28("p", { className: "dtv-note" }, uiMessage("template.inheritNote")),
+      h28("p", { className: "dtv-note" }, uiMessage("template.transferNote")),
+      dirty ? h28("div", { className: "dtv-status", role: "status" }, uiMessage("template.unsaved")) : null,
+      chromeMode !== "play" && workspaceId === null ? h28("div", { className: "dtv-status", "data-error": true }, uiMessage("template.noWorkspace")) : null,
+      h28("div", { className: "dtv-status", "data-error": status2.error || void 0, role: "status" }, statusText(status2)),
+      h28("p", { className: "dtv-note" }, uiMessage("template.blankSessionNote")),
+      h28(
         "div",
         { className: "dtv-resource" },
-        h25("div", { className: "dtv-resource-title" }, uiMessage("template.listTitle", { count: templates.length })),
-        h25(
+        h28("div", { className: "dtv-resource-title" }, uiMessage("template.listTitle", { count: templates.length })),
+        h28(
           "label",
           { className: "dtv-field" },
-          h25("span", { className: "dtv-label" }, uiMessage("template.name")),
-          h25(
+          h28("span", { className: "dtv-label" }, uiMessage("template.name")),
+          h28(
             "div",
             { className: "dtv-template-name" },
-            h25("input", { className: "dtv-input", value: name2, maxLength: 120, disabled: busy2, onChange: (event) => setName(event.target.value) }),
-            h25("button", { className: "dtv-button", type: "button", disabled: busy2 || selectedId === null || !dirty, onClick: saveSelection }, uiMessage("common.saveChanges"))
+            h28("input", { className: "dtv-input", value: name2, maxLength: 120, disabled: busy2, onChange: (event) => setName(event.target.value) }),
+            h28("button", { className: "dtv-button", type: "button", disabled: busy2 || selectedId === null || !dirty, onClick: saveSelection }, uiMessage("common.saveChanges"))
           )
         ),
-        h25("p", { className: "dtv-note" }, uiMessage("template.currentSettingsReminder")),
-        selected === null || selection === null ? null : h25(TemplateEditor, { selection, onChange: setSelection, catalogs: catalogs2, disabled: busy2 }),
-        selected === null ? null : h25("button", { className: "dtv-button dtv-primary", type: "button", disabled: busy2 || !dirty, onClick: saveSelection }, uiMessage("common.saveChanges")),
-        selected === null ? null : h25(TemplatePreview, { template: selected }),
-        diagnostics.length === 0 ? null : h25(
+        h28("p", { className: "dtv-note" }, uiMessage("template.currentSettingsReminder")),
+        selected === null || selection === null ? null : h28(TemplateEditor, { selection, onChange: setSelection, catalogs: catalogs2, disabled: busy2 }),
+        selected === null ? null : h28("button", { className: "dtv-button dtv-primary", type: "button", disabled: busy2 || !dirty, onClick: saveSelection }, uiMessage("common.saveChanges")),
+        selected === null ? null : h28(TemplatePreview, { template: selected }),
+        diagnostics.length === 0 ? null : h28(
           "div",
           { className: "dtv-status", "data-error": true },
-          h25("div", null, uiMessage("template.unusable")),
-          h25("ul", { className: "dtv-list" }, ...diagnostics.map((item, index) => h25("li", { key: `${item.code}-${index}` }, rawText(item.message))))
+          h28("div", null, uiMessage("template.unusable")),
+          h28("ul", { className: "dtv-list" }, ...diagnostics.map((item, index) => h28("li", { key: `${item.code}-${index}` }, rawText(item.message))))
         ),
-        h25("button", {
+        h28("button", {
           className: "dtv-button dtv-primary",
           type: "button",
           disabled: busy2 || selectedId === null || diagnostics.length > 0 || chromeMode !== "play" && workspaceId === null,
           onClick: () => start("template")
         }, uiMessage(chromeMode === "play" ? "template.startPlaythroughFromTemplate" : "template.startFromTemplate"))
       ),
-      h25(
+      h28(
         "div",
         { className: "dtv-template-footer" },
-        h25("button", { className: "dtv-button dtv-primary", type: "button", disabled: busy2 || !sessionId || selectedId === null, onClick: update }, uiMessage("template.updateFromCurrent")),
-        h25("button", { className: "dtv-button dtv-danger", type: "button", disabled: busy2 || selectedId === null, onClick: remove }, uiMessage("template.delete"))
+        h28("button", { className: "dtv-button dtv-primary", type: "button", disabled: busy2 || !sessionId || selectedId === null, onClick: update }, uiMessage("template.updateFromCurrent")),
+        h28("button", { className: "dtv-button dtv-danger", type: "button", disabled: busy2 || selectedId === null, onClick: remove }, uiMessage("template.delete"))
       )
     )
   );
@@ -30463,18 +31777,18 @@ function clampLauncherAnchor(position, viewport2, scale = 1) {
 }
 function launcherPlacement(anchor, viewport2, expanded = false, scale = 1) {
   const factor = Math.max(0.1, Number(scale) || 1);
-  const point = clampLauncherAnchor(anchor, viewport2, factor);
+  const point2 = clampLauncherAnchor(anchor, viewport2, factor);
   const panelWidth = TAVERN_LAUNCHER_PANEL.width * factor;
   const panelHeight = TAVERN_LAUNCHER_PANEL.height * factor;
   const launcherSize = TAVERN_LAUNCHER_SIZE * factor;
-  const opensLeft = point.x + panelWidth > viewport2.width - 8;
-  const opensUp = point.y + panelHeight > viewport2.height - 8;
+  const opensLeft = point2.x + panelWidth > viewport2.width - 8;
+  const opensUp = point2.y + panelHeight > viewport2.height - 8;
   return {
     side: opensLeft ? "left" : "right",
     vertical: opensUp ? "up" : "down",
-    left: expanded && opensLeft ? point.x - panelWidth + launcherSize : point.x,
-    top: expanded && opensUp ? Math.max(8, point.y - panelHeight + launcherSize) : point.y,
-    anchor: point
+    left: expanded && opensLeft ? point2.x - panelWidth + launcherSize : point2.x,
+    top: expanded && opensUp ? Math.max(8, point2.y - panelHeight + launcherSize) : point2.y,
+    anchor: point2
   };
 }
 
@@ -30508,8 +31822,8 @@ function createChromeClickController({
       setMode(saved.mode);
       setError(null);
       return true;
-    } catch (reason) {
-      if (!disposed) setError(reason);
+    } catch (reason2) {
+      if (!disposed) setError(reason2);
       return false;
     } finally {
       switching = false;
@@ -30529,7 +31843,7 @@ function createChromeClickController({
 }
 
 // packages/client/src/play/occupancy.js
-var import_react44 = require("react");
+var import_react47 = require("react");
 
 // packages/client/src/session-selection.js
 function mainSession(snapshot) {
@@ -30576,7 +31890,7 @@ function greetingReadView(view) {
 }
 
 // packages/client/src/play/rendering-display.js
-var import_react26 = require("react");
+var import_react29 = require("react");
 function restoreRenderingDisplay({ renderingSources, globalRenderingOwner: globalOwner, rules, bindings }) {
   return renderingDependencies.sync([
     ...renderingSources,
@@ -30585,11 +31899,11 @@ function restoreRenderingDisplay({ renderingSources, globalRenderingOwner: globa
 }
 function useRestoredRenderingDisplay(display, settings, onError) {
   const selection = JSON.stringify([settings.scriptEnablement, settings.renderingAdapters]);
-  (0, import_react26.useEffect)(() => {
+  (0, import_react29.useEffect)(() => {
     if (!display) return;
     let active = true;
-    restoreRenderingDisplay(display).catch((reason) => {
-      if (active) onError(reason instanceof Error ? reason.message : String(reason));
+    restoreRenderingDisplay(display).catch((reason2) => {
+      if (active) onError(reason2 instanceof Error ? reason2.message : String(reason2));
     });
     return () => {
       active = false;
@@ -30659,9 +31973,9 @@ async function createMvuCardBinding({ client, scope, pollMs = 1e3, signal, write
     signal?.removeEventListener("abort", dispose);
   };
   signal?.addEventListener("abort", dispose, { once: true });
-  const post = async (path3, body2, requestSignal = controller2.signal) => {
-    if (client?.postMvuOperation) return client.postMvuOperation(path3, body2, { signal: requestSignal, keepalive: path3 === "card-binding/revoke" });
-    const response = await tavernFetch(`${API_V1}/mvu/${path3}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body2), signal: requestSignal, keepalive: path3 === "card-binding/revoke" });
+  const post = async (path4, body2, requestSignal = controller2.signal) => {
+    if (client?.postMvuOperation) return client.postMvuOperation(path4, body2, { signal: requestSignal, keepalive: path4 === "card-binding/revoke" });
+    const response = await tavernFetch(`${API_V1}/mvu/${path4}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body2), signal: requestSignal, keepalive: path4 === "card-binding/revoke" });
     const result = await response.json();
     if (!response.ok) throw Object.assign(new Error(result.error ?? "MVU write rejected"), { code: result.code });
     return result;
@@ -30802,10 +32116,10 @@ async function createMvuCardBinding({ client, scope, pollMs = 1e3, signal, write
 }
 
 // packages/client/src/play/presentation.js
-var import_react32 = require("react");
+var import_react35 = require("react");
 
 // packages/client/src/play/display-settings.js
-var import_react27 = require("react");
+var import_react30 = require("react");
 
 // packages/client/src/conversation-settings.js
 var DEFAULT_CONVERSATION_SETTINGS = Object.freeze({ textScale: 1, actionScale: 1 });
@@ -30839,21 +32153,21 @@ function setClientConversationSettings(value, { announce = true } = {}) {
   }
   return getClientConversationSettings();
 }
-function createConversationSettingsPersistence({ request: request2, apply: apply5, status, busy: busy2 }) {
+function createConversationSettingsPersistence({ request: request2, apply: apply5, status: status2, busy: busy2 }) {
   let generation = 0, active = true;
   async function run(method, value) {
     const ticket = ++generation, writing = method !== "GET";
     const current4 = () => active && ticket === generation;
     busy2(true);
-    if (writing) status("saving");
+    if (writing) status2("saving");
     try {
       const body2 = method === "PUT" ? normalizeClientConversationSettings(value) : void 0;
       const result = await request2(method, body2);
       if (!current4()) return;
       apply5(result);
-      status("saved");
+      status2("saved");
     } catch (error) {
-      if (current4()) status(writing ? "saveError" : "loadError", error);
+      if (current4()) status2(writing ? "saveError" : "loadError", error);
     } finally {
       if (current4()) busy2(false);
     }
@@ -30878,8 +32192,8 @@ function createConversationSettingsPersistence({ request: request2, apply: apply
 
 // packages/client/src/play/display-settings.js
 function useConversationDisplaySettings() {
-  const [settings, setSettings] = (0, import_react27.useState)(getClientConversationSettings);
-  (0, import_react27.useEffect)(() => {
+  const [settings, setSettings] = (0, import_react30.useState)(getClientConversationSettings);
+  (0, import_react30.useEffect)(() => {
     const onSettings = (event) => setSettings({
       ...event.detail,
       textScale: event.detail?.textScale ?? 1,
@@ -31140,8 +32454,8 @@ var y = class {
         s = s ? `${s}
 ${u}` : u, r = r ? `${r}
 ${c}` : c;
-        let h39 = this.lexer.state.top;
-        if (this.lexer.state.top = true, this.lexer.blockTokens(c, i3, true), this.lexer.state.top = h39, n.length === 0) break;
+        let h42 = this.lexer.state.top;
+        if (this.lexer.state.top = true, this.lexer.blockTokens(c, i3, true), this.lexer.state.top = h42, n.length === 0) break;
         let k = i3.at(-1);
         if (k?.type === "code") break;
         if (k?.type === "blockquote") {
@@ -31173,10 +32487,10 @@ ${g}`, r = r.substring(0, r.length - T2.text.length) + M.text;
         let a = false, u = "", c = "";
         if (!(t = i3.exec(e)) || this.rules.block.hr.test(e)) break;
         u = t[0], e = e.substring(u.length);
-        let h39 = me(t[2].split(`
+        let h42 = me(t[2].split(`
 `, 1)[0], t[1].length), k = e.split(`
-`, 1)[0], T2 = !h39.trim(), g = 0;
-        if (this.options.pedantic ? (g = 2, c = h39.trimStart()) : T2 ? g = t[1].length + 1 : (g = h39.search(this.rules.other.nonSpaceChar), g = g > 4 ? 1 : g, c = h39.slice(g), g += t[1].length), T2 && this.rules.other.blankLine.test(k) && (u += k + `
+`, 1)[0], T2 = !h42.trim(), g = 0;
+        if (this.options.pedantic ? (g = 2, c = h42.trimStart()) : T2 ? g = t[1].length + 1 : (g = h42.search(this.rules.other.nonSpaceChar), g = g > 4 ? 1 : g, c = h42.slice(g), g += t[1].length), T2 && this.rules.other.blankLine.test(k) && (u += k + `
 `, e = e.substring(k.length + 1), a = true), !a) {
           let w = this.rules.other.nextBulletRegex(g), M = this.rules.other.hrRegex(g), ne = this.rules.other.fencesBeginRegex(g), re = this.rules.other.headingBeginRegex(g), be = this.rules.other.htmlBeginRegex(g), Re = this.rules.other.blockquoteBeginRegex(g);
           for (; e; ) {
@@ -31186,12 +32500,12 @@ ${g}`, r = r.substring(0, r.length - T2.text.length) + M.text;
             if (D2.search(this.rules.other.nonSpaceChar) >= g || !k.trim()) c += `
 ` + D2.slice(g);
             else {
-              if (T2 || h39.replace(this.rules.other.tabCharGlobal, "    ").search(this.rules.other.nonSpaceChar) >= 4 || ne.test(h39) || re.test(h39) || M.test(h39)) break;
+              if (T2 || h42.replace(this.rules.other.tabCharGlobal, "    ").search(this.rules.other.nonSpaceChar) >= 4 || ne.test(h42) || re.test(h42) || M.test(h42)) break;
               c += `
 ` + k;
             }
             T2 = !k.trim(), u += N + `
-`, e = e.substring(N.length + 1), h39 = D2.slice(g);
+`, e = e.substring(N.length + 1), h42 = D2.slice(g);
           }
         }
         r.loose || (o ? r.loose = true : this.rules.other.doubleBlankLine.test(u) && (o = true)), r.items.push({ type: "list_item", raw: u, task: !!this.options.gfm && this.rules.other.listIsTask.test(c), loose: false, text: c, tokens: [] }), r.raw += u;
@@ -31201,21 +32515,21 @@ ${g}`, r = r.substring(0, r.length - T2.text.length) + M.text;
       else return;
       r.raw = r.raw.trimEnd();
       for (let a of r.items) if (this.lexer.state.top = false, a.tokens = this.lexer.blockTokens(a.text, []), !r.loose) {
-        let u = a.tokens.filter((h39) => h39.type === "space"), c = u.length > 0 && u.some((h39) => this.rules.other.anyLine.test(h39.raw));
+        let u = a.tokens.filter((h42) => h42.type === "space"), c = u.length > 0 && u.some((h42) => this.rules.other.anyLine.test(h42.raw));
         r.loose = c;
       }
       for (let a of r.items) {
         let u = a.tokens[0];
         if (a.task && (u?.type === "text" || u?.type === "paragraph")) {
           a.text = a.text.replace(this.rules.other.listReplaceTask, ""), u.raw = u.raw.replace(this.rules.other.listReplaceTask, ""), u.text = u.text.replace(this.rules.other.listReplaceTask, "");
-          for (let h39 = this.lexer.inlineQueue.length - 1; h39 >= 0; h39--) if (this.rules.other.listIsTask.test(this.lexer.inlineQueue[h39].src)) {
-            this.lexer.inlineQueue[h39].src = this.lexer.inlineQueue[h39].src.replace(this.rules.other.listReplaceTask, "");
+          for (let h42 = this.lexer.inlineQueue.length - 1; h42 >= 0; h42--) if (this.rules.other.listIsTask.test(this.lexer.inlineQueue[h42].src)) {
+            this.lexer.inlineQueue[h42].src = this.lexer.inlineQueue[h42].src.replace(this.rules.other.listReplaceTask, "");
             break;
           }
           let c = this.rules.other.listTaskCheckbox.exec(a.raw);
           if (c) {
-            let h39 = { type: "checkbox", raw: c[0] + " ", checked: c[0] !== "[ ]" };
-            a.checked = h39.checked, r.loose ? a.tokens[0] && ["paragraph", "text"].includes(a.tokens[0].type) && "tokens" in a.tokens[0] && a.tokens[0].tokens ? (a.tokens[0].raw = h39.raw + a.tokens[0].raw, a.tokens[0].text = h39.raw + a.tokens[0].text, a.tokens[0].tokens.unshift(h39)) : a.tokens.unshift({ type: "paragraph", raw: h39.raw, text: h39.raw, tokens: [h39] }) : a.tokens.unshift(h39);
+            let h42 = { type: "checkbox", raw: c[0] + " ", checked: c[0] !== "[ ]" };
+            a.checked = h42.checked, r.loose ? a.tokens[0] && ["paragraph", "text"].includes(a.tokens[0].type) && "tokens" in a.tokens[0] && a.tokens[0].tokens ? (a.tokens[0].raw = h42.raw + a.tokens[0].raw, a.tokens[0].text = h42.raw + a.tokens[0].text, a.tokens[0].tokens.unshift(h42)) : a.tokens.unshift({ type: "paragraph", raw: h42.raw, text: h42.raw, tokens: [h42] }) : a.tokens.unshift(h42);
           }
         } else a.task && (a.task = false);
       }
@@ -31321,7 +32635,7 @@ ${g}`, r = r.substring(0, r.length - T2.text.length) + M.text;
     let s = this.rules.inline.emStrongLDelim.exec(e);
     if (!s || !s[1] && !s[2] && !s[3] && !s[4] || s[4] && n.match(this.rules.other.unicodeAlphaNumeric)) return;
     if (!(s[1] || s[3] || "") || !n || this.rules.inline.punctuation.exec(n)) {
-      let i3 = [...s[0]].length - 1, o, p, a = i3, u = 0, c = s[0][0], h39 = n === c, k = c === "*" ? this.rules.inline.emStrongRDelimAst : this.rules.inline.emStrongRDelimUnd;
+      let i3 = [...s[0]].length - 1, o, p, a = i3, u = 0, c = s[0][0], h42 = n === c, k = c === "*" ? this.rules.inline.emStrongRDelimAst : this.rules.inline.emStrongRDelimUnd;
       for (k.lastIndex = 0, t = t.slice(-1 * e.length + i3); (s = k.exec(t)) !== null; ) {
         if (o = s[1] || s[2] || s[3] || s[4] || s[5] || s[6], !o) continue;
         if (p = [...o].length, s[3] || s[4]) {
@@ -31332,7 +32646,7 @@ ${g}`, r = r.substring(0, r.length - T2.text.length) + M.text;
             u += p;
             continue;
           }
-          if (h39) break;
+          if (h42) break;
         }
         if (a -= p, a > 0) continue;
         p = Math.min(p, p + a + u);
@@ -31370,8 +32684,8 @@ ${g}`, r = r.substring(0, r.length - T2.text.length) + M.text;
         }
         if (a -= p, a > 0) continue;
         p = Math.min(p, p + a);
-        let c = [...s[0]][0].length, h39 = e.slice(0, i3 + s.index + c + p), k = h39.slice(i3, -i3);
-        return { type: "del", raw: h39, text: k, tokens: this.lexer.inlineTokens(k) };
+        let c = [...s[0]][0].length, h42 = e.slice(0, i3 + s.index + c + p), k = h42.slice(i3, -i3);
+        return { type: "del", raw: h42, text: k, tokens: this.lexer.inlineTokens(k) };
       }
     }
   }
@@ -31602,8 +32916,8 @@ var x = class l {
       let p = e;
       if (this.options.extensions?.startInline) {
         let a = 1 / 0, u = e.slice(1), c;
-        this.options.extensions.startInline.forEach((h39) => {
-          c = h39.call({ lexer: this }, u), typeof c == "number" && c >= 0 && (a = Math.min(a, c));
+        this.options.extensions.startInline.forEach((h42) => {
+          c = h42.call({ lexer: this }, u), typeof c == "number" && c >= 0 && (a = Math.min(a, c));
         }), a < 1 / 0 && a >= 0 && (p = e.substring(0, a + 1));
       }
       if (o = this.tokenizer.inlineText(p)) {
@@ -32045,15 +33359,15 @@ var Z = class {
           let o = i3, p = n.hooks[o], a = r[o];
           S.passThroughHooks.has(i3) ? r[o] = (u) => {
             if (this.defaults.async && S.passThroughHooksRespectAsync.has(i3)) return (async () => {
-              let h39 = await p.call(r, u);
-              return a.call(r, h39);
+              let h42 = await p.call(r, u);
+              return a.call(r, h42);
             })();
             let c = p.call(r, u);
             return a.call(r, c);
           } : r[o] = (...u) => {
             if (this.defaults.async) return (async () => {
-              let h39 = await p.apply(r, u);
-              return h39 === false && (h39 = await a.apply(r, u)), h39;
+              let h42 = await p.apply(r, u);
+              return h42 === false && (h42 = await a.apply(r, u)), h42;
             })();
             let c = p.apply(r, u);
             return c === false && (c = a.apply(r, u)), c;
@@ -32272,8 +33586,8 @@ function cardRootPresentation(value = {}) {
   return root;
 }
 function usesCardViewport(html2, styles3, root) {
-  const css14 = [styles3, html2, root.html.style, root.body.style].join(";").replace(/(^|[;{"'])\s*max-height\s*:[^;}"']*/gi, "$1");
-  return /(?:\d|\.)\s*(?:d|s|l)?vh\b|\bposition\s*:\s*fixed\b/i.test(css14);
+  const css15 = [styles3, html2, root.html.style, root.body.style].join(";").replace(/(^|[;{"'])\s*max-height\s*:[^;}"']*/gi, "$1");
+  return /(?:\d|\.)\s*(?:d|s|l)?vh\b|\bposition\s*:\s*fixed\b/i.test(css15);
 }
 var OPENING_CARD_VIEWPORT_CSS = `
 .dtv-play-opening-body[data-dtv-card-viewport-boundary]:has(> .dtv-play-rich > .dtv-interactive-card[data-dtv-viewport="true"]:only-child){height:clamp(392px,75dvh,800px);max-height:none;min-height:0;padding:0;overflow:hidden;display:flex;flex-direction:column}
@@ -32285,21 +33599,21 @@ var OPENING_CARD_VIEWPORT_CSS = `
 `;
 
 // packages/client/src/play/card-diagnostics.js
-var import_react28 = require("react");
-var Diagnostics = (0, import_react28.createContext)(null);
+var import_react31 = require("react");
+var Diagnostics = (0, import_react31.createContext)(null);
 function CardDiagnosticNotice({ message, cardId }) {
-  const [closed, setClosed] = (0, import_react28.useState)(false);
+  const [closed, setClosed] = (0, import_react31.useState)(false);
   if (closed) return null;
-  return (0, import_react28.createElement)(
+  return (0, import_react31.createElement)(
     "div",
     { className: "dtv-card-diagnostic", style: { display: "flex", alignItems: "start", gap: 12, padding: "8px 10px", border: "1px solid #d6b656", borderRadius: 8, background: "#fff5cc", color: "#5f4700" } },
-    (0, import_react28.createElement)("p", { role: "alert", "data-dtv-card-instance": cardId, style: { margin: 0, flex: 1 } }, message),
-    (0, import_react28.createElement)("button", { type: "button", "aria-label": translate("appearance.dismissCardNotice"), onClick: () => setClosed(true), style: { border: 0, background: "transparent", color: "inherit", font: "inherit", cursor: "pointer" } }, "\xD7")
+    (0, import_react31.createElement)("p", { role: "alert", "data-dtv-card-instance": cardId, style: { margin: 0, flex: 1 } }, message),
+    (0, import_react31.createElement)("button", { type: "button", "aria-label": translate("appearance.dismissCardNotice"), onClick: () => setClosed(true), style: { border: 0, background: "transparent", color: "inherit", font: "inherit", cursor: "pointer" } }, "\xD7")
   );
 }
 function CardDiagnosticBoundary({ children }) {
-  const [notices, setNotices] = (0, import_react28.useState)(() => /* @__PURE__ */ new Map());
-  const sink = (0, import_react28.useMemo)(() => ({
+  const [notices, setNotices] = (0, import_react31.useState)(() => /* @__PURE__ */ new Map());
+  const sink = (0, import_react31.useMemo)(() => ({
     put(id, messages) {
       setNotices((current4) => {
         const next = new Map(current4);
@@ -32317,20 +33631,20 @@ function CardDiagnosticBoundary({ children }) {
       });
     }
   }), []);
-  return (0, import_react28.createElement)(
-    import_react28.Fragment,
+  return (0, import_react31.createElement)(
+    import_react31.Fragment,
     null,
-    (0, import_react28.createElement)(Diagnostics.Provider, { value: sink }, children),
-    notices.size ? (0, import_react28.createElement)(
+    (0, import_react31.createElement)(Diagnostics.Provider, { value: sink }, children),
+    notices.size ? (0, import_react31.createElement)(
       "div",
       { className: "dtv-message-diagnostics", "data-dtv-card-diagnostics": "" },
-      ...[...notices].flatMap(([id, messages]) => messages.map((message, index) => (0, import_react28.createElement)(CardDiagnosticNotice, { key: JSON.stringify([id, index, message]), message, cardId: id })))
+      ...[...notices].flatMap(([id, messages]) => messages.map((message, index) => (0, import_react31.createElement)(CardDiagnosticNotice, { key: JSON.stringify([id, index, message]), message, cardId: id })))
     ) : null
   );
 }
 function useCardDiagnostics(messages, cardId) {
-  const sink = (0, import_react28.useContext)(Diagnostics), fallbackId = (0, import_react28.useId)(), id = cardId ?? fallbackId, key2 = JSON.stringify(messages);
-  (0, import_react28.useEffect)(() => {
+  const sink = (0, import_react31.useContext)(Diagnostics), fallbackId = (0, import_react31.useId)(), id = cardId ?? fallbackId, key2 = JSON.stringify(messages);
+  (0, import_react31.useEffect)(() => {
     if (!sink) return;
     sink.put(id, JSON.parse(key2));
     return () => sink.remove(id);
@@ -32371,8 +33685,8 @@ function codedSource(code) {
     return null;
   }
 }
-function imageCss(css14) {
-  const value = String(css14).replace(/\/\*[\s\S]*?\*\//g, "");
+function imageCss(css15) {
+  const value = String(css15).replace(/\/\*[\s\S]*?\*\//g, "");
   if (/\\|@import\b|(?:image|image-set|-webkit-image-set|src)\s*\(/i.test(value)) return "";
   let blocked = false;
   const clean = value.replace(/url\s*\(\s*(?:"([^"\n]*)"|'([^'\n]*)'|([^\s()"']+))\s*\)/gi, (token, quoted, single, plain3, offset2) => {
@@ -32608,7 +33922,7 @@ function createImagePool({ load = fetchImage, limits = IMAGE_LIMITS } = {}) {
       });
     }
   }
-  function acquire2(source, status) {
+  function acquire2(source, status2) {
     if (closed || leases >= limits.visible) throw Error("IMAGE_VISIBLE_LIMIT");
     let entry = entries2.get(source);
     if (!entry) {
@@ -32625,11 +33939,11 @@ function createImagePool({ load = fetchImage, limits = IMAGE_LIMITS } = {}) {
       resolve = yes;
       reject = no;
     });
-    const ref2 = { resolve, reject, status };
+    const ref2 = { resolve, reject, status: status2 };
     entry.refs.add(ref2);
     leases++;
     if (entry.state === "loaded") resolve(entry.value);
-    status?.(entry.state);
+    status2?.(entry.state);
     pump();
     return { promise, release() {
       if (released) return;
@@ -32689,7 +34003,7 @@ function observeImages(root, { frame, pool = sharedPool(), onStatus = () => {
     for (const property of ["marginTop", "marginRight", "marginBottom", "marginLeft", "paddingTop", "paddingRight", "paddingBottom", "paddingLeft", "borderTopWidth", "borderRightWidth", "borderBottomWidth", "borderLeftWidth"]) if (style[property] !== "0px") return false;
     for (let node = element; node; node = node.parentElement ?? node.getRootNode()?.host) if (["transform", "translate", "rotate", "scale"].some((key2) => doc.defaultView.getComputedStyle(node)[key2] !== "none")) return false;
     if (!geometry) return true;
-    const inside = (box, w, h39) => box.left >= 0 && box.top >= 0 && box.right <= w && box.bottom <= h39;
+    const inside = (box, w, h42) => box.left >= 0 && box.top >= 0 && box.right <= w && box.bottom <= h42;
     if (!inside(rect, doc.documentElement.clientWidth, doc.documentElement.clientHeight)) return false;
     if (frame) {
       const outer = frame.getBoundingClientRect();
@@ -33035,21 +34349,21 @@ async function selectedPhoto(file, signal) {
     let edge = PHOTO_LIMITS.maxEdge;
     for (let attempt = 0; attempt < 12; attempt++, edge = Math.floor(edge * 0.8)) {
       signal.throwIfAborted();
-      const ratio = Math.min(1, edge / Math.max(width, height)), w = Math.max(1, Math.round(width * ratio)), h39 = Math.max(1, Math.round(height * ratio));
+      const ratio = Math.min(1, edge / Math.max(width, height)), w = Math.max(1, Math.round(width * ratio)), h42 = Math.max(1, Math.round(height * ratio));
       const canvas = document.createElement("canvas");
       canvas.width = w;
-      canvas.height = h39;
+      canvas.height = h42;
       const context = canvas.getContext("2d");
       if (!context) throw Error("PHOTO_DECODER");
       context.fillStyle = "#fff";
-      context.fillRect(0, 0, w, h39);
-      context.drawImage(bitmap, 0, 0, w, h39);
+      context.fillRect(0, 0, w, h42);
+      context.drawImage(bitmap, 0, 0, w, h42);
       for (const quality of [0.82, 0.7, 0.55, 0.4]) {
         const data3 = canvas.toDataURL("image/jpeg", quality);
         if (data3.length <= PHOTO_LIMITS.characters && /^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(data3)) {
           signal.throwIfAborted();
           const encoded = data3.slice(data3.indexOf(",") + 1);
-          return { data: data3, width: w, height: h39, type: "image/jpeg", size: encoded.length * 3 / 4 - (encoded.endsWith("==") ? 2 : encoded.endsWith("=") ? 1 : 0) };
+          return { data: data3, width: w, height: h42, type: "image/jpeg", size: encoded.length * 3 / 4 - (encoded.endsWith("==") ? 2 : encoded.endsWith("=") ? 1 : 0) };
         }
       }
     }
@@ -35837,11 +37151,11 @@ function createDOMPurify() {
 var purify_default = createDOMPurify();
 
 // packages/client/src/play/scripted-content.js
-var import_react31 = require("react");
+var import_react34 = require("react");
 
 // packages/client/src/play/static-resources.js
-function localCss(css14) {
-  const value = String(css14).replace(/\/\*[\s\S]*?\*\//g, "");
+function localCss(css15) {
+  const value = String(css15).replace(/\/\*[\s\S]*?\*\//g, "");
   return /\\|@import\b|(?:url|image|image-set|-webkit-image-set|src)\s*\(/i.test(value) ? "" : value;
 }
 function restrictStaticResources(fragment, { liveImages = false } = {}) {
@@ -35860,7 +37174,7 @@ function restrictStaticResources(fragment, { liveImages = false } = {}) {
 }
 
 // packages/client/src/play/rich-text.js
-var import_react29 = require("react");
+var import_react32 = require("react");
 
 // packages/client/src/play/math-styles.js
 function mathStyles(scope) {
@@ -35901,40 +37215,40 @@ function isolateStyledHtml(template, documentObject) {
   template.content.append(boundary);
   return template.innerHTML;
 }
-function skipCssTrivia(css14, offset2, end) {
+function skipCssTrivia(css15, offset2, end) {
   while (offset2 < end) {
-    if (/\s/.test(css14[offset2])) offset2++;
-    else if (css14.startsWith("/*", offset2)) {
-      const close2 = css14.indexOf("*/", offset2 + 2);
+    if (/\s/.test(css15[offset2])) offset2++;
+    else if (css15.startsWith("/*", offset2)) {
+      const close2 = css15.indexOf("*/", offset2 + 2);
       if (close2 < 0 || close2 >= end) break;
       offset2 = close2 + 2;
     } else break;
   }
   return offset2;
 }
-function adaptDocumentCss(css14) {
+function adaptDocumentCss(css15) {
   const parts = [];
   const frames = [{ rules: true, start: 0 }];
   let copied = 0;
   let parentheses = 0;
   let brackets = 0;
-  for (let i3 = 0; i3 < css14.length; i3++) {
-    const char = css14[i3];
+  for (let i3 = 0; i3 < css15.length; i3++) {
+    const char = css15[i3];
     if (char === "\\") {
       i3++;
       continue;
     }
-    if (char === "/" && css14[i3 + 1] === "*") {
-      const end = css14.indexOf("*/", i3 + 2);
+    if (char === "/" && css15[i3 + 1] === "*") {
+      const end = css15.indexOf("*/", i3 + 2);
       if (end < 0) break;
       i3 = end + 1;
       continue;
     }
     if (char === '"' || char === "'") {
       const quote = char;
-      while (++i3 < css14.length) {
-        if (css14[i3] === "\\") i3++;
-        else if (css14[i3] === quote) break;
+      while (++i3 < css15.length) {
+        if (css15[i3] === "\\") i3++;
+        else if (css15[i3] === quote) break;
       }
       continue;
     }
@@ -35945,11 +37259,11 @@ function adaptDocumentCss(css14) {
     if (parentheses || brackets) continue;
     const frame = frames.at(-1);
     if (char === "{") {
-      const start = frame.rules ? skipCssTrivia(css14, frame.start, i3) : i3;
-      const prefix = css14.slice(start, Math.min(start + 20, i3));
+      const start = frame.rules ? skipCssTrivia(css15, frame.start, i3) : i3;
+      const prefix = css15.slice(start, Math.min(start + 20, i3));
       const root = prefix.match(/^(?:html|body|:root)\b/i)?.[0];
-      if (root && skipCssTrivia(css14, start + root.length, i3) === i3) {
-        parts.push(css14.slice(copied, frame.start), ":host");
+      if (root && skipCssTrivia(css15, start + root.length, i3) === i3) {
+        parts.push(css15.slice(copied, frame.start), ":host");
         copied = i3;
       }
       frames.push({ rules: /^@(media|supports|container|layer|scope|document|starting-style)\b/i.test(prefix), start: i3 + 1 });
@@ -35958,7 +37272,7 @@ function adaptDocumentCss(css14) {
       frames.at(-1).start = i3 + 1;
     } else if (char === ";") frame.start = i3 + 1;
   }
-  parts.push(css14.slice(copied));
+  parts.push(css15.slice(copied));
   return parts.join("");
 }
 function isolateHtmlDocuments(template, documentObject) {
@@ -36468,27 +37782,27 @@ var sqrtTall = function sqrtTall2(extraVinculum, hLinePad2, viewBoxHeight) {
 };
 var sqrtPath = function sqrtPath2(size2, extraVinculum, viewBoxHeight) {
   extraVinculum = 1e3 * extraVinculum;
-  var path3 = "";
+  var path4 = "";
   switch (size2) {
     case "sqrtMain":
-      path3 = sqrtMain(extraVinculum, hLinePad);
+      path4 = sqrtMain(extraVinculum, hLinePad);
       break;
     case "sqrtSize1":
-      path3 = sqrtSize1(extraVinculum, hLinePad);
+      path4 = sqrtSize1(extraVinculum, hLinePad);
       break;
     case "sqrtSize2":
-      path3 = sqrtSize2(extraVinculum, hLinePad);
+      path4 = sqrtSize2(extraVinculum, hLinePad);
       break;
     case "sqrtSize3":
-      path3 = sqrtSize3(extraVinculum, hLinePad);
+      path4 = sqrtSize3(extraVinculum, hLinePad);
       break;
     case "sqrtSize4":
-      path3 = sqrtSize4(extraVinculum, hLinePad);
+      path4 = sqrtSize4(extraVinculum, hLinePad);
       break;
     case "sqrtTall":
-      path3 = sqrtTall(extraVinculum, hLinePad, viewBoxHeight);
+      path4 = sqrtTall(extraVinculum, hLinePad, viewBoxHeight);
   }
-  return path3;
+  return path4;
 };
 var innerPath = function innerPath2(name2, height) {
   switch (name2) {
@@ -36514,7 +37828,7 @@ var innerPath = function innerPath2(name2, height) {
       return "";
   }
 };
-var path = {
+var path2 = {
   // The doubleleftarrow geometry is from glyph U+21D0 in the font KaTeX Main
   doubleleftarrow: "M262 157\nl10-10c34-36 62.7-77 86-123 3.3-8 5-13.3 5-16 0-5.3-6.7-8-20-8-7.3\n 0-12.2.5-14.5 1.5-2.3 1-4.8 4.5-7.5 10.5-49.3 97.3-121.7 169.3-217 216-28\n 14-57.3 25-88 33-6.7 2-11 3.8-13 5.5-2 1.7-3 4.2-3 7.5s1 5.8 3 7.5\nc2 1.7 6.3 3.5 13 5.5 68 17.3 128.2 47.8 180.5 91.5 52.3 43.7 93.8 96.2 124.5\n 157.5 9.3 8 15.3 12.3 18 13h6c12-.7 18-4 18-10 0-2-1.7-7-5-15-23.3-46-52-87\n-86-123l-10-10h399738v-40H218c328 0 0 0 0 0l-10-8c-26.7-20-65.7-43-117-69 2.7\n-2 6-3.7 10-5 36.7-16 72.3-37.3 107-64l10-8h399782v-40z\nm8 0v40h399730v-40zm0 194v40h399730v-40z",
   // doublerightarrow is from glyph U+21D2 in font KaTeX Main
@@ -37043,7 +38357,7 @@ var PathNode = class {
     if (this.alternate) {
       node.setAttribute("d", this.alternate);
     } else {
-      node.setAttribute("d", path[this.pathName]);
+      node.setAttribute("d", path2[this.pathName]);
     }
     return node;
   }
@@ -37051,7 +38365,7 @@ var PathNode = class {
     if (this.alternate) {
       return '<path d="' + escape(this.alternate) + '"/>';
     } else {
-      return '<path d="' + escape(path[this.pathName]) + '"/>';
+      return '<path d="' + escape(path2[this.pathName]) + '"/>';
     }
   }
 };
@@ -40662,8 +41976,8 @@ var svgData = {
 };
 var staticSvg = function staticSvg2(value, options) {
   var _svgData$value = svgData[value], pathName = _svgData$value[0], width = _svgData$value[1], height = _svgData$value[2];
-  var path3 = new PathNode(pathName);
-  var svgNode = new SvgNode([path3], {
+  var path4 = new PathNode(pathName);
+  var svgNode = new SvgNode([path4], {
     "width": makeEm(width),
     "height": makeEm(height),
     // Override CSS rule `.katex svg { width: 100% }`
@@ -41804,8 +43118,8 @@ var stretchySvg = function stretchySvg2(group, options) {
           pathName = "tilde" + imgIndex;
         }
       }
-      var path3 = new PathNode(pathName);
-      var svgNode = new SvgNode([path3], {
+      var path4 = new PathNode(pathName);
+      var svgNode = new SvgNode([path4], {
         "width": "100%",
         "height": makeEm(_height),
         "viewBox": "0 0 " + viewBoxWidth + " " + viewBoxHeight,
@@ -43001,8 +44315,8 @@ var makeGlyphSpan = function makeGlyphSpan2(symbol, font, mode) {
 };
 var makeInner = function makeInner2(ch2, height, options) {
   var width = fontMetricsData["Size4-Regular"][ch2.charCodeAt(0)] ? fontMetricsData["Size4-Regular"][ch2.charCodeAt(0)][4] : fontMetricsData["Size1-Regular"][ch2.charCodeAt(0)][4];
-  var path3 = new PathNode("inner", innerPath(ch2, Math.round(1e3 * height)));
-  var svgNode = new SvgNode([path3], {
+  var path4 = new PathNode("inner", innerPath(ch2, Math.round(1e3 * height)));
+  var svgNode = new SvgNode([path4], {
     "width": makeEm(width),
     "height": makeEm(height),
     // Override CSS rule `.katex svg { width: 100% }`
@@ -43171,10 +44485,10 @@ var makeStackedDelim = function makeStackedDelim2(delim, heightTotal, center, op
     var midHeight = realHeightTotal - topHeightTotal - bottomHeightTotal;
     var viewBoxHeight = Math.round(realHeightTotal * 1e3);
     var pathStr = tallDelim(svgLabel, Math.round(midHeight * 1e3));
-    var path3 = new PathNode(svgLabel, pathStr);
+    var path4 = new PathNode(svgLabel, pathStr);
     var width = makeEm(viewBoxWidth / 1e3);
     var height = makeEm(viewBoxHeight / 1e3);
-    var svg2 = new SvgNode([path3], {
+    var svg2 = new SvgNode([path4], {
       "width": width,
       "height": height,
       "viewBox": "0 0 " + viewBoxWidth + " " + viewBoxHeight
@@ -43215,8 +44529,8 @@ var makeStackedDelim = function makeStackedDelim2(delim, heightTotal, center, op
 var vbPad = 80;
 var emPad = 0.08;
 var sqrtSvg = function sqrtSvg2(sqrtName, height, viewBoxHeight, extraVinculum, options) {
-  var path3 = sqrtPath(sqrtName, extraVinculum, viewBoxHeight);
-  var pathNode = new PathNode(sqrtName, path3);
+  var path4 = sqrtPath(sqrtName, extraVinculum, viewBoxHeight);
+  var pathNode = new PathNode(sqrtName, path4);
   var svg2 = new SvgNode([pathNode], {
     // Note: 1000:1 ratio of viewBox to document em width.
     "width": "400em",
@@ -43715,8 +45029,8 @@ var htmlBuilder$7 = (group, options) => {
     var angleHeight = inner2.height + inner2.depth + lineWeight + clearance;
     inner2.style.paddingLeft = makeEm(angleHeight / 2 + lineWeight);
     var viewBoxHeight = Math.floor(1e3 * angleHeight * scale);
-    var path3 = phasePath(viewBoxHeight);
-    var svgNode = new SvgNode([new PathNode("phase", path3)], {
+    var path4 = phasePath(viewBoxHeight);
+    var svgNode = new SvgNode([new PathNode("phase", path4)], {
       "width": "400em",
       "height": makeEm(viewBoxHeight / 1e3),
       "viewBox": "0 0 400000 " + viewBoxHeight,
@@ -50387,15 +51701,15 @@ function sanitizeRenderedHtml(html2, {
 function renderRichTextHtml(text3, options) {
   return sanitizeRenderedHtml(markdownToHtml(text3), { ...options, isolateStyles: true });
 }
-var RichText = (0, import_react29.memo)(function RichText2({ text: text3, className }) {
-  const element = (0, import_react29.useRef)(null);
-  const html2 = (0, import_react29.useMemo)(() => renderRichTextHtml(text3, { liveImages: true }), [text3]);
-  (0, import_react29.useLayoutEffect)(() => {
+var RichText = (0, import_react32.memo)(function RichText2({ text: text3, className }) {
+  const element = (0, import_react32.useRef)(null);
+  const html2 = (0, import_react32.useMemo)(() => renderRichTextHtml(text3, { liveImages: true }), [text3]);
+  (0, import_react32.useLayoutEffect)(() => {
     mountStyledHtml(element.current);
     const media = observeImages(element.current, { unavailable: translate("appearance.imageUnavailable") });
     return () => media.dispose();
   }, [html2]);
-  return (0, import_react29.createElement)("div", {
+  return (0, import_react32.createElement)("div", {
     className,
     "data-dtv-rich-text": "",
     ref: element,
@@ -50857,7 +52171,7 @@ var walk = (node, visit3) => {
   for (const value of Object.values(node)) if (Array.isArray(value)) value.forEach((item) => walk(item, visit3));
   else if (value && typeof value === "object") walk(value, visit3);
 };
-var path2 = (node) => node.type === "Identifier" ? node.name : node.type === "MemberExpression" && !node.computed ? path2(node.object) + "." + node.property.name : "";
+var path3 = (node) => node.type === "Identifier" ? node.name : node.type === "MemberExpression" && !node.computed ? path3(node.object) + "." + node.property.name : "";
 function createFixedIdentityActionModel(source) {
   if (typeof source !== "string" || sourceSha256(source) !== OPENING_IDENTITY_SHA256) throw Error("Identity action source changed");
   const scripts = [...source.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)].map((match) => match[1]).filter((code) => code.includes("function buildOpeningPrompt"));
@@ -50970,11 +52284,11 @@ function createFixedIdentityActionModel(source) {
       case "CallExpression": {
         const args = node.arguments.map((item) => expression2(item, env));
         if (node.callee.type === "Identifier") return call(node.callee.name, args);
-        if (path2(node.callee) === "Object.entries") {
+        if (path3(node.callee) === "Object.entries") {
           if (!plain(args[0])) throw Error("Invalid identity entries");
           return Object.entries(args[0]);
         }
-        if (path2(node.callee) === "Object.prototype.hasOwnProperty.call") return Object.hasOwn(args[0], safeKey(args[1]));
+        if (path3(node.callee) === "Object.prototype.hasOwnProperty.call") return Object.hasOwn(args[0], safeKey(args[1]));
         if (node.callee.type === "MemberExpression" && !node.callee.computed) {
           const object = expression2(node.callee.object, env), method = node.callee.property.name;
           if (method === "trim" && typeof object === "string" && !args.length) return object.trim();
@@ -51106,17 +52420,17 @@ function visit(node, visitor) {
 visit.BREAK = BREAK;
 visit.SKIP = SKIP;
 visit.REMOVE = REMOVE;
-function visit_(key2, node, visitor, path3) {
-  const ctrl = callVisitor(key2, node, visitor, path3);
+function visit_(key2, node, visitor, path4) {
+  const ctrl = callVisitor(key2, node, visitor, path4);
   if (isNode(ctrl) || isPair(ctrl)) {
-    replaceNode2(key2, path3, ctrl);
-    return visit_(key2, ctrl, visitor, path3);
+    replaceNode2(key2, path4, ctrl);
+    return visit_(key2, ctrl, visitor, path4);
   }
   if (typeof ctrl !== "symbol") {
     if (isCollection(node)) {
-      path3 = Object.freeze(path3.concat(node));
+      path4 = Object.freeze(path4.concat(node));
       for (let i3 = 0; i3 < node.items.length; ++i3) {
-        const ci = visit_(i3, node.items[i3], visitor, path3);
+        const ci = visit_(i3, node.items[i3], visitor, path4);
         if (typeof ci === "number")
           i3 = ci - 1;
         else if (ci === BREAK)
@@ -51127,13 +52441,13 @@ function visit_(key2, node, visitor, path3) {
         }
       }
     } else if (isPair(node)) {
-      path3 = Object.freeze(path3.concat(node));
-      const ck = visit_("key", node.key, visitor, path3);
+      path4 = Object.freeze(path4.concat(node));
+      const ck = visit_("key", node.key, visitor, path4);
       if (ck === BREAK)
         return BREAK;
       else if (ck === REMOVE)
         node.key = null;
-      const cv = visit_("value", node.value, visitor, path3);
+      const cv = visit_("value", node.value, visitor, path4);
       if (cv === BREAK)
         return BREAK;
       else if (cv === REMOVE)
@@ -51154,17 +52468,17 @@ async function visitAsync(node, visitor) {
 visitAsync.BREAK = BREAK;
 visitAsync.SKIP = SKIP;
 visitAsync.REMOVE = REMOVE;
-async function visitAsync_(key2, node, visitor, path3) {
-  const ctrl = await callVisitor(key2, node, visitor, path3);
+async function visitAsync_(key2, node, visitor, path4) {
+  const ctrl = await callVisitor(key2, node, visitor, path4);
   if (isNode(ctrl) || isPair(ctrl)) {
-    replaceNode2(key2, path3, ctrl);
-    return visitAsync_(key2, ctrl, visitor, path3);
+    replaceNode2(key2, path4, ctrl);
+    return visitAsync_(key2, ctrl, visitor, path4);
   }
   if (typeof ctrl !== "symbol") {
     if (isCollection(node)) {
-      path3 = Object.freeze(path3.concat(node));
+      path4 = Object.freeze(path4.concat(node));
       for (let i3 = 0; i3 < node.items.length; ++i3) {
-        const ci = await visitAsync_(i3, node.items[i3], visitor, path3);
+        const ci = await visitAsync_(i3, node.items[i3], visitor, path4);
         if (typeof ci === "number")
           i3 = ci - 1;
         else if (ci === BREAK)
@@ -51175,13 +52489,13 @@ async function visitAsync_(key2, node, visitor, path3) {
         }
       }
     } else if (isPair(node)) {
-      path3 = Object.freeze(path3.concat(node));
-      const ck = await visitAsync_("key", node.key, visitor, path3);
+      path4 = Object.freeze(path4.concat(node));
+      const ck = await visitAsync_("key", node.key, visitor, path4);
       if (ck === BREAK)
         return BREAK;
       else if (ck === REMOVE)
         node.key = null;
-      const cv = await visitAsync_("value", node.value, visitor, path3);
+      const cv = await visitAsync_("value", node.value, visitor, path4);
       if (cv === BREAK)
         return BREAK;
       else if (cv === REMOVE)
@@ -51208,23 +52522,23 @@ function initVisitor(visitor) {
   }
   return visitor;
 }
-function callVisitor(key2, node, visitor, path3) {
+function callVisitor(key2, node, visitor, path4) {
   if (typeof visitor === "function")
-    return visitor(key2, node, path3);
+    return visitor(key2, node, path4);
   if (isMap(node))
-    return visitor.Map?.(key2, node, path3);
+    return visitor.Map?.(key2, node, path4);
   if (isSeq(node))
-    return visitor.Seq?.(key2, node, path3);
+    return visitor.Seq?.(key2, node, path4);
   if (isPair(node))
-    return visitor.Pair?.(key2, node, path3);
+    return visitor.Pair?.(key2, node, path4);
   if (isScalar(node))
-    return visitor.Scalar?.(key2, node, path3);
+    return visitor.Scalar?.(key2, node, path4);
   if (isAlias(node))
-    return visitor.Alias?.(key2, node, path3);
+    return visitor.Alias?.(key2, node, path4);
   return void 0;
 }
-function replaceNode2(key2, path3, node) {
-  const parent = path3[path3.length - 1];
+function replaceNode2(key2, path4, node) {
+  const parent = path4[path4.length - 1];
   if (isCollection(parent)) {
     parent.items[key2] = node;
   } else if (isPair(parent)) {
@@ -51706,10 +53020,10 @@ function createNode(value, tagName, ctx) {
 }
 
 // node_modules/yaml/browser/dist/nodes/Collection.js
-function collectionFromPath(schema5, path3, value) {
+function collectionFromPath(schema5, path4, value) {
   let v2 = value;
-  for (let i3 = path3.length - 1; i3 >= 0; --i3) {
-    const k = path3[i3];
+  for (let i3 = path4.length - 1; i3 >= 0; --i3) {
+    const k = path4[i3];
     if (typeof k === "number" && Number.isInteger(k) && k >= 0) {
       const a = [];
       a[k] = v2;
@@ -51728,7 +53042,7 @@ function collectionFromPath(schema5, path3, value) {
     sourceObjects: /* @__PURE__ */ new Map()
   });
 }
-var isEmptyPath = (path3) => path3 == null || typeof path3 === "object" && !!path3[Symbol.iterator]().next().done;
+var isEmptyPath = (path4) => path4 == null || typeof path4 === "object" && !!path4[Symbol.iterator]().next().done;
 var Collection = class extends NodeBase {
   constructor(type, schema5) {
     super(type);
@@ -51758,11 +53072,11 @@ var Collection = class extends NodeBase {
    * be a Pair instance or a `{ key, value }` object, which may not have a key
    * that already exists in the map.
    */
-  addIn(path3, value) {
-    if (isEmptyPath(path3))
+  addIn(path4, value) {
+    if (isEmptyPath(path4))
       this.add(value);
     else {
-      const [key2, ...rest] = path3;
+      const [key2, ...rest] = path4;
       const node = this.get(key2, true);
       if (isCollection(node))
         node.addIn(rest, value);
@@ -51776,8 +53090,8 @@ var Collection = class extends NodeBase {
    * Removes a value from the collection.
    * @returns `true` if the item was found and removed.
    */
-  deleteIn(path3) {
-    const [key2, ...rest] = path3;
+  deleteIn(path4) {
+    const [key2, ...rest] = path4;
     if (rest.length === 0)
       return this.delete(key2);
     const node = this.get(key2, true);
@@ -51791,8 +53105,8 @@ var Collection = class extends NodeBase {
    * scalar values from their surrounding node; to disable set `keepScalar` to
    * `true` (collections are always returned intact).
    */
-  getIn(path3, keepScalar) {
-    const [key2, ...rest] = path3;
+  getIn(path4, keepScalar) {
+    const [key2, ...rest] = path4;
     const node = this.get(key2, true);
     if (rest.length === 0)
       return !keepScalar && isScalar(node) ? node.value : node;
@@ -51810,8 +53124,8 @@ var Collection = class extends NodeBase {
   /**
    * Checks if the collection includes a value with the key `key`.
    */
-  hasIn(path3) {
-    const [key2, ...rest] = path3;
+  hasIn(path4) {
+    const [key2, ...rest] = path4;
     if (rest.length === 0)
       return this.has(key2);
     const node = this.get(key2, true);
@@ -51821,8 +53135,8 @@ var Collection = class extends NodeBase {
    * Sets a value in this collection. For `!!set`, `value` needs to be a
    * boolean to add/remove the item from the set.
    */
-  setIn(path3, value) {
-    const [key2, ...rest] = path3;
+  setIn(path4, value) {
+    const [key2, ...rest] = path4;
     if (rest.length === 0) {
       this.set(key2, value);
     } else {
@@ -52624,10 +53938,10 @@ var Pair = class _Pair {
 };
 
 // node_modules/yaml/browser/dist/stringify/stringifyCollection.js
-function stringifyCollection(collection, ctx, options) {
-  const flow = ctx.inFlow ?? collection.flow;
+function stringifyCollection(collection2, ctx, options) {
+  const flow = ctx.inFlow ?? collection2.flow;
   const stringify4 = flow ? stringifyFlowCollection : stringifyBlockCollection;
-  return stringify4(collection, ctx, options);
+  return stringify4(collection2, ctx, options);
 }
 function stringifyBlockCollection({ comment, items: items2 }, ctx, { blockItemPrefix, flowChars, itemIndent, onChompKeep, onComment }) {
   const { indent, options: { commentString } } = ctx;
@@ -53244,17 +54558,17 @@ var timestamp2 = {
     const match = str.match(timestamp2.test);
     if (!match)
       throw new Error("!!timestamp expects a date, starting with yyyy-mm-dd");
-    const [, year, month, day, hour, minute, second] = match.map(Number);
+    const [, year, month, day2, hour, minute2, second] = match.map(Number);
     const millisec = match[7] ? Number((match[7] + "00").substr(1, 3)) : 0;
-    let date = Date.UTC(year, month - 1, day, hour || 0, minute || 0, second || 0, millisec);
+    let date2 = Date.UTC(year, month - 1, day2, hour || 0, minute2 || 0, second || 0, millisec);
     const tz = match[8];
     if (tz && tz !== "Z") {
       let d2 = parseSexagesimal(tz, false);
       if (Math.abs(d2) < 30)
         d2 *= 60;
-      date -= 6e4 * d2;
+      date2 -= 6e4 * d2;
     }
-    return new Date(date);
+    return new Date(date2);
   },
   stringify: ({ value }) => value?.toISOString().replace(/(T00:00:00)?\.000Z$/, "") ?? ""
 };
@@ -53271,9 +54585,9 @@ function visit2(cst, visitor) {
 visit2.BREAK = BREAK2;
 visit2.SKIP = SKIP2;
 visit2.REMOVE = REMOVE2;
-visit2.itemAtPath = (cst, path3) => {
+visit2.itemAtPath = (cst, path4) => {
   let item = cst;
-  for (const [field, index] of path3) {
+  for (const [field, index] of path4) {
     const tok = item?.[field];
     if (tok && "items" in tok) {
       item = tok.items[index];
@@ -53282,23 +54596,23 @@ visit2.itemAtPath = (cst, path3) => {
   }
   return item;
 };
-visit2.parentCollection = (cst, path3) => {
-  const parent = visit2.itemAtPath(cst, path3.slice(0, -1));
-  const field = path3[path3.length - 1][0];
+visit2.parentCollection = (cst, path4) => {
+  const parent = visit2.itemAtPath(cst, path4.slice(0, -1));
+  const field = path4[path4.length - 1][0];
   const coll = parent?.[field];
   if (coll && "items" in coll)
     return coll;
   throw new Error("Parent collection not found");
 };
-function _visit(path3, item, visitor) {
-  let ctrl = visitor(item, path3);
+function _visit(path4, item, visitor) {
+  let ctrl = visitor(item, path4);
   if (typeof ctrl === "symbol")
     return ctrl;
   for (const field of ["key", "value"]) {
     const token = item[field];
     if (token && "items" in token) {
       for (let i3 = 0; i3 < token.items.length; ++i3) {
-        const ci = _visit(Object.freeze(path3.concat([[field, i3]])), token.items[i3], visitor);
+        const ci = _visit(Object.freeze(path4.concat([[field, i3]])), token.items[i3], visitor);
         if (typeof ci === "number")
           i3 = ci - 1;
         else if (ci === BREAK2)
@@ -53309,10 +54623,10 @@ function _visit(path3, item, visitor) {
         }
       }
       if (typeof ctrl === "function" && field === "key")
-        ctrl = ctrl(item, path3);
+        ctrl = ctrl(item, path4);
     }
   }
-  return typeof ctrl === "function" ? ctrl(item, path3) : ctrl;
+  return typeof ctrl === "function" ? ctrl(item, path4) : ctrl;
 }
 
 // node_modules/yaml/browser/dist/parse/lexer.js
@@ -53461,7 +54775,7 @@ function identityActionReview(value) {
   return visit3(value);
 }
 function createIdentityActionBridge({ model, prepareBinding, onState = () => {
-}, deliverMessage, clock = () => performance.now(), wall = () => Date.now(), uuid = () => crypto.randomUUID() } = {}) {
+}, deliverMessage, clock: clock2 = () => performance.now(), wall = () => Date.now(), uuid = () => crypto.randomUUID() } = {}) {
   let disposed = false, generation = 0, opening = null, ticket = null;
   const emit = () => {
     if (disposed) return;
@@ -53497,14 +54811,14 @@ function createIdentityActionBridge({ model, prepareBinding, onState = () => {
   };
   const submit = async (item, at4) => {
     try {
-      if (!live(item) || wall() >= item.expiresAt || !Number.isFinite(at4) || at4 > clock() || clock() - at4 >= 1500) throw Error("Identity confirmation expired");
+      if (!live(item) || wall() >= item.expiresAt || !Number.isFinite(at4) || at4 > clock2() || clock2() - at4 >= 1500) throw Error("Identity confirmation expired");
       const current4 = item.authorization.binding.getSnapshot();
       if (current4.status !== "available" || !Number.isSafeInteger(current4.currentRevision) || current4.currentRevision < 0 || current4.resourceId !== item.intent.resourceId || !equal2(current4.scope, item.intent.scope) || !item.retry && current4.currentRevision !== item.intent.expectedRevision) throw Error("Identity current revision changed");
-      if (!live(item) || clock() - at4 >= 1500) throw Error("Identity confirmation expired");
+      if (!live(item) || clock2() - at4 >= 1500) throw Error("Identity confirmation expired");
       item.state = "pending";
       item.controller = new AbortController();
       emit();
-      if (!live(item) || clock() - at4 >= 1500) throw Error("Identity confirmation expired");
+      if (!live(item) || clock2() - at4 >= 1500) throw Error("Identity confirmation expired");
       item.admitted = true;
       item.inFlight = true;
       const receipt = await item.authorization.binding.writeOperation({ operation: "replace", value: item.intent.value, expectedRevision: item.intent.expectedRevision, operationId: item.operationId, cause: "user-interaction", signal: item.controller.signal });
@@ -53558,8 +54872,8 @@ function createIdentityActionBridge({ model, prepareBinding, onState = () => {
       opening.result = freeze4(bounded(result));
       return true;
     },
-    failOpening(token, reason) {
-      if (opening?.token === token && opening.generation === generation) this.invalidate(reason);
+    failOpening(token, reason2) {
+      if (opening?.token === token && opening.generation === generation) this.invalidate(reason2);
     },
     async request(packet) {
       packet = bounded(packet);
@@ -53622,7 +54936,7 @@ function createIdentityActionBridge({ model, prepareBinding, onState = () => {
         throw error;
       }
     },
-    invalidate(reason = "Identity selection changed") {
+    invalidate(reason2 = "Identity selection changed") {
       generation++;
       opening = null;
       if (!ticket) return;
@@ -53632,20 +54946,20 @@ function createIdentityActionBridge({ model, prepareBinding, onState = () => {
       clearTimeout(item.timer);
       if (["pending", "accepted", "unknown"].includes(item.state)) {
         if (item.state !== "unknown") item.state = "unknown";
-        item.error = reason + "; identity may already have committed";
+        item.error = reason2 + "; identity may already have committed";
         emit();
         endGuest(item, Error(item.error));
         return;
       }
       if (item.state === "committed") {
-        item.error = reason + "; identity already committed";
+        item.error = reason2 + "; identity already committed";
         emit();
         return;
       }
       item.state = "cancelled";
-      item.error = reason;
+      item.error = reason2;
       emit();
-      endGuest(item, Error(reason));
+      endGuest(item, Error(reason2));
       ticket = null;
       emit();
     },
@@ -53661,7 +54975,7 @@ function createIdentityActionBridge({ model, prepareBinding, onState = () => {
 }
 
 // packages/client/src/play/identity-action-view.js
-var import_react30 = require("react");
+var import_react33 = require("react");
 function IdentityActionProposal({ proposal, bridge, onError }) {
   if (!proposal) return null;
   const action = (method, event) => {
@@ -53671,21 +54985,21 @@ function IdentityActionProposal({ proposal, bridge, onError }) {
     if (at4 < 0 || at4 > now || now - at4 >= 1500) return;
     bridge?.[method](proposal.proposalId, { trusted: true, at: at4 }).catch((error) => onError(error.message));
   };
-  return (0, import_react30.createElement)(
+  return (0, import_react33.createElement)(
     "section",
     { className: "dtv-card-identity-proposal", style: { border: "1px solid currentColor", padding: 10, marginTop: 8 } },
-    (0, import_react30.createElement)("strong", null, translate("appearance.identityProposal")),
-    (0, import_react30.createElement)("p", null, translate("appearance.identityScope")),
-    (0, import_react30.createElement)("p", { role: "status" }, translate("appearance.identityState." + proposal.state)),
-    proposal.opening ? (0, import_react30.createElement)("p", null, translate("appearance.identityWorldbook", { method: proposal.opening.method, inserted: proposal.opening.inserted, existing: proposal.opening.existing })) : null,
-    ...[["current", "appearance.identityCurrent"], ["normalized", "appearance.identityNormalized"], ["requested", "appearance.identityRaw"]].filter(([key2]) => proposal[key2]).map(([key2, label]) => (0, import_react30.createElement)("details", { key: key2 }, (0, import_react30.createElement)("summary", null, translate(label)), (0, import_react30.createElement)("pre", { style: { whiteSpace: "pre-wrap", overflowWrap: "anywhere" } }, JSON.stringify(proposal[key2], null, 2)))),
-    proposal.message ? (0, import_react30.createElement)("details", { open: true }, (0, import_react30.createElement)("summary", null, translate("appearance.identityMessage")), (0, import_react30.createElement)("pre", { style: { whiteSpace: "pre-wrap", overflowWrap: "anywhere" } }, proposal.message)) : null,
-    proposal.error ? (0, import_react30.createElement)("p", { role: "alert" }, proposal.error) : null,
-    (0, import_react30.createElement)("small", null, "operationId: " + proposal.operationId),
-    proposal.state === "prepared" ? (0, import_react30.createElement)("button", { type: "button", onClick: (event) => action("confirm", event) }, translate("appearance.identityConfirm")) : null,
-    proposal.state === "unknown" ? (0, import_react30.createElement)("button", { type: "button", disabled: proposal.busy, onClick: (event) => action("retryOperation", event) }, translate("appearance.identityRetryOperation")) : null,
-    proposal.state === "committed" && !proposal.messagePresented && proposal.coherent ? (0, import_react30.createElement)("button", { type: "button", onClick: (event) => action("retryMessage", event) }, translate("appearance.identityRetryMessage")) : null,
-    ["prepared", "accepted", "pending", "unknown"].includes(proposal.state) ? (0, import_react30.createElement)("button", { type: "button", onClick: () => bridge?.cancel(proposal.proposalId) }, translate("appearance.close")) : null
+    (0, import_react33.createElement)("strong", null, translate("appearance.identityProposal")),
+    (0, import_react33.createElement)("p", null, translate("appearance.identityScope")),
+    (0, import_react33.createElement)("p", { role: "status" }, translate("appearance.identityState." + proposal.state)),
+    proposal.opening ? (0, import_react33.createElement)("p", null, translate("appearance.identityWorldbook", { method: proposal.opening.method, inserted: proposal.opening.inserted, existing: proposal.opening.existing })) : null,
+    ...[["current", "appearance.identityCurrent"], ["normalized", "appearance.identityNormalized"], ["requested", "appearance.identityRaw"]].filter(([key2]) => proposal[key2]).map(([key2, label]) => (0, import_react33.createElement)("details", { key: key2 }, (0, import_react33.createElement)("summary", null, translate(label)), (0, import_react33.createElement)("pre", { style: { whiteSpace: "pre-wrap", overflowWrap: "anywhere" } }, JSON.stringify(proposal[key2], null, 2)))),
+    proposal.message ? (0, import_react33.createElement)("details", { open: true }, (0, import_react33.createElement)("summary", null, translate("appearance.identityMessage")), (0, import_react33.createElement)("pre", { style: { whiteSpace: "pre-wrap", overflowWrap: "anywhere" } }, proposal.message)) : null,
+    proposal.error ? (0, import_react33.createElement)("p", { role: "alert" }, proposal.error) : null,
+    (0, import_react33.createElement)("small", null, "operationId: " + proposal.operationId),
+    proposal.state === "prepared" ? (0, import_react33.createElement)("button", { type: "button", onClick: (event) => action("confirm", event) }, translate("appearance.identityConfirm")) : null,
+    proposal.state === "unknown" ? (0, import_react33.createElement)("button", { type: "button", disabled: proposal.busy, onClick: (event) => action("retryOperation", event) }, translate("appearance.identityRetryOperation")) : null,
+    proposal.state === "committed" && !proposal.messagePresented && proposal.coherent ? (0, import_react33.createElement)("button", { type: "button", onClick: (event) => action("retryMessage", event) }, translate("appearance.identityRetryMessage")) : null,
+    ["prepared", "accepted", "pending", "unknown"].includes(proposal.state) ? (0, import_react33.createElement)("button", { type: "button", onClick: () => bridge?.cancel(proposal.proposalId) }, translate("appearance.close")) : null
   );
 }
 
@@ -54160,46 +55474,46 @@ function createDomBridge(doc, context, onProposal, onError, helperBinding) {
     if (destroyed) value.dispose();
   }, destroy };
 }
-var InteractiveCard = (0, import_react31.memo)(function InteractiveCard2({ source, enabled, disabledReason, scopeKey, context, onSend, composer, owners = [], helpers = [], helperBinding, createBinding, writeScope, writesBlocked = false, openingBinding }) {
-  const diagnosticId = (0, import_react31.useId)();
-  const frame = (0, import_react31.useRef)(null), cleanup = (0, import_react31.useRef)(() => {
-  }), generation = (0, import_react31.useRef)(0), sourceFrameRevision = (0, import_react31.useRef)(0);
-  const sourceFrameKey = (0, import_react31.useMemo)(() => ++sourceFrameRevision.current, [source]);
-  const [trustRevision, setTrustRevision] = (0, import_react31.useState)(renderingTrust.revision);
-  (0, import_react31.useEffect)(() => renderingTrust.subscribe(() => {
+var InteractiveCard = (0, import_react34.memo)(function InteractiveCard2({ source, enabled, disabledReason, scopeKey, context, onSend, composer, owners = [], helpers = [], helperBinding, createBinding, writeScope, writesBlocked = false, openingBinding }) {
+  const diagnosticId = (0, import_react34.useId)();
+  const frame = (0, import_react34.useRef)(null), cleanup = (0, import_react34.useRef)(() => {
+  }), generation = (0, import_react34.useRef)(0), sourceFrameRevision = (0, import_react34.useRef)(0);
+  const sourceFrameKey = (0, import_react34.useMemo)(() => ++sourceFrameRevision.current, [source]);
+  const [trustRevision, setTrustRevision] = (0, import_react34.useState)(renderingTrust.revision);
+  (0, import_react34.useEffect)(() => renderingTrust.subscribe(() => {
     generation.current++;
     cleanup.current();
     setTrustRevision(renderingTrust.revision());
   }), []);
-  const [viewportLayout, setViewportLayout] = (0, import_react31.useState)(false);
-  const [media, setMedia] = (0, import_react31.useState)(null);
-  const [photoError, setPhotoError] = (0, import_react31.useState)("");
-  const [error, setError] = (0, import_react31.useState)(""), [proposal, setProposal] = (0, import_react31.useState)(""), [sending, setSending] = (0, import_react31.useState)(false);
-  const [openingProposal, setOpeningProposal] = (0, import_react31.useState)(null), [openingProgress, setOpeningProgress] = (0, import_react31.useState)("");
-  const [identityProposal, setIdentityProposal] = (0, import_react31.useState)(null);
-  const openingBridge = (0, import_react31.useRef)(null), identityBridge = (0, import_react31.useRef)(null), proposalVersion = (0, import_react31.useRef)(0);
+  const [viewportLayout, setViewportLayout] = (0, import_react34.useState)(false);
+  const [media, setMedia] = (0, import_react34.useState)(null);
+  const [photoError, setPhotoError] = (0, import_react34.useState)("");
+  const [error, setError] = (0, import_react34.useState)(""), [proposal, setProposal] = (0, import_react34.useState)(""), [sending, setSending] = (0, import_react34.useState)(false);
+  const [openingProposal, setOpeningProposal] = (0, import_react34.useState)(null), [openingProgress, setOpeningProgress] = (0, import_react34.useState)("");
+  const [identityProposal, setIdentityProposal] = (0, import_react34.useState)(null);
+  const openingBridge = (0, import_react34.useRef)(null), identityBridge = (0, import_react34.useRef)(null), proposalVersion = (0, import_react34.useRef)(0);
   const replaceProposal = (value) => {
     proposalVersion.current++;
     setProposal(value);
   };
-  const [closed, setClosed] = (0, import_react31.useState)(false);
-  const [runtimeRevision, setRuntimeRevision] = (0, import_react31.useState)(0), [mvuReading, setMvuReading] = (0, import_react31.useState)(false), [mvuFailure, setMvuFailure] = (0, import_react31.useState)(false);
-  const [mvuNotice, setMvuNotice] = (0, import_react31.useState)("");
-  const retryMvu = (0, import_react31.useRef)(false);
-  (0, import_react31.useEffect)(() => {
+  const [closed, setClosed] = (0, import_react34.useState)(false);
+  const [runtimeRevision, setRuntimeRevision] = (0, import_react34.useState)(0), [mvuReading, setMvuReading] = (0, import_react34.useState)(false), [mvuFailure, setMvuFailure] = (0, import_react34.useState)(false);
+  const [mvuNotice, setMvuNotice] = (0, import_react34.useState)("");
+  const retryMvu = (0, import_react34.useRef)(false);
+  (0, import_react34.useEffect)(() => {
     if (!writesBlocked && retryMvu.current) {
       retryMvu.current = false;
       setRuntimeRevision((value) => value + 1);
     }
   }, [writesBlocked]);
-  const writePolicy = (0, import_react31.useRef)(null), revokeAccess = (0, import_react31.useRef)(() => {
+  const writePolicy = (0, import_react34.useRef)(null), revokeAccess = (0, import_react34.useRef)(() => {
   });
   const writeKey = JSON.stringify(writeScope);
   writePolicy.current = { scope: writeScope, blocked: writesBlocked, createBinding };
-  (0, import_react31.useLayoutEffect)(() => {
+  (0, import_react34.useLayoutEffect)(() => {
     revokeAccess.current();
   }, [writeKey, writesBlocked]);
-  const data3 = (0, import_react31.useMemo)(() => {
+  const data3 = (0, import_react34.useMemo)(() => {
     if (source.length > 128 * 1024) return { html: "", scripts: [], unsupported: ["Card exceeds 128K characters"] };
     try {
       const prepared = prepareCardDocument(source, owners, helpers);
@@ -54213,11 +55527,11 @@ var InteractiveCard = (0, import_react31.memo)(function InteractiveCard2({ sourc
       }
     }
   }, [source, enabled, trustRevision, JSON.stringify(owners), JSON.stringify(helpers)]);
-  const srcDoc = (0, import_react31.useMemo)(() => `<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="${CARD_CSP}"><style>body{display:flow-root;margin:0;font:14px system-ui;color:#243042;background:transparent}html{color-scheme:light dark}*{box-sizing:border-box}img{max-width:100%}button,input,select,textarea{font:inherit}button{cursor:pointer}</style></head><body>${cleanCardHtml(data3.html, { inertImages: true })}</body></html>`, [data3]);
-  const unsupportedMessage = data3.unsupported.length ? data3.unsupported.map((reason) => reason.startsWith("appearance.") ? translate(reason) : reason).join(" ") + " " + translate("appearance.cardStaticFallback") : !enabled && (data3.runs?.length || data3.scripts?.length) ? translate(disabledReason ?? "appearance.scriptsOff") : "";
+  const srcDoc = (0, import_react34.useMemo)(() => `<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="${CARD_CSP}"><style>body{display:flow-root;margin:0;font:14px system-ui;color:#243042;background:transparent}html{color-scheme:light dark}*{box-sizing:border-box}img{max-width:100%}button,input,select,textarea{font:inherit}button{cursor:pointer}</style></head><body>${cleanCardHtml(data3.html, { inertImages: true })}</body></html>`, [data3]);
+  const unsupportedMessage = data3.unsupported.length ? data3.unsupported.map((reason2) => reason2.startsWith("appearance.") ? translate(reason2) : reason2).join(" ") + " " + translate("appearance.cardStaticFallback") : !enabled && (data3.runs?.length || data3.scripts?.length) ? translate(disabledReason ?? "appearance.scriptsOff") : "";
   const visibleError = mvuFailure && writesBlocked ? "" : error;
   const diagnosticsOutside = useCardDiagnostics([unsupportedMessage, visibleError, mvuNotice, photoError].filter(Boolean), diagnosticId);
-  (0, import_react31.useLayoutEffect)(() => {
+  (0, import_react34.useLayoutEffect)(() => {
     setClosed(false);
     replaceProposal("");
     setError("");
@@ -54728,35 +56042,35 @@ var InteractiveCard = (0, import_react31.memo)(function InteractiveCard2({ sourc
       }
     }
   }
-  return (0, import_react31.createElement)(
+  return (0, import_react34.createElement)(
     "section",
     { className: "dtv-interactive-card", "data-dtv-viewport": String(viewportLayout), "data-dtv-card-instance": diagnosticId },
-    closed ? null : (0, import_react31.createElement)("iframe", { key: JSON.stringify([sourceFrameKey, scopeKey, enabled, trustRevision, owners, helpers, openingBinding, runtimeRevision]), ref: frame, title: translate("appearance.card"), sandbox: "allow-same-origin", referrerPolicy: "no-referrer", srcDoc, onLoad: load, style: { display: "block", width: "100%", boxSizing: "border-box", minWidth: 0, height: 160, maxHeight: 800, border: 0, borderRadius: 0, background: "transparent" } }),
-    mvuReading || mvuFailure && writesBlocked ? (0, import_react31.createElement)("p", { role: "status" }, translate("appearance.mvuLoading")) : null,
-    mvuFailure && !writesBlocked ? (0, import_react31.createElement)("button", { type: "button", onClick: () => setRuntimeRevision((value) => value + 1) }, translate("appearance.mvuRetry")) : null,
-    ...!diagnosticsOutside ? [unsupportedMessage, visibleError, mvuNotice, photoError].filter(Boolean).map((message) => (0, import_react31.createElement)(CardDiagnosticNotice, { key: message, message, cardId: diagnosticId })) : [],
-    media?.failed > 0 ? (0, import_react31.createElement)("small", { className: "dtv-card-media", role: "alert" }, translate("appearance.imageUnavailable")) : null,
-    openingProgress ? (0, import_react31.createElement)("p", { role: "status" }, translate("appearance.openingProgress")) : null,
-    openingProposal ? (0, import_react31.createElement)(
+    closed ? null : (0, import_react34.createElement)("iframe", { key: JSON.stringify([sourceFrameKey, scopeKey, enabled, trustRevision, owners, helpers, openingBinding, runtimeRevision]), ref: frame, title: translate("appearance.card"), sandbox: "allow-same-origin", referrerPolicy: "no-referrer", srcDoc, onLoad: load, style: { display: "block", width: "100%", boxSizing: "border-box", minWidth: 0, height: 160, maxHeight: 800, border: 0, borderRadius: 0, background: "transparent" } }),
+    mvuReading || mvuFailure && writesBlocked ? (0, import_react34.createElement)("p", { role: "status" }, translate("appearance.mvuLoading")) : null,
+    mvuFailure && !writesBlocked ? (0, import_react34.createElement)("button", { type: "button", onClick: () => setRuntimeRevision((value) => value + 1) }, translate("appearance.mvuRetry")) : null,
+    ...!diagnosticsOutside ? [unsupportedMessage, visibleError, mvuNotice, photoError].filter(Boolean).map((message) => (0, import_react34.createElement)(CardDiagnosticNotice, { key: message, message, cardId: diagnosticId })) : [],
+    media?.failed > 0 ? (0, import_react34.createElement)("small", { className: "dtv-card-media", role: "alert" }, translate("appearance.imageUnavailable")) : null,
+    openingProgress ? (0, import_react34.createElement)("p", { role: "status" }, translate("appearance.openingProgress")) : null,
+    openingProposal ? (0, import_react34.createElement)(
       "section",
       { className: "dtv-card-opening-proposal", style: { border: "1px solid currentColor", padding: 10, marginTop: 8 } },
-      (0, import_react31.createElement)("strong", null, translate("appearance.openingProposal")),
-      (0, import_react31.createElement)("p", null, translate("appearance.openingScope")),
-      (0, import_react31.createElement)("details", null, (0, import_react31.createElement)("summary", null, translate("appearance.openingEntries", { count: openingProposal.entryCount })), ...openingProposal.entries.map((entry, index) => (0, import_react31.createElement)("article", { key: index }, (0, import_react31.createElement)("strong", null, entry.name), (0, import_react31.createElement)("pre", { style: { whiteSpace: "pre-wrap", overflowWrap: "anywhere" } }, entry.content)))),
-      openingProposal.error ? (0, import_react31.createElement)("p", { role: "alert" }, openingProposal.error) : null,
-      (0, import_react31.createElement)("button", { type: "button", disabled: openingProposal.busy, onClick: (event) => {
+      (0, import_react34.createElement)("strong", null, translate("appearance.openingProposal")),
+      (0, import_react34.createElement)("p", null, translate("appearance.openingScope")),
+      (0, import_react34.createElement)("details", null, (0, import_react34.createElement)("summary", null, translate("appearance.openingEntries", { count: openingProposal.entryCount })), ...openingProposal.entries.map((entry, index) => (0, import_react34.createElement)("article", { key: index }, (0, import_react34.createElement)("strong", null, entry.name), (0, import_react34.createElement)("pre", { style: { whiteSpace: "pre-wrap", overflowWrap: "anywhere" } }, entry.content)))),
+      openingProposal.error ? (0, import_react34.createElement)("p", { role: "alert" }, openingProposal.error) : null,
+      (0, import_react34.createElement)("button", { type: "button", disabled: openingProposal.busy, onClick: (event) => {
         if (event.isTrusted !== true) return;
         openingBridge.current?.confirm(openingProposal.proposalId, { trusted: true }).catch((error2) => setError(error2.message));
       } }, translate("appearance.openingConfirm")),
-      (0, import_react31.createElement)("button", { type: "button", disabled: openingProposal.busy, onClick: () => openingBridge.current?.cancel() }, translate("appearance.close"))
+      (0, import_react34.createElement)("button", { type: "button", disabled: openingProposal.busy, onClick: () => openingBridge.current?.cancel() }, translate("appearance.close"))
     ) : null,
-    (0, import_react31.createElement)(IdentityActionProposal, { proposal: identityProposal, bridge: identityBridge.current, onError: setError }),
-    proposal ? (0, import_react31.createElement)(
+    (0, import_react34.createElement)(IdentityActionProposal, { proposal: identityProposal, bridge: identityBridge.current, onError: setError }),
+    proposal ? (0, import_react34.createElement)(
       "div",
       { className: "dtv-card-proposal", style: { border: "1px solid currentColor", padding: 10, marginTop: 8 } },
-      (0, import_react31.createElement)("strong", null, translate("appearance.proposed")),
-      (0, import_react31.createElement)("p", null, proposal),
-      (0, import_react31.createElement)("button", { type: "button", disabled: !onSend || sending, onClick: async (event) => {
+      (0, import_react34.createElement)("strong", null, translate("appearance.proposed")),
+      (0, import_react34.createElement)("p", null, proposal),
+      (0, import_react34.createElement)("button", { type: "button", disabled: !onSend || sending, onClick: async (event) => {
         if (event.isTrusted !== true) return;
         const revision = proposalVersion.current;
         setSending(true);
@@ -54769,38 +56083,38 @@ var InteractiveCard = (0, import_react31.memo)(function InteractiveCard2({ sourc
           setSending(false);
         }
       } }, translate("appearance.sendProposal")),
-      (0, import_react31.createElement)("button", { type: "button", onClick: () => replaceProposal("") }, translate("appearance.close"))
+      (0, import_react34.createElement)("button", { type: "button", onClick: () => replaceProposal("") }, translate("appearance.close"))
     ) : null
   );
 });
-var MessageContent = (0, import_react31.memo)(function MessageContent2({ text: text3, ...props }) {
-  return (0, import_react31.createElement)("div", { className: "dtv-play-rich" }, ...splitCards(text3).map((part, index) => part.html ? (0, import_react31.createElement)(InteractiveCard, { key: index, source: part.html, ...props, scopeKey: JSON.stringify([props.scopeKey, index]) }) : !part.text.trim() ? null : (0, import_react31.createElement)(RichText, { key: index, text: part.text })));
+var MessageContent = (0, import_react34.memo)(function MessageContent2({ text: text3, ...props }) {
+  return (0, import_react34.createElement)("div", { className: "dtv-play-rich" }, ...splitCards(text3).map((part, index) => part.html ? (0, import_react34.createElement)(InteractiveCard, { key: index, source: part.html, ...props, scopeKey: JSON.stringify([props.scopeKey, index]) }) : !part.text.trim() ? null : (0, import_react34.createElement)(RichText, { key: index, text: part.text })));
 });
 
 // packages/client/src/play/presentation.js
-var Presentation = (0, import_react32.createContext)(null);
+var Presentation = (0, import_react35.createContext)(null);
 function ConversationPresentation({ state, playthrough, playClient, sessionId, disabled, busy: busy2, changed, composer, sendMessage, children }) {
-  return (0, import_react32.createElement)(Presentation.Provider, { value: { state, playthrough, playClient, sessionId, disabled, busy: busy2, changed, composer, sendMessage } }, children);
+  return (0, import_react35.createElement)(Presentation.Provider, { value: { state, playthrough, playClient, sessionId, disabled, busy: busy2, changed, composer, sendMessage } }, children);
 }
 function messageAvatarKey(turn, role2, index = 0) {
   return role2 === "user" ? `${turn.id}:user` : `${turn.id}:${turn.variant?.id ?? "live"}:assistant:${index}`;
 }
 function MessageBubble({ text: text3, role: role2 = "assistant", messageKey, editable = true, streaming = false, bindingPending = false, variableScope, initialBinding = false, greetingBinding = false }) {
-  const context = (0, import_react32.useContext)(Presentation);
+  const context = (0, import_react35.useContext)(Presentation);
   const settings = useConversationDisplaySettings();
   const coordinate = { playthrough: context?.playthrough, sessionId: context?.sessionId, characterId: context?.state?.display?.bindings?.characterId, timeline: context?.state?.timeline, turns: context?.state?.turns, greetingIndex: context?.state?.greeting?.index };
   const messageScope = variableScope && context?.playthrough?.id ? { ...variableScope, playthroughId: context.playthrough.id } : null;
   const boundScope = messageScope ?? ((greetingBinding || initialBinding) && !context?.disabled ? context?.state?.greetingVariableScope ?? greetingCardScope(coordinate) : null);
   const writeScope = messageScope ?? (initialBinding && !context?.disabled && !context?.busy ? initialCardScope(coordinate) : null);
-  const latest = (0, import_react32.useRef)(context);
+  const latest = (0, import_react35.useRef)(context);
   latest.current = context;
-  const [editing, setEditing] = (0, import_react32.useState)(false);
-  const [avatar, setAvatar] = (0, import_react32.useState)(null);
-  const [failedImage, setFailedImage] = (0, import_react32.useState)(null);
-  const [scope, setScope] = (0, import_react32.useState)("message");
-  const [busy2, setBusy] = (0, import_react32.useState)(false);
-  const [error, setError] = (0, import_react32.useState)("");
-  (0, import_react32.useEffect)(() => {
+  const [editing, setEditing] = (0, import_react35.useState)(false);
+  const [avatar, setAvatar] = (0, import_react35.useState)(null);
+  const [failedImage, setFailedImage] = (0, import_react35.useState)(null);
+  const [scope, setScope] = (0, import_react35.useState)("message");
+  const [busy2, setBusy] = (0, import_react35.useState)(false);
+  const [error, setError] = (0, import_react35.useState)("");
+  (0, import_react35.useEffect)(() => {
     setEditing(false);
     setError("");
   }, [context?.playthrough?.id, messageKey]);
@@ -54819,21 +56133,21 @@ function MessageBubble({ text: text3, role: role2 = "assistant", messageKey, edi
       await updateTimeline(context.playClient, context.playthrough, (timeline) => editAvatar(timeline, { role: role2, key: messageKey, scope: action, avatar }));
       context.changed?.();
       setEditing(false);
-    } catch (reason) {
-      setError(reason.message);
+    } catch (reason2) {
+      setError(reason2.message);
     } finally {
       setBusy(false);
     }
   }
   const name2 = context?.state?.display?.macros?.[role2 === "user" ? "user" : "character"] ?? (role2 === "user" ? "User" : "Assistant");
-  const textBubbleStyle = (0, import_react32.useMemo)(() => messageBubbleStyle(settings.bubbleStyle, role2), [settings.bubbleStyle, role2]);
+  const textBubbleStyle = (0, import_react35.useMemo)(() => messageBubbleStyle(settings.bubbleStyle, role2), [settings.bubbleStyle, role2]);
   const display = context?.state?.display;
-  const owners = (0, import_react32.useMemo)(() => [display?.globalRenderingOwner, ...Object.entries(display?.bindings ?? {}).filter(([, id]) => typeof id === "string" && id).map(([kind, id]) => `${kind === "characterId" ? "character" : "preset"}:${id}`)].filter(Boolean), [display]);
-  const helpers = (0, import_react32.useMemo)(() => (display?.renderingSources ?? []).filter((item) => item.kind === "helper"), [display]);
+  const owners = (0, import_react35.useMemo)(() => [display?.globalRenderingOwner, ...Object.entries(display?.bindings ?? {}).filter(([, id]) => typeof id === "string" && id).map(([kind, id]) => `${kind === "characterId" ? "character" : "preset"}:${id}`)].filter(Boolean), [display]);
+  const helpers = (0, import_react35.useMemo)(() => (display?.renderingSources ?? []).filter((item) => item.kind === "helper"), [display]);
   const scopeKey = JSON.stringify([context?.playthrough?.id, context?.sessionId, messageKey, boundScope]);
   const writeKey = JSON.stringify(writeScope);
-  const cardContext = (0, import_react32.useMemo)(() => ({ version: 1, role: role2, userName: display?.macros?.user ?? "User", characterName: display?.macros?.character ?? "Assistant", boundGreeting: greetingBinding ? boundGreetingView({ state: context?.state, scope: boundScope, disabled: context?.disabled }) : null }), [scopeKey, role2, display, context?.state?.greeting, greetingBinding, context?.disabled]);
-  const content = (0, import_react32.useMemo)(() => (0, import_react32.createElement)(MessageContent, {
+  const cardContext = (0, import_react35.useMemo)(() => ({ version: 1, role: role2, userName: display?.macros?.user ?? "User", characterName: display?.macros?.character ?? "Assistant", boundGreeting: greetingBinding ? boundGreetingView({ state: context?.state, scope: boundScope, disabled: context?.disabled }) : null }), [scopeKey, role2, display, context?.state?.greeting, greetingBinding, context?.disabled]);
+  const content = (0, import_react35.useMemo)(() => (0, import_react35.createElement)(MessageContent, {
     text: text3,
     writeScope,
     writesBlocked: context?.busy === true,
@@ -54853,27 +56167,27 @@ function MessageBubble({ text: text3, role: role2 = "assistant", messageKey, edi
       current4.changed?.();
     }
   }), [text3, scopeKey, writeKey, context?.busy, disabled, context?.composer, context?.playClient, owners, helpers, cardContext, settings.interactiveCards, context?.disabled, streaming, bindingPending]);
-  return (0, import_react32.createElement)(
+  return (0, import_react35.createElement)(
     MessageRow,
     {
       role: role2,
       className: `dtv-message dtv-message-${role2}`,
-      avatar: (0, import_react32.createElement)(
+      avatar: (0, import_react35.createElement)(
         "button",
         { className: "dtv-message-avatar", type: "button", disabled, title: translate("appearance.editAvatar"), "aria-label": `${translate("appearance.editAvatar")} \xB7 ${name2}`, style: { ...messageAvatarStyle, cursor: disabled ? "default" : "pointer" }, onClick: () => {
           setAvatar(image?.startsWith("data:") ? image : null);
           setEditing(true);
         } },
-        image && failedImage !== image ? (0, import_react32.createElement)("img", { src: image, alt: name2, width: 42, height: 42, style: { objectFit: "cover" }, onError: () => setFailedImage(image) }) : name2.slice(0, 1)
+        image && failedImage !== image ? (0, import_react35.createElement)("img", { src: image, alt: name2, width: 42, height: 42, style: { objectFit: "cover" }, onError: () => setFailedImage(image) }) : name2.slice(0, 1)
       )
     },
-    (0, import_react32.createElement)(CardDiagnosticBoundary, null, (0, import_react32.createElement)(
+    (0, import_react35.createElement)(CardDiagnosticBoundary, null, (0, import_react35.createElement)(
       "div",
       { className: `dtv-play-chat-bubble dtv-play-chat-${role2}`, style: textBubbleStyle },
-      (0, import_react32.createElement)("div", { style: { textAlign: role2 === "user" ? "right" : "left", font: "600 11px system-ui", opacity: 0.65, marginBottom: 6 } }, name2),
+      (0, import_react35.createElement)("div", { style: { textAlign: role2 === "user" ? "right" : "left", font: "600 11px system-ui", opacity: 0.65, marginBottom: 6 } }, name2),
       content
     )),
-    editing ? (0, import_react32.createElement)(
+    editing ? (0, import_react35.createElement)(
       "dialog",
       { className: "dtv-avatar-dialog", ref: (element) => {
         if (element && !element.open) element.showModal();
@@ -54883,18 +56197,18 @@ function MessageBubble({ text: text3, role: role2 = "assistant", messageKey, edi
       }, role: "dialog", "aria-modal": true, "aria-label": translate("appearance.editAvatar"), style: { position: "fixed", inset: 0, width: "100vw", height: "100vh", maxWidth: "none", maxHeight: "none", margin: 0, border: 0, boxSizing: "border-box", zIndex: 2147483500, background: "#0008", display: "grid", placeItems: "center" }, onKeyDown: (event) => {
         if (event.key === "Escape" && !busy2) setEditing(false);
       } },
-      (0, import_react32.createElement)(
+      (0, import_react35.createElement)(
         "div",
         { style: { width: "min(420px,90vw)", maxHeight: "85vh", overflow: "auto", padding: 22, borderRadius: 16, background: "var(--dsw-alias-bg-base,#fff)", color: "var(--dsw-alias-label-primary,#222)", display: "grid", gap: 12 } },
-        (0, import_react32.createElement)("h3", null, translate("appearance.editAvatar")),
-        (0, import_react32.createElement)("p", null, translate("appearance.avatarScopeHint")),
-        (0, import_react32.createElement)(AvatarInput, { value: avatar, onChange: setAvatar, disabled: busy2 }),
-        (0, import_react32.createElement)("select", { "aria-label": translate("appearance.scope"), value: scope, disabled: busy2, onChange: (event) => setScope(event.target.value) }, (0, import_react32.createElement)("option", { value: "message" }, translate("appearance.single")), (0, import_react32.createElement)("option", { value: "playthrough" }, translate(role2 === "user" ? "appearance.allUsers" : "appearance.allCharacters"))),
-        (0, import_react32.createElement)("button", { type: "button", disabled: busy2 || !avatar, onClick: () => save() }, translate("appearance.apply")),
-        (0, import_react32.createElement)("button", { type: "button", disabled: busy2, onClick: () => save("reset-message") }, translate("appearance.resetMessage")),
-        (0, import_react32.createElement)("button", { type: "button", disabled: busy2, onClick: () => save("reset-playthrough") }, translate("appearance.resetPlaythrough")),
-        (0, import_react32.createElement)("button", { type: "button", disabled: busy2, onClick: () => setEditing(false) }, translate("appearance.close")),
-        error ? (0, import_react32.createElement)("p", { role: "alert" }, error) : null
+        (0, import_react35.createElement)("h3", null, translate("appearance.editAvatar")),
+        (0, import_react35.createElement)("p", null, translate("appearance.avatarScopeHint")),
+        (0, import_react35.createElement)(AvatarInput, { value: avatar, onChange: setAvatar, disabled: busy2 }),
+        (0, import_react35.createElement)("select", { "aria-label": translate("appearance.scope"), value: scope, disabled: busy2, onChange: (event) => setScope(event.target.value) }, (0, import_react35.createElement)("option", { value: "message" }, translate("appearance.single")), (0, import_react35.createElement)("option", { value: "playthrough" }, translate(role2 === "user" ? "appearance.allUsers" : "appearance.allCharacters"))),
+        (0, import_react35.createElement)("button", { type: "button", disabled: busy2 || !avatar, onClick: () => save() }, translate("appearance.apply")),
+        (0, import_react35.createElement)("button", { type: "button", disabled: busy2, onClick: () => save("reset-message") }, translate("appearance.resetMessage")),
+        (0, import_react35.createElement)("button", { type: "button", disabled: busy2, onClick: () => save("reset-playthrough") }, translate("appearance.resetPlaythrough")),
+        (0, import_react35.createElement)("button", { type: "button", disabled: busy2, onClick: () => setEditing(false) }, translate("appearance.close")),
+        error ? (0, import_react35.createElement)("p", { role: "alert" }, error) : null
       )
     ) : null
   );
@@ -54904,7 +56218,7 @@ function characterAvatarUrl(id) {
 }
 
 // packages/client/src/play/chat.js
-var import_react35 = require("react");
+var import_react38 = require("react");
 
 // packages/client/src/play/chat-model.js
 function normalizedPath2(value) {
@@ -55213,9 +56527,9 @@ function adjacentGreetingIndex(greeting, direction) {
 function repairStoppedLeaf(timeline, messageState, sessionId) {
   const stopped = messageState.stoppedRequest;
   if (!stopped) return { timeline, changed: false };
-  const path3 = activeTimelineEntries(timeline);
-  const leaf = path3.at(-1);
-  const previous = path3.at(-2);
+  const path4 = activeTimelineEntries(timeline);
+  const leaf = path4.at(-1);
+  const previous = path4.at(-2);
   if (!leaf || leaf.node.kind !== "qa" || leaf.node.variants.length !== 1 || leaf.variant.sessionId !== sessionId || leaf.variant.startEventId !== stopped.userEventId || leaf.variant.endEventId <= stopped.userEventId || leaf.variant.endEventId >= stopped.turnEndEventId || previous && previous.variant.sessionId !== sessionId || (timeline.nodes ?? []).some((node) => node.parentVariantId === leaf.variant.id)) return { timeline, changed: false };
   const reply = messageState.messages?.find((message) => message.seq === leaf.variant.endEventId);
   const hasBody = Array.isArray(reply?.content) ? reply.content.some((block) => block.type === "text" && block.text?.trim()) : Boolean((reply?.text ?? "").trim());
@@ -55372,10 +56686,10 @@ function createTurnReconciler(client) {
 }
 
 // packages/client/src/i18n/use-ui-settings.js
-var import_react33 = require("react");
+var import_react36 = require("react");
 function useClientUiSettings() {
-  const [settings, setSettings] = (0, import_react33.useState)(getClientUiSettings);
-  (0, import_react33.useEffect)(() => {
+  const [settings, setSettings] = (0, import_react36.useState)(getClientUiSettings);
+  (0, import_react36.useEffect)(() => {
     const refresh = () => setSettings(getClientUiSettings());
     window.addEventListener(CLIENT_UI_SETTINGS_EVENT, refresh);
     refresh();
@@ -55411,15 +56725,15 @@ function latestTurnFailureDetail(chat) {
 }
 
 // packages/client/src/play/card-composer-hook.js
-var import_react34 = require("react");
+var import_react37 = require("react");
 function useCardComposer({ sessionId, useInput, inputActions, active, blocked = false, send, onPending }) {
   const state = useInput?.((value) => value) ?? null;
-  const latest = (0, import_react34.useRef)(null);
+  const latest = (0, import_react37.useRef)(null);
   latest.current = { sessionId, state, active, blocked, send, onPending };
-  const [pending2, setPending] = (0, import_react34.useState)(false);
-  const life = (0, import_react34.useRef)(null), request2 = (0, import_react34.useRef)(null);
-  const owner = (0, import_react34.useMemo)(() => ({ sessionId }), [sessionId, inputActions]);
-  (0, import_react34.useLayoutEffect)(() => {
+  const [pending2, setPending] = (0, import_react37.useState)(false);
+  const life = (0, import_react37.useRef)(null), request2 = (0, import_react37.useRef)(null);
+  const owner = (0, import_react37.useMemo)(() => ({ sessionId }), [sessionId, inputActions]);
+  (0, import_react37.useLayoutEffect)(() => {
     life.current = owner;
     return () => {
       if (life.current === owner) life.current = null;
@@ -55429,7 +56743,7 @@ function useCardComposer({ sessionId, useInput, inputActions, active, blocked = 
       }
     };
   }, [owner]);
-  const adapter = (0, import_react34.useMemo)(() => !inputActions ? null : createComposerAdapter({
+  const adapter = (0, import_react37.useMemo)(() => !inputActions ? null : createComposerAdapter({
     inputActions,
     getState: () => latest.current.state,
     isCurrent: () => life.current === owner && latest.current.sessionId === sessionId && latest.current.active === true,
@@ -55455,11 +56769,11 @@ function useCardComposer({ sessionId, useInput, inputActions, active, blocked = 
 }
 
 // packages/client/src/play/chat.js
-var h30 = createLocalizedElement(import_react35.createElement);
+var h33 = createLocalizedElement(import_react38.createElement);
 var turnReconcilers = /* @__PURE__ */ new WeakMap();
 var chatSnapshots = /* @__PURE__ */ new WeakMap();
 var MAX_CACHED_PLAYTHROUGHS = 32;
-var css7 = `
+var css8 = `
 ${mathStyles("[data-dtv-rich-text]")}
 .dtv-play-chat{height:100%;min-height:0;box-sizing:border-box;overflow-x:hidden;overflow-y:auto;padding:22px max(12px,calc((100% - var(--dsh-composer-card-max-width,780px) - 104px)/2)) 36px;color:var(--dsw-alias-label-primary)}
 /* Scope the public composer clearance token to the Session showing Tavern.
@@ -55482,7 +56796,7 @@ ${mathStyles("[data-dtv-rich-text]")}
 .dtv-play-rich>:first-child{margin-top:0}.dtv-play-rich>:last-child{margin-bottom:0}.dtv-play-rich p,.dtv-play-rich ul,.dtv-play-rich ol,.dtv-play-rich blockquote,.dtv-play-rich pre,.dtv-play-rich table{margin:0 0 .85em}.dtv-play-rich ul,.dtv-play-rich ol{padding-left:1.5em}.dtv-play-rich blockquote{padding-left:12px;border-left:3px solid var(--dsw-alias-border-secondary,var(--dsw-specific-divider));color:var(--dsw-alias-label-secondary)}.dtv-play-rich pre{max-width:100%;overflow:auto;padding:11px 12px;border-radius:9px;background:var(--dsw-alias-markdown-code-block,var(--dsw-alias-bg-base));white-space:pre}.dtv-play-rich code{font-family:var(--ds-font-family-code,ui-monospace,monospace);font-size:.92em}.dtv-play-rich :not(pre)>code{padding:.12em .35em;border-radius:5px;background:var(--dsw-alias-markdown-code-inline,var(--dsw-alias-bg-base))}.dtv-play-rich table{display:block;max-width:100%;overflow:auto;border-collapse:collapse}.dtv-play-rich th,.dtv-play-rich td{padding:6px 9px;border:1px solid var(--dsw-alias-border-l2)}.dtv-play-rich img,.dtv-play-rich video{max-width:100%;height:auto}.dtv-play-rich a{color:var(--dsw-alias-state-business-primary);text-decoration:underline}.dtv-play-rich hr{border:0;border-top:1px solid var(--dsw-alias-border-l2)}
 `;
 function installPlayChatStyles() {
-  installTavernStyle(`${PLUGIN_ID}-play-chat`, css7);
+  installTavernStyle(`${PLUGIN_ID}-play-chat`, css8);
 }
 function adoptedSessionIds(timeline, currentSessionId) {
   const ids = /* @__PURE__ */ new Set([currentSessionId]);
@@ -55669,20 +56983,20 @@ function applyTurnDisplayRegex(turn, display, { userDepth, assistantDepth } = {}
   };
 }
 function Greeting({ greeting, busy: busy2, change, locked = false, footer = null }) {
-  return h30(
+  return h33(
     "div",
     { className: "dtv-play-chat-row" },
-    greeting === null ? h30("div", { className: "dtv-play-greeting dtv-play-greeting-empty", "aria-hidden": true }) : h30(
+    greeting === null ? h33("div", { className: "dtv-play-greeting dtv-play-greeting-empty", "aria-hidden": true }) : h33(
       "div",
       {
         className: "dtv-play-greeting",
         "data-locked": locked
       },
-      h30(MessageBubble, { greetingBinding: true, initialBinding: !locked, messageKey: `greeting:${greeting.index ?? 0}`, text: greeting.text }),
-      locked ? null : h30(MessageRow, null, h30(
+      h33(MessageBubble, { greetingBinding: true, initialBinding: !locked, messageKey: `greeting:${greeting.index ?? 0}`, text: greeting.text }),
+      locked ? null : h33(MessageRow, null, h33(
         "div",
         { className: "dtv-play-greeting-navigation" },
-        h30("button", {
+        h33("button", {
           type: "button",
           className: "dtv-play-greeting-button",
           disabled: busy2 || adjacentGreetingIndex(greeting, "previous") === null,
@@ -55690,7 +57004,7 @@ function Greeting({ greeting, busy: busy2, change, locked = false, footer = null
           "aria-label": uiMessage("play.chat.previousGreeting"),
           onClick: () => change("previous")
         }, "\u2039"),
-        h30("button", {
+        h33("button", {
           type: "button",
           className: "dtv-play-greeting-button",
           disabled: busy2 || adjacentGreetingIndex(greeting, "next") === null,
@@ -55700,7 +57014,7 @@ function Greeting({ greeting, busy: busy2, change, locked = false, footer = null
         }, "\u203A")
       ))
     ),
-    footer === null ? null : h30(MessageRow, null, footer)
+    footer === null ? null : h33(MessageRow, null, footer)
   );
 }
 function turnHasDurableQaActions(turn) {
@@ -55722,12 +57036,12 @@ function Turn({ turn, hideUser = false, swipePending = false, stoppedRequest, ..
   if (!turnHasVisibleRpContent(turn)) return null;
   const durableQa = turnHasDurableQaActions(turn);
   const assistantTexts = swipePending ? [] : Array.isArray(turn.assistantTexts) ? turn.assistantTexts : turn.assistantText === "" ? [] : [turn.assistantText];
-  return h30(
+  return h33(
     "div",
     { className: "dtv-play-chat-row" },
-    turn.importLast === true ? h30("p", { className: "dtv-play-import-last" }, uiMessage("play.import.lastQa")) : null,
-    hideUser || turn.userText === "" ? null : h30(MessageBubble, { role: "user", variableScope: messageVariableScope(turn), messageKey: messageAvatarKey(turn, "user"), editable: durableQa || turn.imported === true, text: turn.userText }),
-    ...assistantTexts.map((text3, index) => h30(MessageBubble, {
+    turn.importLast === true ? h33("p", { className: "dtv-play-import-last" }, uiMessage("play.import.lastQa")) : null,
+    hideUser || turn.userText === "" ? null : h33(MessageBubble, { role: "user", variableScope: messageVariableScope(turn), messageKey: messageAvatarKey(turn, "user"), editable: durableQa || turn.imported === true, text: turn.userText }),
+    ...assistantTexts.map((text3, index) => h33(MessageBubble, {
       key: `assistant-${index}`,
       variableScope: messageVariableScope(turn),
       messageKey: messageAvatarKey(turn, "assistant", index),
@@ -55737,13 +57051,13 @@ function Turn({ turn, hideUser = false, swipePending = false, stoppedRequest, ..
       className: "dtv-play-chat-bubble dtv-play-chat-assistant dtv-play-rich",
       text: text3
     })),
-    (swipePending || turn.running === true) && assistantTexts.length === 0 ? h30(MessageRow, null, h30("p", { className: "dtv-play-chat-running" }, uiMessage("play.chat.thinking"))) : null,
-    durableQa ? h30(MessageRow, null, h30(PlayTurnActions, {
+    (swipePending || turn.running === true) && assistantTexts.length === 0 ? h33(MessageRow, null, h33("p", { className: "dtv-play-chat-running" }, uiMessage("play.chat.thinking"))) : null,
+    durableQa ? h33(MessageRow, null, h33(PlayTurnActions, {
       turn,
       ...actionProps,
       running: actionProps.running === true || swipePending,
       pendingVariant: swipePending
-    })) : stoppedRequest ? h30(MessageRow, null, h30(StoppedRequestActions, { ...actionProps, request: stoppedRequest, nodeId: turn.id })) : null
+    })) : stoppedRequest ? h33(MessageRow, null, h33(StoppedRequestActions, { ...actionProps, request: stoppedRequest, nodeId: turn.id })) : null
   );
 }
 function ImportControls({
@@ -55754,8 +57068,8 @@ function ImportControls({
   changed,
   onError
 }) {
-  const input = (0, import_react35.useRef)(null);
-  const [busy2, setBusy] = (0, import_react35.useState)(false);
+  const input = (0, import_react38.useRef)(null);
+  const [busy2, setBusy] = (0, import_react38.useState)(false);
   if (locked) return null;
   const choose = () => {
     if (!busy2) input.current?.click();
@@ -55769,9 +57083,9 @@ function ImportControls({
     try {
       await bindPlaythroughImport(playClient, playthrough, file);
       changed();
-    } catch (reason) {
-      announceImportFailure(reason);
-      onError(reason instanceof Error ? reason.message : String(reason));
+    } catch (reason2) {
+      announceImportFailure(reason2);
+      onError(reason2 instanceof Error ? reason2.message : String(reason2));
     } finally {
       setBusy(false);
     }
@@ -55783,29 +57097,29 @@ function ImportControls({
     try {
       await unbindPlaythroughImport(playClient, playthrough);
       changed();
-    } catch (reason) {
-      onError(reason instanceof Error ? reason.message : String(reason));
+    } catch (reason2) {
+      onError(reason2 instanceof Error ? reason2.message : String(reason2));
     } finally {
       setBusy(false);
     }
   };
-  return h30(
+  return h33(
     "div",
     { className: "dtv-play-import-controls" },
-    binding === null ? null : h30("p", { className: "dtv-play-import-bound" }, uiMessage("play.import.bound")),
-    h30("button", {
+    binding === null ? null : h33("p", { className: "dtv-play-import-bound" }, uiMessage("play.import.bound")),
+    h33("button", {
       type: "button",
       className: "dtv-play-import-button",
       disabled: busy2,
       onClick: choose
     }, binding === null ? uiMessage("play.import.bind") : uiMessage("play.import.replace")),
-    binding === null ? null : h30("button", {
+    binding === null ? null : h33("button", {
       type: "button",
       className: "dtv-play-import-button",
       disabled: busy2,
       onClick: unbind
     }, uiMessage("play.import.unbind")),
-    h30("input", {
+    h33("input", {
       ref: input,
       hidden: true,
       type: "file",
@@ -55874,7 +57188,7 @@ function ChatFrame({
     liveTurns[index] = applyTurnDisplayRegex(turn, state.display, { userDepth, assistantDepth });
   }
   const importLocked = !interactive || state.importMutable !== true || running || latestUserNodeSeq(liveNodes) >= 0 || liveTurns.length > 0;
-  const importControls = !interactive ? null : h30(ImportControls, {
+  const importControls = !interactive ? null : h33(ImportControls, {
     playClient,
     playthrough,
     binding: state.importBinding,
@@ -55887,22 +57201,22 @@ function ChatFrame({
     latestUserSeq: latestUserNodeSeq(liveNodes),
     running
   });
-  return h30(ConversationPresentation, { state, playthrough, playClient, sessionId: currentSessionId, disabled: !interactive, busy: running, changed, composer: interactive ? composer : null }, h30("div", {
+  return h33(ConversationPresentation, { state, playthrough, playClient, sessionId: currentSessionId, disabled: !interactive, busy: running, changed, composer: interactive ? composer : null }, h33("div", {
     className: "dtv-play-chat-frame",
     "data-phase": phase,
     "data-direction": direction,
     onAnimationEnd: transitionEnded
-  }, h30(
+  }, h33(
     "div",
     { className: "dtv-play-chat-list" },
-    state.greeting === null && state.importBinding !== null ? null : h30(Greeting, {
+    state.greeting === null && state.importBinding !== null ? null : h33(Greeting, {
       greeting: state.greeting,
       busy: greetingBusy,
       change: changeGreeting,
       locked: greetingLocked,
       footer: state.importBinding === null ? importControls : null
     }),
-    ...state.turns.map((turn) => h30(Turn, {
+    ...state.turns.map((turn) => h33(Turn, {
       key: turn.id,
       turn,
       playthrough,
@@ -55916,7 +57230,7 @@ function ChatFrame({
       swipePending: pendingSwipe2?.nodeId === turn.id
     })),
     state.importBinding === null ? null : importControls,
-    ...liveTurns.map((turn) => h30(Turn, {
+    ...liveTurns.map((turn) => h33(Turn, {
       key: turn.id,
       turn,
       stoppedRequest: turn.id === `live-${state.stoppedRequest?.userEventId}` ? { ...state.stoppedRequest, sessionId: currentSessionId } : null,
@@ -55929,8 +57243,8 @@ function ChatFrame({
       onError,
       onSwipePending
     })),
-    state.greeting === null && state.turns.length === 0 && liveTurns.length === 0 && !running ? h30("p", { className: "dtv-play-chat-status" }, uiMessage("play.chat.empty")) : null,
-    liveTurns.length === 0 && running && current4 ? h30("p", { className: "dtv-play-chat-running" }, uiMessage("play.chat.thinking")) : null
+    state.greeting === null && state.turns.length === 0 && liveTurns.length === 0 && !running ? h33("p", { className: "dtv-play-chat-status" }, uiMessage("play.chat.empty")) : null,
+    liveTurns.length === 0 && running && current4 ? h33("p", { className: "dtv-play-chat-running" }, uiMessage("play.chat.thinking")) : null
   )));
 }
 function swipeTransitionBoundary(transition) {
@@ -55962,16 +57276,16 @@ function TargetedSwipeTransition({
     onChanged: changed,
     onError
   };
-  const renderSuffix = (turns, start, phase) => h30("div", {
+  const renderSuffix = (turns, start, phase) => h33("div", {
     key: `${phase}:${transition.nodeId}`,
     className: "dtv-play-chat-frame",
     "data-phase": phase,
     "data-direction": transition.direction,
     onAnimationEnd: phase === "incoming" ? transitionEnded : void 0
-  }, h30(
+  }, h33(
     "div",
     { className: "dtv-play-chat-suffix-list" },
-    ...turns.slice(start).map((turn, index) => h30(Turn, {
+    ...turns.slice(start).map((turn, index) => h33(Turn, {
       key: turn.id,
       turn,
       hideUser: index === 0,
@@ -55979,31 +57293,31 @@ function TargetedSwipeTransition({
     }))
   ));
   const target = incomingState.turns[incomingIndex];
-  return h30(ConversationPresentation, { state: incomingState, playthrough, playClient, sessionId: transition.to.sessionId, disabled: true, changed }, h30(
+  return h33(ConversationPresentation, { state: incomingState, playthrough, playClient, sessionId: transition.to.sessionId, disabled: true, changed }, h33(
     "div",
     { className: "dtv-play-chat-list" },
-    incomingState.greeting === null && incomingState.importBinding !== null ? null : h30(Greeting, {
+    incomingState.greeting === null && incomingState.importBinding !== null ? null : h33(Greeting, {
       greeting: incomingState.greeting,
       busy: greetingBusy,
       change: changeGreeting,
       locked: true
     }),
-    ...incomingState.turns.slice(0, incomingIndex).map((turn) => h30(Turn, {
+    ...incomingState.turns.slice(0, incomingIndex).map((turn) => h33(Turn, {
       key: turn.id,
       turn,
       ...actionProps
     })),
-    h30(
+    h33(
       "div",
       { className: "dtv-play-chat-target" },
-      target.userText === "" ? null : h30(MessageBubble, {
+      target.userText === "" ? null : h33(MessageBubble, {
         role: "user",
         variableScope: messageVariableScope(target),
         messageKey: messageAvatarKey(target, "user"),
         className: "dtv-play-chat-bubble dtv-play-chat-user dtv-play-rich",
         text: target.userText
       }),
-      h30(
+      h33(
         "div",
         { className: "dtv-play-chat-suffix" },
         renderSuffix(outgoingState.turns, outgoingIndex, "outgoing"),
@@ -56013,30 +57327,30 @@ function TargetedSwipeTransition({
   ));
 }
 function ChatFailureNotice({ detail, noticeKey = "" }) {
-  const [notice, setNotice] = (0, import_react35.useState)(() => ({ detail, noticeKey, collapsed: false }));
+  const [notice, setNotice] = (0, import_react38.useState)(() => ({ detail, noticeKey, collapsed: false }));
   const current4 = notice.detail === detail && notice.noticeKey === noticeKey;
   if (!current4) setNotice({ detail, noticeKey, collapsed: false });
   const collapsed = current4 && notice.collapsed;
-  return detail !== null ? h30(
+  return detail !== null ? h33(
     "div",
     {
       className: "dtv-play-chat-status dtv-play-chat-failure",
       "data-error": true,
       role: collapsed ? "status" : "alert"
     },
-    h30(
+    h33(
       "div",
       { className: "dtv-play-chat-failure-heading" },
-      h30("strong", null, uiMessage("play.chat.failure")),
-      h30("button", {
+      h33("strong", null, uiMessage("play.chat.failure")),
+      h33("button", {
         type: "button",
         className: "dtv-play-chat-failure-toggle",
         "aria-expanded": !collapsed,
         onClick: () => setNotice({ detail, noticeKey, collapsed: !collapsed })
       }, uiMessage(collapsed ? "play.chat.failureShow" : "play.chat.failureDismiss"))
     ),
-    collapsed ? null : h30("div", { style: { whiteSpace: "pre-wrap", overflowWrap: "anywhere" } }, detail ? rawText(detail) : uiMessage("play.chat.failureUnknown")),
-    !collapsed && detail.includes("already owned by an active write handle") ? h30("p", null, uiMessage("play.chat.failureOwned")) : null
+    collapsed ? null : h33("div", { style: { whiteSpace: "pre-wrap", overflowWrap: "anywhere" } }, detail ? rawText(detail) : uiMessage("play.chat.failureUnknown")),
+    !collapsed && detail.includes("already owned by an active write handle") ? h33("p", null, uiMessage("play.chat.failureOwned")) : null
   ) : null;
 }
 function MowanChatView({ sessionId, useSession, useChat, useInput, inputActions, playClient, playthrough, openSession, chatScroll, onComposerPending }) {
@@ -56048,7 +57362,7 @@ function MowanChatView({ sessionId, useSession, useChat, useInput, inputActions,
   const lifecycleRevision = useSession((state2) => `${state2.running === true}:${state2.blank === true}`);
   const sessionRevision = `${liveNodes.at(-1)?.seq ?? -1}:${lifecycleRevision}`;
   const latestUserSeq = latestUserNodeSeq(liveNodes);
-  const [revision, setRevision] = (0, import_react35.useState)(0);
+  const [revision, setRevision] = (0, import_react38.useState)(0);
   const running = useSession((state2) => state2.running === true);
   const hostFailure = useSession(sessionFailureDetail);
   const hostFailureOccurrence = useSession((state2) => state2.promptError ?? state2.openError ?? state2.lastAgentError ?? null);
@@ -56056,23 +57370,23 @@ function MowanChatView({ sessionId, useSession, useChat, useInput, inputActions,
   const turnFailure = useChat(latestTurnFailureDetail);
   const failureTurn = useChat((state2) => state2.timeline.turnOrder.at(-1) ?? null);
   const failureDetail = hostFailure ?? (submitting ? null : turnFailure);
-  const [loadedState, setLoadedState] = (0, import_react35.useState)(() => cachedChatSnapshot(playClient, playthrough, sessionId));
-  const [confirmedOwner, setConfirmedOwner] = (0, import_react35.useState)(null);
+  const [loadedState, setLoadedState] = (0, import_react38.useState)(() => cachedChatSnapshot(playClient, playthrough, sessionId));
+  const [confirmedOwner, setConfirmedOwner] = (0, import_react38.useState)(null);
   const ownerIdentity = JSON.stringify([playthrough?.id, playthrough?.path, sessionId]);
-  const loadedStateRef = (0, import_react35.useRef)(loadedState);
-  const transitionIntent = (0, import_react35.useRef)({ sessionId: null, intent: null });
-  const [transition, setTransition] = (0, import_react35.useState)(null);
+  const loadedStateRef = (0, import_react38.useRef)(loadedState);
+  const transitionIntent = (0, import_react38.useRef)({ sessionId: null, intent: null });
+  const [transition, setTransition] = (0, import_react38.useState)(null);
   const state = loadedState?.value ?? null;
   const stateIsCurrent = loadedState?.sessionId === sessionId && confirmedOwner?.client === playClient && confirmedOwner.identity === ownerIdentity;
   const composer = useCardComposer({ sessionId, useInput, inputActions, active: stateIsCurrent, blocked: running || submitting, onPending: onComposerPending, send: (text3, { signal } = {}) => playClient.postUserMessage(sessionId, text3, { signal }) });
-  const [error, setError] = (0, import_react35.useState)("");
+  const [error, setError] = (0, import_react38.useState)("");
   useRestoredRenderingDisplay(stateIsCurrent ? state?.display : null, displaySettings, setError);
-  const [greetingBusy, setGreetingBusy] = (0, import_react35.useState)(false);
-  const [pendingSwipe2, setPendingSwipe] = (0, import_react35.useState)(null);
-  const bottomAnchor = (0, import_react35.useRef)(null);
-  const initialScrollSession = (0, import_react35.useRef)(null);
-  const userSeqSession = (0, import_react35.useRef)(null);
-  const lastUserSeq = (0, import_react35.useRef)(-1);
+  const [greetingBusy, setGreetingBusy] = (0, import_react38.useState)(false);
+  const [pendingSwipe2, setPendingSwipe] = (0, import_react38.useState)(null);
+  const bottomAnchor = (0, import_react38.useRef)(null);
+  const initialScrollSession = (0, import_react38.useRef)(null);
+  const userSeqSession = (0, import_react38.useRef)(null);
+  const lastUserSeq = (0, import_react38.useRef)(-1);
   const scrollToBottom = () => {
     const local = bottomAnchor.current;
     if (local === null) return;
@@ -56080,12 +57394,12 @@ function MowanChatView({ sessionId, useSession, useChat, useInput, inputActions,
     scrollport.scrollTop = scrollport.scrollHeight;
     chatScroll?.save(null);
   };
-  (0, import_react35.useLayoutEffect)(() => {
+  (0, import_react38.useLayoutEffect)(() => {
     if (!stateIsCurrent || initialScrollSession.current === sessionId) return;
     initialScrollSession.current = sessionId;
     scrollToBottom();
   }, [sessionId, state, stateIsCurrent]);
-  (0, import_react35.useLayoutEffect)(() => {
+  (0, import_react38.useLayoutEffect)(() => {
     if (userSeqSession.current !== sessionId) {
       userSeqSession.current = sessionId;
       lastUserSeq.current = latestUserSeq;
@@ -56095,12 +57409,12 @@ function MowanChatView({ sessionId, useSession, useChat, useInput, inputActions,
     lastUserSeq.current = latestUserSeq;
     scrollToBottom();
   }, [latestUserSeq, sessionId]);
-  (0, import_react35.useEffect)(() => {
+  (0, import_react38.useEffect)(() => {
     const refresh = () => setRevision((value) => value + 1);
     window.addEventListener(CLIENT_REFRESH_EVENT, refresh);
     return () => window.removeEventListener(CLIENT_REFRESH_EVENT, refresh);
   }, []);
-  (0, import_react35.useEffect)(() => {
+  (0, import_react38.useEffect)(() => {
     if (transition === null) return void 0;
     const targetSessionId = transition.to.sessionId;
     const timer = window.setTimeout(() => {
@@ -56108,7 +57422,7 @@ function MowanChatView({ sessionId, useSession, useChat, useInput, inputActions,
     }, 260);
     return () => window.clearTimeout(timer);
   }, [transition]);
-  (0, import_react35.useEffect)(() => {
+  (0, import_react38.useEffect)(() => {
     let active = true;
     if (transitionIntent.current.sessionId !== sessionId) {
       transitionIntent.current = {
@@ -56139,9 +57453,9 @@ function MowanChatView({ sessionId, useSession, useChat, useInput, inputActions,
       setPendingSwipe((current4) => current4?.sourceSessionId !== sessionId ? null : current4);
       setLoadedState(incoming);
       setConfirmedOwner({ client: playClient, identity: ownerIdentity });
-    }).catch((reason) => {
+    }).catch((reason2) => {
       if (!active) return;
-      setError(reason instanceof Error ? reason.message : String(reason));
+      setError(reason2 instanceof Error ? reason2.message : String(reason2));
     });
     return () => {
       active = false;
@@ -56161,8 +57475,8 @@ function MowanChatView({ sessionId, useSession, useChat, useInput, inputActions,
     try {
       await playClient.putGreetingIndex(sessionId, next);
       setRevision((value) => value + 1);
-    } catch (reason) {
-      setError(reason instanceof Error ? reason.message : String(reason));
+    } catch (reason2) {
+      setError(reason2 instanceof Error ? reason2.message : String(reason2));
     } finally {
       setGreetingBusy(false);
     }
@@ -56175,7 +57489,7 @@ function MowanChatView({ sessionId, useSession, useChat, useInput, inputActions,
     if (event.target !== event.currentTarget) return;
     setTransition((current4) => current4?.to.sessionId === loadedState?.sessionId ? null : current4);
   };
-  const frame = (snapshot, phase) => h30(ChatFrame, {
+  const frame = (snapshot, phase) => h33(ChatFrame, {
     key: `${phase}:${snapshot.sessionId}`,
     snapshot,
     composer,
@@ -56198,15 +57512,15 @@ function MowanChatView({ sessionId, useSession, useChat, useInput, inputActions,
     transitionEnded: phase === "incoming" ? transitionEnded : void 0
   });
   const transitionBoundary = swipeTransitionBoundary(transition);
-  return h30(
+  return h33(
     "div",
     { className: "dtv-play-chat", style: conversationDisplayStyle(displaySettings) },
-    h30(ChatFailureNotice, { key: sessionId, detail: failureDetail, noticeKey: hostFailure !== null ? hostFailureOccurrence : failureTurn }),
-    error === "" && !state?.pendingSwipeError ? null : h30(
+    h33(ChatFailureNotice, { key: sessionId, detail: failureDetail, noticeKey: hostFailure !== null ? hostFailureOccurrence : failureTurn }),
+    error === "" && !state?.pendingSwipeError ? null : h33(
       "div",
       null,
-      h30("p", { className: "dtv-play-chat-status", "data-error": true }, rawText(error || state.pendingSwipeError)),
-      !state?.pendingSwipeError ? null : h30("button", {
+      h33("p", { className: "dtv-play-chat-status", "data-error": true }, rawText(error || state.pendingSwipeError)),
+      !state?.pendingSwipeError ? null : h33("button", {
         type: "button",
         className: "dtv-play-import-button",
         onClick: () => {
@@ -56217,11 +57531,11 @@ function MowanChatView({ sessionId, useSession, useChat, useInput, inputActions,
         }
       }, uiMessage("play.chat.returnToSavedReply"))
     ),
-    state === null && error === "" ? h30("p", { className: "dtv-play-chat-status" }, uiMessage("play.chat.loading")) : null,
-    loadedState === null ? null : h30(
+    state === null && error === "" ? h33("p", { className: "dtv-play-chat-status" }, uiMessage("play.chat.loading")) : null,
+    loadedState === null ? null : h33(
       "div",
       { className: "dtv-play-chat-stage" },
-      transitionBoundary === null ? frame(loadedState, "idle") : h30(TargetedSwipeTransition, {
+      transitionBoundary === null ? frame(loadedState, "idle") : h33(TargetedSwipeTransition, {
         transition,
         boundary: transitionBoundary,
         playClient,
@@ -56234,45 +57548,45 @@ function MowanChatView({ sessionId, useSession, useChat, useInput, inputActions,
         transitionEnded
       })
     ),
-    h30("span", { ref: bottomAnchor, "aria-hidden": true })
+    h33("span", { ref: bottomAnchor, "aria-hidden": true })
   );
 }
 
 // packages/client/src/play/workspace-notice.js
-var import_react36 = require("react");
-var h31 = createLocalizedElement(import_react36.createElement);
+var import_react39 = require("react");
+var h34 = createLocalizedElement(import_react39.createElement);
 function RpWorkspaceNotice() {
-  const [dismissed, setDismissed] = (0, import_react36.useState)(false);
+  const [dismissed, setDismissed] = (0, import_react39.useState)(false);
   if (dismissed) return null;
-  return h31(
+  return h34(
     "aside",
     { className: "dtv-rp-workspace-warning", role: "note" },
-    h31("button", {
+    h34("button", {
       className: "dtv-close",
       type: "button",
       title: uiMessage("settings.rpWorkspace.warningClose"),
       "aria-label": uiMessage("settings.rpWorkspace.warningClose"),
       onClick: () => setDismissed(true)
     }, "\u2715"),
-    h31("h3", null, uiMessage("settings.rpWorkspace.warningTitle")),
-    h31("p", null, uiMessage("settings.rpWorkspace.warningUse")),
-    h31("p", null, uiMessage("settings.rpWorkspace.warningResidue"))
+    h34("h3", null, uiMessage("settings.rpWorkspace.warningTitle")),
+    h34("p", null, uiMessage("settings.rpWorkspace.warningUse")),
+    h34("p", null, uiMessage("settings.rpWorkspace.warningResidue"))
   );
 }
 
 // packages/client/src/play/sidebar.js
-var import_react39 = require("react");
+var import_react42 = require("react");
 
 // packages/client/src/play/diagnostics.js
-var import_react37 = require("react");
+var import_react40 = require("react");
 
 // packages/client/src/play/title.js
 function playthroughNumber(playthrough) {
   const value = playthrough?.ext?.pmpDshTavern?.playthroughNumber;
   return Number.isSafeInteger(value) && value > 0 ? value : null;
 }
-function isLegacyAutomaticTitle(title, number2) {
-  return title === "\u5468\u76EE" || title === `${number2}\u5468\u76EE` || title === `Playthrough ${number2}`;
+function isLegacyAutomaticTitle(title2, number2) {
+  return title2 === "\u5468\u76EE" || title2 === `${number2}\u5468\u76EE` || title2 === `Playthrough ${number2}`;
 }
 function hasAutomaticPlaythroughTitle(playthrough) {
   const number2 = playthroughNumber(playthrough);
@@ -56287,8 +57601,8 @@ function playthroughDisplayTitle(playthrough) {
   if (number2 !== null && hasAutomaticPlaythroughTitle(playthrough)) {
     return translate("play.sidebar.defaultTitle", { number: number2 });
   }
-  const title = playthrough?.title;
-  return typeof title === "string" && title !== "" ? title : String(playthrough?.id ?? "");
+  const title2 = playthrough?.title;
+  return typeof title2 === "string" && title2 !== "" ? title2 : String(playthrough?.id ?? "");
 }
 
 // packages/client/src/play/diagnostics-state.js
@@ -56421,15 +57735,15 @@ function createWorkspaceDiagnostics(client, {
         const resources = await load(client);
         if (disposed || request2 !== generation) return;
         reconcile(resources);
-      } catch (reason) {
+      } catch (reason2) {
         if (disposed || request2 !== generation) return;
-        const code = reason?.code || "PLAY_WORKSPACE_READ_FAILED";
+        const code = reason2?.code || "PLAY_WORKSPACE_READ_FAILED";
         const issue = {
           key: JSON.stringify(["workspace-read", null, code]),
           scope: "workspace-read",
           kind: "workspace",
           code,
-          message: reason instanceof Error ? reason.message : String(reason)
+          message: reason2 instanceof Error ? reason2.message : String(reason2)
         };
         commit({ resources: null, issues: [issue], loading: false, error: issue });
       }
@@ -56571,7 +57885,7 @@ async function archiveInvalidPlaythroughs(client, {
 }
 
 // packages/client/src/play/diagnostics.js
-var h32 = createLocalizedElement(import_react37.createElement);
+var h35 = createLocalizedElement(import_react40.createElement);
 var diagnosticsCss = `
 .dtv-panel.dtv-diagnostics{position:fixed;z-index:3;box-sizing:border-box;width:min(440px,calc((100vw - 56px)/var(--dtv-ui-scale,1)))}
 .dtv-diagnostic-summary{display:flex;align-items:center;gap:4px;margin:4px 8px;padding:5px;border:1px solid var(--dsw-alias-border-l2);border-radius:8px;font-size:11px}
@@ -56595,19 +57909,19 @@ var diagnosticsCss = `
 `;
 function WorkspaceDiagnosticSummary({ snapshot, controller: controller2 }) {
   if (snapshot.loading || !snapshot.showSummary) return null;
-  return h32(
+  return h35(
     "div",
     { className: "dtv-diagnostic-summary", role: "status" },
-    h32(
+    h35(
       "button",
       { type: "button", onClick: () => controller2.open() },
       uiMessage(snapshot.error ? "diagnostics.workspaceSummary" : "diagnostics.timelineSummary", { count: snapshot.issues.length })
     ),
-    h32("button", { type: "button", onClick: () => controller2.dismiss(), title: uiMessage("diagnostics.dismiss"), "aria-label": uiMessage("diagnostics.dismiss") }, "\xD7")
+    h35("button", { type: "button", onClick: () => controller2.dismiss(), title: uiMessage("diagnostics.dismiss"), "aria-label": uiMessage("diagnostics.dismiss") }, "\xD7")
   );
 }
 function PlaythroughDiagnosticWarning({ playthrough, controller: controller2 }) {
-  return h32("button", {
+  return h35("button", {
     type: "button",
     className: "dtv-diagnostic-warning",
     title: uiMessage("diagnostics.playthrough", { name: playthroughDisplayTitle(playthrough) }),
@@ -56622,9 +57936,9 @@ function explanation(issue) {
   return [issue.kind === "workspace" ? "diagnostics.workspaceFailed" : "diagnostics.timelineFailed", "diagnostics.retryHint"];
 }
 function WorkspaceDiagnosticsPanel({ client, controller: controller2, playthroughId = null, showAll, close: close2 }) {
-  const snapshot = (0, import_react37.useSyncExternalStore)(controller2.subscribe, controller2.getSnapshot);
-  const [copyStatus, setCopyStatus] = (0, import_react37.useState)(null);
-  const workspace = (0, import_react37.useRef)(null);
+  const snapshot = (0, import_react40.useSyncExternalStore)(controller2.subscribe, controller2.getSnapshot);
+  const [copyStatus, setCopyStatus] = (0, import_react40.useState)(null);
+  const workspace = (0, import_react40.useRef)(null);
   if (snapshot.resources?.workspace) workspace.current = snapshot.resources.workspace;
   const issues = playthroughId === null ? snapshot.issues : snapshot.issues.filter((issue) => issue.kind === "workspace" || issue.playthroughId === playthroughId);
   const copy2 = async (selected) => {
@@ -56635,62 +57949,62 @@ function WorkspaceDiagnosticsPanel({ client, controller: controller2, playthroug
       setCopyStatus("diagnostics.copyFailed");
     }
   };
-  return h32(
+  return h35(
     "section",
     { className: "dtv-panel dtv-diagnostics", "aria-label": uiMessage("nav.diagnostics") },
-    h32(
+    h35(
       "div",
       { className: "dtv-header" },
-      h32("span", { className: "dtv-title" }, uiMessage("nav.diagnostics")),
-      h32("button", { type: "button", className: "dtv-close", onClick: close2, "aria-label": uiMessage("common.close") }, "\xD7")
+      h35("span", { className: "dtv-title" }, uiMessage("nav.diagnostics")),
+      h35("button", { type: "button", className: "dtv-close", onClick: close2, "aria-label": uiMessage("common.close") }, "\xD7")
     ),
-    h32(
+    h35(
       "div",
       { className: "dtv-body" },
-      h32(InvalidPlaythroughArchive, { client, controller: controller2, workspace: workspace.current, availabilityReady: snapshot.availabilityReady }),
-      h32(OperationLogsPanel, { client }),
-      h32("p", { className: "dtv-note" }, uiMessage("diagnostics.scope")),
-      snapshot.resources?.workspace?.rootPath ? h32("p", { className: "dtv-note" }, rawText(snapshot.resources.workspace.rootPath)) : null,
-      h32(
+      h35(InvalidPlaythroughArchive, { client, controller: controller2, workspace: workspace.current, availabilityReady: snapshot.availabilityReady }),
+      h35(OperationLogsPanel, { client }),
+      h35("p", { className: "dtv-note" }, uiMessage("diagnostics.scope")),
+      snapshot.resources?.workspace?.rootPath ? h35("p", { className: "dtv-note" }, rawText(snapshot.resources.workspace.rootPath)) : null,
+      h35(
         "div",
         { className: "dtv-actions" },
-        h32("button", { type: "button", className: "dtv-button", disabled: snapshot.loading, onClick: () => {
+        h35("button", { type: "button", className: "dtv-button", disabled: snapshot.loading, onClick: () => {
           setCopyStatus(null);
           void controller2.refresh();
         } }, uiMessage("diagnostics.recheck")),
-        h32("button", { type: "button", className: "dtv-button", disabled: snapshot.loading || issues.length === 0, onClick: () => copy2(issues) }, uiMessage("diagnostics.copy"))
+        h35("button", { type: "button", className: "dtv-button", disabled: snapshot.loading || issues.length === 0, onClick: () => copy2(issues) }, uiMessage("diagnostics.copy"))
       ),
-      playthroughId !== null ? h32("button", { type: "button", className: "dtv-button", onClick: showAll }, uiMessage("diagnostics.showAll", { count: snapshot.issues.length })) : null,
-      copyStatus ? h32("p", { className: "dtv-status", role: "status", "data-error": copyStatus === "diagnostics.copyFailed" }, uiMessage(copyStatus)) : null,
-      snapshot.loading ? h32("p", { className: "dtv-note", role: "status" }, uiMessage("diagnostics.loading")) : issues.length === 0 ? h32("p", { className: "dtv-note", role: "status" }, uiMessage(snapshot.resources?.workspace?.selected === false ? "diagnostics.noWorkspace" : playthroughId !== null ? "diagnostics.noPlaythroughIssues" : "diagnostics.empty")) : null,
+      playthroughId !== null ? h35("button", { type: "button", className: "dtv-button", onClick: showAll }, uiMessage("diagnostics.showAll", { count: snapshot.issues.length })) : null,
+      copyStatus ? h35("p", { className: "dtv-status", role: "status", "data-error": copyStatus === "diagnostics.copyFailed" }, uiMessage(copyStatus)) : null,
+      snapshot.loading ? h35("p", { className: "dtv-note", role: "status" }, uiMessage("diagnostics.loading")) : issues.length === 0 ? h35("p", { className: "dtv-note", role: "status" }, uiMessage(snapshot.resources?.workspace?.selected === false ? "diagnostics.noWorkspace" : playthroughId !== null ? "diagnostics.noPlaythroughIssues" : "diagnostics.empty")) : null,
       ...issues.map((issue) => {
         const [cause, suggestion] = explanation(issue);
-        const title = [issue.characterName, playthroughDisplayTitle(issue.playthrough)].filter(Boolean).join(" \xB7 ");
-        return h32(
+        const title2 = [issue.characterName, playthroughDisplayTitle(issue.playthrough)].filter(Boolean).join(" \xB7 ");
+        return h35(
           "article",
           { className: "dtv-diagnostic-card", key: issue.key },
-          title ? h32("h3", null, rawText(title)) : null,
-          h32("p", null, uiMessage(cause)),
-          h32("p", { className: "dtv-note" }, uiMessage(suggestion)),
-          h32(
+          title2 ? h35("h3", null, rawText(title2)) : null,
+          h35("p", null, uiMessage(cause)),
+          h35("p", { className: "dtv-note" }, uiMessage(suggestion)),
+          h35(
             "details",
             null,
-            h32("summary", null, uiMessage("diagnostics.technical")),
-            h32("pre", null, rawText(workspaceDiagnosticReport(snapshot, [issue])))
+            h35("summary", null, uiMessage("diagnostics.technical")),
+            h35("pre", null, rawText(workspaceDiagnosticReport(snapshot, [issue])))
           ),
-          h32("button", { type: "button", className: "dtv-button", onClick: () => copy2([issue]) }, uiMessage("diagnostics.copyOne"))
+          h35("button", { type: "button", className: "dtv-button", onClick: () => copy2([issue]) }, uiMessage("diagnostics.copyOne"))
         );
       })
     )
   );
 }
 function InvalidPlaythroughArchive({ client, controller: controller2, workspace, availabilityReady = false }) {
-  const [busy2, setBusy] = (0, import_react37.useState)(false);
-  const [report, setReport] = (0, import_react37.useState)(null);
-  const [failed, setFailed] = (0, import_react37.useState)(false);
-  const generation = (0, import_react37.useRef)(0);
+  const [busy2, setBusy] = (0, import_react40.useState)(false);
+  const [report, setReport] = (0, import_react40.useState)(null);
+  const [failed, setFailed] = (0, import_react40.useState)(false);
+  const generation = (0, import_react40.useRef)(0);
   const scope = workspaceDiagnosticScope(workspace);
-  (0, import_react37.useEffect)(() => {
+  (0, import_react40.useEffect)(() => {
     generation.current++;
     setBusy(false);
     setReport(null);
@@ -56718,29 +58032,29 @@ function InvalidPlaythroughArchive({ client, controller: controller2, workspace,
     }
   };
   if (!client?.getWorkspace || !controller2?.getSnapshot) return null;
-  return h32(
+  return h35(
     "div",
     { className: "dtv-diagnostic-card" },
-    h32("p", null, uiMessage("diagnostics.archiveInvalidHint")),
-    h32("button", {
+    h35("p", null, uiMessage("diagnostics.archiveInvalidHint")),
+    h35("button", {
       type: "button",
       className: "dtv-button",
       disabled: busy2 || !availabilityReady || workspace?.selected !== true,
       onClick: archive
     }, uiMessage(busy2 ? "diagnostics.archiveInvalidBusy" : "diagnostics.archiveInvalid")),
-    report ? h32("p", { role: "status" }, uiMessage("diagnostics.archiveInvalidResult", report)) : null,
-    failed ? h32("p", { role: "status" }, uiMessage("diagnostics.archiveInvalidFailed")) : null
+    report ? h35("p", { role: "status" }, uiMessage("diagnostics.archiveInvalidResult", report)) : null,
+    failed ? h35("p", { role: "status" }, uiMessage("diagnostics.archiveInvalidFailed")) : null
   );
 }
 function OperationLogsPanel({ client }) {
-  const [operationId, setOperationId] = (0, import_react37.useState)("");
-  const [page, setPage] = (0, import_react37.useState)(null);
-  const [status, setStatus] = (0, import_react37.useState)(null);
-  const [copyStatus, setCopyStatus] = (0, import_react37.useState)(null);
-  const [busy2, setBusy] = (0, import_react37.useState)(false);
-  const generation = (0, import_react37.useRef)(0);
-  const filterHelpId = (0, import_react37.useId)();
-  (0, import_react37.useEffect)(() => {
+  const [operationId, setOperationId] = (0, import_react40.useState)("");
+  const [page, setPage] = (0, import_react40.useState)(null);
+  const [status2, setStatus] = (0, import_react40.useState)(null);
+  const [copyStatus, setCopyStatus] = (0, import_react40.useState)(null);
+  const [busy2, setBusy] = (0, import_react40.useState)(false);
+  const generation = (0, import_react40.useRef)(0);
+  const filterHelpId = (0, import_react40.useId)();
+  (0, import_react40.useEffect)(() => {
     setPage(null);
     setStatus(null);
     setBusy(false);
@@ -56794,7 +58108,7 @@ function OperationLogsPanel({ client }) {
       setCopyStatus("diagnostics.copyFailed");
     }
   };
-  return h32(
+  return h35(
     "details",
     {
       className: "dtv-diagnostic-card dtv-operation-log",
@@ -56808,21 +58122,21 @@ function OperationLogsPanel({ client }) {
         }
       }
     },
-    h32("summary", null, uiMessage("diagnostics.logsTitle")),
-    h32("p", null, uiMessage("diagnostics.logsScope")),
-    h32(
+    h35("summary", null, uiMessage("diagnostics.logsTitle")),
+    h35("p", null, uiMessage("diagnostics.logsScope")),
+    h35(
       "details",
       { className: "dtv-operation-guide" },
-      h32("summary", null, uiMessage("diagnostics.logsTroubleshoot")),
-      h32("p", null, uiMessage("diagnostics.logsBoundary")),
-      h32("p", null, uiMessage("diagnostics.logsTraceGuide"))
+      h35("summary", null, uiMessage("diagnostics.logsTroubleshoot")),
+      h35("p", null, uiMessage("diagnostics.logsBoundary")),
+      h35("p", null, uiMessage("diagnostics.logsTraceGuide"))
     ),
-    h32(
+    h35(
       "details",
       { className: "dtv-operation-advanced" },
-      h32("summary", null, uiMessage("diagnostics.logsAdvanced")),
-      h32("p", { id: filterHelpId, className: "dtv-note" }, uiMessage("diagnostics.logsIdHelp")),
-      h32("label", null, uiMessage("diagnostics.logsFilter"), h32("input", {
+      h35("summary", null, uiMessage("diagnostics.logsAdvanced")),
+      h35("p", { id: filterHelpId, className: "dtv-note" }, uiMessage("diagnostics.logsIdHelp")),
+      h35("label", null, uiMessage("diagnostics.logsFilter"), h35("input", {
         value: operationId,
         maxLength: 128,
         placeholder: "operationId",
@@ -56843,65 +58157,65 @@ function OperationLogsPanel({ client }) {
         }
       }))
     ),
-    operationId.trim() ? h32("p", { className: "dtv-note" }, uiMessage("diagnostics.logsFiltered", { id: operationId.trim() })) : null,
-    h32(
+    operationId.trim() ? h35("p", { className: "dtv-note" }, uiMessage("diagnostics.logsFiltered", { id: operationId.trim() })) : null,
+    h35(
       "div",
       { className: "dtv-actions" },
-      h32("button", { type: "button", className: "dtv-button", disabled: busy2, onClick: () => load() }, uiMessage("diagnostics.logsLoad")),
-      h32("button", { type: "button", className: "dtv-button", disabled: busy2 || !page?.nextCursor, onClick: () => load(page.nextCursor) }, uiMessage("diagnostics.logsOlder")),
-      h32("button", { type: "button", className: "dtv-button", disabled: busy2 || !page, onClick: download }, uiMessage("diagnostics.logsExport"))
+      h35("button", { type: "button", className: "dtv-button", disabled: busy2, onClick: () => load() }, uiMessage("diagnostics.logsLoad")),
+      h35("button", { type: "button", className: "dtv-button", disabled: busy2 || !page?.nextCursor, onClick: () => load(page.nextCursor) }, uiMessage("diagnostics.logsOlder")),
+      h35("button", { type: "button", className: "dtv-button", disabled: busy2 || !page, onClick: download }, uiMessage("diagnostics.logsExport"))
     ),
-    h32("p", { className: "dtv-note" }, uiMessage("diagnostics.logsPrivacy")),
-    busy2 ? h32("p", { role: "status" }, uiMessage("diagnostics.logsLoading")) : null,
-    status ? h32("p", { role: "status" }, uiMessage(status)) : null,
-    copyStatus ? h32("p", { role: "status" }, uiMessage(copyStatus)) : null,
-    page ? h32(
+    h35("p", { className: "dtv-note" }, uiMessage("diagnostics.logsPrivacy")),
+    busy2 ? h35("p", { role: "status" }, uiMessage("diagnostics.logsLoading")) : null,
+    status2 ? h35("p", { role: "status" }, uiMessage(status2)) : null,
+    copyStatus ? h35("p", { role: "status" }, uiMessage(copyStatus)) : null,
+    page ? h35(
       "div",
       { "aria-busy": busy2 },
-      h32("p", { role: "status" }, uiMessage(page.storage.available && !page.storage.dropped && !page.storage.skippedRecords ? "diagnostics.logsReady" : "diagnostics.logsDegraded", { count: page.records.length })),
-      page.records.length === 0 ? h32("p", { className: "dtv-note" }, uiMessage(operationId.trim() ? "diagnostics.logsNoMatch" : "diagnostics.logsEmpty")) : null,
-      h32("ol", { className: "dtv-operation-list", "aria-label": uiMessage("diagnostics.logsRecords") }, ...page.records.map((row, index) => {
+      h35("p", { role: "status" }, uiMessage(page.storage.available && !page.storage.dropped && !page.storage.skippedRecords ? "diagnostics.logsReady" : "diagnostics.logsDegraded", { count: page.records.length })),
+      page.records.length === 0 ? h35("p", { className: "dtv-note" }, uiMessage(operationId.trim() ? "diagnostics.logsNoMatch" : "diagnostics.logsEmpty")) : null,
+      h35("ol", { className: "dtv-operation-list", "aria-label": uiMessage("diagnostics.logsRecords") }, ...page.records.map((row, index) => {
         const result = operationResult(row);
-        return h32(
+        return h35(
           "li",
           { className: "dtv-operation-row", key: row.id ?? index },
-          h32(
+          h35(
             "div",
             { className: "dtv-operation-heading" },
-            h32("strong", null, operationLabel(row)),
-            row.timestamp ? h32("time", { dateTime: row.timestamp }, rawText(new Date(row.timestamp).toLocaleString())) : null
+            h35("strong", null, operationLabel(row)),
+            row.timestamp ? h35("time", { dateTime: row.timestamp }, rawText(new Date(row.timestamp).toLocaleString())) : null
           ),
-          h32("span", { className: "dtv-operation-result", "data-tone": result.tone }, result.label),
-          ...operationObjects(row).map((object) => h32("div", { className: "dtv-operation-object", key: object.key }, h32("span", null, object.label), object.key === "scope" ? h32("span", null, object.value) : h32("code", { title: rawText(object.value) }, rawText(object.value)))),
-          h32(
+          h35("span", { className: "dtv-operation-result", "data-tone": result.tone }, result.label),
+          ...operationObjects(row).map((object) => h35("div", { className: "dtv-operation-object", key: object.key }, h35("span", null, object.label), object.key === "scope" ? h35("span", null, object.value) : h35("code", { title: rawText(object.value) }, rawText(object.value)))),
+          h35(
             "details",
             null,
-            h32("summary", null, uiMessage("diagnostics.logsDetails")),
-            row.operationId ? h32(
+            h35("summary", null, uiMessage("diagnostics.logsDetails")),
+            row.operationId ? h35(
               "div",
               null,
-              h32("p", null, uiMessage("diagnostics.logsIdShort")),
-              h32("code", { className: "dtv-operation-id" }, rawText(row.operationId)),
-              h32("button", { type: "button", className: "dtv-button", onClick: () => copyId(row.operationId), "aria-label": uiMessage("diagnostics.logsCopyIdFor", { id: row.operationId }) }, uiMessage("diagnostics.logsCopyId"))
+              h35("p", null, uiMessage("diagnostics.logsIdShort")),
+              h35("code", { className: "dtv-operation-id" }, rawText(row.operationId)),
+              h35("button", { type: "button", className: "dtv-button", onClick: () => copyId(row.operationId), "aria-label": uiMessage("diagnostics.logsCopyIdFor", { id: row.operationId }) }, uiMessage("diagnostics.logsCopyId"))
             ) : null,
-            h32("button", { type: "button", className: "dtv-button", onClick: () => copyLocator(row) }, uiMessage("diagnostics.logsCopyLocator")),
-            h32("p", { className: "dtv-note" }, uiMessage(row.sessionId ? "diagnostics.logsLocatorHelp" : "diagnostics.logsLocatorNoSession")),
-            h32("pre", { className: "dtv-operation-raw", tabIndex: 0, "aria-label": uiMessage("diagnostics.logsRawRecord") }, rawText(JSON.stringify(row, null, 2)))
+            h35("button", { type: "button", className: "dtv-button", onClick: () => copyLocator(row) }, uiMessage("diagnostics.logsCopyLocator")),
+            h35("p", { className: "dtv-note" }, uiMessage(row.sessionId ? "diagnostics.logsLocatorHelp" : "diagnostics.logsLocatorNoSession")),
+            h35("pre", { className: "dtv-operation-raw", tabIndex: 0, "aria-label": uiMessage("diagnostics.logsRawRecord") }, rawText(JSON.stringify(row, null, 2)))
           )
         );
       })),
-      h32(
+      h35(
         "details",
         null,
-        h32("summary", null, uiMessage("diagnostics.logsMetadata")),
-        h32("pre", { className: "dtv-operation-raw", tabIndex: 0, "aria-label": uiMessage("diagnostics.logsMetadata") }, rawText(JSON.stringify(Object.fromEntries(Object.entries(page).filter(([key2]) => key2 !== "records")), null, 2)))
+        h35("summary", null, uiMessage("diagnostics.logsMetadata")),
+        h35("pre", { className: "dtv-operation-raw", tabIndex: 0, "aria-label": uiMessage("diagnostics.logsMetadata") }, rawText(JSON.stringify(Object.fromEntries(Object.entries(page).filter(([key2]) => key2 !== "records")), null, 2)))
       )
     ) : null
   );
 }
 
 // packages/client/src/play/io-menu.js
-var import_react38 = require("react");
+var import_react41 = require("react");
 
 // packages/client/src/play/export.js
 function rootSessionId5(playthrough, timeline) {
@@ -57056,7 +58370,7 @@ function escapeHtml3(value) {
   return String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 }
 function staticHtmlExport(snapshot) {
-  const title = snapshot.playthrough.title || snapshot.character?.name || snapshot.playthrough.id;
+  const title2 = snapshot.playthrough.title || snapshot.character?.name || snapshot.playthrough.id;
   const rows = (snapshot.displayTurns ?? snapshot.turns).map((turn) => `
     <article class="turn">
       <div class="user rich">${renderRichTextHtml(turn.userText)}</div>
@@ -57064,7 +58378,7 @@ function staticHtmlExport(snapshot) {
     </article>`).join("");
   const displayGreeting = snapshot.displayGreeting ?? snapshot.greeting;
   const greeting = displayGreeting === null || displayGreeting === void 0 ? "" : `<div class="assistant greeting rich">${renderRichTextHtml(displayGreeting)}</div>`;
-  return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${escapeHtml3(title)}</title><style>${mathStyles(".rich")}body{max-width:800px;margin:32px auto;padding:0 18px;background:#101216;color:#e8eaf0;font:15px/1.65 system-ui}.turn{display:flex;flex-direction:column;gap:10px;margin:24px 0}.user,.assistant{padding:12px 15px;border-radius:14px}.user{align-self:flex-end;background:#1c3651}.assistant{align-self:flex-start;background:#24262d}.greeting{margin:24px 0}.rich>:first-child{margin-top:0}.rich>:last-child{margin-bottom:0}.rich pre{max-width:100%;overflow:auto;white-space:pre-wrap}.rich img,.rich video{max-width:100%;height:auto}.rich table{display:block;max-width:100%;overflow:auto;border-collapse:collapse}.rich th,.rich td{padding:6px 9px;border:1px solid #555}</style></head><body><h1>${escapeHtml3(title)}</h1>${greeting}${rows}</body></html>`;
+  return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${escapeHtml3(title2)}</title><style>${mathStyles(".rich")}body{max-width:800px;margin:32px auto;padding:0 18px;background:#101216;color:#e8eaf0;font:15px/1.65 system-ui}.turn{display:flex;flex-direction:column;gap:10px;margin:24px 0}.user,.assistant{padding:12px 15px;border-radius:14px}.user{align-self:flex-end;background:#1c3651}.assistant{align-self:flex-start;background:#24262d}.greeting{margin:24px 0}.rich>:first-child{margin-top:0}.rich>:last-child{margin-bottom:0}.rich pre{max-width:100%;overflow:auto;white-space:pre-wrap}.rich img,.rich video{max-width:100%;height:auto}.rich table{display:block;max-width:100%;overflow:auto;border-collapse:collapse}.rich th,.rich td{padding:6px 9px;border:1px solid #555}</style></head><body><h1>${escapeHtml3(title2)}</h1>${greeting}${rows}</body></html>`;
 }
 function stSwipeFields(values, selectedIndex, sendDate) {
   const swipes = Array.isArray(values) && values.length > 0 ? values.map((value) => String(value ?? "")) : [""];
@@ -57140,14 +58454,14 @@ async function setPlaythroughArchived(client, playthrough, archived, { now = () 
 }
 
 // packages/client/src/play/io-menu.js
-var h33 = createLocalizedElement(import_react38.createElement);
-var css8 = `
+var h36 = createLocalizedElement(import_react41.createElement);
+var css9 = `
 .dtv-play-io{position:relative;display:inline-flex}.dtv-play-io-trigger{width:30px;height:30px;border:0;border-radius:8px;background:transparent;color:var(--dsw-alias-label-secondary);font:inherit;cursor:pointer}.dtv-play-io-trigger:hover{background:var(--dsw-alias-interactive-bg-hover)}
 .dtv-play-io-menu{position:absolute;z-index:30;left:0;bottom:calc(100% + 6px);min-width:210px;padding:6px;border:1px solid var(--dsw-alias-border-subtle);border-radius:11px;background:var(--dsw-alias-bg-layer-1,#181a20);box-shadow:0 12px 30px #0008;display:flex;flex-direction:column;gap:2px}.dtv-play-io[data-placement=sidebar] .dtv-play-io-menu{left:auto;right:0;bottom:auto;top:calc(100% + 4px);width:max-content;min-width:0;max-width:168px}.dtv-play-io[data-placement=sidebar] .dtv-play-io-item{white-space:nowrap}
 .dtv-play-io-item{min-height:34px;border:0;border-radius:8px;padding:6px 9px;background:transparent;color:var(--dsw-alias-label-primary);font:inherit;font-size:11px;text-align:left;cursor:pointer}.dtv-play-io-item:hover{background:var(--dsw-alias-interactive-bg-hover)}.dtv-play-io-item:disabled{opacity:.45;cursor:default}.dtv-play-io-error{max-width:240px;margin:3px 5px;color:var(--dsw-alias-state-error);font-size:10px;overflow-wrap:anywhere}
 `;
 function installStyles2() {
-  installTavernStyle(`${PLUGIN_ID}-play-io`, css8);
+  installTavernStyle(`${PLUGIN_ID}-play-io`, css9);
 }
 function safeFilename(value) {
   const normalized = String(value ?? "playthrough").replace(/[<>:"/\\|?*\u0000-\u001f]/g, "-").trim();
@@ -57167,13 +58481,13 @@ function downloadDocument(playthrough, document2) {
 }
 function PlayIoMenu({ playClient, playthrough, trigger = "+", placement = "composer", onRelink }) {
   installStyles2();
-  const root = (0, import_react38.useRef)(null);
-  const [open2, setOpen] = (0, import_react38.useState)(false);
-  const [busy2, setBusy] = (0, import_react38.useState)(false);
-  const [error, setError] = (0, import_react38.useState)("");
+  const root = (0, import_react41.useRef)(null);
+  const [open2, setOpen] = (0, import_react41.useState)(false);
+  const [busy2, setBusy] = (0, import_react41.useState)(false);
+  const [error, setError] = (0, import_react41.useState)("");
   const displayTitle = playthroughDisplayTitle(playthrough);
   const archived = isPlaythroughArchived(playthrough);
-  (0, import_react38.useEffect)(() => {
+  (0, import_react41.useEffect)(() => {
     if (!open2) return void 0;
     const close2 = (event) => {
       if (!root.current?.contains(event.target)) setOpen(false);
@@ -57190,28 +58504,28 @@ function PlayIoMenu({ playClient, playthrough, trigger = "+", placement = "compo
       const localizedPlaythrough = { ...snapshot.playthrough, title: displayTitle };
       downloadDocument(localizedPlaythrough, playthroughExportDocument({ ...snapshot, playthrough: localizedPlaythrough }, format));
       setOpen(false);
-    } catch (reason) {
-      setError(reason instanceof Error ? reason.message : String(reason));
+    } catch (reason2) {
+      setError(reason2 instanceof Error ? reason2.message : String(reason2));
     } finally {
       setBusy(false);
     }
   };
   const rename = async () => {
     if (busy2) return;
-    const title = window.prompt(unwrapText(uiMessage("play.io.renamePrompt")), displayTitle);
-    if (title === null) return;
-    if (title.trim() === "" || title.trim().length > 120) {
+    const title2 = window.prompt(unwrapText(uiMessage("play.io.renamePrompt")), displayTitle);
+    if (title2 === null) return;
+    if (title2.trim() === "" || title2.trim().length > 120) {
       setError(unwrapText(uiMessage("play.io.renameInvalid")));
       return;
     }
     setBusy(true);
     setError("");
     try {
-      await renamePlaythrough(playClient, playthrough, title);
+      await renamePlaythrough(playClient, playthrough, title2);
       window.dispatchEvent(new Event("pmp-dsh-tavern:refresh"));
       setOpen(false);
-    } catch (reason) {
-      setError(reason instanceof Error ? reason.message : String(reason));
+    } catch (reason2) {
+      setError(reason2 instanceof Error ? reason2.message : String(reason2));
     } finally {
       setBusy(false);
     }
@@ -57224,16 +58538,16 @@ function PlayIoMenu({ playClient, playthrough, trigger = "+", placement = "compo
       await setPlaythroughArchived(playClient, playthrough, !archived);
       window.dispatchEvent(new Event("pmp-dsh-tavern:refresh"));
       setOpen(false);
-    } catch (reason) {
-      setError(reason instanceof Error ? reason.message : String(reason));
+    } catch (reason2) {
+      setError(reason2 instanceof Error ? reason2.message : String(reason2));
     } finally {
       setBusy(false);
     }
   };
-  return h33(
+  return h36(
     "div",
     { ref: root, className: "dtv-play-io", "data-placement": placement },
-    h33("button", {
+    h36("button", {
       type: "button",
       className: "dtv-play-io-trigger",
       title: uiMessage("play.io.menu"),
@@ -57244,11 +58558,11 @@ function PlayIoMenu({ playClient, playthrough, trigger = "+", placement = "compo
         setOpen((value) => !value);
       }
     }, rawText(trigger)),
-    !open2 ? null : h33(
+    !open2 ? null : h36(
       "div",
       { className: "dtv-play-io-menu" },
-      h33("button", { type: "button", className: "dtv-play-io-item", disabled: busy2, onClick: rename }, uiMessage("play.io.rename")),
-      typeof onRelink !== "function" ? null : h33("button", {
+      h36("button", { type: "button", className: "dtv-play-io-item", disabled: busy2, onClick: rename }, uiMessage("play.io.rename")),
+      typeof onRelink !== "function" ? null : h36("button", {
         type: "button",
         className: "dtv-play-io-item",
         disabled: busy2,
@@ -57257,17 +58571,17 @@ function PlayIoMenu({ playClient, playthrough, trigger = "+", placement = "compo
           onRelink();
         }
       }, uiMessage("play.io.relinkCharacter")),
-      h33("button", { type: "button", className: "dtv-play-io-item", disabled: busy2, onClick: () => exportAs("html") }, uiMessage("play.io.exportHtml")),
-      h33("button", { type: "button", className: "dtv-play-io-item", disabled: busy2, onClick: () => exportAs("st") }, uiMessage("play.io.exportSt")),
-      h33("button", { type: "button", className: "dtv-play-io-item", disabled: busy2, onClick: toggleArchive }, uiMessage(archived ? "play.io.restore" : "play.io.archive")),
-      error === "" ? null : h33("p", { className: "dtv-play-io-error" }, rawText(error))
+      h36("button", { type: "button", className: "dtv-play-io-item", disabled: busy2, onClick: () => exportAs("html") }, uiMessage("play.io.exportHtml")),
+      h36("button", { type: "button", className: "dtv-play-io-item", disabled: busy2, onClick: () => exportAs("st") }, uiMessage("play.io.exportSt")),
+      h36("button", { type: "button", className: "dtv-play-io-item", disabled: busy2, onClick: toggleArchive }, uiMessage(archived ? "play.io.restore" : "play.io.archive")),
+      error === "" ? null : h36("p", { className: "dtv-play-io-error" }, rawText(error))
     )
   );
 }
 
 // packages/client/src/play/sidebar.js
-var h34 = createLocalizedElement(import_react39.createElement);
-var css9 = `
+var h37 = createLocalizedElement(import_react42.createElement);
+var css10 = `
 .dtv-play-restore{flex:none;border:0;border-radius:7px;padding:6px 9px;background:transparent;color:var(--dsw-alias-state-business-primary);font:inherit;font-size:11px;cursor:pointer}.dtv-play-restore:hover{background:var(--dsw-alias-interactive-bg-hover)}.dtv-play-restore:disabled{opacity:.5;cursor:default}
 .dtv-play-character-drag{width:20px;min-width:20px;align-self:stretch;border:0;border-radius:7px;background:transparent;color:var(--dsw-alias-label-tertiary);cursor:grab;padding:0;font:inherit;font-size:14px;touch-action:none;user-select:none}.dtv-play-character-drag:hover{background:var(--dsw-alias-interactive-bg-hover)}.dtv-play-character-drag:active{cursor:grabbing}.dtv-play-character-drag:disabled{cursor:default;opacity:.4}
 .dtv-play-section[data-dragging=true]{height:4px;min-height:4px;margin:5px 10px;overflow:hidden;border-radius:999px;background:var(--dsw-alias-state-business-primary);box-shadow:0 0 0 1px color-mix(in srgb,var(--dsw-alias-state-business-primary) 25%,transparent)}.dtv-play-section[data-dragging=true]>*{opacity:0}
@@ -57288,15 +58602,15 @@ var css9 = `
 .dtv-play-modal-backdrop{position:fixed;inset:0;z-index:40;box-sizing:border-box;padding:20px;background:rgba(0,0,0,.48);display:flex;align-items:center;justify-content:center}.dtv-play-modal{box-sizing:border-box;width:min(420px,100%);border:1px solid var(--dsw-alias-border-l2);border-radius:12px;background:var(--dsw-alias-bg-base);box-shadow:var(--ds-shadow-3,0 16px 40px rgba(0,0,0,.28));padding:17px 16px;display:flex;flex-direction:column;gap:14px}.dtv-play-modal p{margin:0;font-size:13px;line-height:1.55;color:var(--dsw-alias-label-primary)}.dtv-play-modal-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}.dtv-play-modal-button{min-height:34px;border:1px solid var(--dsw-alias-border-l2);border-radius:8px;background:var(--dsw-alias-button-secondary-fill,var(--dsw-alias-bg-base));color:var(--dsw-alias-label-primary);cursor:pointer;padding:7px 11px;font:inherit;font-size:12px}.dtv-play-modal-button[data-primary=true]{border-color:transparent;background:var(--dsw-alias-state-business-primary,#2677d9);color:var(--dsw-alias-button-primary-label,#fff)}
 `;
 function installStyles3() {
-  installTavernStyle(`${PLUGIN_ID}-play-sidebar`, css9);
+  installTavernStyle(`${PLUGIN_ID}-play-sidebar`, css10);
 }
 function Avatar({ character }) {
   const fallback = (character.name || character.id).slice(0, 1).toUpperCase();
-  return h34(
+  return h37(
     "span",
     { className: "dtv-play-avatar", "aria-hidden": "true" },
     rawText(fallback),
-    h34("img", {
+    h37("img", {
       src: `${API_V1}/characters/${encodeURIComponent(character.id)}/png`,
       alt: "",
       onError: (event) => {
@@ -57306,18 +58620,18 @@ function Avatar({ character }) {
   );
 }
 function Rail({ model, scale, expandSidebar }) {
-  return h34(
+  return h37(
     "div",
     { className: "dtv-play-rail", style: { "--dtv-ui-scale": scale } },
-    ...model.characters.map((character) => h34("button", {
+    ...model.characters.map((character) => h37("button", {
       key: character.id,
       type: "button",
       className: "dtv-play-rail-button",
       title: rawText(character.name),
       "aria-label": rawText(character.name),
       onClick: expandSidebar
-    }, h34(Avatar, { character }))),
-    h34("button", {
+    }, h37(Avatar, { character }))),
+    h37("button", {
       type: "button",
       className: "dtv-play-rail-button",
       title: uiMessage("play.sidebar.other"),
@@ -57327,7 +58641,7 @@ function Rail({ model, scale, expandSidebar }) {
   );
 }
 function CharacterDropPlaceholder() {
-  return h34("div", { className: "dtv-play-character-drop", "aria-hidden": true }, uiMessage("preset.dropHere"));
+  return h37("div", { className: "dtv-play-character-drop", "aria-hidden": true }, uiMessage("preset.dropHere"));
 }
 function characterInsertionBoundary(event) {
   const target = document.elementFromPoint(event.clientX, event.clientY)?.closest("[data-character-index]");
@@ -57338,7 +58652,7 @@ function characterInsertionBoundary(event) {
 }
 function CharacterGroup({ character, index, dragging, reorderDisabled, onPointerDown, onPointerMove, onPointerUp, onPointerCancel, collapsed, unassignedOpen, creating, createDisabled, toggle, toggleUnassigned, createPlaythrough, openPlaythrough, openSession, playClient, beginPlaythroughRelink, diagnostics, diagnosticIds }) {
   const count = character.playthroughs.length + character.unassigned.length;
-  return h34(
+  return h37(
     "section",
     {
       className: "dtv-play-section",
@@ -57346,10 +58660,10 @@ function CharacterGroup({ character, index, dragging, reorderDisabled, onPointer
       "data-character-index": index,
       "data-dragging": dragging || void 0
     },
-    h34(
+    h37(
       "div",
       { className: "dtv-play-group-line" },
-      h34("button", {
+      h37("button", {
         type: "button",
         className: "dtv-play-character-drag",
         disabled: reorderDisabled,
@@ -57361,7 +58675,7 @@ function CharacterGroup({ character, index, dragging, reorderDisabled, onPointer
         onPointerUp,
         onPointerCancel
       }, "\u283F"),
-      h34(
+      h37(
         "button",
         {
           type: "button",
@@ -57369,12 +58683,12 @@ function CharacterGroup({ character, index, dragging, reorderDisabled, onPointer
           "aria-expanded": !collapsed,
           onClick: toggle
         },
-        h34("span", { className: "dtv-play-chevron", "aria-hidden": "true" }, collapsed ? "\u203A" : "\u2304"),
-        h34(Avatar, { character }),
-        h34("span", { className: "dtv-play-title" }, rawText(character.name)),
-        h34("span", { className: "dtv-play-count" }, rawText(String(count)))
+        h37("span", { className: "dtv-play-chevron", "aria-hidden": "true" }, collapsed ? "\u203A" : "\u2304"),
+        h37(Avatar, { character }),
+        h37("span", { className: "dtv-play-title" }, rawText(character.name)),
+        h37("span", { className: "dtv-play-count" }, rawText(String(count)))
       ),
-      h34("button", {
+      h37("button", {
         type: "button",
         className: "dtv-play-create",
         disabled: createDisabled,
@@ -57383,14 +58697,14 @@ function CharacterGroup({ character, index, dragging, reorderDisabled, onPointer
         onClick: () => createPlaythrough(character)
       }, creating ? "\u2026" : "+")
     ),
-    collapsed ? null : character.playthroughs.length === 0 && character.unassigned.length === 0 ? h34("p", { className: "dtv-play-empty" }, uiMessage("play.sidebar.noPlaythroughs")) : null,
-    collapsed ? null : character.playthroughs.map((playthrough) => h34(
+    collapsed ? null : character.playthroughs.length === 0 && character.unassigned.length === 0 ? h37("p", { className: "dtv-play-empty" }, uiMessage("play.sidebar.noPlaythroughs")) : null,
+    collapsed ? null : character.playthroughs.map((playthrough) => h37(
       "div",
       {
         key: playthrough.id,
         className: "dtv-play-row-line"
       },
-      h34(
+      h37(
         "button",
         {
           type: "button",
@@ -57400,11 +58714,11 @@ function CharacterGroup({ character, index, dragging, reorderDisabled, onPointer
           title: playthrough.missing ? uiMessage("play.sidebar.sessionMissing") : rawText(playthroughDisplayTitle(playthrough)),
           onClick: () => openPlaythrough(playthrough)
         },
-        h34("span", { className: "dtv-play-chevron", "aria-hidden": "true" }, "\u25C6"),
-        h34("span", { className: "dtv-play-title" }, rawText(playthroughDisplayTitle(playthrough)))
+        h37("span", { className: "dtv-play-chevron", "aria-hidden": "true" }, "\u25C6"),
+        h37("span", { className: "dtv-play-title" }, rawText(playthroughDisplayTitle(playthrough)))
       ),
-      diagnosticIds.has(playthrough.id) ? h34(PlaythroughDiagnosticWarning, { playthrough, controller: diagnostics }) : null,
-      h34(PlayIoMenu, {
+      diagnosticIds.has(playthrough.id) ? h37(PlaythroughDiagnosticWarning, { playthrough, controller: diagnostics }) : null,
+      h37(PlayIoMenu, {
         playClient,
         playthrough,
         openSession,
@@ -57413,10 +58727,10 @@ function CharacterGroup({ character, index, dragging, reorderDisabled, onPointer
         onRelink: () => beginPlaythroughRelink(playthrough, character)
       })
     )),
-    collapsed || character.unassigned.length === 0 ? null : h34(
+    collapsed || character.unassigned.length === 0 ? null : h37(
       "div",
       { className: "dtv-play-subgroup" },
-      h34(
+      h37(
         "button",
         {
           type: "button",
@@ -57424,11 +58738,11 @@ function CharacterGroup({ character, index, dragging, reorderDisabled, onPointer
           "aria-expanded": unassignedOpen,
           onClick: toggleUnassigned
         },
-        h34("span", { className: "dtv-play-chevron", "aria-hidden": "true" }, unassignedOpen ? "\u2304" : "\u203A"),
-        h34("span", { className: "dtv-play-title" }, uiMessage("play.sidebar.unassigned")),
-        h34("span", { className: "dtv-play-count" }, rawText(String(character.unassigned.length)))
+        h37("span", { className: "dtv-play-chevron", "aria-hidden": "true" }, unassignedOpen ? "\u2304" : "\u203A"),
+        h37("span", { className: "dtv-play-title" }, uiMessage("play.sidebar.unassigned")),
+        h37("span", { className: "dtv-play-count" }, rawText(String(character.unassigned.length)))
       ),
-      unassignedOpen ? character.unassigned.map((session) => h34(
+      unassignedOpen ? character.unassigned.map((session) => h37(
         "button",
         {
           key: session.id,
@@ -57437,20 +58751,20 @@ function CharacterGroup({ character, index, dragging, reorderDisabled, onPointer
           "data-active": session.active,
           onClick: () => openSession(session.id)
         },
-        h34("span", { className: "dtv-play-chevron", "aria-hidden": "true" }, "\u2022"),
-        h34("span", { className: "dtv-play-title" }, rawText(session.title))
+        h37("span", { className: "dtv-play-chevron", "aria-hidden": "true" }, "\u2022"),
+        h37("span", { className: "dtv-play-title" }, rawText(session.title))
       )) : null
     )
   );
 }
 function MissingCharacterGroup({ character, collapsed, toggle, beginRelink, beginPlaythroughRelink, openPlaythrough, openSession, playClient, relinkDisabled, diagnostics, diagnosticIds }) {
-  return h34(
+  return h37(
     "section",
     { className: "dtv-play-section dtv-play-missing-card", "data-open": !collapsed },
-    h34(
+    h37(
       "div",
       { className: "dtv-play-group-line" },
-      h34(
+      h37(
         "button",
         {
           type: "button",
@@ -57458,12 +58772,12 @@ function MissingCharacterGroup({ character, collapsed, toggle, beginRelink, begi
           "aria-expanded": !collapsed,
           onClick: toggle
         },
-        h34("span", { className: "dtv-play-chevron", "aria-hidden": "true" }, collapsed ? "\u203A" : "\u2304"),
-        h34("span", { className: "dtv-play-avatar", "aria-hidden": "true" }, "?"),
-        h34("span", { className: "dtv-play-title" }, rawText(character.name)),
-        h34("span", { className: "dtv-play-count" }, rawText(String(character.playthroughs.length)))
+        h37("span", { className: "dtv-play-chevron", "aria-hidden": "true" }, collapsed ? "\u203A" : "\u2304"),
+        h37("span", { className: "dtv-play-avatar", "aria-hidden": "true" }, "?"),
+        h37("span", { className: "dtv-play-title" }, rawText(character.name)),
+        h37("span", { className: "dtv-play-count" }, rawText(String(character.playthroughs.length)))
       ),
-      h34("button", {
+      h37("button", {
         type: "button",
         className: "dtv-play-relink",
         disabled: relinkDisabled,
@@ -57472,13 +58786,13 @@ function MissingCharacterGroup({ character, collapsed, toggle, beginRelink, begi
         onClick: () => beginRelink(character)
       }, "\u21BB")
     ),
-    collapsed ? null : character.playthroughs.map((playthrough) => h34(
+    collapsed ? null : character.playthroughs.map((playthrough) => h37(
       "div",
       {
         key: playthrough.id,
         className: "dtv-play-row-line"
       },
-      h34(
+      h37(
         "button",
         {
           type: "button",
@@ -57488,11 +58802,11 @@ function MissingCharacterGroup({ character, collapsed, toggle, beginRelink, begi
           title: playthrough.missing ? uiMessage("play.sidebar.sessionMissing") : rawText(playthroughDisplayTitle(playthrough)),
           onClick: () => openPlaythrough(playthrough)
         },
-        h34("span", { className: "dtv-play-chevron", "aria-hidden": "true" }, "\u25C6"),
-        h34("span", { className: "dtv-play-title" }, rawText(playthroughDisplayTitle(playthrough)))
+        h37("span", { className: "dtv-play-chevron", "aria-hidden": "true" }, "\u25C6"),
+        h37("span", { className: "dtv-play-title" }, rawText(playthroughDisplayTitle(playthrough)))
       ),
-      diagnosticIds.has(playthrough.id) ? h34(PlaythroughDiagnosticWarning, { playthrough, controller: diagnostics }) : null,
-      h34(PlayIoMenu, {
+      diagnosticIds.has(playthrough.id) ? h37(PlaythroughDiagnosticWarning, { playthrough, controller: diagnostics }) : null,
+      h37(PlayIoMenu, {
         playClient,
         playthrough,
         openSession,
@@ -57523,10 +58837,10 @@ function PlayWorkspaceBrowser({
   const currentId = useSessions(mainSessionId);
   const workspaceItems = useWorkspaces((state) => state.items);
   const archivedSessionIds = useWorkspaces((state) => state.archivedSessionIds);
-  const cache = (0, import_react39.useRef)(null);
+  const cache = (0, import_react42.useRef)(null);
   if (cache.current === null) cache.current = new SessionCharacterBindingCache();
-  const automaticRelinks = (0, import_react39.useRef)(/* @__PURE__ */ new Set());
-  const creator = (0, import_react39.useRef)(null);
+  const automaticRelinks = (0, import_react42.useRef)(/* @__PURE__ */ new Set());
+  const creator = (0, import_react42.useRef)(null);
   if (creator.current?.client !== playClient || creator.current?.provided !== playthroughController) {
     creator.current = {
       client: playClient,
@@ -57534,37 +58848,37 @@ function PlayWorkspaceBrowser({
       controller: playthroughController ?? createPlaythroughController(playClient)
     };
   }
-  const [creatingCharacterId, setCreatingCharacterId] = (0, import_react39.useState)(null);
-  const [revision, setRevision] = (0, import_react39.useState)(0);
-  const diagnosticSnapshot = (0, import_react39.useSyncExternalStore)(diagnostics.subscribe, diagnostics.getSnapshot);
+  const [creatingCharacterId, setCreatingCharacterId] = (0, import_react42.useState)(null);
+  const [revision, setRevision] = (0, import_react42.useState)(0);
+  const diagnosticSnapshot = (0, import_react42.useSyncExternalStore)(diagnostics.subscribe, diagnostics.getSnapshot);
   const resources = diagnosticSnapshot.resources;
   const setResources = diagnostics.updateResources;
   const diagnosticIds = new Set(diagnosticSnapshot.issues.map((issue) => issue.playthroughId));
-  const [sessionCharacters, setSessionCharacters] = (0, import_react39.useState)({});
-  const [status, setStatus] = (0, import_react39.useState)(null);
-  const [collapsedCharacters, setCollapsedCharacters] = (0, import_react39.useState)(() => /* @__PURE__ */ new Set());
-  const [expandedUnassigned, setExpandedUnassigned] = (0, import_react39.useState)(() => /* @__PURE__ */ new Set());
-  const [otherOpen, setOtherOpen] = (0, import_react39.useState)(false);
-  const [ordinaryPromptOpen, setOrdinaryPromptOpen] = (0, import_react39.useState)(false);
-  const [missingOpen, setMissingOpen] = (0, import_react39.useState)(true);
-  const [archiveOpen, setArchiveOpen] = (0, import_react39.useState)(false);
-  const [restoringId, setRestoringId] = (0, import_react39.useState)(null);
-  const [collapsedMissingCharacters, setCollapsedMissingCharacters] = (0, import_react39.useState)(() => /* @__PURE__ */ new Set());
-  const [relinkRequest, setRelinkRequest] = (0, import_react39.useState)(null);
-  const [relinkTargetId, setRelinkTargetId] = (0, import_react39.useState)("");
-  const [relinkBusy, setRelinkBusy] = (0, import_react39.useState)(false);
-  const [activePlaythroughId, setActivePlaythroughId] = (0, import_react39.useState)(
+  const [sessionCharacters, setSessionCharacters] = (0, import_react42.useState)({});
+  const [status2, setStatus] = (0, import_react42.useState)(null);
+  const [collapsedCharacters, setCollapsedCharacters] = (0, import_react42.useState)(() => /* @__PURE__ */ new Set());
+  const [expandedUnassigned, setExpandedUnassigned] = (0, import_react42.useState)(() => /* @__PURE__ */ new Set());
+  const [otherOpen, setOtherOpen] = (0, import_react42.useState)(false);
+  const [ordinaryPromptOpen, setOrdinaryPromptOpen] = (0, import_react42.useState)(false);
+  const [missingOpen, setMissingOpen] = (0, import_react42.useState)(true);
+  const [archiveOpen, setArchiveOpen] = (0, import_react42.useState)(false);
+  const [restoringId, setRestoringId] = (0, import_react42.useState)(null);
+  const [collapsedMissingCharacters, setCollapsedMissingCharacters] = (0, import_react42.useState)(() => /* @__PURE__ */ new Set());
+  const [relinkRequest, setRelinkRequest] = (0, import_react42.useState)(null);
+  const [relinkTargetId, setRelinkTargetId] = (0, import_react42.useState)("");
+  const [relinkBusy, setRelinkBusy] = (0, import_react42.useState)(false);
+  const [activePlaythroughId, setActivePlaythroughId] = (0, import_react42.useState)(
     () => getActivePlaythroughId?.() ?? null
   );
-  const [characterDragFrom, setCharacterDragFrom] = (0, import_react39.useState)(null);
-  const [characterDropIndex, setCharacterDropIndex] = (0, import_react39.useState)(null);
-  const [reorderingCharacters, setReorderingCharacters] = (0, import_react39.useState)(false);
-  (0, import_react39.useEffect)(() => {
+  const [characterDragFrom, setCharacterDragFrom] = (0, import_react42.useState)(null);
+  const [characterDropIndex, setCharacterDropIndex] = (0, import_react42.useState)(null);
+  const [reorderingCharacters, setReorderingCharacters] = (0, import_react42.useState)(false);
+  (0, import_react42.useEffect)(() => {
     if (typeof subscribeActivePlaythroughId !== "function") return void 0;
     setActivePlaythroughId(getActivePlaythroughId?.() ?? null);
     return subscribeActivePlaythroughId(setActivePlaythroughId);
   }, [getActivePlaythroughId, subscribeActivePlaythroughId]);
-  (0, import_react39.useEffect)(() => {
+  (0, import_react42.useEffect)(() => {
     const refresh = () => {
       cache.current.clear();
       setStatus(null);
@@ -57579,7 +58893,7 @@ function PlayWorkspaceBrowser({
     sessions
   })];
   const rpKey = rpIds.join("\0");
-  (0, import_react39.useEffect)(() => {
+  (0, import_react42.useEffect)(() => {
     let active = true;
     if (resources === null) {
       setSessionCharacters({});
@@ -57616,7 +58930,7 @@ function PlayWorkspaceBrowser({
     "|",
     ...model.missingCharacters.map((item) => `${item.id}:${item.name}:${item.sha256 ?? ""}`)
   ].join("\0");
-  (0, import_react39.useEffect)(() => {
+  (0, import_react42.useEffect)(() => {
     if (resources === null || model.missingCharacters.length === 0 || model.characters.length === 0) return void 0;
     let active = true;
     const normalizedName = (value) => String(value ?? "").trim().toLocaleLowerCase("zh-CN");
@@ -57638,7 +58952,7 @@ function PlayWorkspaceBrowser({
       attempted: automaticRelinks.current,
       isActive: () => active,
       relink: (missingId, characterId) => playClient.relinkCharacter(missingId, characterId),
-      onError: (reason) => setStatus({ message: reason instanceof Error ? reason.message : String(reason) }),
+      onError: (reason2) => setStatus({ message: reason2 instanceof Error ? reason2.message : String(reason2) }),
       onChanged: () => {
         cache.current.clear();
         window.dispatchEvent(new Event(CLIENT_REFRESH_EVENT));
@@ -57654,8 +58968,8 @@ function PlayWorkspaceBrowser({
     try {
       await playClient.putWorkspace(workspace.path);
       window.dispatchEvent(new Event(CLIENT_REFRESH_EVENT));
-    } catch (reason) {
-      setStatus({ message: reason instanceof Error ? reason.message : String(reason) });
+    } catch (reason2) {
+      setStatus({ message: reason2 instanceof Error ? reason2.message : String(reason2) });
     }
   };
   const createPlaythrough = async (character) => {
@@ -57670,8 +58984,8 @@ function PlayWorkspaceBrowser({
       });
       openSession(result.sessionId, result.playthrough);
       window.dispatchEvent(new Event(CLIENT_REFRESH_EVENT));
-    } catch (reason) {
-      setStatus({ message: reason instanceof Error ? reason.message : String(reason) });
+    } catch (reason2) {
+      setStatus({ message: reason2 instanceof Error ? reason2.message : String(reason2) });
     } finally {
       setCreatingCharacterId(null);
     }
@@ -57695,8 +59009,8 @@ function PlayWorkspaceBrowser({
         return;
       }
       openSession(target, playthrough);
-    } catch (reason) {
-      setStatus({ message: reason instanceof Error ? reason.message : String(reason) });
+    } catch (reason2) {
+      setStatus({ message: reason2 instanceof Error ? reason2.message : String(reason2) });
     }
   };
   const restorePlaythrough = async (playthrough) => {
@@ -57706,8 +59020,8 @@ function PlayWorkspaceBrowser({
     try {
       await setPlaythroughArchived(playClient, playthrough, false);
       window.dispatchEvent(new Event(CLIENT_REFRESH_EVENT));
-    } catch (reason) {
-      setStatus({ message: reason instanceof Error ? reason.message : String(reason) });
+    } catch (reason2) {
+      setStatus({ message: reason2 instanceof Error ? reason2.message : String(reason2) });
     } finally {
       setRestoringId(null);
     }
@@ -57718,8 +59032,8 @@ function PlayWorkspaceBrowser({
       if (typeof switchToNative !== "function") throw new Error("native mode switch is unavailable");
       await switchToNative();
       setOrdinaryPromptOpen(false);
-    } catch (reason) {
-      setStatus({ message: reason instanceof Error ? reason.message : String(reason) });
+    } catch (reason2) {
+      setStatus({ message: reason2 instanceof Error ? reason2.message : String(reason2) });
     }
   };
   const moveCharacter = async (from, boundary) => {
@@ -57746,8 +59060,8 @@ function PlayWorkspaceBrowser({
         });
       }
       window.dispatchEvent(new Event(CLIENT_REFRESH_EVENT));
-    } catch (reason) {
-      setStatus({ message: reason instanceof Error ? reason.message : String(reason) });
+    } catch (reason2) {
+      setStatus({ message: reason2 instanceof Error ? reason2.message : String(reason2) });
       void diagnostics.refresh();
     } finally {
       setReorderingCharacters(false);
@@ -57766,8 +59080,8 @@ function PlayWorkspaceBrowser({
         characterSorting: response?.sorting ?? { mode }
       });
       window.dispatchEvent(new Event(CLIENT_REFRESH_EVENT));
-    } catch (reason) {
-      setStatus({ message: reason instanceof Error ? reason.message : String(reason) });
+    } catch (reason2) {
+      setStatus({ message: reason2 instanceof Error ? reason2.message : String(reason2) });
       void diagnostics.refresh();
     } finally {
       setReorderingCharacters(false);
@@ -57797,30 +59111,30 @@ function PlayWorkspaceBrowser({
       setRelinkRequest(null);
       cache.current.clear();
       window.dispatchEvent(new Event(CLIENT_REFRESH_EVENT));
-    } catch (reason) {
-      setStatus({ message: reason instanceof Error ? reason.message : String(reason) });
+    } catch (reason2) {
+      setStatus({ message: reason2 instanceof Error ? reason2.message : String(reason2) });
     } finally {
       setRelinkBusy(false);
     }
   };
-  if (wide === false) return h34(Rail, { model, scale, expandSidebar });
+  if (wide === false) return h37(Rail, { model, scale, expandSidebar });
   const toggleSet = (setter, id) => setter((current4) => {
     const next = new Set(current4);
     if (next.has(id)) next.delete(id);
     else next.add(id);
     return next;
   });
-  return h34(
+  return h37(
     "div",
     { className: "dtv-play-sidebar", style: { "--dtv-ui-scale": scale } },
-    diagnosticSnapshot.loading ? h34("p", { className: "dtv-play-status" }, uiMessage("play.sidebar.loading")) : null,
-    resources?.workspace?.selected === false ? h34(
+    diagnosticSnapshot.loading ? h37("p", { className: "dtv-play-status" }, uiMessage("play.sidebar.loading")) : null,
+    resources?.workspace?.selected === false ? h37(
       "section",
       { className: "dtv-play-section", "data-open": true },
-      h34("p", { className: "dtv-play-status" }, uiMessage("play.sidebar.workspaceMissing")),
+      h37("p", { className: "dtv-play-status" }, uiMessage("play.sidebar.workspaceMissing")),
       ...workspaceItems.map((workspace) => {
         const label = uiMessage("play.sidebar.selectWorkspace", { name: workspace.title });
-        return h34(
+        return h37(
           "button",
           {
             key: workspace.workspaceId,
@@ -57830,33 +59144,33 @@ function PlayWorkspaceBrowser({
             "aria-label": label,
             onClick: () => bindWorkspace(workspace)
           },
-          h34("span", { className: "dtv-play-chevron", "aria-hidden": "true" }, "\u25C7"),
-          h34("span", { className: "dtv-play-title" }, rawText(workspace.title))
+          h37("span", { className: "dtv-play-chevron", "aria-hidden": "true" }, "\u25C7"),
+          h37("span", { className: "dtv-play-title" }, rawText(workspace.title))
         );
       })
     ) : null,
-    status === null ? null : h34("p", { className: "dtv-play-status", "data-error": true }, status.key ? uiMessage(status.key) : rawText(status.message)),
-    h34(WorkspaceDiagnosticSummary, { snapshot: diagnosticSnapshot, controller: diagnostics }),
-    resources === null ? null : h34(
+    status2 === null ? null : h37("p", { className: "dtv-play-status", "data-error": true }, status2.key ? uiMessage(status2.key) : rawText(status2.message)),
+    h37(WorkspaceDiagnosticSummary, { snapshot: diagnosticSnapshot, controller: diagnostics }),
+    resources === null ? null : h37(
       "label",
       { className: "dtv-play-sort" },
-      h34("span", null, uiMessage("play.sidebar.sort")),
-      h34(
+      h37("span", null, uiMessage("play.sidebar.sort")),
+      h37(
         "select",
         {
           value: resources.characterSorting?.mode ?? "updated",
           disabled: reorderingCharacters,
           onChange: changeCharacterSortMode
         },
-        h34("option", { value: "updated" }, uiMessage("play.sidebar.sortUpdated")),
-        h34("option", { value: "name" }, uiMessage("play.sidebar.sortName")),
-        h34("option", { value: "custom" }, uiMessage("play.sidebar.sortCustom"))
+        h37("option", { value: "updated" }, uiMessage("play.sidebar.sortUpdated")),
+        h37("option", { value: "name" }, uiMessage("play.sidebar.sortName")),
+        h37("option", { value: "custom" }, uiMessage("play.sidebar.sortCustom"))
       )
     ),
-    resources !== null && model.characters.length === 0 ? h34("p", { className: "dtv-play-empty" }, uiMessage("play.sidebar.noCharacters")) : null,
+    resources !== null && model.characters.length === 0 ? h37("p", { className: "dtv-play-empty" }, uiMessage("play.sidebar.noCharacters")) : null,
     ...model.characters.flatMap((character, index) => [
-      characterDragFrom !== null && characterDropIndex === index ? h34(CharacterDropPlaceholder, { key: `drop-${index}` }) : null,
-      h34(CharacterGroup, {
+      characterDragFrom !== null && characterDropIndex === index ? h37(CharacterDropPlaceholder, { key: `drop-${index}` }) : null,
+      h37(CharacterGroup, {
         key: character.id,
         character,
         index,
@@ -57901,11 +59215,11 @@ function PlayWorkspaceBrowser({
         diagnosticIds
       })
     ]),
-    characterDragFrom !== null && characterDropIndex === model.characters.length ? h34(CharacterDropPlaceholder, { key: "drop-end" }) : null,
-    model.missingCharacters.length === 0 ? null : h34(
+    characterDragFrom !== null && characterDropIndex === model.characters.length ? h37(CharacterDropPlaceholder, { key: "drop-end" }) : null,
+    model.missingCharacters.length === 0 ? null : h37(
       "section",
       { className: "dtv-play-section dtv-play-missing", "data-open": missingOpen },
-      h34(
+      h37(
         "button",
         {
           type: "button",
@@ -57913,11 +59227,11 @@ function PlayWorkspaceBrowser({
           "aria-expanded": missingOpen,
           onClick: () => setMissingOpen((value) => !value)
         },
-        h34("span", { className: "dtv-play-chevron", "aria-hidden": "true" }, missingOpen ? "\u2304" : "\u203A"),
-        h34("span", { className: "dtv-play-title" }, uiMessage("play.sidebar.missingCharacters")),
-        h34("span", { className: "dtv-play-count" }, rawText(String(model.missingCharacters.length)))
+        h37("span", { className: "dtv-play-chevron", "aria-hidden": "true" }, missingOpen ? "\u2304" : "\u203A"),
+        h37("span", { className: "dtv-play-title" }, uiMessage("play.sidebar.missingCharacters")),
+        h37("span", { className: "dtv-play-count" }, rawText(String(model.missingCharacters.length)))
       ),
-      missingOpen ? model.missingCharacters.map((character) => h34(MissingCharacterGroup, {
+      missingOpen ? model.missingCharacters.map((character) => h37(MissingCharacterGroup, {
         key: character.id,
         character,
         collapsed: collapsedMissingCharacters.has(character.id),
@@ -57932,13 +59246,13 @@ function PlayWorkspaceBrowser({
         diagnosticIds
       })) : null
     ),
-    h34(
+    h37(
       "section",
       { className: "dtv-play-section", "data-open": otherOpen },
-      h34(
+      h37(
         "div",
         { className: "dtv-play-group-line" },
-        h34(
+        h37(
           "button",
           {
             type: "button",
@@ -57946,11 +59260,11 @@ function PlayWorkspaceBrowser({
             "aria-expanded": otherOpen,
             onClick: () => setOtherOpen((value) => !value)
           },
-          h34("span", { className: "dtv-play-chevron", "aria-hidden": "true" }, otherOpen ? "\u2304" : "\u203A"),
-          h34("span", { className: "dtv-play-title" }, uiMessage("play.sidebar.other")),
-          h34("span", { className: "dtv-play-count" }, rawText(String(model.otherSessions.length)))
+          h37("span", { className: "dtv-play-chevron", "aria-hidden": "true" }, otherOpen ? "\u2304" : "\u203A"),
+          h37("span", { className: "dtv-play-title" }, uiMessage("play.sidebar.other")),
+          h37("span", { className: "dtv-play-count" }, rawText(String(model.otherSessions.length)))
         ),
-        h34("button", {
+        h37("button", {
           type: "button",
           className: "dtv-play-create",
           title: uiMessage("play.sidebar.createOrdinary"),
@@ -57958,8 +59272,8 @@ function PlayWorkspaceBrowser({
           onClick: () => setOrdinaryPromptOpen(true)
         }, "+")
       ),
-      otherOpen && model.otherSessions.length === 0 ? h34("p", { className: "dtv-play-empty" }, uiMessage("play.sidebar.otherEmpty")) : null,
-      otherOpen ? model.otherSessions.map((session) => h34(
+      otherOpen && model.otherSessions.length === 0 ? h37("p", { className: "dtv-play-empty" }, uiMessage("play.sidebar.otherEmpty")) : null,
+      otherOpen ? model.otherSessions.map((session) => h37(
         "button",
         {
           key: session.id,
@@ -57969,14 +59283,14 @@ function PlayWorkspaceBrowser({
           "data-kind": session.kind,
           onClick: () => openSession(session.id)
         },
-        h34("span", { className: "dtv-play-chevron", "aria-hidden": "true" }, "\u2022"),
-        h34("span", { className: "dtv-play-title" }, rawText(session.title))
+        h37("span", { className: "dtv-play-chevron", "aria-hidden": "true" }, "\u2022"),
+        h37("span", { className: "dtv-play-title" }, rawText(session.title))
       )) : null
     ),
-    h34(
+    h37(
       "section",
       { className: "dtv-play-section", "data-open": archiveOpen },
-      h34(
+      h37(
         "button",
         {
           type: "button",
@@ -57984,26 +59298,26 @@ function PlayWorkspaceBrowser({
           "aria-expanded": archiveOpen,
           onClick: () => setArchiveOpen((value) => !value)
         },
-        h34("span", { className: "dtv-play-chevron", "aria-hidden": "true" }, archiveOpen ? "\u2304" : "\u203A"),
-        h34("span", { className: "dtv-play-title" }, uiMessage("play.sidebar.archive")),
-        h34("span", { className: "dtv-play-count" }, rawText(String(model.archivedPlaythroughs.length)))
+        h37("span", { className: "dtv-play-chevron", "aria-hidden": "true" }, archiveOpen ? "\u2304" : "\u203A"),
+        h37("span", { className: "dtv-play-title" }, uiMessage("play.sidebar.archive")),
+        h37("span", { className: "dtv-play-count" }, rawText(String(model.archivedPlaythroughs.length)))
       ),
-      archiveOpen ? h34("p", { className: "dtv-play-empty" }, uiMessage("play.sidebar.archiveHint")) : null,
-      archiveOpen && model.archivedPlaythroughs.length === 0 ? h34("p", { className: "dtv-play-empty" }, uiMessage("play.sidebar.archiveEmpty")) : null,
-      archiveOpen ? model.archivedPlaythroughs.map((playthrough) => h34(
+      archiveOpen ? h37("p", { className: "dtv-play-empty" }, uiMessage("play.sidebar.archiveHint")) : null,
+      archiveOpen && model.archivedPlaythroughs.length === 0 ? h37("p", { className: "dtv-play-empty" }, uiMessage("play.sidebar.archiveEmpty")) : null,
+      archiveOpen ? model.archivedPlaythroughs.map((playthrough) => h37(
         "div",
         {
           key: playthrough.id,
           className: "dtv-play-row-line"
         },
-        h34("button", {
+        h37("button", {
           type: "button",
           className: "dtv-play-row",
           disabled: playthrough.missing,
           onClick: () => openPlaythrough(playthrough),
           title: rawText(`${playthrough.characterName} \xB7 ${playthroughDisplayTitle(playthrough)}`)
-        }, h34("span", { className: "dtv-play-title" }, rawText(`${playthrough.characterName} \xB7 ${playthroughDisplayTitle(playthrough)}`))),
-        h34("button", {
+        }, h37("span", { className: "dtv-play-title" }, rawText(`${playthrough.characterName} \xB7 ${playthroughDisplayTitle(playthrough)}`))),
+        h37("button", {
           type: "button",
           className: "dtv-play-restore",
           disabled: restoringId !== null,
@@ -58012,25 +59326,25 @@ function PlayWorkspaceBrowser({
         }, uiMessage("play.io.restore"))
       )) : null
     ),
-    ordinaryPromptOpen ? h34("div", {
+    ordinaryPromptOpen ? h37("div", {
       className: "dtv-play-modal-backdrop",
       role: "dialog",
       "aria-modal": "true",
       "aria-labelledby": "dtv-play-ordinary-prompt"
-    }, h34(
+    }, h37(
       "div",
       { className: "dtv-play-modal" },
-      h34("p", { id: "dtv-play-ordinary-prompt" }, uiMessage("play.sidebar.ordinaryPrompt")),
-      h34(RpWorkspaceNotice),
-      h34(
+      h37("p", { id: "dtv-play-ordinary-prompt" }, uiMessage("play.sidebar.ordinaryPrompt")),
+      h37(RpWorkspaceNotice),
+      h37(
         "div",
         { className: "dtv-play-modal-actions" },
-        h34("button", {
+        h37("button", {
           type: "button",
           className: "dtv-play-modal-button",
           onClick: () => setOrdinaryPromptOpen(false)
         }, uiMessage("play.sidebar.ordinaryClose")),
-        h34("button", {
+        h37("button", {
           type: "button",
           className: "dtv-play-modal-button",
           "data-primary": true,
@@ -58038,36 +59352,36 @@ function PlayWorkspaceBrowser({
         }, uiMessage("play.sidebar.returnNative"))
       )
     )) : null,
-    relinkRequest === null ? null : h34("div", {
+    relinkRequest === null ? null : h37("div", {
       className: "dtv-play-modal-backdrop",
       role: "dialog",
       "aria-modal": "true",
       "aria-labelledby": "dtv-play-relink-prompt"
-    }, h34(
+    }, h37(
       "div",
       { className: "dtv-play-modal" },
-      h34("p", { id: "dtv-play-relink-prompt" }, relinkRequest.kind === "playthrough" ? uiMessage("play.sidebar.relinkPlaythroughPrompt", { name: playthroughDisplayTitle(relinkRequest.playthrough) }) : uiMessage("play.sidebar.relinkPrompt", { name: relinkRequest.character.name })),
-      h34("select", {
+      h37("p", { id: "dtv-play-relink-prompt" }, relinkRequest.kind === "playthrough" ? uiMessage("play.sidebar.relinkPlaythroughPrompt", { name: playthroughDisplayTitle(relinkRequest.playthrough) }) : uiMessage("play.sidebar.relinkPrompt", { name: relinkRequest.character.name })),
+      h37("select", {
         value: relinkTargetId,
         disabled: relinkBusy,
         onChange: (event) => setRelinkTargetId(event.currentTarget.value)
-      }, ...(resources?.characters ?? []).filter((character) => relinkRequest.kind !== "playthrough" || character.id !== relinkRequest.character.id).map((character) => h34("option", { key: character.id, value: character.id }, rawText(character.name)))),
+      }, ...(resources?.characters ?? []).filter((character) => relinkRequest.kind !== "playthrough" || character.id !== relinkRequest.character.id).map((character) => h37("option", { key: character.id, value: character.id }, rawText(character.name)))),
       relinkRequest.kind !== "playthrough" || assessPlaythroughCharacterRelink({
         playthrough: relinkRequest.playthrough,
         target: resources?.characters.find((character) => character.id === relinkTargetId),
         characters: resources?.characters,
         missingCharacters: resources?.missingCharacters
-      }).automatic ? null : h34("p", { className: "dtv-play-relink-warning" }, uiMessage("play.sidebar.relinkMismatchWarning")),
-      h34(
+      }).automatic ? null : h37("p", { className: "dtv-play-relink-warning" }, uiMessage("play.sidebar.relinkMismatchWarning")),
+      h37(
         "div",
         { className: "dtv-play-modal-actions" },
-        h34("button", {
+        h37("button", {
           type: "button",
           className: "dtv-play-modal-button",
           disabled: relinkBusy,
           onClick: () => setRelinkRequest(null)
         }, uiMessage("play.sidebar.ordinaryClose")),
-        h34("button", {
+        h37("button", {
           type: "button",
           className: "dtv-play-modal-button",
           "data-primary": true,
@@ -58080,9 +59394,9 @@ function PlayWorkspaceBrowser({
 }
 
 // packages/client/src/play/notice.js
-var import_react40 = require("react");
-var h35 = createLocalizedElement(import_react40.createElement);
-var css10 = `
+var import_react43 = require("react");
+var h38 = createLocalizedElement(import_react43.createElement);
+var css11 = `
 ${OPENING_CARD_VIEWPORT_CSS}
 .dtv-play-unbound-notice{box-sizing:border-box;width:100%;max-width:var(--dsh-composer-card-max-width,100%);align-self:center;margin:0;padding:7px 10px;border:1px solid color-mix(in srgb,var(--dsw-alias-state-warning,#d79921) 34%,transparent);border-radius:10px;background:color-mix(in srgb,var(--dsw-alias-state-warning,#d79921) 8%,transparent);color:var(--dsw-alias-label-secondary);font-size:11px;line-height:1.45}
 .dtv-play-opening-dock{box-sizing:border-box;width:100%;min-width:0;flex:none;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--dsw-alias-border-l2);border-radius:14px;background:var(--dsw-alias-bg-layer-2,var(--dsw-specific-block));color:var(--dsw-alias-label-primary);box-shadow:0 4px 18px color-mix(in srgb,var(--dsw-alias-label-primary) 7%,transparent)}
@@ -58091,7 +59405,7 @@ ${OPENING_CARD_VIEWPORT_CSS}
 .dtv-play-opening-actions{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;padding:8px 10px;border-top:1px solid var(--dsw-alias-border-l2)}.dtv-play-opening-actions>.dtv-play-opening-button:first-child{justify-self:start}.dtv-play-opening-actions>.dtv-play-opening-button:last-child{justify-self:end}.dtv-play-opening-actions>.dtv-play-import-controls{margin:0}.dtv-play-opening-button{min-width:0;padding:6px 10px;border:0;border-radius:9px;background:transparent;color:var(--dsw-alias-label-secondary);font:inherit;font-size:12px;cursor:pointer}.dtv-play-opening-button:hover:not(:disabled){background:var(--dsw-alias-interactive-bg-hover)}.dtv-play-opening-button:disabled{opacity:.4;cursor:default}.dtv-play-opening-error{margin:0;padding:7px 12px;border-top:1px solid var(--dsw-alias-border-l2);color:var(--dsw-alias-state-error);font-size:11px;line-height:1.45}
 `;
 function installStyles4() {
-  installTavernStyle(`${PLUGIN_ID}-play-notice`, css10);
+  installTavernStyle(`${PLUGIN_ID}-play-notice`, css11);
 }
 function PlaySessionDock({ session, useSessions, useConversation, useInput, inputActions, conversationPhase: conversationPhase2, playClient }) {
   useClientUiSettings();
@@ -58102,19 +59416,19 @@ function PlaySessionDock({ session, useSessions, useConversation, useInput, inpu
   const conversation = useConversation((state) => state);
   const composerPhase = conversationPhase2(session, conversation);
   const summary = useSessions((state) => sessionId === null ? null : state.byId?.[sessionId] ?? null);
-  const [revision, setRevision] = (0, import_react40.useState)(0);
-  const [content, setContent] = (0, import_react40.useState)(null);
-  const [greetingBusy, setGreetingBusy] = (0, import_react40.useState)(false);
-  const [error, setError] = (0, import_react40.useState)("");
+  const [revision, setRevision] = (0, import_react43.useState)(0);
+  const [content, setContent] = (0, import_react43.useState)(null);
+  const [greetingBusy, setGreetingBusy] = (0, import_react43.useState)(false);
+  const [error, setError] = (0, import_react43.useState)("");
   const displaySettings = useConversationDisplaySettings();
   useRestoredRenderingDisplay(content?.sessionId === sessionId && content?.kind === "opening" && sessionBlank && composerPhase === "blank" ? content.display : null, displaySettings, setError);
   const composer = useCardComposer({ sessionId, useInput, inputActions, active: content?.kind === "opening" && content.sessionId === sessionId, blocked: !sessionBlank || greetingBusy || composerPhase !== "blank", send: (text3, { signal } = {}) => playClient.postUserMessage(sessionId, text3, { signal }) });
-  (0, import_react40.useEffect)(() => {
+  (0, import_react43.useEffect)(() => {
     const refresh = () => setRevision((value) => value + 1);
     window.addEventListener(CLIENT_REFRESH_EVENT, refresh);
     return () => window.removeEventListener(CLIENT_REFRESH_EVENT, refresh);
   }, []);
-  (0, import_react40.useEffect)(() => {
+  (0, import_react43.useEffect)(() => {
     let active = true;
     if (composer?.pending && content?.kind === "opening" && content.sessionId === sessionId) return () => {
       active = false;
@@ -58157,14 +59471,14 @@ function PlaySessionDock({ session, useSessions, useConversation, useInput, inpu
             playthrough: binding.playthrough,
             sessionId
           });
-        }, (reason) => {
-          if (active) setError(reason instanceof Error ? reason.message : String(reason));
+        }, (reason2) => {
+          if (active) setError(reason2 instanceof Error ? reason2.message : String(reason2));
         });
-      }, (reason) => {
-        if (active) setError(reason instanceof Error ? reason.message : String(reason));
+      }, (reason2) => {
+        if (active) setError(reason2 instanceof Error ? reason2.message : String(reason2));
       });
-    }, (reason) => {
-      if (active) setError(reason instanceof Error ? reason.message : String(reason));
+    }, (reason2) => {
+      if (active) setError(reason2 instanceof Error ? reason2.message : String(reason2));
     });
     return () => {
       active = false;
@@ -58179,15 +59493,15 @@ function PlaySessionDock({ session, useSessions, useConversation, useInput, inpu
     try {
       await playClient.putGreetingIndex(sessionId, next);
       setRevision((value) => value + 1);
-    } catch (reason) {
-      setError(reason instanceof Error ? reason.message : String(reason));
+    } catch (reason2) {
+      setError(reason2 instanceof Error ? reason2.message : String(reason2));
     } finally {
       setGreetingBusy(false);
     }
   };
   if (content?.sessionId !== sessionId) return null;
   if (content.kind === "unbound") {
-    return h35("p", {
+    return h38("p", {
       className: "dtv-play-unbound-notice",
       role: "note"
     }, uiMessage("play.notice.unbound"));
@@ -58197,7 +59511,7 @@ function PlaySessionDock({ session, useSessions, useConversation, useInput, inpu
   const importTurns = content.importTurns ?? [];
   const options = greeting?.options ?? [];
   const position = greeting === null ? 0 : Math.max(0, options.findIndex((option) => option.index === greeting.index)) + 1;
-  const importControls = h35(ImportControls, {
+  const importControls = h38(ImportControls, {
     playClient,
     playthrough: content.playthrough,
     binding: content.importBinding,
@@ -58205,34 +59519,34 @@ function PlaySessionDock({ session, useSessions, useConversation, useInput, inpu
     changed: () => setRevision((value) => value + 1),
     onError: setError
   });
-  return h35(
+  return h38(
     "section",
     {
       className: "dtv-play-opening-dock",
       style: conversationDisplayStyle(displaySettings)
     },
-    greeting === null ? null : h35(
+    greeting === null ? null : h38(
       "header",
       { className: "dtv-play-opening-header" },
-      h35("span", { className: "dtv-play-opening-name" }, rawText(greeting.characterName)),
-      h35("span", { className: "dtv-play-opening-index" }, rawText(`${position} / ${options.length}`))
+      h38("span", { className: "dtv-play-opening-name" }, rawText(greeting.characterName)),
+      h38("span", { className: "dtv-play-opening-index" }, rawText(`${position} / ${options.length}`))
     ),
-    importTurns.length > 0 ? h35(
+    importTurns.length > 0 ? h38(
       "div",
       { className: "dtv-play-opening-body dtv-play-chat-list" },
-      ...importTurns.map((turn) => h35(
+      ...importTurns.map((turn) => h38(
         "div",
         { key: turn.id, className: "dtv-play-chat-row" },
-        turn.userText === "" ? null : h35(RichText, {
+        turn.userText === "" ? null : h38(RichText, {
           className: "dtv-play-chat-bubble dtv-play-chat-user dtv-play-rich",
           text: turn.userText
         }),
-        turn.assistantText === "" ? null : h35(RichText, {
+        turn.assistantText === "" ? null : h38(RichText, {
           className: "dtv-play-chat-bubble dtv-play-chat-assistant dtv-play-rich",
           text: turn.assistantText
         })
       ))
-    ) : greeting === null ? h35("div", { className: "dtv-play-opening-body dtv-play-opening-body-empty", "aria-hidden": true }) : h35("div", { className: "dtv-play-opening-body", "data-dtv-card-viewport-boundary": "opening" }, h35(MessageContent, {
+    ) : greeting === null ? h38("div", { className: "dtv-play-opening-body dtv-play-opening-body-empty", "aria-hidden": true }) : h38("div", { className: "dtv-play-opening-body", "data-dtv-card-viewport-boundary": "opening" }, h38(MessageContent, {
       text: greeting.text,
       openingBinding: openingSourceIdentity({ sessionId, greeting }),
       composer,
@@ -58248,18 +59562,18 @@ function PlaySessionDock({ session, useSessions, useConversation, useInput, inpu
         setRevision((value) => value + 1);
       }
     })),
-    error === "" ? null : h35("p", { className: "dtv-play-opening-error", role: "alert" }, rawText(error)),
-    h35(
+    error === "" ? null : h38("p", { className: "dtv-play-opening-error", role: "alert" }, rawText(error)),
+    h38(
       "footer",
       { className: "dtv-play-opening-actions" },
-      h35("button", {
+      h38("button", {
         type: "button",
         className: "dtv-play-opening-button",
         disabled: greetingBusy || adjacentGreetingIndex(greeting, "previous") === null,
         onClick: () => changeGreeting("previous")
       }, uiMessage("play.chat.previousGreeting")),
       importControls,
-      h35("button", {
+      h38("button", {
         type: "button",
         className: "dtv-play-opening-button",
         disabled: greetingBusy || adjacentGreetingIndex(greeting, "next") === null,
@@ -58270,7 +59584,7 @@ function PlaySessionDock({ session, useSessions, useConversation, useInput, inpu
 }
 
 // packages/client/src/play/view-default.js
-var import_react41 = require("react");
+var import_react44 = require("react");
 function defaultViewTarget(selectedView, targetViewId) {
   return selectedView === null || selectedView === void 0 ? targetViewId : null;
 }
@@ -58280,10 +59594,10 @@ function sessionViewTarget(selectedView, targetViewId, binding, shouldDefault) {
   return shouldDefault(binding) ? defaultViewTarget(selectedView, targetViewId) : null;
 }
 function DefaultConversationViewAdapter({ useStore, actions, targetViewId, complete, shouldDefault, getBinding, subscribeBindings }) {
-  const binding = (0, import_react41.useSyncExternalStore)(subscribeBindings, getBinding, getBinding);
+  const binding = (0, import_react44.useSyncExternalStore)(subscribeBindings, getBinding, getBinding);
   const hasStore = typeof useStore === "function";
   const selectedView = hasStore ? useStore((state) => state.view) : void 0;
-  (0, import_react41.useLayoutEffect)(() => {
+  (0, import_react44.useLayoutEffect)(() => {
     const target = sessionViewTarget(selectedView, targetViewId, binding, shouldDefault);
     if (hasStore && target !== null && typeof actions?.setView === "function") {
       try {
@@ -58297,10 +59611,10 @@ function DefaultConversationViewAdapter({ useStore, actions, targetViewId, compl
 }
 
 // packages/client/src/play/opening-layout.js
-var import_react42 = require("react");
+var import_react45 = require("react");
 var OPENING_SESSION_SLOT = "pmp-dsh-tavern.opening.session";
-var Opening = (0, import_react42.createContext)(null);
-var css11 = `
+var Opening = (0, import_react45.createContext)(null);
+var css12 = `
 .dtv-rp-opening-shell{flex:1;width:100%;height:100%;min-height:0;min-width:0;display:flex;flex-direction:column;background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary)}
 .dtv-rp-opening-header{flex:none;display:flex;align-items:center;gap:12px;padding:12px 72px 12px 16px;border-bottom:1px solid var(--dsw-alias-border-l3);min-width:0}
 .dtv-rp-opening-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
@@ -58311,11 +59625,11 @@ var css11 = `
 @media(max-width:520px){.dtv-rp-opening-header{gap:6px;padding:8px 64px 8px 8px}.dtv-rp-opening-tabs{gap:2px}.dtv-rp-opening-header button{padding:7px 8px}.dtv-rp-opening-view .dtv-play-chat{padding:12px 8px 20px}}
 `;
 function installStyles5() {
-  installTavernStyle(`${PLUGIN_ID}-opening-layout`, css11, "data-dtv-opening-layout");
+  installTavernStyle(`${PLUGIN_ID}-opening-layout`, css12, "data-dtv-opening-layout");
 }
 function OpeningViews(props) {
-  const opening = (0, import_react42.useContext)(Opening);
-  return (0, import_react42.createElement)("div", { className: "dtv-rp-opening-view", "data-dtv-opening-session": props.sessionId }, (0, import_react42.createElement)(MowanChatView, {
+  const opening = (0, import_react45.useContext)(Opening);
+  return (0, import_react45.createElement)("div", { className: "dtv-rp-opening-view", "data-dtv-opening-session": props.sessionId }, (0, import_react45.createElement)(MowanChatView, {
     ...props,
     playClient: opening.playClient,
     playthrough: opening.binding.playthrough,
@@ -58329,15 +59643,15 @@ function OpeningConversationRoot({ renderSlot }) {
 }
 function OpeningConversationSession({ sessionId, useSession, useSessions, useConversation, useStore, actions, renderFactorySlot, getBinding, subscribeBindings, playClient, openSession, conversationPhase: conversationPhase2, switchToNative, activateView, getComposerPending = () => false, onComposerPending }) {
   installStyles5();
-  const binding = (0, import_react42.useSyncExternalStore)(subscribeBindings, getBinding, getBinding);
-  const composerPending = (0, import_react42.useSyncExternalStore)(subscribeBindings, getComposerPending, getComposerPending);
+  const binding = (0, import_react45.useSyncExternalStore)(subscribeBindings, getBinding, getBinding);
+  const composerPending = (0, import_react45.useSyncExternalStore)(subscribeBindings, getComposerPending, getComposerPending);
   const session = useSession((s) => s), conversation = useConversation((s) => s);
   const selected = useStore((s) => s.view);
-  const title = useSessions((s) => s.byId?.[sessionId]?.displayTitle ?? sessionId);
+  const title2 = useSessions((s) => s.byId?.[sessionId]?.displayTitle ?? sessionId);
   const current4 = binding?.sessionId === sessionId;
   const blank = current4 && session?.blank === true && conversationPhase2(session, conversation) === "blank";
   const rp = selected === null || selected === void 0 || selected === "rp";
-  (0, import_react42.useLayoutEffect)(() => {
+  (0, import_react45.useLayoutEffect)(() => {
     if (current4 && (selected === null || selected === void 0)) actions.setView("rp");
   }, [actions, current4, selected]);
   if (!current4) return null;
@@ -58345,24 +59659,24 @@ function OpeningConversationSession({ sessionId, useSession, useSessions, useCon
     activateView?.(sessionId, view);
     actions.setView(view);
   };
-  return (0, import_react42.createElement)(Opening.Provider, { value: { binding, playClient, openSession, onComposerPending } }, (0, import_react42.createElement)(
+  return (0, import_react45.createElement)(Opening.Provider, { value: { binding, playClient, openSession, onComposerPending } }, (0, import_react45.createElement)(
     "section",
     {
       className: "dtv-rp-opening-shell",
       "data-dtv-rp-opening": "",
       "data-phase": blank && !rp ? "hero" : "active"
     },
-    (0, import_react42.createElement)(
+    (0, import_react45.createElement)(
       "header",
       { className: "dtv-rp-opening-header" },
-      (0, import_react42.createElement)("span", { className: "dtv-rp-opening-title" }, title),
-      (0, import_react42.createElement)(
+      (0, import_react45.createElement)("span", { className: "dtv-rp-opening-title" }, title2),
+      (0, import_react45.createElement)(
         "div",
         { className: "dtv-rp-opening-tabs", role: "tablist", "aria-label": translate("play.opening.views") },
-        (0, import_react42.createElement)("button", { type: "button", role: "tab", "aria-selected": rp, onClick: () => choose("rp") }, translate("play.chat.label")),
-        (0, import_react42.createElement)("button", { type: "button", role: "tab", "aria-selected": !rp, onClick: () => choose("chat") }, translate("play.opening.chat"))
+        (0, import_react45.createElement)("button", { type: "button", role: "tab", "aria-selected": rp, onClick: () => choose("rp") }, translate("play.chat.label")),
+        (0, import_react45.createElement)("button", { type: "button", role: "tab", "aria-selected": !rp, onClick: () => choose("chat") }, translate("play.opening.chat"))
       ),
-      (0, import_react42.createElement)("button", { type: "button", onClick: switchToNative }, translate("play.opening.native"))
+      (0, import_react45.createElement)("button", { type: "button", onClick: switchToNative }, translate("play.opening.native"))
     ),
     renderFactorySlot("conversation.content", { variant: "embedded", phase: blank && !rp ? "hero" : "active", hero: blank && !rp }, (blank || composerPending) && rp ? { slots: OPENING_VIEWS } : void 0)
   ));
@@ -58375,9 +59689,9 @@ function openingLayoutSession(snapshot, bindings, pendingSessionId = null) {
 }
 
 // packages/client/src/play/draft-opening.js
-var import_react43 = require("react");
-async function resource(path3) {
-  const response = await tavernFetch(`${API_V1}/${path3}`, { cache: "no-store" }), result = await response.json();
+var import_react46 = require("react");
+async function resource(path4) {
+  const response = await tavernFetch(`${API_V1}/${path4}`, { cache: "no-store" }), result = await response.json();
   if (!response.ok) throw Error(result.error ?? `HTTP ${response.status}`);
   return result;
 }
@@ -58407,7 +59721,7 @@ async function loadDraftDisplay(client, draft, playthrough) {
     display: { rules, bindings, macros: macros2, globalRenderingOwner: regex.owner, renderingSources }
   };
 }
-var css12 = `.dtv-draft-opening{height:100%;min-height:0;display:flex;flex-direction:column;color:var(--dsw-alias-label-primary);background:var(--dsw-alias-bg-base)}.dtv-draft-opening>header{display:flex;align-items:center;gap:12px;padding:14px 72px 14px 18px;border-bottom:1px solid var(--dsw-alias-border-l3)}.dtv-draft-opening>header strong{flex:1}.dtv-draft-opening>header small{color:var(--dsw-alias-label-tertiary)}.dtv-draft-body{flex:1;min-height:0;overflow:auto;padding:20px max(16px,calc((100% - 1040px)/2))}.dtv-draft-opening .dtv-play-chat-bubble{max-width:100%}.dtv-draft-settings{margin:18px 0;border-top:1px solid var(--dsw-alias-border-l3);padding-top:16px}.dtv-draft-settings fieldset{border:0;margin:16px 0;padding:16px 0 0;border-top:1px solid var(--dsw-alias-border-l3)}.dtv-draft-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}.dtv-draft-opening label{display:grid;gap:8px}.dtv-draft-opening select,.dtv-draft-settings textarea{box-sizing:border-box;width:100%;border:1px solid var(--dsw-alias-border-l2);border-radius:9px;padding:10px;background:var(--dsw-alias-bg-layer-1);color:inherit;font:inherit}.dtv-draft-opening button:not(.dtv-draft-composer button){border:1px solid var(--dsw-alias-border-l2);border-radius:8px;padding:8px 12px;background:var(--dsw-alias-bg-layer-1);color:inherit;font:inherit;cursor:pointer}.dtv-draft-opening button:disabled{opacity:.5;cursor:default}.dtv-draft-books{display:flex;gap:16px;flex-wrap:wrap}.dtv-draft-books label{display:flex;align-items:center;gap:8px}
+var css13 = `.dtv-draft-opening{height:100%;min-height:0;display:flex;flex-direction:column;color:var(--dsw-alias-label-primary);background:var(--dsw-alias-bg-base)}.dtv-draft-opening>header{display:flex;align-items:center;gap:12px;padding:14px 72px 14px 18px;border-bottom:1px solid var(--dsw-alias-border-l3)}.dtv-draft-opening>header strong{flex:1}.dtv-draft-opening>header small{color:var(--dsw-alias-label-tertiary)}.dtv-draft-body{flex:1;min-height:0;overflow:auto;padding:20px max(16px,calc((100% - 1040px)/2))}.dtv-draft-opening .dtv-play-chat-bubble{max-width:100%}.dtv-draft-settings{margin:18px 0;border-top:1px solid var(--dsw-alias-border-l3);padding-top:16px}.dtv-draft-settings fieldset{border:0;margin:16px 0;padding:16px 0 0;border-top:1px solid var(--dsw-alias-border-l3)}.dtv-draft-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}.dtv-draft-opening label{display:grid;gap:8px}.dtv-draft-opening select,.dtv-draft-settings textarea{box-sizing:border-box;width:100%;border:1px solid var(--dsw-alias-border-l2);border-radius:9px;padding:10px;background:var(--dsw-alias-bg-layer-1);color:inherit;font:inherit}.dtv-draft-opening button:not(.dtv-draft-composer button){border:1px solid var(--dsw-alias-border-l2);border-radius:8px;padding:8px 12px;background:var(--dsw-alias-bg-layer-1);color:inherit;font:inherit;cursor:pointer}.dtv-draft-opening button:disabled{opacity:.5;cursor:default}.dtv-draft-books{display:flex;gap:16px;flex-wrap:wrap}.dtv-draft-books label{display:flex;align-items:center;gap:8px}
 .dtv-draft-composer{flex:none;display:flex;justify-content:center;padding:0 var(--dsh-composer-side-clearance,24px) 26px}
 .dtv-draft-composer-card{box-sizing:border-box;position:relative;display:flex;flex-direction:column;gap:12px;width:100%;max-width:var(--dsh-composer-card-max-width,1040px);padding-top:8px;border:0;--dsw-elevation-stroke-color:var(--dsw-alias-border-l2);border-radius:var(--dsw-radius-panel);background:var(--dsw-specific-input-major);box-shadow:var(--dsw-elevation-soft);font-size:var(--dsh-content-font-size,14px);line-height:calc(24px + var(--dsh-content-font-delta,0px))}
 .dtv-draft-composer textarea{box-sizing:border-box;display:block;width:calc(100% - 4px);min-height:36px;max-height:var(--dsh-composer-text-max-height,336px);padding:4px 8px 0 14px;border:0;border-radius:0;resize:none;outline:none;background:transparent;font-family:var(--dsw-font-family);font-size:inherit;line-height:inherit;color:var(--dsw-alias-label-primary);caret-color:var(--dsw-alias-state-business-primary)}
@@ -58423,27 +59737,27 @@ var css12 = `.dtv-draft-opening{height:100%;min-height:0;display:flex;flex-direc
 .dtv-draft-opening [role=alert]{color:var(--dsw-alias-state-error);overflow-wrap:anywhere}.dtv-draft-settings>summary{cursor:pointer;font-weight:600}.dtv-draft-notice{margin:10px 0;font-size:12px;color:var(--dsw-alias-label-tertiary)}`;
 function styles2() {
   installPlayChatStyles();
-  installTavernStyle(`${PLUGIN_ID}-drafts`, css12, "data-dtv-drafts");
+  installTavernStyle(`${PLUGIN_ID}-drafts`, css13, "data-dtv-drafts");
 }
 function DraftOpening({ draftId, playClient, openSession, switchToNative, native }) {
   styles2();
-  const [loaded, setLoaded] = (0, import_react43.useState)(null), [display, setDisplay] = (0, import_react43.useState)(null), [error, setError] = (0, import_react43.useState)(""), [busy2, setBusy] = (0, import_react43.useState)(false);
-  const [text3, setText] = (0, import_react43.useState)(""), [variableText, setVariableText] = (0, import_react43.useState)("");
-  const settings = useClientUiSettings(), current4 = (0, import_react43.useRef)(null), generation = (0, import_react43.useRef)(0), sending = (0, import_react43.useRef)(null), input = (0, import_react43.useRef)({ draft: "", draftRev: 0, phase: "plain", attachmentIds: [], occurrences: [] });
-  const variableRevision = (0, import_react43.useRef)(null), inputHydrated = (0, import_react43.useRef)(false);
-  const recovering = (0, import_react43.useRef)(null);
-  const life = (0, import_react43.useRef)(true), file = (0, import_react43.useRef)(null), operation = (0, import_react43.useRef)(null);
-  const editor = (0, import_react43.useRef)(null), advanced = (0, import_react43.useRef)(null);
-  (0, import_react43.useLayoutEffect)(() => {
+  const [loaded, setLoaded] = (0, import_react46.useState)(null), [display, setDisplay] = (0, import_react46.useState)(null), [error, setError] = (0, import_react46.useState)(""), [busy2, setBusy] = (0, import_react46.useState)(false);
+  const [text3, setText] = (0, import_react46.useState)(""), [variableText, setVariableText] = (0, import_react46.useState)("");
+  const settings = useClientUiSettings(), current4 = (0, import_react46.useRef)(null), generation = (0, import_react46.useRef)(0), sending = (0, import_react46.useRef)(null), input = (0, import_react46.useRef)({ draft: "", draftRev: 0, phase: "plain", attachmentIds: [], occurrences: [] });
+  const variableRevision = (0, import_react46.useRef)(null), inputHydrated = (0, import_react46.useRef)(false);
+  const recovering = (0, import_react46.useRef)(null);
+  const life = (0, import_react46.useRef)(true), file = (0, import_react46.useRef)(null), operation = (0, import_react46.useRef)(null);
+  const editor = (0, import_react46.useRef)(null), advanced = (0, import_react46.useRef)(null);
+  (0, import_react46.useLayoutEffect)(() => {
     if (editor.current) {
       editor.current.style.height = "auto";
       editor.current.style.height = `${editor.current.scrollHeight}px`;
     }
   }, [text3]);
   current4.current = { loaded, display, busy: busy2 };
-  const report = (0, import_react43.useCallback)((value) => setError(value), []);
+  const report = (0, import_react46.useCallback)((value) => setError(value), []);
   useRestoredRenderingDisplay(display?.display, settings, report);
-  const refresh = (0, import_react43.useCallback)(async () => {
+  const refresh = (0, import_react46.useCallback)(async () => {
     const epoch = ++generation.current;
     let next = await playClient.getDraft(draftId);
     if (!inputHydrated.current) {
@@ -58497,14 +59811,14 @@ function DraftOpening({ draftId, playClient, openSession, switchToNative, native
       setText(input.current.draft);
     }
   }, [draftId, playClient, openSession]);
-  (0, import_react43.useEffect)(() => {
+  (0, import_react46.useEffect)(() => {
     life.current = true;
-    void refresh().catch((reason) => {
-      if (life.current) setError(reason.message);
+    void refresh().catch((reason2) => {
+      if (life.current) setError(reason2.message);
     });
     const onRefresh = (event) => {
-      if (event.detail?.source !== "draft-opening") void refresh().catch((reason) => {
-        if (life.current) setError(reason.message);
+      if (event.detail?.source !== "draft-opening") void refresh().catch((reason2) => {
+        if (life.current) setError(reason2.message);
       });
     };
     window.addEventListener(CLIENT_REFRESH_EVENT, onRefresh);
@@ -58515,7 +59829,7 @@ function DraftOpening({ draftId, playClient, openSession, switchToNative, native
       sending.current?.abort();
     };
   }, [refresh]);
-  const change = (0, import_react43.useCallback)(async (patch) => {
+  const change = (0, import_react46.useCallback)(async (patch) => {
     if (current4.current.busy || sending.current) return false;
     current4.current.busy = true;
     setBusy(true);
@@ -58526,15 +59840,15 @@ function DraftOpening({ draftId, playClient, openSession, switchToNative, native
       await refresh();
       window.dispatchEvent(new CustomEvent(CLIENT_REFRESH_EVENT, { detail: { source: "draft-opening" } }));
       return true;
-    } catch (reason) {
-      if (life.current) setError(reason.message);
+    } catch (reason2) {
+      if (life.current) setError(reason2.message);
       return false;
     } finally {
       current4.current.busy = false;
       if (life.current) setBusy(false);
     }
   }, [draftId, playClient, refresh]);
-  const send = (0, import_react43.useCallback)(async (value, { signal } = {}) => {
+  const send = (0, import_react46.useCallback)(async (value, { signal } = {}) => {
     if (sending.current || current4.current.busy) throw Error(translate("play.draft.busy"));
     const controller2 = new AbortController(), abort = () => controller2.abort();
     input.current.draft = value;
@@ -58556,7 +59870,7 @@ function DraftOpening({ draftId, playClient, openSession, switchToNative, native
         if (life.current) openSession(prepared.sessionId, fresh.playthrough);
       }, 0);
       return { accepted: true };
-    } catch (reason) {
+    } catch (reason2) {
       try {
         const observed = await playClient.getDraft(draftId);
         if (observed.draft.phase === "started") {
@@ -58574,15 +59888,15 @@ function DraftOpening({ draftId, playClient, openSession, switchToNative, native
         if (life.current) setError(translate("play.draft.sendFailed", { message: rollback.message }));
         throw rollback;
       }
-      if (life.current) setError(reason.name === "AbortError" ? translate("play.draft.cancelled") : translate("play.draft.sendFailed", { message: reason.message }));
-      throw reason;
+      if (life.current) setError(reason2.name === "AbortError" ? translate("play.draft.cancelled") : translate("play.draft.sendFailed", { message: reason2.message }));
+      throw reason2;
     } finally {
       signal?.removeEventListener("abort", abort);
       if (sending.current === controller2) sending.current = null;
       if (life.current) setBusy(false);
     }
   }, [draftId, openSession, playClient, refresh]);
-  const cancel = (0, import_react43.useCallback)(async () => {
+  const cancel = (0, import_react46.useCallback)(async () => {
     if (sending.current) {
       sending.current.abort();
       return;
@@ -58597,9 +59911,9 @@ function DraftOpening({ draftId, playClient, openSession, switchToNative, native
         await refresh();
         setError(translate("play.draft.cancelled"));
       }
-    } catch (reason) {
+    } catch (reason2) {
       if (life.current) {
-        setError(reason.message);
+        setError(reason2.message);
         await refresh().catch(() => {
         });
       }
@@ -58607,7 +59921,7 @@ function DraftOpening({ draftId, playClient, openSession, switchToNative, native
       if (life.current) setBusy(false);
     }
   }, [draftId, playClient, openSession, refresh]);
-  const composer = (0, import_react43.useMemo)(() => createComposerAdapter({
+  const composer = (0, import_react46.useMemo)(() => createComposerAdapter({
     inputActions: { captureInsertion: () => ({ draftRev: input.current.draftRev }), insertText: (value, range) => {
       if (input.current.draftRev !== range.draftRev) return false;
       input.current.draft = value;
@@ -58621,79 +59935,79 @@ function DraftOpening({ draftId, playClient, openSession, switchToNative, native
     send
   }), [draftId, send]);
   const draft = loaded?.draft, playthrough = loaded?.playthrough, locked = busy2 || draft?.phase !== "draft";
-  const primary = (0, import_react43.createElement)(
+  const primary = (0, import_react46.createElement)(
     "button",
     { className: "dtv-draft-primary", type: busy2 ? "button" : "submit", onClick: busy2 ? cancel : void 0, disabled: !busy2 && (locked || !text3.trim()), "aria-label": translate(busy2 ? "play.draft.cancel" : "play.draft.send"), title: translate(busy2 ? "play.draft.cancel" : "play.draft.send") },
-    (0, import_react43.createElement)("svg", { viewBox: "0 0 16 16", width: 16, height: 16, "aria-hidden": true }, busy2 ? (0, import_react43.createElement)("rect", { x: 3, y: 3, width: 10, height: 10, rx: 3, fill: "currentColor" }) : (0, import_react43.createElement)("path", { d: "M8 13V3M3 8l5-5 5 5", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round" }))
+    (0, import_react46.createElement)("svg", { viewBox: "0 0 16 16", width: 16, height: 16, "aria-hidden": true }, busy2 ? (0, import_react46.createElement)("rect", { x: 3, y: 3, width: 10, height: 10, rx: 3, fill: "currentColor" }) : (0, import_react46.createElement)("path", { d: "M8 13V3M3 8l5-5 5 5", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round" }))
   );
-  return (0, import_react43.createElement)(
+  return (0, import_react46.createElement)(
     "section",
     { className: "dtv-draft-opening", "data-dtv-draft": draftId },
-    (0, import_react43.createElement)("header", null, (0, import_react43.createElement)("strong", null, playthrough?.title ?? translate("play.draft.opening")), (0, import_react43.createElement)("small", null, translate("play.draft.notStarted")), (0, import_react43.createElement)("button", { onClick: switchToNative }, translate("play.opening.native"))),
-    (0, import_react43.createElement)(
+    (0, import_react46.createElement)("header", null, (0, import_react46.createElement)("strong", null, playthrough?.title ?? translate("play.draft.opening")), (0, import_react46.createElement)("small", null, translate("play.draft.notStarted")), (0, import_react46.createElement)("button", { onClick: switchToNative }, translate("play.opening.native"))),
+    (0, import_react46.createElement)(
       "div",
       { className: "dtv-draft-body" },
-      !display ? (0, import_react43.createElement)("p", null, translate("common.loading")) : (0, import_react43.createElement)(
+      !display ? (0, import_react46.createElement)("p", null, translate("common.loading")) : (0, import_react46.createElement)(
         ConversationPresentation,
         { state: display, playthrough, playClient, sessionId: null, busy: busy2, disabled: draft.phase !== "draft", changed: () => {
         }, composer, sendMessage: send },
-        display.importContext ? (0, import_react43.createElement)(
+        display.importContext ? (0, import_react46.createElement)(
           "section",
           null,
-          display.importContext.greeting && (0, import_react43.createElement)(MessageBubble, { text: display.importContext.greeting, editable: false, messageKey: "draft-import-greeting" }),
-          ...(display.importContext.qa ?? []).map((qa, index) => (0, import_react43.createElement)("div", { key: index }, (0, import_react43.createElement)(MessageBubble, { text: qa.user, role: "user", editable: false, messageKey: `draft-import-u-${index}` }), (0, import_react43.createElement)(MessageBubble, { text: qa.assistant, editable: false, messageKey: `draft-import-a-${index}` })))
-        ) : (0, import_react43.createElement)(Greeting, { greeting: display.greeting, busy: busy2, locked: draft.phase !== "draft", change: (direction) => {
+          display.importContext.greeting && (0, import_react46.createElement)(MessageBubble, { text: display.importContext.greeting, editable: false, messageKey: "draft-import-greeting" }),
+          ...(display.importContext.qa ?? []).map((qa, index) => (0, import_react46.createElement)("div", { key: index }, (0, import_react46.createElement)(MessageBubble, { text: qa.user, role: "user", editable: false, messageKey: `draft-import-u-${index}` }), (0, import_react46.createElement)(MessageBubble, { text: qa.assistant, editable: false, messageKey: `draft-import-a-${index}` })))
+        ) : (0, import_react46.createElement)(Greeting, { greeting: display.greeting, busy: busy2, locked: draft.phase !== "draft", change: (direction) => {
           const index = adjacentGreetingIndex(display.greeting, direction);
           if (index !== null) void change({ selection: { ...draft.selection, character: { ...draft.selection.character, greetingIndex: index } } });
         } })
       ),
-      draft && (0, import_react43.createElement)(
+      draft && (0, import_react46.createElement)(
         "details",
         { className: "dtv-draft-settings", ref: advanced },
-        (0, import_react43.createElement)("summary", null, translate("play.draft.settings")),
-        (0, import_react43.createElement)("p", { className: "dtv-draft-notice" }, translate("play.draft.launcherHint")),
-        draft.variables && (0, import_react43.createElement)(
+        (0, import_react46.createElement)("summary", null, translate("play.draft.settings")),
+        (0, import_react46.createElement)("p", { className: "dtv-draft-notice" }, translate("play.draft.launcherHint")),
+        draft.variables && (0, import_react46.createElement)(
           "fieldset",
           { disabled: locked },
-          (0, import_react43.createElement)("legend", null, translate("play.draft.variables")),
-          (0, import_react43.createElement)("p", { className: "dtv-draft-notice" }, translate("play.draft.variablesHint")),
-          (0, import_react43.createElement)("textarea", { rows: 7, value: variableText, "aria-label": translate("play.draft.variables"), onChange: (event) => setVariableText(event.target.value) }),
-          (0, import_react43.createElement)("button", { onClick: () => {
+          (0, import_react46.createElement)("legend", null, translate("play.draft.variables")),
+          (0, import_react46.createElement)("p", { className: "dtv-draft-notice" }, translate("play.draft.variablesHint")),
+          (0, import_react46.createElement)("textarea", { rows: 7, value: variableText, "aria-label": translate("play.draft.variables"), onChange: (event) => setVariableText(event.target.value) }),
+          (0, import_react46.createElement)("button", { onClick: () => {
             try {
               void change({ variables: { stat_data: JSON.parse(variableText) } });
-            } catch (reason) {
-              setError(reason.message);
+            } catch (reason2) {
+              setError(reason2.message);
             }
           } }, translate("play.draft.saveVariables")),
-          (0, import_react43.createElement)("button", { onClick: () => change({ resetVariables: true }) }, translate("play.draft.resetVariables"))
+          (0, import_react46.createElement)("button", { onClick: () => change({ resetVariables: true }) }, translate("play.draft.resetVariables"))
         ),
-        (0, import_react43.createElement)("fieldset", { disabled: locked }, (0, import_react43.createElement)("legend", null, translate("play.draft.import")), (0, import_react43.createElement)("input", { type: "file", hidden: true, accept: ".jsonl", ref: file, onChange: async (event) => {
+        (0, import_react46.createElement)("fieldset", { disabled: locked }, (0, import_react46.createElement)("legend", null, translate("play.draft.import")), (0, import_react46.createElement)("input", { type: "file", hidden: true, accept: ".jsonl", ref: file, onChange: async (event) => {
           const selected = event.target.files?.[0];
           event.target.value = "";
           if (!selected) return;
           try {
             if (selected.size > 2 * 1024 * 1024) throw Error(translate("play.draft.importLimit"));
-            const document2 = parsePlaythroughImport(await selected.text(), selected.name), path3 = `${playthrough.path.slice(0, -"timeline.json".length)}import-context-${crypto.randomUUID()}.json`;
-            await playClient.putFile(path3, JSON.stringify(document2));
-            await change({ importContextRef: { path: path3 } });
-          } catch (reason) {
-            setError(reason.message);
+            const document2 = parsePlaythroughImport(await selected.text(), selected.name), path4 = `${playthrough.path.slice(0, -"timeline.json".length)}import-context-${crypto.randomUUID()}.json`;
+            await playClient.putFile(path4, JSON.stringify(document2));
+            await change({ importContextRef: { path: path4 } });
+          } catch (reason2) {
+            setError(reason2.message);
           }
-        } }), (0, import_react43.createElement)("button", { onClick: () => file.current.click() }, translate("play.draft.importFile")), draft.importContextRef && (0, import_react43.createElement)("button", { onClick: () => change({ importContextRef: null }) }, translate("play.draft.removeImport")))
+        } }), (0, import_react46.createElement)("button", { onClick: () => file.current.click() }, translate("play.draft.importFile")), draft.importContextRef && (0, import_react46.createElement)("button", { onClick: () => change({ importContextRef: null }) }, translate("play.draft.removeImport")))
       ),
-      error && (0, import_react43.createElement)("p", { role: "alert" }, error)
+      error && (0, import_react46.createElement)("p", { role: "alert" }, error)
     ),
-    (0, import_react43.createElement)(
+    (0, import_react46.createElement)(
       "form",
       { className: "dtv-draft-composer", onSubmit: (event) => {
         event.preventDefault();
         void send(input.current.draft).catch(() => {
         });
       } },
-      (0, import_react43.createElement)(
+      (0, import_react46.createElement)(
         "div",
         { className: "dtv-draft-composer-card", "data-composer-card": true },
-        (0, import_react43.createElement)("textarea", { ref: editor, rows: 1, value: text3, readOnly: locked, "aria-label": translate("play.draft.input"), placeholder: translate("play.draft.input"), onKeyDown: (event) => {
+        (0, import_react46.createElement)("textarea", { ref: editor, rows: 1, value: text3, readOnly: locked, "aria-label": translate("play.draft.input"), placeholder: translate("play.draft.input"), onKeyDown: (event) => {
           if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) {
             event.preventDefault();
             if (!locked && input.current.draft.trim()) void send(input.current.draft).catch(() => {
@@ -58704,13 +60018,13 @@ function DraftOpening({ draftId, playClient, openSession, switchToNative, native
           input.current.draftRev++;
           setText(event.target.value);
         } }),
-        draft && native ? (0, import_react43.createElement)(DraftNativeControls, { native, draft, locked, change, report, primary, onMore: (id) => {
+        draft && native ? (0, import_react46.createElement)(DraftNativeControls, { native, draft, locked, change, report, primary, onMore: (id) => {
           if (id === "import") file.current.click();
           else {
             advanced.current.open = true;
             advanced.current.scrollIntoView({ block: "nearest" });
           }
-        } }) : (0, import_react43.createElement)("div", { className: "dtv-draft-native-controls" }, primary)
+        } }) : (0, import_react46.createElement)("div", { className: "dtv-draft-native-controls" }, primary)
       )
     )
   );
@@ -59157,14 +60471,14 @@ function installPlaySlotOccupancy(ctx, playClient, { playthroughController, swit
   };
 }
 function ScopedPlaySessionDock({ getOpeningSessionId, subscribeBindings, ...props }) {
-  const opening = (0, import_react44.useSyncExternalStore)(subscribeBindings, getOpeningSessionId, getOpeningSessionId);
-  return props.session?.sessionId === opening ? null : (0, import_react44.createElement)(PlaySessionDock, props);
+  const opening = (0, import_react47.useSyncExternalStore)(subscribeBindings, getOpeningSessionId, getOpeningSessionId);
+  return props.session?.sessionId === opening ? null : (0, import_react47.createElement)(PlaySessionDock, props);
 }
 function ScopedPlayChatView({ getBinding, subscribeBindings, useStore, actions, ...props }) {
-  const binding = (0, import_react44.useSyncExternalStore)(subscribeBindings, getBinding, getBinding);
+  const binding = (0, import_react47.useSyncExternalStore)(subscribeBindings, getBinding, getBinding);
   const selectedView = typeof useStore === "function" ? useStore((state) => state.view) : PLAY_VIEW_ID;
-  const surface = (0, import_react44.useRef)(null), [displayActive, setDisplayActive] = (0, import_react44.useState)(false);
-  (0, import_react44.useLayoutEffect)(() => {
+  const surface = (0, import_react47.useRef)(null), [displayActive, setDisplayActive] = (0, import_react47.useState)(false);
+  (0, import_react47.useLayoutEffect)(() => {
     const node = surface.current;
     if (!node) {
       setDisplayActive(false);
@@ -59186,13 +60500,13 @@ function ScopedPlayChatView({ getBinding, subscribeBindings, useStore, actions, 
       mutation.disconnect();
     };
   }, [binding == null, selectedView]);
-  (0, import_react44.useLayoutEffect)(() => {
+  (0, import_react47.useLayoutEffect)(() => {
     if (binding === null && selectedView === PLAY_VIEW_ID) actions?.setView?.("chat");
   }, [actions, binding, selectedView]);
-  return binding == null || selectedView !== PLAY_VIEW_ID ? null : (0, import_react44.createElement)("div", {
+  return binding == null || selectedView !== PLAY_VIEW_ID ? null : (0, import_react47.createElement)("div", {
     ref: surface,
     style: { height: "100%", minHeight: 1, minWidth: 0 }
-  }, displayActive ? (0, import_react44.createElement)(MowanChatView, {
+  }, displayActive ? (0, import_react47.createElement)(MowanChatView, {
     key: JSON.stringify([props.sessionId, binding.playthrough.id, binding.playthrough.path]),
     ...props,
     playthrough: binding.playthrough
@@ -59200,15 +60514,15 @@ function ScopedPlayChatView({ getBinding, subscribeBindings, useStore, actions, 
 }
 
 // packages/client/src/play/live.js
-function errorMessage4(data3, status) {
+function errorMessage4(data3, status2) {
   if (typeof data3?.error === "string") return data3.error;
   if (typeof data3?.error?.message === "string") return data3.error.message;
-  return `HTTP ${status}`;
+  return `HTTP ${status2}`;
 }
 function createRequester(fetchImpl, root) {
-  return async function request2(method, path3, body2, { signal } = {}) {
+  return async function request2(method, path4, body2, { signal } = {}) {
     const hasBody = body2 !== void 0;
-    const response = await fetchImpl(`${root}${path3}`, {
+    const response = await fetchImpl(`${root}${path4}`, {
       method,
       headers: hasBody ? { "Content-Type": "application/json" } : void 0,
       body: hasBody ? JSON.stringify(body2) : void 0,
@@ -59238,8 +60552,8 @@ function fileRevision(value, label) {
   }
   return value.revision;
 }
-function pathQuery(path3) {
-  return `?path=${encodeURIComponent(path3)}`;
+function pathQuery(path4) {
+  return `?path=${encodeURIComponent(path4)}`;
 }
 function createLivePlayClient({
   fetchImpl = tavernFetch,
@@ -59251,48 +60565,48 @@ function createLivePlayClient({
   const v2 = createRequester(fetchImpl, apiRoot);
   const managedRevisions = /* @__PURE__ */ new Map();
   const coordinateVersions = /* @__PURE__ */ new Map();
-  function invalidateRevision(path3) {
-    managedRevisions.delete(path3);
+  function invalidateRevision(path4) {
+    managedRevisions.delete(path4);
   }
-  function expectedRevision(path3) {
-    return managedRevisions.has(path3) ? managedRevisions.get(path3) : null;
+  function expectedRevision(path4) {
+    return managedRevisions.has(path4) ? managedRevisions.get(path4) : null;
   }
   async function getCharacterSelection(sessionId) {
     const query = typeof sessionId === "string" && sessionId !== "" ? `?sessionId=${encodeURIComponent(sessionId)}` : "";
     return v1("GET", `/character-selection${query}`);
   }
-  async function getJsonFile(path3, normalize, label) {
+  async function getJsonFile(path4, normalize, label) {
     let response;
     try {
-      response = await v2("GET", `/workspace/files${pathQuery(path3)}`);
+      response = await v2("GET", `/workspace/files${pathQuery(path4)}`);
     } catch (error) {
       if (error?.status === 404 && error?.code === "PLAY_PATH_NOT_FOUND") {
-        managedRevisions.set(path3, null);
+        managedRevisions.set(path4, null);
       }
       throw error;
     }
     const content = fileContent(response, label);
     const revision = fileRevision(response, label);
     const parsed = parseJsonDocument(content, normalize, label);
-    managedRevisions.set(path3, revision);
+    managedRevisions.set(path4, revision);
     return parsed;
   }
-  async function putJsonFile(path3, value, normalize, label, { expectedWorkspaceScope } = {}) {
+  async function putJsonFile(path4, value, normalize, label, { expectedWorkspaceScope } = {}) {
     const normalized = normalize(value, label);
     const body2 = {
       content: JSON.stringify(normalized),
-      expectedRevision: expectedRevision(path3),
+      expectedRevision: expectedRevision(path4),
       ...expectedWorkspaceScope === void 0 ? {} : { expectedWorkspaceScope }
     };
     try {
-      const response = await v2("PUT", `/workspace/files${pathQuery(path3)}`, body2);
+      const response = await v2("PUT", `/workspace/files${pathQuery(path4)}`, body2);
       const revision = fileRevision(response, label);
-      managedRevisions.set(path3, revision);
+      managedRevisions.set(path4, revision);
     } catch (error) {
       if (error?.status === 409 && error?.code === "PLAY_FILE_REVISION_CONFLICT") {
-        invalidateRevision(path3);
+        invalidateRevision(path4);
       } else if (error instanceof TypeError) {
-        invalidateRevision(path3);
+        invalidateRevision(path4);
       }
       throw error;
     }
@@ -59339,24 +60653,24 @@ function createLivePlayClient({
     async getWorkspace() {
       return normalizeWorkspace(await v2("GET", "/workspace"));
     },
-    async putWorkspace(path3) {
-      return normalizeWorkspace(await v2("PUT", "/workspace", { path: path3 }));
+    async putWorkspace(path4) {
+      return normalizeWorkspace(await v2("PUT", "/workspace", { path: path4 }));
     },
-    async createDirs(path3) {
-      return v2("POST", "/workspace/dirs", { path: path3 });
+    async createDirs(path4) {
+      return v2("POST", "/workspace/dirs", { path: path4 });
     },
     async listFiles(prefix = "") {
       return v2("GET", `/workspace/files?list=${encodeURIComponent(prefix)}`);
     },
-    async getFile(path3) {
-      const response = await v2("GET", `/workspace/files${pathQuery(path3)}`);
+    async getFile(path4) {
+      const response = await v2("GET", `/workspace/files${pathQuery(path4)}`);
       return {
         path: response.path,
-        content: fileContent(response, path3),
+        content: fileContent(response, path4),
         ...response.revision === void 0 ? {} : { revision: response.revision }
       };
     },
-    async putFile(path3, content, options = {}) {
+    async putFile(path4, content, options = {}) {
       if (typeof content !== "string") throw new TypeError("content must be a string");
       const body2 = { content };
       if (options !== null && typeof options === "object" && Object.hasOwn(options, "expectedRevision")) {
@@ -59365,7 +60679,7 @@ function createLivePlayClient({
       if (options !== null && typeof options === "object" && Object.hasOwn(options, "expectedWorkspaceScope")) {
         body2.expectedWorkspaceScope = options.expectedWorkspaceScope;
       }
-      return v2("PUT", `/workspace/files${pathQuery(path3)}`, body2);
+      return v2("PUT", `/workspace/files${pathQuery(path4)}`, body2);
     },
     getCatalog() {
       return getJsonFile("catalog.json", normalizeCatalog, "catalog");
@@ -59394,18 +60708,18 @@ function createLivePlayClient({
       });
     },
     getTimeline(playthrough) {
-      const path3 = timelinePath(playthrough);
-      return getJsonFile(path3, normalizeTimeline, "timeline");
+      const path4 = timelinePath(playthrough);
+      return getJsonFile(path4, normalizeTimeline, "timeline");
     },
     putTimeline(playthrough, timeline) {
-      const path3 = timelinePath(playthrough);
-      return putJsonFile(path3, timeline, normalizeTimeline, "timeline");
+      const path4 = timelinePath(playthrough);
+      return putJsonFile(path4, timeline, normalizeTimeline, "timeline");
     },
     updateTimeline(playthrough, mutator, options) {
-      const path3 = timelinePath(playthrough);
+      const path4 = timelinePath(playthrough);
       return updateJsonFile({
-        getFresh: () => getJsonFile(path3, normalizeTimeline, "timeline"),
-        putFresh: (value) => putJsonFile(path3, value, normalizeTimeline, "timeline"),
+        getFresh: () => getJsonFile(path4, normalizeTimeline, "timeline"),
+        putFresh: (value) => putJsonFile(path4, value, normalizeTimeline, "timeline"),
         mutator,
         options
       });
@@ -59595,10 +60909,10 @@ function projectRpWorkspaceSetting({ workspace, items: items2 = [] } = {}) {
     ready: selected && currentAvailable
   };
 }
-function workspaceSelectionRequest(path3, { setting } = {}) {
-  if (typeof path3 !== "string" || path3 === "") throw new TypeError("workspace path must be a non-empty string");
-  if (setting?.ready === true && comparablePath(setting?.currentPath) === comparablePath(path3)) return { path: path3, changed: false };
-  return { path: path3, changed: true };
+function workspaceSelectionRequest(path4, { setting } = {}) {
+  if (typeof path4 !== "string" || path4 === "") throw new TypeError("workspace path must be a non-empty string");
+  if (setting?.ready === true && comparablePath(setting?.currentPath) === comparablePath(path4)) return { path: path4, changed: false };
+  return { path: path4, changed: true };
 }
 
 // packages/client/src/play/chrome-service.js
@@ -59874,8 +61188,8 @@ function startChromeModeTransport({
 }
 
 // packages/client/src/index.js
-var h38 = createLocalizedElement(import_react46.createElement);
-var css13 = `
+var h41 = createLocalizedElement(import_react49.createElement);
+var css14 = `
 [data-conversation-tabs] > [role="tab"]{white-space:nowrap;flex-shrink:0}
 .dtv-layer{position:absolute;inset:0;z-index:6;pointer-events:none;font-family:Inter,var(--dsw-font-family),sans-serif;color:var(--dsw-alias-label-primary)}
 .dtv-launcher{position:absolute;z-index:2;width:44px;height:44px;pointer-events:auto;overflow:hidden;border:0 solid transparent;border-radius:22px;background:transparent;box-shadow:none;transition:width .22s ease,height .22s ease,border-radius .22s ease,background-color .18s ease,box-shadow .18s ease;display:block}
@@ -59942,8 +61256,8 @@ async function activeView(sessionId) {
   }
   return data3;
 }
-async function sessionConfigurationRequest(path3, body2) {
-  const response = await tavernFetch(`${API_V1}${path3}`, {
+async function sessionConfigurationRequest(path4, body2) {
+  const response = await tavernFetch(`${API_V1}${path4}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body2)
@@ -60000,11 +61314,11 @@ async function conversationSettingsRequest(method = "GET", body2) {
   return data3.settings;
 }
 function Field6({ label, children }) {
-  return h38("label", { className: "dtv-field" }, h38("span", { className: "dtv-label" }, label), children);
+  return h41("label", { className: "dtv-field" }, h41("span", { className: "dtv-label" }, label), children);
 }
 function SettingsPanel({
   settings,
-  status,
+  status: status2,
   busy: busy2,
   close: close2,
   update,
@@ -60020,23 +61334,23 @@ function SettingsPanel({
   selectWorkspace
 }) {
   const percent = Math.round(settings.scale * 100);
-  return h38(
+  return h41(
     "div",
     { className: "dtv-panel" },
-    h38(
+    h41(
       "div",
       { className: "dtv-header" },
-      h38("div", { className: "dtv-title" }, translate("settings.title")),
-      h38("button", { className: "dtv-close", type: "button", title: translate("settings.close"), "aria-label": translate("settings.close"), onClick: close2 }, "\u2715")
+      h41("div", { className: "dtv-title" }, translate("settings.title")),
+      h41("button", { className: "dtv-close", type: "button", title: translate("settings.close"), "aria-label": translate("settings.close"), onClick: close2 }, "\u2715")
     ),
-    h38(
+    h41(
       "div",
       { className: "dtv-body" },
-      h38("div", { className: "dtv-status", "data-error": status.error || void 0, role: "status" }, rawText(status.text)),
-      h38(
+      h41("div", { className: "dtv-status", "data-error": status2.error || void 0, role: "status" }, rawText(status2.text)),
+      h41(
         "div",
         { className: "dtv-settings-section" },
-        h38(Field6, { label: translate("settings.language") }, h38(
+        h41(Field6, { label: translate("settings.language") }, h41(
           "select",
           {
             className: "dtv-select",
@@ -60044,18 +61358,18 @@ function SettingsPanel({
             disabled: busy2,
             onChange: (event) => update({ ...settings, locale: event.target.value })
           },
-          ...UI_LOCALES.map((locale) => h38("option", { key: locale.id, value: locale.id }, rawText(locale.nativeName)))
+          ...UI_LOCALES.map((locale) => h41("option", { key: locale.id, value: locale.id }, rawText(locale.nativeName)))
         )),
-        h38(Field6, { label: translate("settings.scale") }, h38("select", {
+        h41(Field6, { label: translate("settings.scale") }, h41("select", {
           className: "dtv-select",
           value: settings.scale,
           disabled: busy2,
           onChange: (event) => update({ ...settings, scale: Number(event.target.value) })
-        }, ...UI_SCALE_OPTIONS.map((scale) => h38("option", { key: scale, value: scale }, `${Math.round(scale * 100)}%`)))),
-        h38("div", { className: "dtv-setting-value" }, translate("settings.currentScale", { scale: percent })),
-        h38("p", { className: "dtv-note" }, translate("settings.scale.help")),
-        h38("p", { className: "dtv-note" }, translate("rp.permission.settingsHint")),
-        h38(Field6, { label: translate("settings.rpWorkspace") }, h38(
+        }, ...UI_SCALE_OPTIONS.map((scale) => h41("option", { key: scale, value: scale }, `${Math.round(scale * 100)}%`)))),
+        h41("div", { className: "dtv-setting-value" }, translate("settings.currentScale", { scale: percent })),
+        h41("p", { className: "dtv-note" }, translate("settings.scale.help")),
+        h41("p", { className: "dtv-note" }, translate("rp.permission.settingsHint")),
+        h41(Field6, { label: translate("settings.rpWorkspace") }, h41(
           "select",
           {
             className: "dtv-select",
@@ -60063,30 +61377,30 @@ function SettingsPanel({
             disabled: busy2 || workspaceBusy || workspaceSetting === null,
             onChange: (event) => selectWorkspace(event.target.value)
           },
-          workspaceSetting?.current === null && workspaceSetting.available.length > 0 ? h38("option", { value: "", disabled: true }, translate("settings.rpWorkspace.unselected")) : null,
-          workspaceSetting?.current?.unavailable === true ? h38("option", { value: workspaceSetting.current.path, disabled: true }, translate("settings.rpWorkspace.unavailable", { path: workspaceSetting.current.path })) : null,
-          workspaceSetting?.available?.length > 0 ? workspaceSetting.available.map((item) => h38("option", { key: item.id, value: item.path }, rawText(item.title))) : h38("option", { value: "", disabled: true }, translate("settings.rpWorkspace.none"))
+          workspaceSetting?.current === null && workspaceSetting.available.length > 0 ? h41("option", { value: "", disabled: true }, translate("settings.rpWorkspace.unselected")) : null,
+          workspaceSetting?.current?.unavailable === true ? h41("option", { value: workspaceSetting.current.path, disabled: true }, translate("settings.rpWorkspace.unavailable", { path: workspaceSetting.current.path })) : null,
+          workspaceSetting?.available?.length > 0 ? workspaceSetting.available.map((item) => h41("option", { key: item.id, value: item.path }, rawText(item.title))) : h41("option", { value: "", disabled: true }, translate("settings.rpWorkspace.none"))
         )),
-        h38("p", { className: "dtv-note" }, translate("settings.rpWorkspace.help")),
-        h38(RpWorkspaceNotice),
-        h38(Field6, { label: translate("settings.rpPolicy") }, h38("textarea", {
+        h41("p", { className: "dtv-note" }, translate("settings.rpWorkspace.help")),
+        h41(RpWorkspaceNotice),
+        h41(Field6, { label: translate("settings.rpPolicy") }, h41("textarea", {
           className: "dtv-textarea dtv-policy",
           value: policyDraft,
           placeholder: translate("settings.rpPolicy.placeholder"),
           disabled: busy2 || policyBusy || policyLoaded !== true,
           onChange: (event) => onPolicyDraft(event.target.value)
         })),
-        h38("p", { className: "dtv-note" }, translate("settings.rpPolicy.help")),
-        h38(
+        h41("p", { className: "dtv-note" }, translate("settings.rpPolicy.help")),
+        h41(
           "div",
           { className: "dtv-actions" },
-          h38("button", {
+          h41("button", {
             className: "dtv-button dtv-primary",
             type: "button",
             disabled: busy2 || policyBusy || policyLoaded !== true,
             onClick: savePolicy
           }, translate("settings.rpPolicy.save")),
-          h38("button", {
+          h41("button", {
             className: "dtv-button",
             type: "button",
             disabled: busy2 || policyBusy || policyLoaded !== true,
@@ -60094,10 +61408,10 @@ function SettingsPanel({
           }, translate("settings.rpPolicy.reset"))
         )
       ),
-      h38(
+      h41(
         "div",
         { className: "dtv-settings-footer" },
-        h38("button", { className: "dtv-button", type: "button", disabled: busy2, onClick: reset2 }, translate("settings.reset"))
+        h41("button", { className: "dtv-button", type: "button", disabled: busy2, onClick: reset2 }, translate("settings.reset"))
       )
     )
   );
@@ -60109,7 +61423,7 @@ var LOGIC_KEYS = Object.freeze({
   not_all: "world.logic.notAll"
 });
 function RpHighRiskDialog({ onDismiss }) {
-  return h38(
+  return h41(
     "div",
     {
       className: "dtv-modal-backdrop",
@@ -60117,16 +61431,16 @@ function RpHighRiskDialog({ onDismiss }) {
       "aria-modal": "true",
       "aria-labelledby": "dtv-rp-block-body"
     },
-    h38(
+    h41(
       "div",
       { className: "dtv-modal" },
-      h38("p", { id: "dtv-rp-block-body", className: "dtv-modal-body" }, translate("rp.block.body")),
-      h38("button", { className: "dtv-button dtv-primary", type: "button", onClick: onDismiss }, translate("rp.block.dismiss"))
+      h41("p", { id: "dtv-rp-block-body", className: "dtv-modal-body" }, translate("rp.block.body")),
+      h41("button", { className: "dtv-button dtv-primary", type: "button", onClick: onDismiss }, translate("rp.block.dismiss"))
     )
   );
 }
 function ImportFailureDialog({ message, onDismiss }) {
-  return h38(
+  return h41(
     "div",
     {
       className: "dtv-modal-backdrop",
@@ -60135,12 +61449,12 @@ function ImportFailureDialog({ message, onDismiss }) {
       "aria-labelledby": "dtv-import-failure-title",
       "aria-describedby": "dtv-import-failure-body"
     },
-    h38(
+    h41(
       "div",
       { className: "dtv-modal" },
-      h38("h2", { id: "dtv-import-failure-title", className: "dtv-modal-title" }, uiMessage("import.failureTitle")),
-      h38("p", { id: "dtv-import-failure-body", className: "dtv-modal-body" }, rawText(message)),
-      h38("button", { className: "dtv-button dtv-primary", type: "button", onClick: onDismiss }, uiMessage("common.close"))
+      h41("h2", { id: "dtv-import-failure-title", className: "dtv-modal-title" }, uiMessage("import.failureTitle")),
+      h41("p", { id: "dtv-import-failure-body", className: "dtv-modal-body" }, rawText(message)),
+      h41("button", { className: "dtv-button dtv-primary", type: "button", onClick: onDismiss }, uiMessage("common.close"))
     )
   );
 }
@@ -60148,15 +61462,15 @@ function WorkspaceAdmission({ setting, state, error, busy: busy2, selectWorkspac
   const loading = state === "loading" || state === "idle";
   const unavailable = setting?.current?.unavailable === true;
   const candidates = setting?.available ?? [];
-  let status = null;
-  if (loading) status = uiMessage("workspaceAdmission.loading");
-  else if (state === "error") status = uiMessage("workspaceAdmission.loadError", { message: error });
-  else if (state === "verify-error") status = uiMessage("workspaceAdmission.verifyError", { message: error });
-  else if (state === "save-error") status = uiMessage("workspaceAdmission.saveError", { message: error });
-  else if (busy2) status = uiMessage("workspaceAdmission.saving");
-  else if (unavailable) status = uiMessage("workspaceAdmission.unavailable", { path: setting.current.path });
-  else if (candidates.length === 0) status = uiMessage("workspaceAdmission.none");
-  return h38(
+  let status2 = null;
+  if (loading) status2 = uiMessage("workspaceAdmission.loading");
+  else if (state === "error") status2 = uiMessage("workspaceAdmission.loadError", { message: error });
+  else if (state === "verify-error") status2 = uiMessage("workspaceAdmission.verifyError", { message: error });
+  else if (state === "save-error") status2 = uiMessage("workspaceAdmission.saveError", { message: error });
+  else if (busy2) status2 = uiMessage("workspaceAdmission.saving");
+  else if (unavailable) status2 = uiMessage("workspaceAdmission.unavailable", { path: setting.current.path });
+  else if (candidates.length === 0) status2 = uiMessage("workspaceAdmission.none");
+  return h41(
     "div",
     {
       className: "dtv-workspace-admission",
@@ -60164,21 +61478,21 @@ function WorkspaceAdmission({ setting, state, error, busy: busy2, selectWorkspac
       "aria-modal": "true",
       "aria-labelledby": "dtv-workspace-admission-title"
     },
-    h38(
+    h41(
       "div",
       { className: "dtv-workspace-admission-card" },
-      h38("h2", { id: "dtv-workspace-admission-title", className: "dtv-workspace-admission-title" }, uiMessage("workspaceAdmission.title")),
-      h38("p", { className: "dtv-workspace-admission-copy" }, uiMessage("workspaceAdmission.body")),
-      h38(RpWorkspaceNotice),
-      status === null ? null : h38("p", {
+      h41("h2", { id: "dtv-workspace-admission-title", className: "dtv-workspace-admission-title" }, uiMessage("workspaceAdmission.title")),
+      h41("p", { className: "dtv-workspace-admission-copy" }, uiMessage("workspaceAdmission.body")),
+      h41(RpWorkspaceNotice),
+      status2 === null ? null : h41("p", {
         className: "dtv-status",
         "data-error": ["error", "verify-error", "save-error"].includes(state) || unavailable,
         role: ["error", "verify-error", "save-error"].includes(state) ? "alert" : "status"
-      }, status),
-      candidates.length === 0 ? null : h38(
+      }, status2),
+      candidates.length === 0 ? null : h41(
         "div",
         { className: "dtv-workspace-admission-list" },
-        ...candidates.map((item) => h38(
+        ...candidates.map((item) => h41(
           "button",
           {
             key: item.id,
@@ -60189,20 +61503,20 @@ function WorkspaceAdmission({ setting, state, error, busy: busy2, selectWorkspac
             "aria-label": uiMessage("workspaceAdmission.choose", { name: item.title }),
             onClick: () => selectWorkspace(item.path)
           },
-          h38(
+          h41(
             "span",
             { className: "dtv-workspace-admission-choice-copy" },
-            h38("span", { className: "dtv-workspace-admission-choice-title" }, rawText(item.title)),
-            h38("span", { className: "dtv-workspace-admission-choice-path" }, rawText(item.path))
+            h41("span", { className: "dtv-workspace-admission-choice-title" }, rawText(item.title)),
+            h41("span", { className: "dtv-workspace-admission-choice-path" }, rawText(item.path))
           ),
-          h38("span", { "aria-hidden": "true" }, "\u2192")
+          h41("span", { "aria-hidden": "true" }, "\u2192")
         ))
       ),
-      h38(
+      h41(
         "div",
         { className: "dtv-workspace-admission-actions" },
-        h38("button", { type: "button", className: "dtv-button", disabled: busy2, onClick: reload }, uiMessage("workspaceAdmission.retry")),
-        h38("button", { type: "button", className: "dtv-button dtv-primary", disabled: busy2, onClick: returnToNative }, uiMessage("workspaceAdmission.native"))
+        h41("button", { type: "button", className: "dtv-button", disabled: busy2, onClick: reload }, uiMessage("workspaceAdmission.retry")),
+        h41("button", { type: "button", className: "dtv-button dtv-primary", disabled: busy2, onClick: returnToNative }, uiMessage("workspaceAdmission.native"))
       )
     )
   );
@@ -60237,71 +61551,72 @@ function createSurfaceNavigation(commit) {
     }
   };
 }
-function TavernShell({ useSessions, useWorkspaces, openPersonalitySession, createCleanSession, createConfiguredPlaythrough, playClient, playSlots, chromeService, diagnostics, loadPersonalityModels }) {
-  const [menuOpen, setMenuOpen] = (0, import_react46.useState)(false);
-  const [noticeTarget, setNoticeTarget] = (0, import_react46.useState)(null);
-  const [surface, setSurface] = (0, import_react46.useState)(null);
-  const surfaceNavigation = (0, import_react46.useRef)(null);
+function TavernShell({ useSessions, useWorkspaces, openPersonalitySession, createCleanSession, createConfiguredPlaythrough, playClient, playSlots, chromeService, diagnostics, loadPersonalityModels, openExperienceSession }) {
+  const [menuOpen, setMenuOpen] = (0, import_react49.useState)(false);
+  const [noticeTarget, setNoticeTarget] = (0, import_react49.useState)(null);
+  const [experienceTarget, setExperienceTarget] = (0, import_react49.useState)(null);
+  const [surface, setSurface] = (0, import_react49.useState)(null);
+  const surfaceNavigation = (0, import_react49.useRef)(null);
   if (surfaceNavigation.current === null) surfaceNavigation.current = createSurfaceNavigation((next) => {
     setSurface(next);
     setMenuOpen(false);
   });
-  const requestSurface = (0, import_react46.useCallback)((next) => surfaceNavigation.current.request(next, surface), [surface]);
+  const requestSurface = (0, import_react49.useCallback)((next) => surfaceNavigation.current.request(next, surface), [surface]);
   const registerBeforeLeave = surfaceNavigation.current.register;
-  const [assemblyOpen, setAssemblyOpen] = (0, import_react46.useState)(false);
-  const assemblyNavigation = (0, import_react46.useRef)(null);
+  const [assemblyOpen, setAssemblyOpen] = (0, import_react49.useState)(false);
+  const assemblyNavigation = (0, import_react49.useRef)(null);
   if (assemblyNavigation.current === null) assemblyNavigation.current = createSurfaceNavigation(setAssemblyOpen);
-  const requestAssembly = (0, import_react46.useCallback)((next) => assemblyNavigation.current.request(next, assemblyOpen), [assemblyOpen]);
+  const requestAssembly = (0, import_react49.useCallback)((next) => assemblyNavigation.current.request(next, assemblyOpen), [assemblyOpen]);
   const registerAssemblyBeforeLeave = assemblyNavigation.current.register;
-  const [diagnosticPlaythroughId, setDiagnosticPlaythroughId] = (0, import_react46.useState)(null);
-  const diagnosticSnapshot = (0, import_react46.useSyncExternalStore)(diagnostics.subscribe, diagnostics.getSnapshot);
-  (0, import_react46.useEffect)(() => diagnostics.subscribeOpen((playthroughId) => {
+  const [diagnosticPlaythroughId, setDiagnosticPlaythroughId] = (0, import_react49.useState)(null);
+  const diagnosticSnapshot = (0, import_react49.useSyncExternalStore)(diagnostics.subscribe, diagnostics.getSnapshot);
+  (0, import_react49.useEffect)(() => diagnostics.subscribeOpen((playthroughId) => {
     if (!requestSurface("diagnostics")) return;
     setMenuOpen(false);
     setDiagnosticPlaythroughId(playthroughId);
   }), [diagnostics, requestSurface]);
-  const [anchor, setAnchor] = (0, import_react46.useState)(initialLauncherAnchor);
-  const [chromeMode, setChromeMode] = (0, import_react46.useState)(() => chromeService.getMode());
-  const activeDraftId = (0, import_react46.useSyncExternalStore)(playSlots.subscribeDraft, playSlots.getActiveDraftId);
-  const bindingTarget = (0, import_react45.useMemo)(() => activeDraftId ? createDraftResourceTarget({ client: playClient, draftId: activeDraftId, label: translate("play.draft.opening") }) : null, [activeDraftId, playClient]);
-  const [chromeAnimation, setChromeAnimation] = (0, import_react46.useState)(0);
-  const [chromeError, setChromeError] = (0, import_react46.useState)("");
-  const [activeSnapshot, setActiveSnapshot] = (0, import_react46.useState)(null);
-  const [assemblyState, setAssemblyState] = (0, import_react46.useState)({ presets: [], selection: null });
-  const [statusError, setStatusError] = (0, import_react46.useState)("");
-  const [uiSettings, setUiSettings] = (0, import_react46.useState)(getClientUiSettings);
-  const [conversationSettings, setConversationSettings] = (0, import_react46.useState)(getClientConversationSettings);
-  const [conversationSettingsStatus, setConversationSettingsStatus] = (0, import_react46.useState)({ text: translate("conversationSettings.saved"), error: false });
-  const [conversationSettingsBusy, setConversationSettingsBusy] = (0, import_react46.useState)(true);
-  const conversationPersistence = (0, import_react46.useRef)(null);
+  const [anchor, setAnchor] = (0, import_react49.useState)(initialLauncherAnchor);
+  const [chromeMode, setChromeMode] = (0, import_react49.useState)(() => chromeService.getMode());
+  const activeDraftId = (0, import_react49.useSyncExternalStore)(playSlots.subscribeDraft, playSlots.getActiveDraftId);
+  const bindingTarget = (0, import_react48.useMemo)(() => activeDraftId ? createDraftResourceTarget({ client: playClient, draftId: activeDraftId, label: translate("play.draft.opening") }) : null, [activeDraftId, playClient]);
+  const [chromeAnimation, setChromeAnimation] = (0, import_react49.useState)(0);
+  const [chromeError, setChromeError] = (0, import_react49.useState)("");
+  const [activeSnapshot, setActiveSnapshot] = (0, import_react49.useState)(null);
+  const [assemblyState, setAssemblyState] = (0, import_react49.useState)({ presets: [], selection: null });
+  const [statusError, setStatusError] = (0, import_react49.useState)("");
+  const [uiSettings, setUiSettings] = (0, import_react49.useState)(getClientUiSettings);
+  const [conversationSettings, setConversationSettings] = (0, import_react49.useState)(getClientConversationSettings);
+  const [conversationSettingsStatus, setConversationSettingsStatus] = (0, import_react49.useState)({ text: translate("conversationSettings.saved"), error: false });
+  const [conversationSettingsBusy, setConversationSettingsBusy] = (0, import_react49.useState)(true);
+  const conversationPersistence = (0, import_react49.useRef)(null);
   if (!conversationPersistence.current) conversationPersistence.current = createConversationSettingsPersistence({
     request: conversationSettingsRequest,
     apply: (next) => setConversationSettings(setClientConversationSettings(next)),
     busy: setConversationSettingsBusy,
-    status: (key2, reason) => setConversationSettingsStatus({
-      text: translate(`conversationSettings.${key2}`, { message: reason instanceof Error ? reason.message : String(reason ?? "") }),
+    status: (key2, reason2) => setConversationSettingsStatus({
+      text: translate(`conversationSettings.${key2}`, { message: reason2 instanceof Error ? reason2.message : String(reason2 ?? "") }),
       error: key2 === "saveError" || key2 === "loadError"
     })
   });
-  const [settingsStatus, setSettingsStatus] = (0, import_react46.useState)({ text: translate("settings.saved"), error: false });
-  const [settingsBusy, setSettingsBusy] = (0, import_react46.useState)(false);
-  const [rpPolicyDraft, setRpPolicyDraft] = (0, import_react46.useState)("");
-  const [rpPolicyLoaded, setRpPolicyLoaded] = (0, import_react46.useState)(false);
-  const [rpPolicyBusy, setRpPolicyBusy] = (0, import_react46.useState)(false);
-  const [rpWorkspaceSetting, setRpWorkspaceSetting] = (0, import_react46.useState)(null);
-  const [rpWorkspaceLoadState, setRpWorkspaceLoadState] = (0, import_react46.useState)("idle");
-  const [rpWorkspaceError, setRpWorkspaceError] = (0, import_react46.useState)("");
-  const [rpWorkspaceBusy, setRpWorkspaceBusy] = (0, import_react46.useState)(false);
-  const rpWorkspaceBusyRef = (0, import_react46.useRef)(false);
-  const rpWorkspaceLoadGeneration = (0, import_react46.useRef)(0);
-  const [rpAlert, setRpAlert] = (0, import_react46.useState)(null);
-  const [importFailure, setImportFailure] = (0, import_react46.useState)(null);
-  const drag = (0, import_react46.useRef)(null);
-  const suppressClick = (0, import_react46.useRef)(false);
-  const chromeController = (0, import_react46.useRef)(null);
-  const statusGeneration = (0, import_react46.useRef)(0);
-  const rpAlertRef = (0, import_react46.useRef)(null);
-  const dismissedRpAlerts = (0, import_react46.useRef)(/* @__PURE__ */ new Set());
+  const [settingsStatus, setSettingsStatus] = (0, import_react49.useState)({ text: translate("settings.saved"), error: false });
+  const [settingsBusy, setSettingsBusy] = (0, import_react49.useState)(false);
+  const [rpPolicyDraft, setRpPolicyDraft] = (0, import_react49.useState)("");
+  const [rpPolicyLoaded, setRpPolicyLoaded] = (0, import_react49.useState)(false);
+  const [rpPolicyBusy, setRpPolicyBusy] = (0, import_react49.useState)(false);
+  const [rpWorkspaceSetting, setRpWorkspaceSetting] = (0, import_react49.useState)(null);
+  const [rpWorkspaceLoadState, setRpWorkspaceLoadState] = (0, import_react49.useState)("idle");
+  const [rpWorkspaceError, setRpWorkspaceError] = (0, import_react49.useState)("");
+  const [rpWorkspaceBusy, setRpWorkspaceBusy] = (0, import_react49.useState)(false);
+  const rpWorkspaceBusyRef = (0, import_react49.useRef)(false);
+  const rpWorkspaceLoadGeneration = (0, import_react49.useRef)(0);
+  const [rpAlert, setRpAlert] = (0, import_react49.useState)(null);
+  const [importFailure, setImportFailure] = (0, import_react49.useState)(null);
+  const drag = (0, import_react49.useRef)(null);
+  const suppressClick = (0, import_react49.useRef)(false);
+  const chromeController = (0, import_react49.useRef)(null);
+  const statusGeneration = (0, import_react49.useRef)(0);
+  const rpAlertRef = (0, import_react49.useRef)(null);
+  const dismissedRpAlerts = (0, import_react49.useRef)(/* @__PURE__ */ new Set());
   const sessionId = useSessions(mainSessionId);
   const personalitySession = bindingTarget ? null : sessionId;
   const personalitySelection = usePersonalitySelection(personalitySession, chromeMode === "native" || menuOpen || surface === "personality", menuOpen);
@@ -60312,7 +61627,7 @@ function TavernShell({ useSessions, useWorkspaces, openPersonalitySession, creat
   const diagnosticSessionsPhase = useSessions((state) => state.phase);
   const diagnosticArchived = useWorkspaces((state) => state.archivedSessionIds);
   const diagnosticWorkspacesPhase = useWorkspaces((state) => state.phase);
-  (0, import_react46.useEffect)(() => {
+  (0, import_react49.useEffect)(() => {
     diagnostics.setSessionAvailability({
       sessions: diagnosticSessions,
       workspaceItems,
@@ -60321,14 +61636,17 @@ function TavernShell({ useSessions, useWorkspaces, openPersonalitySession, creat
       workspacesPhase: diagnosticWorkspacesPhase
     });
   }, [diagnostics, diagnosticSessions, diagnosticSessionsPhase, workspaceItems, diagnosticArchived, diagnosticWorkspacesPhase]);
-  const hasConversationHistory = (0, import_react46.useCallback)(async (targetSessionId) => {
+  const hasConversationHistory = (0, import_react49.useCallback)(async (targetSessionId) => {
     const messages = await playClient.getMessages(targetSessionId);
     return sessionHasConversationHistory(messages);
   }, [playClient]);
   const close2 = () => requestSurface(null);
+  const openExperiences = (target) => {
+    if (requestSurface("experiences")) setExperienceTarget(target);
+  };
   if (rpAlert === null || dismissedRpAlerts.current.has(rpAlert.id)) rpAlertRef.current = null;
   else rpAlertRef.current = rpAlert;
-  (0, import_react46.useEffect)(() => {
+  (0, import_react49.useEffect)(() => {
     const commitChrome = (snapshot) => {
       setChromeMode(snapshot.mode);
       playSlots.setMode(snapshot.mode);
@@ -60345,7 +61663,7 @@ function TavernShell({ useSessions, useWorkspaces, openPersonalitySession, creat
       closeMenu: () => setMenuOpen(false),
       setMode: () => {
       },
-      setError: (reason) => setChromeError(reason instanceof Error ? reason.message : reason == null ? "" : String(reason))
+      setError: (reason2) => setChromeError(reason2 instanceof Error ? reason2.message : reason2 == null ? "" : String(reason2))
     });
     chromeController.current = controller2;
     return () => {
@@ -60354,22 +61672,22 @@ function TavernShell({ useSessions, useWorkspaces, openPersonalitySession, creat
       unsubscribe();
     };
   }, [chromeService, playSlots]);
-  (0, import_react46.useEffect)(() => {
+  (0, import_react49.useEffect)(() => {
     let active = true;
     uiSettingsRequest().then((next) => {
       if (!active) return;
       const normalized = setClientUiSettings(next);
       setUiSettings(normalized);
       setSettingsStatus({ text: translate("settings.saved"), error: false });
-    }).catch((reason) => {
+    }).catch((reason2) => {
       if (!active) return;
-      setSettingsStatus({ text: translate("settings.loadError", { message: reason instanceof Error ? reason.message : String(reason) }), error: true });
+      setSettingsStatus({ text: translate("settings.loadError", { message: reason2 instanceof Error ? reason2.message : String(reason2) }), error: true });
     });
     return () => {
       active = false;
     };
   }, []);
-  (0, import_react46.useEffect)(() => {
+  (0, import_react49.useEffect)(() => {
     const persistence = conversationPersistence.current;
     persistence.load();
     return () => persistence.dispose();
@@ -60384,10 +61702,10 @@ function TavernShell({ useSessions, useWorkspaces, openPersonalitySession, creat
       const saved = setClientUiSettings(await uiSettingsRequest("PUT", normalized));
       setUiSettings(saved);
       setSettingsStatus({ text: translate("settings.saved"), error: false });
-    } catch (reason) {
+    } catch (reason2) {
       setClientUiSettings(previous);
       setUiSettings(previous);
-      setSettingsStatus({ text: translate("settings.saveError", { message: reason instanceof Error ? reason.message : String(reason) }), error: true });
+      setSettingsStatus({ text: translate("settings.saveError", { message: reason2 instanceof Error ? reason2.message : String(reason2) }), error: true });
     } finally {
       setSettingsBusy(false);
     }
@@ -60402,17 +61720,17 @@ function TavernShell({ useSessions, useWorkspaces, openPersonalitySession, creat
       const saved = setClientUiSettings(await uiSettingsRequest("DELETE"));
       setUiSettings(saved);
       setSettingsStatus({ text: translate("settings.saved"), error: false });
-    } catch (reason) {
+    } catch (reason2) {
       setClientUiSettings(previous);
       setUiSettings(previous);
-      setSettingsStatus({ text: translate("settings.saveError", { message: reason instanceof Error ? reason.message : String(reason) }), error: true });
+      setSettingsStatus({ text: translate("settings.saveError", { message: reason2 instanceof Error ? reason2.message : String(reason2) }), error: true });
     } finally {
       setSettingsBusy(false);
     }
   };
   const persistConversationSettings = (next) => conversationPersistence.current.save(next);
   const resetConversationSettings = () => conversationPersistence.current.reset();
-  (0, import_react46.useEffect)(() => {
+  (0, import_react49.useEffect)(() => {
     if (surface !== "settings") return void 0;
     let active = true;
     setRpPolicyLoaded(false);
@@ -60420,15 +61738,15 @@ function TavernShell({ useSessions, useWorkspaces, openPersonalitySession, creat
       if (!active) return;
       setRpPolicyDraft(typeof next.section === "string" ? next.section : "");
       setRpPolicyLoaded(true);
-    }).catch((reason) => {
+    }).catch((reason2) => {
       if (!active) return;
-      setSettingsStatus({ text: translate("settings.loadError", { message: reason instanceof Error ? reason.message : String(reason) }), error: true });
+      setSettingsStatus({ text: translate("settings.loadError", { message: reason2 instanceof Error ? reason2.message : String(reason2) }), error: true });
     });
     return () => {
       active = false;
     };
   }, [surface]);
-  const refreshRpWorkspace = (0, import_react46.useCallback)(async () => {
+  const refreshRpWorkspace = (0, import_react49.useCallback)(async () => {
     const generation = ++rpWorkspaceLoadGeneration.current;
     setRpWorkspaceLoadState("loading");
     setRpWorkspaceError("");
@@ -60439,37 +61757,37 @@ function TavernShell({ useSessions, useWorkspaces, openPersonalitySession, creat
       setRpWorkspaceSetting(projected);
       setRpWorkspaceLoadState("ready");
       return projected;
-    } catch (reason) {
+    } catch (reason2) {
       if (generation !== rpWorkspaceLoadGeneration.current) return null;
-      setRpWorkspaceError(reason instanceof Error ? reason.message : String(reason));
+      setRpWorkspaceError(reason2 instanceof Error ? reason2.message : String(reason2));
       setRpWorkspaceLoadState("error");
       return null;
     }
   }, [playClient, workspaceItems]);
   const needsRpWorkspace = chromeMode === "play" || surface === "settings";
-  (0, import_react46.useEffect)(() => {
+  (0, import_react49.useEffect)(() => {
     if (!needsRpWorkspace) return void 0;
     refreshRpWorkspace();
     return void 0;
   }, [needsRpWorkspace, refreshRpWorkspace]);
-  (0, import_react46.useEffect)(() => {
+  (0, import_react49.useEffect)(() => {
     if (surface !== "settings" || rpWorkspaceLoadState !== "error") return;
     setSettingsStatus({ text: translate("settings.loadError", { message: rpWorkspaceError }), error: true });
   }, [rpWorkspaceError, rpWorkspaceLoadState, surface]);
-  const selectRpWorkspace = async (path3) => {
+  const selectRpWorkspace = async (path4) => {
     if (rpWorkspaceBusyRef.current) return;
-    const request2 = workspaceSelectionRequest(path3, { setting: rpWorkspaceSetting });
+    const request2 = workspaceSelectionRequest(path4, { setting: rpWorkspaceSetting });
     if (!request2.changed) return;
-    const item = rpWorkspaceSetting?.available?.find((candidate) => candidate.path === path3);
+    const item = rpWorkspaceSetting?.available?.find((candidate) => candidate.path === path4);
     if (item === void 0) return;
-    if (requiresSystemWorkspaceConfirmation(path3) && !window.confirm(unwrapText(uiMessage("play.sidebar.systemWorkspaceConfirm", { path: path3 })))) return;
+    if (requiresSystemWorkspaceConfirmation(path4) && !window.confirm(unwrapText(uiMessage("play.sidebar.systemWorkspaceConfirm", { path: path4 })))) return;
     rpWorkspaceBusyRef.current = true;
     setRpWorkspaceBusy(true);
     setRpWorkspaceLoadState("saving");
     setRpWorkspaceError("");
     setSettingsStatus({ text: translate("settings.saving"), error: false });
     try {
-      const written = await playClient.putWorkspace(path3);
+      const written = await playClient.putWorkspace(path4);
       setRpWorkspaceSetting(projectRpWorkspaceSetting({ workspace: written, items: workspaceItems }));
       window.dispatchEvent(new Event(CLIENT_REFRESH_EVENT));
       try {
@@ -60480,14 +61798,14 @@ function TavernShell({ useSessions, useWorkspaces, openPersonalitySession, creat
         setRpWorkspaceLoadState("ready");
         setRpWorkspaceError("");
         setSettingsStatus({ text: translate("settings.saved"), error: false });
-      } catch (reason) {
-        const message = reason instanceof Error ? reason.message : String(reason);
+      } catch (reason2) {
+        const message = reason2 instanceof Error ? reason2.message : String(reason2);
         setRpWorkspaceLoadState("verify-error");
         setRpWorkspaceError(message);
         setSettingsStatus({ text: translate("settings.rpWorkspace.verifyError", { message }), error: true });
       }
-    } catch (reason) {
-      const message = reason instanceof Error ? reason.message : String(reason);
+    } catch (reason2) {
+      const message = reason2 instanceof Error ? reason2.message : String(reason2);
       setRpWorkspaceLoadState("save-error");
       setRpWorkspaceError(message);
       setSettingsStatus({ text: translate("settings.saveError", { message }), error: true });
@@ -60504,8 +61822,8 @@ function TavernShell({ useSessions, useWorkspaces, openPersonalitySession, creat
       setRpPolicyDraft(saved.section);
       setRpPolicyLoaded(true);
       setSettingsStatus({ text: translate("settings.rpPolicy.saved"), error: false });
-    } catch (reason) {
-      setSettingsStatus({ text: translate("settings.saveError", { message: reason instanceof Error ? reason.message : String(reason) }), error: true });
+    } catch (reason2) {
+      setSettingsStatus({ text: translate("settings.saveError", { message: reason2 instanceof Error ? reason2.message : String(reason2) }), error: true });
     } finally {
       setRpPolicyBusy(false);
     }
@@ -60518,13 +61836,13 @@ function TavernShell({ useSessions, useWorkspaces, openPersonalitySession, creat
       setRpPolicyDraft(saved.section);
       setRpPolicyLoaded(true);
       setSettingsStatus({ text: translate("settings.rpPolicy.saved"), error: false });
-    } catch (reason) {
-      setSettingsStatus({ text: translate("settings.saveError", { message: reason instanceof Error ? reason.message : String(reason) }), error: true });
+    } catch (reason2) {
+      setSettingsStatus({ text: translate("settings.saveError", { message: reason2 instanceof Error ? reason2.message : String(reason2) }), error: true });
     } finally {
       setRpPolicyBusy(false);
     }
   };
-  const refreshStatus = (0, import_react46.useCallback)(async () => {
+  const refreshStatus = (0, import_react49.useCallback)(async () => {
     const generation = ++statusGeneration.current;
     try {
       const [next, assembly, openingAssembly] = await Promise.all([bindingTarget ? bindingTarget.active() : activeView(sessionId), tavernFetch(`${API_V1}/assembly-presets?sessionId=${encodeURIComponent(bindingTarget ? "" : sessionId ?? "")}`).then(async (res) => {
@@ -60535,12 +61853,12 @@ function TavernShell({ useSessions, useWorkspaces, openPersonalitySession, creat
       setActiveSnapshot(next);
       setAssemblyState(bindingTarget ? { ...assembly, selection: openingAssembly } : assembly);
       setStatusError("");
-    } catch (reason) {
+    } catch (reason2) {
       if (generation !== statusGeneration.current) return;
-      setStatusError(reason instanceof Error ? reason.message : String(reason));
+      setStatusError(reason2 instanceof Error ? reason2.message : String(reason2));
     }
   }, [sessionId, chromeMode, bindingTarget]);
-  (0, import_react46.useEffect)(() => {
+  (0, import_react49.useEffect)(() => {
     statusGeneration.current += 1;
     setActiveSnapshot(null);
     setStatusError("");
@@ -60549,7 +61867,7 @@ function TavernShell({ useSessions, useWorkspaces, openPersonalitySession, creat
       statusGeneration.current += 1;
     };
   }, [refreshStatus, sessionId]);
-  (0, import_react46.useEffect)(() => {
+  (0, import_react49.useEffect)(() => {
     const onRefresh = () => refreshStatus();
     window.addEventListener(CLIENT_REFRESH_EVENT, onRefresh);
     window.addEventListener(ASSEMBLY_REFRESH_EVENT, onRefresh);
@@ -60558,7 +61876,7 @@ function TavernShell({ useSessions, useWorkspaces, openPersonalitySession, creat
       window.removeEventListener(ASSEMBLY_REFRESH_EVENT, onRefresh);
     };
   }, [refreshStatus]);
-  (0, import_react46.useEffect)(() => {
+  (0, import_react49.useEffect)(() => {
     const onResize = () => setAnchor((current4) => {
       const next = clampLauncherAnchor(current4, viewport(), uiSettings.scale);
       persistLauncherAnchor(next);
@@ -60567,14 +61885,14 @@ function TavernShell({ useSessions, useWorkspaces, openPersonalitySession, creat
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
   }, [uiSettings.scale]);
-  (0, import_react46.useEffect)(() => {
+  (0, import_react49.useEffect)(() => {
     setAnchor((current4) => {
       const next = clampLauncherAnchor(current4, viewport(), uiSettings.scale);
       persistLauncherAnchor(next);
       return next;
     });
   }, [uiSettings.scale]);
-  (0, import_react46.useEffect)(() => {
+  (0, import_react49.useEffect)(() => {
     if (typeof sessionId !== "string" || sessionId === "") {
       dismissedRpAlerts.current = /* @__PURE__ */ new Set();
       rpAlertRef.current = null;
@@ -60610,7 +61928,7 @@ function TavernShell({ useSessions, useWorkspaces, openPersonalitySession, creat
     } catch {
     }
   };
-  (0, import_react46.useEffect)(() => {
+  (0, import_react49.useEffect)(() => {
     const onImportFailure = (event) => {
       const message = typeof event?.detail?.message === "string" ? event.detail.message.trim() : "";
       if (message !== "") setImportFailure(message.slice(0, 1e3));
@@ -60618,7 +61936,7 @@ function TavernShell({ useSessions, useWorkspaces, openPersonalitySession, creat
     window.addEventListener(CLIENT_IMPORT_FAILURE_EVENT, onImportFailure);
     return () => window.removeEventListener(CLIENT_IMPORT_FAILURE_EVENT, onImportFailure);
   }, []);
-  (0, import_react46.useEffect)(() => {
+  (0, import_react49.useEffect)(() => {
     const onKeyDown = (event) => {
       if (event.key !== "Escape") return;
       if (importFailure !== null) setImportFailure(null);
@@ -60695,7 +62013,7 @@ function TavernShell({ useSessions, useWorkspaces, openPersonalitySession, creat
   };
   let panel = null;
   if (surface === "preset") {
-    panel = h38("div", { className: "dtv-panel" }, h38(PresetSidebar, {
+    panel = h41("div", { className: "dtv-panel" }, h41(PresetSidebar, {
       key: activeDraftId ?? sessionId,
       closePanel: close2,
       openPanel: () => {
@@ -60706,7 +62024,7 @@ function TavernShell({ useSessions, useWorkspaces, openPersonalitySession, creat
       autoOpen: false
     }));
   } else if (surface === "character") {
-    panel = h38(CharacterPanel, {
+    panel = h41(CharacterPanel, {
       key: activeDraftId ?? sessionId,
       sessionId: bindingTarget ? null : sessionId,
       bindingTarget,
@@ -60715,11 +62033,14 @@ function TavernShell({ useSessions, useWorkspaces, openPersonalitySession, creat
       detachPlaythroughSession: (playthroughId, targetSessionId) => playClient.detachPlaythroughSession(playthroughId, targetSessionId),
       close: close2
     });
+  } else if (surface === "experiences") {
+    panel = h41(PersonalityExperiences, { ...experienceTarget, openSession: openExperienceSession, close: close2 });
   } else if (surface === "personality") {
-    panel = h38(PersonalityPanel, {
+    panel = h41(PersonalityPanel, {
       key: `${personalitySession ?? ""}:${noticeTarget?.revision ?? ""}:${noticeTarget?.personalityId ?? ""}`,
       sessionId: personalitySession,
       loadModels: loadPersonalityModels,
+      onOpenExperiences: openExperiences,
       selection: personalitySelection,
       noticeTarget: noticeTarget?.sessionId === personalitySession ? noticeTarget : null,
       workspaceId,
@@ -60729,13 +62050,13 @@ function TavernShell({ useSessions, useWorkspaces, openPersonalitySession, creat
       registerBeforeLeave
     });
   } else if (surface === "regex" && chromeMode === "play") {
-    panel = h38(ConversationSettingsPanel, { settings: conversationSettings, status: conversationSettingsStatus, busy: conversationSettingsBusy, update: persistConversationSettings, reset: resetConversationSettings, client: playClient, activeSnapshot, registerBeforeLeave, initialTab: "regex", close: close2 });
+    panel = h41(ConversationSettingsPanel, { settings: conversationSettings, status: conversationSettingsStatus, busy: conversationSettingsBusy, update: persistConversationSettings, reset: resetConversationSettings, client: playClient, activeSnapshot, registerBeforeLeave, initialTab: "regex", close: close2 });
   } else if (surface === "world-info") {
-    panel = h38(WorldBookPanel, { key: activeDraftId ?? sessionId, sessionId: bindingTarget ? null : sessionId, bindingTarget, close: close2 });
+    panel = h41(WorldBookPanel, { key: activeDraftId ?? sessionId, sessionId: bindingTarget ? null : sessionId, bindingTarget, close: close2 });
   } else if (surface === "user") {
-    panel = h38(UserPanel, { key: activeDraftId ?? sessionId, sessionId: bindingTarget ? null : sessionId, sessionBlank: bindingTarget ? true : sessionBlank, bindingTarget, close: close2 });
+    panel = h41(UserPanel, { key: activeDraftId ?? sessionId, sessionId: bindingTarget ? null : sessionId, sessionBlank: bindingTarget ? true : sessionBlank, bindingTarget, close: close2 });
   } else if (surface === "session-template") {
-    panel = h38(SessionTemplatePanel, {
+    panel = h41(SessionTemplatePanel, {
       sessionId,
       workspaceId,
       chromeMode,
@@ -60745,7 +62066,7 @@ function TavernShell({ useSessions, useWorkspaces, openPersonalitySession, creat
       close: close2
     });
   } else if (surface === "conversation-settings" && chromeMode === "play") {
-    panel = h38(ConversationSettingsPanel, {
+    panel = h41(ConversationSettingsPanel, {
       client: playClient,
       activeSnapshot,
       registerBeforeLeave,
@@ -60757,9 +62078,9 @@ function TavernShell({ useSessions, useWorkspaces, openPersonalitySession, creat
       reset: resetConversationSettings
     });
   } else if (surface === "diagnostics") {
-    panel = h38(WorkspaceDiagnosticsPanel, { client: playClient, controller: diagnostics, playthroughId: diagnosticPlaythroughId, showAll: () => setDiagnosticPlaythroughId(null), close: close2 });
+    panel = h41(WorkspaceDiagnosticsPanel, { client: playClient, controller: diagnostics, playthroughId: diagnosticPlaythroughId, showAll: () => setDiagnosticPlaythroughId(null), close: close2 });
   } else if (surface === "settings") {
-    panel = h38(SettingsPanel, {
+    panel = h41(SettingsPanel, {
       settings: uiSettings,
       status: settingsStatus,
       busy: settingsBusy,
@@ -60797,15 +62118,15 @@ function TavernShell({ useSessions, useWorkspaces, openPersonalitySession, creat
   const chromeSwitchLabel = chromeMode === "play" ? uiMessage("chrome.switchToNative") : uiMessage("chrome.switchToPlay");
   const chromeStatusLabel = chromeMode === "play" ? uiMessage("chrome.currentPlay") : uiMessage("chrome.currentNative");
   const workspaceAdmissionOpen = chromeMode === "play" && rpWorkspaceLoadState !== "idle" && rpWorkspaceLoadState !== "loading" && rpWorkspaceSetting?.ready !== true;
-  return h38(
+  return h41(
     "div",
     { className: "dtv-layer", lang: uiSettings.locale, "data-chrome": chromeMode, "data-surface-open": surface !== null || assemblyOpen, style: { "--dtv-ui-scale": uiSettings.scale } },
-    assemblyOpen && h38(AssemblyPanel2, { sessionId: bindingTarget ? null : sessionId, selectionTarget: bindingTarget, sessionLabel: bindingTarget?.label, close: () => requestAssembly(false), registerBeforeLeave: registerAssemblyBeforeLeave, chromeMode }),
+    assemblyOpen && h41(AssemblyPanel2, { sessionId: bindingTarget ? null : sessionId, selectionTarget: bindingTarget, sessionLabel: bindingTarget?.label, close: () => requestAssembly(false), registerBeforeLeave: registerAssemblyBeforeLeave, chromeMode }),
     panel,
-    chromeMode === "native" && h38(PersonalityUpdateNotice, { selection: personalitySelection, onOpen: viewNotice }),
-    importFailure === null ? null : h38(ImportFailureDialog, { message: importFailure, onDismiss: () => setImportFailure(null) }),
-    rpAlert === null ? null : h38(RpHighRiskDialog, { onDismiss: dismissRpAlert }),
-    workspaceAdmissionOpen ? h38(WorkspaceAdmission, {
+    chromeMode === "native" && h41(PersonalityUpdateNotice, { selection: personalitySelection, onOpen: viewNotice }),
+    importFailure === null ? null : h41(ImportFailureDialog, { message: importFailure, onDismiss: () => setImportFailure(null) }),
+    rpAlert === null ? null : h41(RpHighRiskDialog, { onDismiss: dismissRpAlert }),
+    workspaceAdmissionOpen ? h41(WorkspaceAdmission, {
       setting: rpWorkspaceSetting,
       state: rpWorkspaceLoadState,
       error: rpWorkspaceError,
@@ -60814,7 +62135,7 @@ function TavernShell({ useSessions, useWorkspaces, openPersonalitySession, creat
       reload: refreshRpWorkspace,
       returnToNative: switchChrome
     }) : null,
-    h38(
+    h41(
       "div",
       {
         className: "dtv-launcher",
@@ -60823,7 +62144,7 @@ function TavernShell({ useSessions, useWorkspaces, openPersonalitySession, creat
         "data-vertical": placement.vertical,
         style: { left: placement.left / uiSettings.scale, top: placement.top / uiSettings.scale }
       },
-      h38("div", { className: "dtv-ball-row" }, h38(
+      h41("div", { className: "dtv-ball-row" }, h41(
         "button",
         {
           className: "dtv-ball",
@@ -60838,14 +62159,14 @@ function TavernShell({ useSessions, useWorkspaces, openPersonalitySession, creat
           onClick: clickLauncher,
           onContextMenu: contextSwitchLauncher
         },
-        h38("span", { key: chromeAnimation, className: "dtv-ball-face", "data-animate": chromeAnimation > 0, "aria-hidden": "true" }),
-        h38("span", { className: "dtv-ball-label" }, "DT")
+        h41("span", { key: chromeAnimation, className: "dtv-ball-face", "data-animate": chromeAnimation > 0, "aria-hidden": "true" }),
+        h41("span", { className: "dtv-ball-label" }, "DT")
       )),
-      menuOpen ? h38(
+      menuOpen ? h41(
         "div",
         { className: "dtv-menu", role: "menu" },
-        h38("div", { className: "dtv-menu-title", "aria-live": "polite" }, chromeError === "" && statusError === "" ? uiMessage("nav.menuTitle", { session: bindingTarget?.label || sessionId || translate("nav.session.none") }) : uiMessage("nav.syncFailed", { message: chromeError || statusError })),
-        h38(
+        h41("div", { className: "dtv-menu-title", "aria-live": "polite" }, chromeError === "" && statusError === "" ? uiMessage("nav.menuTitle", { session: bindingTarget?.label || sessionId || translate("nav.session.none") }) : uiMessage("nav.syncFailed", { message: chromeError || statusError })),
+        h41(
           "button",
           {
             className: "dtv-menu-item",
@@ -60856,24 +62177,24 @@ function TavernShell({ useSessions, useWorkspaces, openPersonalitySession, creat
             "data-show-binding": false,
             onClick: switchChrome
           },
-          h38("span", { "aria-hidden": "true" }, "\u2194"),
-          h38(
+          h41("span", { "aria-hidden": "true" }, "\u2194"),
+          h41(
             "span",
             { className: "dtv-item-copy" },
-            h38("span", { className: "dtv-item-label" }, chromeSwitchLabel),
-            h38("span", { className: "dtv-item-status" }, chromeStatusLabel)
+            h41("span", { className: "dtv-item-label" }, chromeSwitchLabel),
+            h41("span", { className: "dtv-item-status" }, chromeStatusLabel)
           ),
-          h38("span", { className: "dtv-item-planned" }, chromeMode === "play" ? "ST" : "DSH")
+          h41("span", { className: "dtv-item-planned" }, chromeMode === "play" ? "ST" : "DSH")
         ),
         ...TAVERN_MENU_ITEMS.filter((item) => !item.playOnly || chromeMode === "play").map((item) => {
           const isDiagnostics = item.id === "diagnostics";
-          const status = isDiagnostics ? { bound: false, count: diagnosticSnapshot.issues.length, titleKey: diagnosticSnapshot.loading ? "diagnostics.loading" : item.emptyTitleKey } : statuses[item.id] ?? { bound: false, count: 0, titleKey: item.emptyTitleKey };
+          const status2 = isDiagnostics ? { bound: false, count: diagnosticSnapshot.issues.length, titleKey: diagnosticSnapshot.loading ? "diagnostics.loading" : item.emptyTitleKey } : statuses[item.id] ?? { bound: false, count: 0, titleKey: item.emptyTitleKey };
           const itemLabel = unwrapText(uiMessage(item.labelKey));
-          const statusTitle = status.bound ? status.title : unwrapText(uiMessage(status.titleKey ?? item.emptyTitleKey));
-          const stateLabel = item.binding === false ? "" : unwrapText(uiMessage(status.bound ? "common.bound" : "common.unbound"));
+          const statusTitle = status2.bound ? status2.title : unwrapText(uiMessage(status2.titleKey ?? item.emptyTitleKey));
+          const stateLabel = item.binding === false ? "" : unwrapText(uiMessage(status2.bound ? "common.bound" : "common.unbound"));
           const titleText = stateLabel ? uiMessage("nav.itemTitleBound", { label: itemLabel, title: statusTitle, state: stateLabel }) : uiMessage("nav.itemTitle", { label: itemLabel, title: statusTitle });
           const ariaText = stateLabel ? uiMessage("nav.itemAriaBound", { label: itemLabel, title: statusTitle, state: stateLabel }) : uiMessage("nav.itemAria", { label: itemLabel, title: statusTitle });
-          return h38(
+          return h41(
             "button",
             {
               className: "dtv-menu-item",
@@ -60883,20 +62204,20 @@ function TavernShell({ useSessions, useWorkspaces, openPersonalitySession, creat
               title: titleText,
               "data-available": item.available,
               "data-active": item.id === "assembly" ? assemblyOpen : surface === item.id,
-              "data-bound": item.binding === false ? void 0 : status.bound,
+              "data-bound": item.binding === false ? void 0 : status2.bound,
               "data-show-binding": item.binding !== false && item.showBinding !== false,
               "aria-current": (item.id === "assembly" ? assemblyOpen : surface === item.id) ? "page" : void 0,
               "aria-label": ariaText,
               onClick: () => open2(item.id)
             },
-            item.binding === false ? h38("span", { "aria-hidden": "true" }) : h38("span", { className: "dtv-binding-dot", "aria-hidden": "true" }),
-            h38(
+            item.binding === false ? h41("span", { "aria-hidden": "true" }) : h41("span", { className: "dtv-binding-dot", "aria-hidden": "true" }),
+            h41(
               "span",
               { className: "dtv-item-copy" },
-              h38("span", { className: "dtv-item-label" }, uiMessage(item.labelKey)),
-              h38("span", { className: "dtv-item-status" }, status.bound ? rawText(status.title) : uiMessage(status.titleKey ?? item.emptyTitleKey))
+              h41("span", { className: "dtv-item-label" }, uiMessage(item.labelKey)),
+              h41("span", { className: "dtv-item-status" }, status2.bound ? rawText(status2.title) : uiMessage(status2.titleKey ?? item.emptyTitleKey))
             ),
-            status.count >= (isDiagnostics ? 1 : 2) ? h38("span", { className: "dtv-item-count", "aria-label": uiMessage(isDiagnostics ? "diagnostics.count" : "nav.bookCount", { count: status.count }) }, uiMessage(isDiagnostics ? "diagnostics.count" : "nav.bookCount", { count: status.count })) : item.available ? null : h38("span", { className: "dtv-item-planned" }, uiMessage("common.planned"))
+            status2.count >= (isDiagnostics ? 1 : 2) ? h41("span", { className: "dtv-item-count", "aria-label": uiMessage(isDiagnostics ? "diagnostics.count" : "nav.bookCount", { count: status2.count }) }, uiMessage(isDiagnostics ? "diagnostics.count" : "nav.bookCount", { count: status2.count })) : item.available ? null : h41("span", { className: "dtv-item-planned" }, uiMessage("common.planned"))
           );
         })
       ) : null
@@ -60904,7 +62225,7 @@ function TavernShell({ useSessions, useWorkspaces, openPersonalitySession, creat
   );
 }
 function installStyles6() {
-  installTavernStyle(`${PLUGIN_ID}-shell`, css13 + diagnosticsCss + presentationCss);
+  installTavernStyle(`${PLUGIN_ID}-shell`, css14 + diagnosticsCss + presentationCss + experiencesCss);
 }
 var name = PLUGIN_ID;
 var inject = ["slots", "layout", "sessions", "workspaces", "uiWorkspace", "locale", "remote", "remote.session", "remote.permissionPresets"];
@@ -60920,6 +62241,7 @@ function apply3(ctx, { conversationPhase: conversationPhase2 }) {
   installTavernTraceStyles();
   installStyles6();
   registerTavernTraceView(ctx);
+  registerExperienceView(ctx, findConversationStore);
   installRpPermission(ctx);
   const personalityInheritance = installPersonalityInheritance(ctx);
   const playClient = createLivePlayClient();
@@ -60972,6 +62294,7 @@ function apply3(ctx, { conversationPhase: conversationPhase2 }) {
       diagnostics,
       chromeService: chrome.face,
       loadPersonalityModels: () => ctx.remote.session.modelCatalog(),
+      openExperienceSession: (id) => openExperienceSource(ctx, id),
       playSlots,
       openPersonalitySession: async (workspaceId, applyPersonality) => {
         const id = await ctx.uiWorkspace.connectWorkspace(workspaceId);

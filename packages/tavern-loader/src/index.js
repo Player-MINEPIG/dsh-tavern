@@ -1,9 +1,9 @@
 import { orderNativePersonalitySections, orderPersonalityDynamicTail, hasPersonalityRule, reconcilePersonalityPreview, registerPersonalitySource, withPersonalityRule } from './personality-source.js'
 import { installMoodHost } from '../../personality/src/mood-host.js'
-import { PersonalityMood } from '../../personality/src/mood.js'
 import { PersonalityMoodReply, installMoodReplyHost } from '../../personality/src/mood-reply.js'
 import { isMoodApiPath, moodApi } from '../../personality/src/mood-http.js'
 import { PersonalityStore } from '../../personality/src/store.js'
+import { Experiences } from '../../personality/src/experiences.js'
 import { PersonalityEvolution } from '../../personality/src/evolution.js'
 import { installHindsightEvidence } from '../../personality/src/hindsight.js'
 import { installEvolutionHost } from '../../personality/src/evolution-host.js'
@@ -323,8 +323,10 @@ export function apply(ctx, config = {}) {
   const recordFailure = (operation, error, meta) => recordDiagnosticFailure({ logger: ctx.logger, journal: operationJournal, operation, meta }, error)
   const store = new PresetStore(storageDir)
   const characterStore = new CharacterStore(storageDir)
+  const sessionReads = createSessionReadContext(id => ctx.get('sessions')?.get?.(id))
   const personalityStore = new PersonalityStore(storageDir)
   const personalityEvolution = new PersonalityEvolution(personalityStore.storageDir, personalityStore)
+  const experiences = new Experiences(personalityStore, personalityEvolution)
   const worldBookStore = new WorldBookStore(storageDir)
   const userStore = new UserStore(storageDir)
   const userWorldBooks = new UserWorldBookBindingStore(storageDir, config.userWorldBooks)
@@ -341,8 +343,7 @@ export function apply(ctx, config = {}) {
     defaultSelection: () => ({ presetId: store.state.selectedId }),
   })
   const inspectSession = createSessionReader(ctx)
-  const sessionReads = createSessionReadContext(id => ctx.get('sessions')?.get?.(id))
-  const personalityMood = new PersonalityMood(personalityStore.storageDir, { contextFor: id => sessionReads.getSession(id)?.header?.cwd ?? id })
+  const personalityMood = personalityStore.moods
   const personalityMoodReply = new PersonalityMoodReply(personalityStore.storageDir)
   const withSessionRead = async ({ sessionId, signal } = {}, callback) => {
     signal?.throwIfAborted()
@@ -759,10 +760,12 @@ export function apply(ctx, config = {}) {
   registerRpCommands(ctx, rpMode)
   registerRpWriteGuard(ctx, rpMode)
 
+  const experienceRequests = new WeakMap()
   ctx.on('agent/request', async (payload, next) => {
     traceSafely(() => assemblyRecorder.nextRequest(payload.agent?.id))
     const snapshot = runtime.assembledFor(payload.agent) ?? runtime.compile({ agent: payload.agent })
     const config = await parameterFallback.prepare(payload, await next(), snapshot.callConfig, ctx.get('llm'))
+    if (payload.agent) experienceRequests.set(payload.agent, { snapshot, turn: payload.turn, step: payload.step })
     let legacyRecord
     traceSafely(() => { legacyRecord = traceRecorder.begin({ ...payload, snapshot }) })
     traceSafely(() => assemblyRecorder.begin({ ...payload, snapshot, legacyRecord }))
@@ -779,6 +782,11 @@ export function apply(ctx, config = {}) {
   ctx.on('llm/stream', async function* (options, next) {
     if (options.purpose === undefined) {
       const agent = ctx.get('agents')?.get?.(options.sessionId)
+      const requested = experienceRequests.get(agent)
+      if (requested) {
+        experienceRequests.delete(agent)
+        traceSafely(() => experiences.observeRequest(requested.snapshot, options, requested.turn, requested.step))
+      }
       traceSafely(() => {
         const captured = assemblyRecorder.request(options, agent?.session, requestAssembler.observeNativeRequest(options, agent?.session))
         if (captured && agent) assemblyRecorder.parameters(options.sessionId, parameterFallback.snapshot(agent, options))
@@ -873,7 +881,7 @@ export function apply(ctx, config = {}) {
     const handleMood = moodApi(personalityStore, personalityMood, notifyChange, { replies: personalityMoodReply,
       sessionFor: id => sessionReads.getSession(id), isRunning: id => ctx.get('agents')?.get?.(id)?.status === 'running' })
     const personalityApi = createPersonalityApiHandler(personalityStore, {
-      evolution: personalityEvolution, inspectSession,
+      evolution: personalityEvolution, inspectSession, experiences,
       clearSidecars(id) { personalityEvolution.remove(id); personalityMood.remove(id) },
       onChange: notifyChange,
       isRunning: sessionId => ctx.get('agents')?.get?.(sessionId)?.status === 'running',

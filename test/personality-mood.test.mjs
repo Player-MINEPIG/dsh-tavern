@@ -9,7 +9,7 @@ import { classifyMoodTurn } from '../packages/personality/src/mood-host.js'
 test('card-wide manual mood survives restart and fades on read without changing its revision', t => {
   const dir = mkdtempSync(join(tmpdir(), 'personality-mood-')); t.after(() => rmSync(dir, {recursive:true, force:true}))
   let now = 0
-  const create = () => new PersonalityMood(dir,{ now:() => now, contextFor:id => id.split('-')[0] })
+  const create = () => new PersonalityMood(dir,{ now:() => now })
   const store = create()
   const mood = { feeling:'relieved', reason:'The change is verified', intensity:4 }
   store.change('card','first-1',{mood,expectedRevision:0})
@@ -21,7 +21,7 @@ test('card-wide manual mood survives restart and fades on read without changing 
   assert.deepEqual(store.read('other','first-1').mood,null)
   store.change('card','first-1',{mood,expectedRevision:1},'event')
   assert.equal(store.read('card','first-2').mood.source,'event')
-  assert.equal(store.read('card','another-2').mood.source,'manual')
+  assert.equal(store.read('card','another-2').mood.source,'event')
   store.change('card','first-1',{expectedRevision:2,mood:null})
   assert.equal(store.read('card','first-2').mood,null)
 })
@@ -42,6 +42,7 @@ test('resolved incidents require an explicit non-hypothetical user event',()=>{
   const current={source:'event'}
   assert.equal(classifyMoodTurn({users:['问题解决了。']},current),'resolve')
   assert.notEqual(classifyMoodTurn({users:['你以为问题解决了吗？']},current),'resolve')
-  assert.equal(classifyMoodTurn({users:['把这行翻译成英文。']},current),'skip')
+  assert.equal(classifyMoodTurn({users:['把这行翻译成英文。']},current),'assess')
   assert.equal(classifyMoodTurn({users:['这份承诺恐怕要推迟。']},null),'assess')
+  assert.equal(classifyMoodTurn({users:['问题解决了。']},null),'assess')
 })

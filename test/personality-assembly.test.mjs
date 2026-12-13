@@ -57,6 +57,34 @@ test('effective self revisions stay literal while mood expression keeps raw prov
   assert.ok(frozen.some(s => s.text.includes('I can change my mind')))
 })
 
+test('all wheel feelings reach assembly together while next-reply suppression pauses the full set', t => {
+  const cards = new PersonalityStore(temporary(t)), card = cards.import(JSON.stringify(input))
+  cards.select('work', { characterCardId: card.id })
+  const moods = [
+    { family: 'anger', variant: 'unfair', feeling: '愤慨', intensity: 2, reason: '{{UNFAIR_REASON}}' },
+    { family: 'fear', variant: 'graded', feeling: '有些怕', intensity: 1, reason: 'PRIVATE_FEAR_REASON' },
+    { family: 'joy', variant: 'graded', feeling: '狂喜', intensity: 3, reason: 'PRIVATE_JOY_REASON' },
+  ]
+  let suppressed = false
+  const runtime = new TavernProfileLoader({ presetStore: {}, personalityStore: cards,
+    personalityMood: { read: () => ({ revision: 9, moods, mood: moods[0] }) },
+    personalityMoodReply: { suppressed: () => suppressed },
+    selections: { get: () => ({ presetId: null, worldBookIds: [], character: {} }) } })
+  const section = () => runtime.compile({ sessionId: 'work' }).personalitySections.find(s => s.sources[0].field === 'mood')
+  const active = section()
+  assert.match(active.text, /concern about fairness/)
+  assert.match(active.text, /careful and steady/)
+  assert.match(active.text, /warmer and livelier/)
+  assert.doesNotMatch(active.text, /UNFAIR_REASON|PRIVATE_/)
+  assert.deepEqual(JSON.parse(active.sources[0].text).moods, moods)
+  assert.equal(active.sources[0].resourceRevision, 9)
+  suppressed = true
+  assert.match(section().text, /paused/)
+  assert.doesNotMatch(section().text, /concern about fairness|careful and steady|warmer and livelier/)
+  suppressed = false
+  assert.equal(section().text, active.text)
+})
+
 test('Assembler resource positions resolve personality literals independently of RP macros and disappear on unload', t => {
   const cards = new PersonalityStore(temporary(t))
   const card = cards.import(JSON.stringify(input))
@@ -300,18 +328,18 @@ test('stock DSH sends one personality with native instructions and records its f
     assert.equal(stablePrefix(requests[1]), stablePrefix(requests.at(-1)), 'growth refresh leaves the static personality/Host prefix unchanged')
     t.diagnostic(JSON.stringify({ stableSystemPrefixBytesAcrossGrowthRefresh: Buffer.byteLength(stablePrefix(requests[1])), refreshModes: ['immediate', 'session-compaction'], includesProviderCacheEvidence: false }))
     store.personalityMood.change(card.id, agent.id, { expectedRevision: store.personalityMood.read(card.id,agent.id).revision,
-      mood: { feeling:'focused', intensity:4, reason:'WORKSPACE ONLY' } }, 'event')
-    for (const [id,cwd,same] of [['cold-work',directory,true],['cold-other',join(directory,'other'),false]]) {
+      mood: { feeling:'focused', intensity:4, reason:'SHARED REASON' } }, 'event')
+    for (const [id,cwd] of [['cold-work',directory],['cold-other',join(directory,'other')]]) {
       const session = root.sessions.prepare(id,{meta:{ ...agent.session.header, id, cwd },seed:[],eventState:'detached'})
       cards.select(id,{characterCardId:card.id})
       const view = await face.runtime.preview({ agent:{id,session},sessionId:id,preset:face.store.get('builtin-native-slots') })
       const system = view.messages.filter(m => m.role === 'system').map(m => m.content[0].text).join('\n')
       const snapshot = await face.runtime.sessionReads.run(session, () => face.runtime.resources.compile({ agent: { id, session }, sessionId: id, resolveOnly: true }))
       const raw = snapshot.assemblyInput.personalitySections.find(section => section.sources[0].field === 'mood').sources[0].text
-      assert.equal(JSON.parse(raw).reason === 'WORKSPACE ONLY', same)
+      assert.equal(JSON.parse(raw).reason, 'SHARED REASON')
       assert.ok(view.nodes.some(node => node.module === 'tavern.personality' && node.positionId === 'mood'))
       assert.ok(system.includes('Current mood'))
-      assert.ok(!system.includes('WORKSPACE ONLY'), 'raw mood reasons remain source data rather than instructions')
+      assert.ok(!system.includes('SHARED REASON'), 'raw mood reasons remain source data rather than instructions')
       assert.equal(root.sessions.get(id),undefined, 'preview did not activate the detached session')
     }
     const reader = createNativeRequestReader({ assemblies: store.assemblyStore, sessions: () => root.sessions,

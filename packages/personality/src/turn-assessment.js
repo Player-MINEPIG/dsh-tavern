@@ -5,6 +5,23 @@ const assessmentFailure = (code, message) => Object.assign(new Error(message), {
 
 const textOf = message => (message?.content ?? []).filter(b => b.type === 'text').map(b => b.text).join('\n')
 
+// DSH relays ordinary IM text and structured group deliveries through the same
+// source. In a group envelope only the trigger is current speech: background
+// and a bot's own startTopic must never become human evidence.
+function humanText(data, raw) {
+  const message = data.message ?? data
+  const source = message.source ?? data.source
+  if (source?.kind === 'user') return raw
+  if (source?.kind !== 'im' || source.form !== 'relay') return null
+  const start = raw.search(/(?:^|\n)\s*\{\s*"(?:background|trigger)"\s*:/)
+  if (start < 0) return raw.trim() ? raw : null
+  try {
+    const { background, trigger } = JSON.parse(raw.slice(start))
+    if (!Array.isArray(background) || !trigger?.sender || Object.hasOwn(trigger, 'startTopic')) return null
+    return typeof trigger.text === 'string' && trigger.text.trim() ? trigger.text : null
+  } catch { return null }
+}
+
 function toolObservations(rows, turn, budget) {
   const calls = new Map(), results = []
   for (const row of rows) {
@@ -33,16 +50,22 @@ export function completedHumanTurn(session, end) {
   const rows = events.filter(e => e.seq > start.seq && e.seq < end.seq)
   const reply = rows.findLast(e => e.type === 'assistant/message' && e.data?.turn === turn)
   if (!reply || reply.data.interrupted || reply.data.message?.content.some(b => b.type === 'tool-call')) return null
-  const users = rows.filter(e => e.seq < reply.seq && e.type === 'user/message' && (e.data?.message?.source?.kind ?? e.data?.source?.kind) === 'user')
+  const users = rows.filter(e => e.seq < reply.seq && e.type === 'user/message')
+    .map(e => {
+      const raw = textOf(e.data.message ?? e.data)
+      return { seq: e.seq, raw, text: humanText(e.data, raw) }
+    })
+    .filter(e => e.text !== null)
   if (!users.length) return null
   const route = events.findLast(e => e.seq < end.seq && e.type === 'request/header')?.data?.header?.config
     ?? events.findLast(e => e.seq < end.seq && e.type === 'request/context')?.data
   if (!route?.provider || !route?.model) return null
-  const assistant = textOf(reply.data.message), texts = users.map(e => textOf(e.data.message ?? e.data))
+  const assistant = textOf(reply.data.message), texts = users.map(e => e.text)
   if (!assistant || !texts.some(Boolean) || texts.reduce((n,t) => n + t.length,assistant.length) > MAX_INPUT_CHARS) return null
   const tools = toolObservations(rows, turn, MAX_INPUT_CHARS - texts.reduce((n,t) => n + t.length,assistant.length))
-  return { origin: { kind: 'original', sessionId: session.id, sessionCreatedAt: session.header.createdAt, startSeq: start.seq, endSeq: end.seq,
-    userSeqs: users.map(e => e.seq), assistantSeq: reply.seq, textHash: evidenceHash([texts, assistant]),
+  return { origin: { kind: 'original', ...(Number.isFinite(start.time) ? { occurredAt: start.time } : {}), sessionId: session.id, sessionCreatedAt: session.header.createdAt, startSeq: start.seq, endSeq: end.seq,
+    // Keep the durable envelope in the hash for replay and external evidence joins.
+    userSeqs: users.map(e => e.seq), assistantSeq: reply.seq, textHash: evidenceHash([users.map(e => e.raw), assistant]),
     ...(tools.length ? { toolEvidence: tools.map(({text,...ref}) => ref) } : {}) }, users: texts, assistant,
     ...(tools.length ? { tools } : {}), provider: route.provider, model: route.model }
 }
@@ -90,4 +113,21 @@ export function readOriginalTurn(session, ref) {
     turn.origin.assistantSeq !== ref.assistantSeq || turn.origin.userSeqs.join(',') !== ref.userSeqs.join(',')) return null
   if (ref.toolEvidence?.some(tool => !turn.origin.toolEvidence?.some(current => evidenceHash(current) === evidenceHash(tool)))) return null
   return turn
+}
+
+// Diagnostic turns can lack a human trigger or a completed answer. They remain
+// inspectable, but never authorize an assessment or become human evidence.
+export function diagnosticReference(session, end) {
+  if (!session?.header || session.header.id !== session.id || session.header.createdAt == null ||
+    end?.type !== 'turn/end' || !Number.isSafeInteger(end.seq)) return null
+  const rows = session.snapshotEvents()
+  const start = rows.findLast(e => e.type === 'turn/start' && e.seq < end.seq && e.data.turn === end.data.turn)
+  if (!start || start.seq < (session.inheritedEventCount ?? 0)) return null
+  const messages = diagnosticMessages(rows, start.seq, end.seq)
+  return { kind: 'turn', ...(Number.isFinite(start.time) ? { occurredAt: start.time } : {}), sessionId: session.id, sessionCreatedAt: session.header.createdAt,
+    startSeq: start.seq, endSeq: end.seq, textHash: evidenceHash(messages.map(e => [e.seq, e.data.message ?? e.data])) }
+}
+
+export function diagnosticMessages(rows, start, end) {
+  return rows.filter(e => e.seq > start && e.seq < end && ['user/message', 'assistant/message'].includes(e.type))
 }

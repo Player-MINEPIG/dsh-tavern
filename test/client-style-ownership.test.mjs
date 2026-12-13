@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs'
 import vm from 'node:vm'
 import { parse } from 'acorn'
 import { parseHTML } from 'linkedom'
+import { experiencesCss } from '../packages/client/src/personality-experiences-styles.js'
 import { PLUGIN_ID } from '../packages/identity.js'
 import { installTavernStyle } from '../packages/client-style.js'
 
@@ -32,7 +33,7 @@ function installer(path, name, document) {
   assert.ok(node, `${path}: ${name} not found`)
   return vm.runInNewContext(`(${source.slice(node.start, node.end)})`, {
     document, PLUGIN_ID, css: '.fixture { position: fixed }',
-    diagnosticsCss: '', presentationCss: '', installTavernStyle,
+    diagnosticsCss: '', presentationCss: '', experiencesCss, installTavernStyle,
     installPlayChatStyles() {},
   })
 }

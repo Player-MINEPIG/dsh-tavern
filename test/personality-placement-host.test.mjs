@@ -158,6 +158,11 @@ test('stock native multi-step requests preserve tool topology and official provi
       await agent.whenIdle(); assert.deepEqual(errors, [])
     }
     setMood('curious'); await turn('Initial task')
+    assert.ok(moods.experiences.list({sessionId:agent.id}).items.some(item => item.delivery?.sessionId === agent.id), 'actual request confirms mood delivery')
+    const original = moods.experiences.list({sessionId:agent.id}).items.find(item => item.type === 'mood' && item.refs.length)
+    const source = await moods.experiences.source(original.id, 0, async () => ({ meta: agent.session.header, events: agent.session.snapshotEvents() }))
+    assert.match(source.text,/Initial task/)
+    assert.equal(typeof original.occurredAt,'number')
     setMood('concerned'); await turn('Run probe', true)
     assert.equal(requests.length, 3)
     const replies = store.personalityMoodReply

@@ -8,6 +8,8 @@ import { ConversationSettingsPanel } from './conversation-panel.js'
 import { presentationCss } from './presentation-styles.js'
 import { AssemblyPanel, ASSEMBLY_REFRESH_EVENT } from '../../request-assembler/client.js'
 import { BubbleEditor } from './bubble-editor.js'
+import { PersonalityExperiences, registerExperienceView, openExperienceSource } from './personality-experiences.js'
+import { experiencesCss } from './personality-experiences-styles.js'
 import { PersonalityPanel, PersonalityUpdateNotice, usePersonalitySelection } from './personality-panel.js'
 import { installPersonalityInheritance } from './personality-inheritance.js'
 import { tavernFetch as fetch } from './api-fetch.js'
@@ -49,7 +51,7 @@ import {
   launcherResourceStatuses,
 } from './state.js'
 import { createChromeClickController } from './play/chrome.js'
-import { installPlaySlotOccupancy } from './play/occupancy.js'
+import { findConversationStore, installPlaySlotOccupancy } from './play/occupancy.js'
 import { installRpPermission } from './rp-permission.js'
 import { createLivePlayClient } from './play/live.js'
 import { sessionHasConversationHistory } from './play/chat-model.js'
@@ -655,9 +657,10 @@ export function createSurfaceNavigation(commit) {
   }
 }
 
-function TavernShell({ useSessions, useWorkspaces, openPersonalitySession, createCleanSession, createConfiguredPlaythrough, playClient, playSlots, chromeService, diagnostics, loadPersonalityModels }) {
+function TavernShell({ useSessions, useWorkspaces, openPersonalitySession, createCleanSession, createConfiguredPlaythrough, playClient, playSlots, chromeService, diagnostics, loadPersonalityModels, openExperienceSession }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [noticeTarget, setNoticeTarget] = useState(null)
+  const [experienceTarget, setExperienceTarget] = useState(null)
   const [surface, setSurface] = useState(null)
   const surfaceNavigation = useRef(null)
   if (surfaceNavigation.current === null) surfaceNavigation.current = createSurfaceNavigation(next => { setSurface(next); setMenuOpen(false) })
@@ -739,6 +742,7 @@ function TavernShell({ useSessions, useWorkspaces, openPersonalitySession, creat
     return sessionHasConversationHistory(messages)
   }, [playClient])
   const close = () => requestSurface(null)
+  const openExperiences = target => { if (requestSurface('experiences')) setExperienceTarget(target) }
   if (rpAlert === null || dismissedRpAlerts.current.has(rpAlert.id)) rpAlertRef.current = null
   else rpAlertRef.current = rpAlert
 
@@ -1144,11 +1148,14 @@ function TavernShell({ useSessions, useWorkspaces, openPersonalitySession, creat
       detachPlaythroughSession: (playthroughId, targetSessionId) => playClient.detachPlaythroughSession(playthroughId, targetSessionId),
       close,
     })
+  } else if (surface === 'experiences') {
+    panel = h(PersonalityExperiences, { ...experienceTarget, openSession: openExperienceSession, close })
   } else if (surface === 'personality') {
     panel = h(PersonalityPanel, {
       key: `${personalitySession ?? ''}:${noticeTarget?.revision ?? ''}:${noticeTarget?.personalityId ?? ''}`,
       sessionId: personalitySession,
       loadModels: loadPersonalityModels,
+      onOpenExperiences: openExperiences,
       selection: personalitySelection,
       noticeTarget: noticeTarget?.sessionId === personalitySession ? noticeTarget : null,
       workspaceId, workspaces: workspaceItems,
@@ -1328,7 +1335,7 @@ function TavernShell({ useSessions, useWorkspaces, openPersonalitySession, creat
 }
 
 function installStyles() {
-  installTavernStyle(`${PLUGIN_ID}-shell`, css + diagnosticsCss + presentationCss)
+  installTavernStyle(`${PLUGIN_ID}-shell`, css + diagnosticsCss + presentationCss + experiencesCss)
 }
 
 export const name = PLUGIN_ID
@@ -1344,6 +1351,7 @@ export function apply(ctx, { conversationPhase }) {
   installTavernTraceStyles()
   installStyles()
   registerTavernTraceView(ctx)
+  registerExperienceView(ctx, findConversationStore)
   installRpPermission(ctx)
   const personalityInheritance = installPersonalityInheritance(ctx)
   const playClient = createLivePlayClient()
@@ -1391,6 +1399,7 @@ export function apply(ctx, { conversationPhase }) {
       diagnostics,
       chromeService: chrome.face,
       loadPersonalityModels: () => ctx.remote.session.modelCatalog(),
+      openExperienceSession: id => openExperienceSource(ctx,id),
       playSlots,
       openPersonalitySession: async (workspaceId, applyPersonality) => {
         const id = await ctx.uiWorkspace.connectWorkspace(workspaceId)

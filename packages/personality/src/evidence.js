@@ -1,4 +1,4 @@
-import { readOriginalTurn, evidenceHash } from './turn-assessment.js'
+import { readOriginalTurn, evidenceHash, diagnosticReference, diagnosticMessages } from './turn-assessment.js'
 
 /** Resolve a saved reference only; the client never supplies coordinates, a source id, or text. */
 export async function readRevisionEvidence(store, id, revision, inspectSession, signal) {
@@ -19,7 +19,7 @@ export async function readRevisionEvidence(store, id, revision, inspectSession, 
   return { available: true, kind: results[0].kind, text: results.map(r => r.text).join('\n\n') }
 }
 
-async function readReference(store, id, ref, inspectSession, signal) {
+async function readReference(store, id, ref, inspectSession, signal, original = false) {
   const missing = reason => ({ available: false, kind: ref?.kind ?? null, text: null, reason })
   if (!ref) return missing('no-evidence')
   if (ref.kind === 'external') {
@@ -38,9 +38,39 @@ async function readReference(store, id, ref, inspectSession, signal) {
   let record
   try { record = await inspectSession(ref.sessionId,signal) } catch { return missing('session-unavailable') }
   if (record?.meta?.id !== ref.sessionId || record.meta.createdAt !== ref.sessionCreatedAt || !Array.isArray(record.events)) return missing('session-unavailable')
-  const turn = readOriginalTurn({ id: record.meta.id, header: record.meta, inheritedEventCount: record.inheritedEventCount,
-    snapshotEvents: () => record.events }, ref)
+  const session = { id: record.meta.id, header: record.meta, inheritedEventCount: record.inheritedEventCount,
+    snapshotEvents: () => record.events }
+  const end = record.events.find(e => e.seq === ref.endSeq)
+  if (ref.kind === 'turn') {
+    const current = diagnosticReference(session, end)
+    if (!current || current.textHash !== ref.textHash || current.startSeq !== ref.startSeq) return missing('source-version-unavailable')
+    const text = diagnosticMessages(record.events, ref.startSeq, ref.endSeq).map(e =>
+      e.type.split('/')[0] + ': ' + ((e.data.message ?? e.data).content ?? []).filter(b => b.type === 'text').map(b => b.text).join('\n')
+    ).join('\n\n')
+    return text ? { available: true, text, turn: end.data.turn } : missing('no-evidence')
+  }
+  const turn = readOriginalTurn(session, ref)
   if (!turn) return missing('source-version-unavailable')
   const selectedTools = turn.tools?.filter(tool => ref.toolEvidence?.some(reference => reference.seq === tool.seq)) ?? []
-  return { available: true, kind: 'original', text: [...turn.users.map(t => `user: ${t}`), ...selectedTools.map(tool => `tool ${tool.name} (event ${tool.seq}): ${tool.text}`), `assistant: ${turn.assistant}`].join('\n\n') }
+  const users = original ? record.events.filter(e => ref.userSeqs.includes(e.seq))
+    .map(e => (e.data.message ?? e.data).content.filter(b => b.type === 'text').map(b => b.text).join('\n')) : turn.users
+  return { available: true, kind: 'original', turn: end.data.turn, text: [...users.map(t => `user: ${t}`), ...selectedTools.map(tool => `tool ${tool.name} (event ${tool.seq}): ${tool.text}`), `assistant: ${turn.assistant}`].join('\n\n') }
+}
+
+export async function experienceSource(store, entry, index, inspectSession) {
+  if (!Number.isSafeInteger(index) || index < 0 || !entry.refs?.[index]) throw new TypeError('Invalid experience reference')
+  const ref = entry.refs[index]
+  const item = await readReference(store, entry.personalityId, ref, inspectSession, AbortSignal.timeout(10000), true)
+  if (!item.available || (item.revalidate && await item.revalidate() !== true) || item.checkCurrent?.() === false) {
+    throw Object.assign(new Error('Original evidence is unavailable or has changed.'), { status: 404, code: 'EXPERIENCE_SOURCE_UNAVAILABLE' })
+  }
+  if (ref.kind === 'external' && ref.origin?.kind === 'original') {
+    const original = await readReference(store, entry.personalityId, ref.origin, inspectSession, AbortSignal.timeout(10000), true)
+    if (item.checkCurrent?.() === false) throw Object.assign(new Error('Evidence changed.'), { status: 404, code: 'EXPERIENCE_SOURCE_UNAVAILABLE' })
+    if (original.available) return { sessionId: ref.origin.sessionId, turn: original.turn, text: original.text + '\n\n[' + ref.source + ']\n' + item.text }
+    // An external reference can still be valid after deletion or replacement
+    // of the source conversation. Never open another session reusing its ID.
+    return { text: item.text }
+  }
+  return { sessionId: ref.sessionId ?? ref.origin?.sessionId, turn: item.turn, text: item.text }
 }

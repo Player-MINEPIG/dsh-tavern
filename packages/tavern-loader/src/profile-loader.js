@@ -589,10 +589,13 @@ function assemblePersonality({ character, selection }, user, firstTurn, evolutio
   if (moodView?.suppressed) {
     parts.push(personalityField(character, 'mood', JSON.stringify({ suppressed: true }),
       'Current mood: paused only when this instruction is present in the latest system snapshot for this reply. Use the personality card’s ordinary voice and ignore temporary mood from earlier snapshots; follow the task and requested format.', moodView.revision))
-  } else if (moodView?.mood) {
-    const { feeling, intensity, reason } = moodView.mood
-    const value = JSON.stringify({ feeling, intensity, reason })
-    parts.push(personalityField(character, 'mood', value, `Current mood (temporary; applies only if present in the latest system snapshot for this response; ignore earlier mood snapshots): ${renderMoodExpression(moodView.mood)}`, moodView.revision))
+  } else {
+    const moods = Array.isArray(moodView?.moods) ? moodView.moods : moodView?.mood ? [moodView.mood] : []
+    if (moods.length) {
+      const entries = moods.map(({ family, variant, feeling, intensity, reason }) => ({ family, variant, feeling, intensity, reason }))
+      const value = JSON.stringify({ ...entries[0], moods: entries })
+      parts.push(personalityField(character, 'mood', value, `Current mood (temporary; applies only if present in the latest system snapshot for this response; ignore earlier mood snapshots): ${renderMoodExpression(moods)}`, moodView.revision))
+    }
   }
   return parts
 }

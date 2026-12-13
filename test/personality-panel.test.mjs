@@ -45,9 +45,10 @@ test('native panel imports, explicitly applies and edits a card without affectin
   }
   setClientUiSettings({ locale: 'en' }, { announce: false })
   const loadModels = async () => ({ ok: true, value: { groups: [{ id: 'offline-judge', name: 'Offline judge', models: [{ id: 'review', name: 'Review' }] }], failures: [] } })
+  const opened = []
   function View({ sessionId }) {
     const selection = usePersonalitySelection(sessionId, true)
-    return h(PersonalityPanel, { key: sessionId, sessionId, selection, loadModels, close() {} })
+    return h(PersonalityPanel, { key: sessionId, sessionId, selection, loadModels, onOpenExperiences: target => opened.push(target), close() {} })
   }
   const root = createRoot(document.getElementById('root'))
   t.after(async () => {
@@ -83,18 +84,22 @@ test('native panel imports, explicitly applies and edits a card without affectin
   await perform(() => Simulate.change(reasonInput, { target: { value: 'A concrete concern' } }))
   await perform(() => Simulate.click(button('Save mood')))
   assert.equal(moods.read(card.id, 'A').mood.feeling, 'wary')
-  assert.equal(moods.read(card.id, 'A').automatic, false)
+  assert.equal(moods.read(card.id, 'A').automatic, true)
   await perform(() => Simulate.click(button('Skip mood for the next reply')))
   assert.equal(replies.view(sessions.get('A'), card.id).status, 'pending')
   assert.ok(document.body.textContent.includes('You can cancel before it starts'))
   assert.equal(moods.read(card.id, 'A').mood.feeling, 'wary')
-  assert.equal(moods.read(card.id, 'A').automatic, false)
+  assert.equal(moods.read(card.id, 'A').automatic, true)
   await perform(() => Simulate.click(button('Cancel skipping mood')))
   assert.equal(replies.view(sessions.get('A'), card.id).status, 'idle')
   const origin = { kind: 'original', sessionId: 'A', sessionCreatedAt: 1, startSeq: 3, endSeq: 8 }
   evolution.enqueue(card.id, origin)
   evolution.finish(card.id, 0, evolution.batch(card.id, origin, { urgent: true }), origin, { before: 'Explain everything', after: 'Prioritize evidence', behavior: 'Name uncertainty', boundary: 'In reviews', reason: 'Unverified conclusion' }, { partial: true })
+  assert.equal(button('Experience timeline'), undefined)
   await perform(() => Simulate.click(button('Growth')))
+  assert.equal(document.querySelector('.dtv-personality-tabs').textContent.includes('Experience timeline'), false)
+  await perform(() => Simulate.click(button('Experience timeline')))
+  assert.deepEqual(opened, [{ sessionId: 'A', personalityId: card.id, initialScope: 'personality' }])
   assert.ok(document.body.textContent.includes('Prioritize evidence'))
   assert.ok(document.body.textContent.includes('events 3–8'))
   await perform(() => Simulate.click(button('View evidence')))

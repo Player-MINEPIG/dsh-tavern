@@ -75,7 +75,7 @@ function button(label, onClick, disabled, primary = false) {
   return h('button', { type: 'button', className: 'dcc-button' + (primary ? ' dcc-primary' : ''), disabled, onClick }, translate(label))
 }
 
-export function PersonalityPanel({ sessionId, selection, workspaceId, workspaces = [], openPersonalitySession, noticeTarget, close, registerBeforeLeave, loadModels }) {
+export function PersonalityPanel({ sessionId, selection, workspaceId, workspaces = [], openPersonalitySession, noticeTarget, close, registerBeforeLeave, loadModels, onOpenExperiences }) {
   const [items, setItems] = useState([])
   const [detail, setDetail] = useState(null)
   const [draft, setDraft] = useState(null)
@@ -247,10 +247,11 @@ export function PersonalityPanel({ sessionId, selection, workspaceId, workspaces
           onClick: () => setPage(id),
         }, translate('personality.tab.' + id)))),
       detail && page === 'evolution' && h(PersonalityEvolution, { key: detail.id, personalityId: detail.id, loadModels,
+        openTimeline: onOpenExperiences && (() => onOpenExperiences({ personalityId: detail.id, sessionId, initialScope: 'personality' })),
         observedRevision: selectedId === detail.id ? selection?.notice?.revision : null,
         focusRevision: noticeTarget?.personalityId === detail.id ? noticeTarget.revision : null }),
       detail && page === 'mood' && (sessionId && selectedId === detail.id
-        ? h(PersonalityMood, { key: `${sessionId}/${detail.id}`, sessionId, personalityId: detail.id })
+        ? h(PersonalityMood, { key: `${sessionId}/${detail.id}`, sessionId, personalityId: detail.id, loadModels })
         : h('p', { className: 'dcc-note' }, translate('personality.moodNeedsSelection'))),
       draft && page === 'card' && h('div', { className: 'dcc-card' }, textFields.map(field),
         h('details', { className: 'dcc-detail' }, h('summary', null, translate('personality.additional')), h('div', { className: 'dcc-detail-body' }, optionalFields.map(field))),

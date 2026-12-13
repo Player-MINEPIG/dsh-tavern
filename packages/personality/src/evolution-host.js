@@ -81,6 +81,8 @@ export function installEvolutionHost(ctx, { cards, evolution, nativeLease, notif
       (evolution.record(id).config.enabled || evolution.allowsManual(id, manual, turn.origin))
     const urgent = !!manual || urgentSelfCorrection(turn)
     const schedule = evolution.batch(id, turn.origin, { urgent, manual })
+    if (!schedule.length) evolution.experience?.(id, { sessionId: session.id, refs: [turn.origin],
+      status: 'deferred', reason: 'growth-waiting', revision: evolution.record(id).revision })
     const ready = []
     const outcome = { assessed: 0, changed: 0, reasons: new Set() }
     let calls = 0
@@ -152,7 +154,12 @@ export function installEvolutionHost(ctx, { cards, evolution, nativeLease, notif
         change = validateEvolutionAssessment(answer, distinct)
       } catch (error) {
         if (!current()) return
-        for (const ref of batch) evolution.defer(id, ref, 'assessment-rejected')
+        for (const ref of batch) evolution.defer(id, ref, 'assessment-rejected', { record: false })
+        const refs = distinct.map(item => ({ ...structuredClone(item.reference),
+          sessionId: item.reference.sessionId ?? item.reference.origin?.sessionId }))
+        evolution.experience(id, { sessionId: session.id, refs, revision: state.revision,
+          status: ['PERSONALITY_ASSESSMENT_SCHEMA', 'INVALID_EVOLUTION'].includes(error.code) ? 'rejected' : 'failed',
+          reason: error.code ?? 'assessment-failed' })
         outcome.reasons.add('assessment-rejected')
         report(error, session.id)
         continue
@@ -275,7 +282,12 @@ export function installEvolutionHost(ctx, { cards, evolution, nativeLease, notif
         if (!task || task.turn !== event.data.turn) return
         const turn = completedHumanTurn(session, event)
         if (!turn || !task.lease() || evolution.record(task.id).generation !== task.generation) return
-        if (!evolution.record(task.id).config.enabled) { evolution.authorize(task.id, turn.origin); return }
+        if (!evolution.record(task.id).config.enabled) {
+          evolution.authorize(task.id, turn.origin)
+          evolution.experience?.(task.id, { sessionId: session.id, refs: [turn.origin],
+            status: 'skipped', reason: 'automatic-disabled', revision: evolution.record(task.id).revision })
+          return
+        }
         evolution.enqueue(task.id, turn.origin)
         // Serialize work per personality across sessions so simultaneous valid experiences can both contribute.
         queue(session, task, turn)

@@ -7,6 +7,11 @@ const MAX_LEDGER_BYTES = 16 * 1024 * 1024
 const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex')
 const scopeKey = ref => digest([ref.sessionId, ref.sessionCreatedAt])
 const refKey = ref => scopeKey(ref) + ':' + ref.endSeq
+const effectFields = ['after', 'behavior', 'boundary']
+const effectState = row => Object.fromEntries(effectFields.map(key => [key, row?.[key] ?? '']))
+const experienceRefs = evidence => (evidence?.items ?? [evidence]).filter(Boolean).map(ref => ({
+  ...structuredClone(ref), ...(ref.sessionId || !ref.origin?.sessionId ? {} : { sessionId: ref.origin.sessionId }),
+}))
 const initial = () => ({ version: 1, revision: 0, config: { enabled: true, referenceSource: 'original', assessmentInterval: 4, refreshMode: 'immediate', assessmentModel: null, assessmentInstructions: '' },
   generation: 0, history: [], receipts: [], observed: {}, pending: {}, attempts: {}, turnCounts: {} })
 
@@ -21,7 +26,7 @@ function bounded(value, max, label) {
 
 const evidenceKeys = reference => (reference?.items ?? [reference]).flatMap(ref => ref?.kind === 'external'
   ? [digest([ref.source, ref.id, ref.version]), digest([ref.source, ref.id, ref.textHash])]
-  : [])
+  : ref?.kind === 'original' ? [digest(['original', ref.sessionId, ref.sessionCreatedAt, ref.endSeq])] : [])
 
 export class PersonalityEvidenceSources {
   #sources = new Map()
@@ -75,7 +80,7 @@ export class PersonalityEvolution {
       data.attempts ??= {}
       data.turnCounts ??= {}
       // Older ledgers retain their original cadence and evidence history.
-      data.reviewedEvidence ??= Object.fromEntries(data.history.flatMap(row => evidenceKeys(row.evidence)).map(key => [key, true]))
+      data.reviewedEvidence = { ...Object.fromEntries(data.history.flatMap(row => evidenceKeys(row.evidence)).map(key => [key, true])), ...data.reviewedEvidence }
       this.#cache.set(id, data)
     }
     return this.#cache.get(id)
@@ -92,6 +97,58 @@ export class PersonalityEvolution {
   current(id) {
     const row = this.record(id).history.at(-1)
     return row?.after ? structuredClone(row) : null
+  }
+  experience(id, values) {
+    return this.experiences?.add({ type: 'growth', personalityId: id, ...values })
+  }
+  legacyExperiences(id) {
+    let before = effectState(null)
+    return this.record(id).history.map(row => {
+      const after = effectState(row), refs = experienceRefs(row.evidence)
+      const entry = { id: `growth-${id}-${row.revision}`, type: 'growth', personalityId: id,
+        sessionId: refs[0]?.sessionId, at: row.at, status: 'applied', reason: row.reason,
+        revision: row.revision, effectRevision: row.revision, refs,
+        before: row.beforeState ?? before, after: row.afterState ?? after,
+        ...(row.kind === 'revision' ? {} : { blocked: 'whole-revision-rollback' }) }
+      before = after
+      return ['revision', 'rollback'].includes(row.kind) ? structuredClone(entry) : null
+    }).filter(Boolean)
+  }
+  previewExperience(entry, restore = false) {
+    const state = this.record(entry.personalityId), before = effectState(this.current(entry.personalityId))
+    const blocked = reason => ({ before, after: before, revision: state.revision, blocked: reason })
+    const original = state.history.find(row => row.revision === entry.effectRevision)
+    if (entry.status !== 'applied' || typeof entry.id !== 'string' || !entry.id || !original || original.kind !== 'revision') return blocked('growth-effect-unavailable')
+    const prior = state.history[state.history.indexOf(original) - 1]
+    const from = original.beforeState ?? effectState(prior), to = original.afterState ?? effectState(original)
+    const last = state.history.findLast(row => row.experienceId === entry.id)
+    const desiredKind = restore ? 'experience-restore' : 'experience-withdraw'
+    if (last?.kind === desiredKind) return { before, after: before, revision: state.revision }
+    if (restore && !last) return blocked('growth-effect-not-withdrawn')
+    const expected = restore ? from : to, target = restore ? to : from
+    const keys = effectFields.filter(key => from[key] !== to[key])
+    if (keys.some(key => before[key] !== expected[key])) return blocked('growth-field-changed')
+    // A later revision may expressly declare dependency without sharing a field.
+    if (state.history.some(row => row.revision > original.revision && row.dependsOn?.includes(original.revision))) return blocked('growth-dependent-revision')
+    const after = { ...before, ...Object.fromEntries(keys.map(key => [key, target[key]])) }
+    return { before, after, revision: state.revision }
+  }
+  applyExperience(entry, restore = false, revision) {
+    const id = entry.personalityId, state = this.record(id)
+    if (!Number.isSafeInteger(revision) || revision !== state.revision) reject('Personality changed; refresh the preview.', 'EVOLUTION_CONFLICT', 409)
+    const preview = this.previewExperience(entry, restore)
+    if (preview.blocked) reject(preview.blocked, 'EVOLUTION_CONFLICT', 409)
+    if (digest(preview.before) === digest(preview.after)) return preview
+    const original = state.history.find(row => row.revision === entry.effectRevision)
+    const next = { ...state, revision: state.revision + 1, generation: state.generation + 1,
+      pending: {}, attempts: {}, authorized: {}, history: [...state.history, {
+        ...preview.after, before: preview.before.after, beforeState: preview.before, afterState: preview.after,
+        revision: state.revision + 1, kind: restore ? 'experience-restore' : 'experience-withdraw',
+        experienceId: entry.id, effectRevision: entry.effectRevision, evidence: original.evidence,
+        reason: restore ? '用户恢复单项人格影响' : '用户撤回单项人格影响', at: Date.now(),
+      }] }
+    this.save(id, next)
+    return { ...preview, revision: next.revision }
   }
   notice(id) {
     const row = this.record(id).history.at(-1)
@@ -211,18 +268,21 @@ export class PersonalityEvolution {
     const selected = fresh.length <= room ? fresh : [...fresh.slice(0, room - 1), fresh.at(-1)]
     return [...due, ...selected]
   }
-  defer(id, origin, reason) {
+  defer(id, origin, reason, { record = true } = {}) {
     const state = this.record(id), key = scopeKey(origin)
     if (!state.pending[key]?.includes(origin)) return
     const token = refKey(origin)
     const count = (state.attempts[token]?.count ?? 0) + 1
     const nextTurn = (state.turnCounts[key] ?? 0) + (reason === 'assessment-rejected' ? Math.min(32, 4 * 2 ** Math.min(3, count - 1)) : Math.min(16, 2 ** Math.min(4, count - 1)))
     this.save(id, { ...state, attempts: { ...state.attempts, [token]: { reason, count, nextTurn } } })
+    if (record) this.experience(id, { sessionId: origin.sessionId, refs: experienceRefs(origin), reason,
+      status: ['assessment-rejected', 'source-error'].includes(reason) ? 'failed' : 'deferred', revision: state.revision })
   }
   hasEvidence(id, reference) {
     if (reference?.kind === 'original') {
-      const authorized = this.record(id).authorized?.[scopeKey(reference)]
-      return authorized?.origin.endSeq === reference.endSeq && authorized.reviewed === true
+      const state = this.record(id), authorized = state.authorized?.[scopeKey(reference)]
+      return evidenceKeys(reference).some(key => state.reviewedEvidence?.[key]) ||
+        (authorized?.origin.endSeq === reference.endSeq && authorized.reviewed === true)
     }
     return evidenceKeys(reference).some(key => this.record(id).reviewedEvidence?.[key])
   }
@@ -232,7 +292,11 @@ export class PersonalityEvolution {
     const key = scopeKey(origin)
     const queue = state.pending[key] ?? []
     if (state.revision !== revision || (!state.config.enabled && !this.allowsManual(id, manual, origin)) || !batch.length ||
-      (partial ? batch.length > state.config.assessmentInterval : batch.length !== state.config.assessmentInterval) || batch.some(ref => !queue.includes(ref))) return false
+      (partial ? batch.length > state.config.assessmentInterval : batch.length !== state.config.assessmentInterval) || batch.some(ref => !queue.includes(ref))) {
+      this.experience(id, { sessionId: origin?.sessionId, refs: experienceRefs(evidence), revision: state.revision,
+        status: 'rejected', reason: 'stale-growth-assessment' })
+      return false
+    }
     const pending = { ...state.pending }
     const included = new Set(batch)
     const rest = queue.filter(ref => !included.has(ref))
@@ -243,18 +307,32 @@ export class PersonalityEvolution {
     const authorized = { ...state.authorized }
     if (authorized[key] && batch.some(ref => ref.endSeq === authorized[key].origin.endSeq)) authorized[key] = { ...authorized[key], reviewed: true }
     const next = { ...state, pending, attempts, authorized, reviewedEvidence: { ...state.reviewedEvidence, ...Object.fromEntries(reviewed.flatMap(evidenceKeys).map(key => [key, true])) } }
+    const before = effectState(this.current(id)), refs = experienceRefs(evidence)
+    const details = { sessionId: origin.sessionId, refs, revision: state.revision, before, after: before }
     if (candidate) {
       const value = validateChange(candidate)
       const previous = this.current(id)
       if (previous) value.before = previous.after
       if (previous && ['after', 'behavior', 'boundary'].every(key => previous[key] === value[key])) {
         this.save(id, next)
+        this.experience(id, { ...details, status: 'unchanged', reason: 'same-self-understanding' })
         return false
       }
       next.revision++
-      next.history = [...state.history, { ...value, revision: next.revision, kind: 'revision', at: Date.now(), evidence }]
+      const after = effectState(value)
+      next.history = [...state.history, { ...value, beforeState: before, afterState: after, revision: next.revision, kind: 'revision', at: Date.now(), evidence }]
+      const result = { ...details, reason: value.reason, after, effectRevision: next.revision }
+      this.experience(id, { ...result, status: 'candidate', result: 'auto-apply', resolved: true })
+      try { this.save(id, next) }
+      catch (error) {
+        this.experience(id, { ...result, status: 'failed', reason: 'growth-save-failed' })
+        throw error
+      }
+      this.experience(id, { ...result, status: 'applied', revision: next.revision })
+      return true
     }
     this.save(id, next)
-    return !!candidate
+    this.experience(id, { ...details, status: 'unchanged', reason: 'no-grounded-change' })
+    return false
   }
 }

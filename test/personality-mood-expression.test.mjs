@@ -34,3 +34,26 @@ test('negation, embedded English substrings and mixed directions keep the card b
   assert.match(renderMoodExpression({ feeling: '有点不安', intensity: 2 }), /careful and steady/)
   assert.match(renderMoodExpression({ feeling: '雀跃、兴奋', intensity: 2 }), /warmer and livelier/)
 })
+
+test('wheel families retain graded strength, anger variants and simultaneous feelings', () => {
+  const families = { anger: /without blame/, fear: /careful and steady/, joy: /warmer and livelier/, sad: /gentler and quieter/,
+    interest: /engaged and exploratory/, surprise: /brief sense of surprise/ }
+  for (const [family, direction] of Object.entries(families)) {
+    for (const [intensity, strength] of [[1, /only subtle/], [2, /shift moderately/], [3, /recognizable/]]) {
+      const text = renderMoodExpression({ family, variant: 'graded', feeling: 'CANONICAL_LABEL', intensity })
+      assert.match(text, direction)
+      assert.match(text, strength)
+      assert.doesNotMatch(text, /CANONICAL_LABEL/)
+    }
+  }
+  const text = renderMoodExpression([
+    { family: 'anger', variant: 'unfair', intensity: 2, reason: 'RAW_REASON' },
+    { family: 'anger', variant: 'blocked', intensity: 1 },
+    { family: 'joy', variant: 'graded', intensity: 3 },
+  ])
+  assert.match(text, /concern about fairness/)
+  assert.match(text, /frustration.*obstacle/)
+  assert.match(text, /warmer and livelier/)
+  assert.match(text, /feelings coexist as one natural voice/)
+  assert.doesNotMatch(text, /RAW_REASON/)
+})
