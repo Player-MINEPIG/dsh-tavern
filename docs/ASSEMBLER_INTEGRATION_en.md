@@ -77,7 +77,7 @@ That Manager release was validated only on DSH `0.2.0-rc.2`; support for the cur
 
 The production installation graph has independent Assembler and Tavern as two direct profile dependencies. Tavern declares compatibility through `peerDependencies`; it neither uses a GitHub URL as a regular subdependency nor declares `bundleDependencies`. The target pnpm restricts Git/URL subdependencies by default. Installing both directly does not require relaxing that policy.
 
-Development and builds use the Assembler GitHub Release tarball pinned by the lockfile. `npm ci --legacy-peer-deps` verifies its integrity without requiring version 1.2.0 on npm. For independent Assembler development, check out its matching source and run its `npm ci` and `npm run check`. To test local changes together, use `npm install --no-save --package-lock=false --legacy-peer-deps /path/to/assembler` in a temporary checkout, without committing the temporary path.
+Development and builds use the Assembler GitHub commit archive pinned by the lockfile. `npm ci --legacy-peer-deps` verifies its integrity without requiring version 1.2.2 on npm. For independent Assembler development, check out its matching source and run its `npm ci` and `npm run check`. To test local changes together, use `npm install --no-save --package-lock=false --legacy-peer-deps /path/to/assembler` in a temporary checkout, without committing the temporary path.
 
 ```sh
 npm run pack:release -- --assembler node_modules/dsh-prompt-assembler

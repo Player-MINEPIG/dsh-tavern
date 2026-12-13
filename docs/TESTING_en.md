@@ -118,6 +118,8 @@ Use an authorized, isolated test profile, a workspace copy, and the target DSH v
 
 This opt-in smoke only reads v2 `GET /chrome` and `GET /workspace`, checking mode and workspace information from a running Host. It does not cover writes, Remote transport, or UI lifecycle. Replace the URL with the test Host address.
 
+For authenticated Web Hosts, supply the temporary launch URL including `?token=…` through the environment. The test exchanges it for a same-origin cookie in memory. Keep the URL out of logs and version control.
+
 ```sh
 DSH_TAVERN_PLAY_LIVE=1 \
 DSH_TAVERN_PLAY_LIVE_URL="http://127.0.0.1:<port>" \

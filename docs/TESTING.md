@@ -23,7 +23,7 @@
 
 Tavern 的独立测试要求 Node.js `>=24.9.0`。运行 DSH 0.3.0-rc.1 时使用 Node `^24.22.3 || >=26.13.1`，并核实实际解析的核心包版本。CI 的独立测试矩阵不代表所有 DSH 运行时均受支持。
 
-在仓库根目录运行 `npm ci --legacy-peer-deps` 安装锁定依赖后，再运行以下命令，定义以 [package.json](../package.json) 为准。开发依赖通过 lockfile 固定 Assembler 的 GitHub 固定提交 安装包及其完整性校验值，并包含测试需要的官方 `@deepseek-ai/dsh-llm` `0.3.0-rc.1`。插件运行时由目标 DSH 提供官方 peer，独立 Assembler 则由用户安装并启用。
+在仓库根目录运行 `npm ci --legacy-peer-deps` 安装锁定依赖后，再运行以下命令，定义以 [package.json](../package.json) 为准。开发依赖通过 lockfile 固定 Assembler 的 GitHub 提交归档及其完整性校验值，并包含测试需要的官方 `@deepseek-ai/dsh-llm` `0.3.0-rc.1`。插件运行时由目标 DSH 提供官方 peer，独立 Assembler 则由用户安装并启用。
 
 | 改动范围 | 检查 |
 | --- | --- |
@@ -117,6 +117,8 @@ node --test test/dsh017-host-migration.test.mjs test/dsh017-client-sessions.test
 使用已获授权的独立测试 profile、工作区副本和目标 DSH 版本，安装步骤见 [安装文档](INSTALLATION.md)。更新运行中 Host 的后端文件后，重启 Host 才会加载新代码。
 
 以下 opt-in smoke 只读取 v2 `GET /chrome` 和 `GET /workspace`，确认运行中 Host 返回的模式与工作区信息；不覆盖写操作、Remote 传输或界面生命周期。将 URL 替换为测试 Host 地址。
+
+启用认证时，通过环境变量传入临时 Host 的完整 Web 启动地址（含 `?token=…`）。测试在内存中换取同源 Cookie。不要将启动地址写入日志或提交到仓库。
 
 ```sh
 DSH_TAVERN_PLAY_LIVE=1 \
