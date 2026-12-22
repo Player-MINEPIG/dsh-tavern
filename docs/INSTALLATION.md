@@ -8,7 +8,7 @@
 
 装配规则的 CRUD、应用、预览、实际请求引用与旧进阶配置读取见[请求装配器](REQUEST_ASSEMBLY.md)。当前支持 DSH **0.2.2-rc.1 / 0.2.3-alpha.3 / 0.3.0-rc.1**。Tavern 前端嵌入 DSH Web 与桌面端，不提供额外独立 Web UI。
 
-Host 与 DSH crypto peer 范围均为 `>=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3 || 0.3.0-rc.1`。范围内后续版本按策略准入，不代表逐版运行验收。旧完整说明保留在对应 Git tag。
+Host 与 DSH crypto peer 范围均为 `>=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3 || >=0.3.0-rc.0 <0.3.0-rc.-`。范围内后续版本按策略准入，不代表逐版运行验收。旧完整说明保留在对应 Git tag。
 
 ## 安装两个独立组件
 
@@ -80,7 +80,7 @@ Tavern 通过 `peerDependencies` 声明共享 Assembler。DSH profile 使用 `no
 
 ### DSH 提供官方运行依赖
 
-`@deepseek-ai/dsh-util-crypto` 与 `@deepseek-ai/cordis` 是 DSH 提供的必需 peers，避免安装第二份。前者范围为 `>=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3 || 0.3.0-rc.1`，后者为 `4.1.0 || 4.2.0-alpha.2 || 4.2.0`。浏览器合同由 `dsh.client.inject` 声明并由 DSH 提供。
+`@deepseek-ai/dsh-util-crypto` 与 `@deepseek-ai/cordis` 是 DSH 提供的必需 peers，避免安装第二份。前者范围为 `>=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3 || >=0.3.0-rc.0 <0.3.0-rc.-`，后者为 `4.1.0 || 4.2.0-alpha.2 || 4.2.0 || 4.2.1`。浏览器合同由 `dsh.client.inject` 声明并由 DSH 提供。
 
 静态 `pnpm peers check` 不识别 DSH 的运行时解析机制，可能报告这些官方 peers 缺失。Assembler 则是用户必须独立安装的第三方组件，不能把它的缺失也当成可忽略警告。应核实 Host 实际解析的组件版本并检查启动结果。不要依赖 profile 顶层是否存在同名目录，也不要把普通 Node 进程的包查找结果作为唯一依据。
 

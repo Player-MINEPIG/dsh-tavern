@@ -1,4 +1,6 @@
 # 开发验证
+本分支以 v3.3.0 的 RC1 适配提交为基线。已使用 RC4 官方依赖验证准入、Host 行为及临时 V0/V1→V4、V3/V4 修复样本；迁移工具只额外开放已验证的 RC4 格式库，不自动开放将来的 RC5。
+
 
 [English](TESTING_en.md)
 
@@ -9,7 +11,7 @@
 <a id="backend-compatibility"></a>
 ## 3.3.0 兼容范围
 
-源码兼容范围为 `>=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3 || 0.3.0-rc.1`。使用标准 Assembler 1.2.2 分别验证 DSH 0.2.2-rc.1、0.2.3-alpha.3 和 0.3.0-rc.1，对应 Cordis 4.1.0、4.2.0-alpha.2 和 4.2.0。
+源码兼容范围为 `>=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3 || >=0.3.0-rc.0 <0.3.0-rc.-`。使用标准 Assembler 1.2.2 分别验证 DSH 0.2.2-rc.1、0.2.3-alpha.3 和 0.3.0-rc.1，对应 Cordis 4.1.0、4.2.0-alpha.2 和 4.2.0。
 
 需要登录的 Web Host 可在已登录浏览器中核验 v2 chrome 和 workspace 响应。来回切换原生与 Tavern 模式，确认 rendering-cache 的 opening 和 graphs 均读取成功。
 

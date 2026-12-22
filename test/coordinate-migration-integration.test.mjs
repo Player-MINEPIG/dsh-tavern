@@ -17,7 +17,12 @@ test('migration refuses unverified format releases before reading or writing ses
     mkdirSync(packageDir, { recursive: true })
     writeFileSync(join(packageDir, 'package.json'), JSON.stringify({ version: '0.1.7-rc.2' }))
     await assert.rejects(buildCoordinateMap('unread-source', 'unread-target', directory, []),
-      /Migration requires DSH format library 0\.1\.7-alpha\.1, 0\.1\.7-alpha\.2, 0\.1\.7-rc\.1, 0\.2\.0-rc\.2, 0\.2\.1-rc\.2, 0\.2\.1-rc\.3, 0\.2\.2-rc\.1, 0\.2\.3-alpha\.3, 0\.3\.0-rc\.1; found 0\.1\.7-rc\.2/)
+      /Migration requires DSH format library 0\.1\.7-alpha\.1, 0\.1\.7-alpha\.2, 0\.1\.7-rc\.1, 0\.2\.0-rc\.2, 0\.2\.1-rc\.2, 0\.2\.1-rc\.3, 0\.2\.2-rc\.1, 0\.2\.3-alpha\.3, 0\.3\.0-rc\.1, 0\.3\.0-rc\.4; found 0\.1\.7-rc\.2/)
+    const futureRoot = join(directory, 'future')
+    const futurePackage = join(futureRoot, 'node_modules', '@deepseek-ai', 'dsh-session-format-v3-to-v4')
+    mkdirSync(futurePackage, { recursive: true })
+    writeFileSync(join(futurePackage, 'package.json'), JSON.stringify({ version: '0.3.0-rc.5' }))
+    await assert.rejects(buildCoordinateMap('unread-source', 'unread-target', futureRoot, []), /Migration requires DSH format library .*; found 0\.3\.0-rc\.5/)
   } finally { rmSync(directory, { recursive: true, force: true }) }
 })
 

@@ -8,7 +8,7 @@ This checkout requires independently installed and enabled Assembler 1.2.2. The 
 
 [Request assembly](REQUEST_ASSEMBLY_en.md) covers layout CRUD, application, preview, recorded request references and legacy advanced configuration reads. Current targets are DSH **0.2.2-rc.1 / 0.2.3-alpha.3 / 0.3.0-rc.1**. Tavern embeds its frontend in DSH Web and Desktop, without an additional standalone Web UI.
 
-Host and DSH crypto peer ranges are `>=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3 || 0.3.0-rc.1`. Later versions in that range are admitted by policy, not a claim of individual runtime acceptance. Older full documentation remains at its Git tag.
+Host and DSH crypto peer ranges are `>=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3 || >=0.3.0-rc.0 <0.3.0-rc.-`. Later versions in that range are admitted by policy, not a claim of individual runtime acceptance. Older full documentation remains at its Git tag.
 
 ## Install both independent components
 
@@ -80,7 +80,7 @@ Tavern declares shared Assembler through `peerDependencies`. DSH profiles use `n
 
 ### DSH provides the official runtime peers
 
-Required peers `@deepseek-ai/dsh-util-crypto` and `@deepseek-ai/cordis` come from DSH instead of installing another copy. Their ranges are `>=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3 || 0.3.0-rc.1` and `4.1.0 || 4.2.0-alpha.2 || 4.2.0`, respectively. Browser contracts are declared through `dsh.client.inject` and supplied by DSH.
+Required peers `@deepseek-ai/dsh-util-crypto` and `@deepseek-ai/cordis` come from DSH instead of installing another copy. Their ranges are `>=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3 || >=0.3.0-rc.0 <0.3.0-rc.-` and `4.1.0 || 4.2.0-alpha.2 || 4.2.0 || 4.2.1`, respectively. Browser contracts are declared through `dsh.client.inject` and supplied by DSH.
 
 Static `pnpm peers check` does not recognize DSH runtime resolution and can report these official peers missing. Assembler is a separate third-party component that the user must install. Do not treat its absence as the same ignorable warning. Verify actual Host resolution and startup. A directory at profile top level or package lookup by ordinary Node alone is insufficient evidence.
 

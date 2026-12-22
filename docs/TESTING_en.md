@@ -1,4 +1,6 @@
 # Development verification
+This branch extends the RC1 compatibility commit that contains v3.3.0. RC4 official dependencies were checked for admission, Host behavior and temporary V0/V1→V4 and V3/V4 repair fixtures. The migration tool adds only the explicitly verified RC4 codec release, not future RC5.
+
 
 [简体中文](TESTING.md)
 
@@ -9,7 +11,7 @@ Run admission and standard Host checks against 0.2.2-rc.1 / 0.2.3-alpha.3 / 0.3.
 <a id="backend-compatibility"></a>
 ## 3.3.0 compatibility
 
-The source supports `>=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3 || 0.3.0-rc.1`. Test Standard Assembler 1.2.2 with DSH 0.2.2-rc.1, 0.2.3-alpha.3 and 0.3.0-rc.1 paired with Cordis 4.1.0, 4.2.0-alpha.2 and 4.2.0 respectively.
+The source supports `>=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3 || >=0.3.0-rc.0 <0.3.0-rc.-`. Test Standard Assembler 1.2.2 with DSH 0.2.2-rc.1, 0.2.3-alpha.3 and 0.3.0-rc.1 paired with Cordis 4.1.0, 4.2.0-alpha.2 and 4.2.0 respectively.
 
 For authenticated Web Hosts, open the signed-in browser and check the v2 chrome and workspace responses there. Switch between native and Tavern modes and verify both rendering-cache reads succeed.
 

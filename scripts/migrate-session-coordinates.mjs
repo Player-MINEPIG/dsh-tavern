@@ -14,7 +14,7 @@ import { migrateTimelineCoordinates, migrateImportCoordinates } from '../package
 import { migrateTraceCoordinates } from '../packages/tavern-trace/src/coordinate-migration.js'
 import { resolvePlayPath, assertSafeRoot } from '../packages/play/src/paths.js'
 
-const verifiedFormats = ['0.1.7-alpha.1', '0.1.7-alpha.2', '0.1.7-rc.1', '0.2.0-rc.2', '0.2.1-rc.2', '0.2.1-rc.3', '0.2.2-rc.1', '0.2.3-alpha.3', '0.3.0-rc.1']
+const verifiedFormats = ['0.1.7-alpha.1', '0.1.7-alpha.2', '0.1.7-rc.1', '0.2.0-rc.2', '0.2.1-rc.2', '0.2.1-rc.3', '0.2.2-rc.1', '0.2.3-alpha.3', '0.3.0-rc.1', '0.3.0-rc.4']
 
 const help = `Usage: node scripts/migrate-session-coordinates.mjs --manifest <json> [--stamp-only | --auto-v3-v4] [--apply]
 
