@@ -3,7 +3,7 @@ import { createRequire } from 'node:module'
 const manifest = createRequire(import.meta.url)('../../../package.json')
 
 export const ASSEMBLER_RANGE = manifest.peerDependencies['dsh-prompt-assembler']
-export const ASSEMBLER_INSTALL_URL = 'https://github.com/Player-MINEPIG/dsh-prompt-assembler/archive/5e072d525ef47093bb7d60395ba6ebc73ff2c328.tar.gz'
+export const ASSEMBLER_INSTALL_URL = 'https://github.com/Player-MINEPIG/dsh-prompt-assembler/archive/44ca900e8bf08fee0443e2831164a613f406a392.tar.gz'
 
 export function requireAssemblerVersion(version, subject) {
   const expected = /^~(\d+)\.(\d+)\.(\d+)$/.exec(ASSEMBLER_RANGE)

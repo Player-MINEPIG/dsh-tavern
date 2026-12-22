@@ -2,6 +2,8 @@
 
 This checkout uses independent shared [dsh-prompt-assembler](https://github.com/Player-MINEPIG/dsh-prompt-assembler) 1.2.2. Install and enable Assembler before Tavern. Tavern carries no private Assembler package and starts no additional instance. See [integration](docs/ASSEMBLER_INTEGRATION_en.md). Current versions support Standard only; Advanced remains frozen at DSH 0.2.0-rc.2.
 
+Numeric DSH 0.3.0 RCs are admitted, including RC4 with Cordis 4.2.1. The final 0.3.0 release needs separate verification.
+
 [dsh-memory-manager v1.0.0](https://github.com/Player-MINEPIG/dsh-memory-manager/releases/tag/v1.0.0) is an optional viewing and management extension. Tavern does not depend on it. Without it, or after removing it, world books and MVU use source defaults; existing sessions and resources remain available.
 
 [Current source: prompt assembly](docs/REQUEST_ASSEMBLY_en.md) · [MVU](docs/MVU_en.md) · [Prompt templates](docs/PROMPT_TEMPLATE_en.md) · [Complete API surface](docs/API_SURFACES_en.md).
@@ -16,7 +18,7 @@ Version 3.2.0 and Assembler 1.2.0 target DSH 0.2.2-rc.1, Cordis 4.1.0 and Node >
 
 > Build this checkout with `npm ci --legacy-peer-deps` and `npm run pack:release`. Install and enable Assembler **1.2.2** then Tavern from `.local/packages/` and restart the Host. DSH 0.3.0-rc.1 requires Node `^24.22.3 || >=26.13.1`. The published 1.2.0 and 3.2.0 download examples below apply only to DSH 0.2.2.
 
-> Current Tavern source targets DSH **0.2.2-rc.1 / 0.2.3-alpha.3 / 0.3.0-rc.1**, with independent assembler integration, scoped MVU, read-only prompt templates and RP rendering. [Changelog](CHANGELOG.md) · [MIT License](LICENSE).
+> Current Tavern source targets DSH **0.2.2-rc.1 / 0.2.3-alpha.3 / 0.3.0-rc.N**, with independent assembler integration, scoped MVU, read-only prompt templates and RP rendering. [Changelog](CHANGELOG.md) · [MIT License](LICENSE).
 >
 > From 3.1.5, back up data and stop the Host, then update independent Assembler to 1.2.0 followed by Tavern to 3.2.0. Older versions that bundled Assembler require removing the old Tavern package while retaining data before installing the two independent components. The default Assembler data directory stays unchanged. Follow the [upgrade steps](docs/INSTALLATION_en.md#upgrade-to-3-2-0) for custom storage and security settings previously forwarded to Assembler.
 >
@@ -28,7 +30,7 @@ Version 3.2.0 and Assembler 1.2.0 target DSH 0.2.2-rc.1, Cordis 4.1.0 and Node >
 
 This project maintains the frontend embedded in DSH Web and Desktop and will not build an additional standalone Web UI. Native navigation, composition input and session lifecycle remain owned by DSH; Tavern supplies RP presentation through public extensions. Third-party clients can still compose the HTTP APIs. This decision changes product scope and requires no data migration.
 
-The source supports `>=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3 || 0.3.0-rc.1`. Test Standard Assembler 1.2.2 with DSH 0.2.2-rc.1, 0.2.3-alpha.3 and 0.3.0-rc.1 paired with Cordis 4.1.0, 4.2.0-alpha.2 and 4.2.0 respectively.
+The source supports `>=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3 || >=0.3.0-rc.0 <0.3.0-rc.-`. Test Standard Assembler 1.2.2 with DSH 0.2.2-rc.1, 0.2.3-alpha.3 and 0.3.0-rc.1 paired with Cordis 4.1.0, 4.2.0-alpha.2 and 4.2.0 respectively.
 
 ## Design
 
