@@ -2,11 +2,11 @@
 
 [English](ASSEMBLER_INTEGRATION_en.md) · [装配行为](REQUEST_ASSEMBLY.md) · [独立插件仓库](https://github.com/Player-MINEPIG/dsh-prompt-assembler)
 
-使用当前源码时，运行 `npm ci --legacy-peer-deps` 和 `npm run pack:release`。从 `.local/packages/` 先安装并启用 Assembler **1.2.2**，再安装并启用 Tavern，重启 Host。DSH 0.3.0-rc.1 要求 Node `^24.22.3 || >=26.13.1`。下方已发布的 1.2.0 和 3.3.0 下载示例仅适用于 DSH 0.2.2 系列。
+使用当前源码时，运行 `npm ci --legacy-peer-deps` 和 `npm run pack:release`。从 `.local/packages/` 先安装并启用 Assembler **1.2.3**，再安装并启用 Tavern，重启 Host。DSH 0.3.0-rc.1 要求 Node `^24.22.3 || >=26.13.1`。下方 1.2.3 和 3.3.1 Release 适用于声明的兼容范围，RC4 已实测。
 
 alpha.3 和 0.3.0-rc.1 按预设顺序提交完整系统提示。内容或顺序变化时，Assembler 通过公开 Session 接口追加当前消息头的整体快照，DSH 随后重建具名段落并保留旧事件。卸载后原生指令取代先前的装配结果。原生聊天可将 pre-step 注入显示为上下文行。
 
-当前源码 需要独立安装并启用标准 Assembler 1.2.2。必需 peer 范围为 `~1.2.2`。Assembler 拥有策略存储、来源注册、请求钩子、安全 API 和独立配置入口，不依赖 Tavern 或 Memory Manager。Tavern 及其他插件消费同一个公共服务，不各自托管副本。
+当前源码 需要独立安装并启用标准 Assembler 1.2.3。必需 peer 范围为 `~1.2.2`。Assembler 拥有策略存储、来源注册、请求钩子、安全 API 和独立配置入口，不依赖 Tavern 或 Memory Manager。Tavern 及其他插件消费同一个公共服务，不各自托管副本。
 
 `adapters/tavern` 与 `adapters/memory-manager` 位于 Assembler 仓库，消费来源公开的只读服务。来源继续拥有数据、解析语法和权限，DSH durable history 是历史的权威记录。第三方可 fork 或向该仓库提交适配改动。
 
@@ -17,13 +17,13 @@ alpha.3 和 0.3.0-rc.1 按预设顺序提交完整系统提示。内容或顺序
 在同一 DSH profile 先安装并启用 Assembler，再安装 Tavern。GUI 的“插件 → 添加插件”可以使用下面两个 Release 附件直链。命令行操作前先停止目标 Host：
 
 ```sh
-dsh plugin --profile web add https://github.com/Player-MINEPIG/dsh-prompt-assembler/releases/download/v1.2.0/dsh-prompt-assembler-1.2.0.tgz
-dsh plugin --profile web add https://github.com/Player-MINEPIG/dsh-tavern/releases/download/v3.3.0/pmp-dsh-tavern-3.3.0.tgz
+dsh plugin --profile web add https://github.com/Player-MINEPIG/dsh-prompt-assembler/releases/download/v1.2.3/dsh-prompt-assembler-1.2.3.tgz
+dsh plugin --profile web add https://github.com/Player-MINEPIG/dsh-tavern/releases/download/v3.3.1/pmp-dsh-tavern-3.3.1.tgz
 ```
 
-两个预构建包分别安装，不需要发布或下载 npm Assembler 1.2.0。Tavern 不再携带 Assembler，也不会因 peer 缺失而自动安装它。目标 DSH 使用 `autoInstallPeers: false`，包登记与 bundle 启用是不同操作。按 GUI 提示重载或重启，再核对两个组件的启动结果。
+两个预构建包分别安装，不需要发布或下载 npm Assembler 1.2.3。Tavern 不再携带 Assembler，也不会因 peer 缺失而自动安装它。目标 DSH 使用 `autoInstallPeers: false`，包登记与 bundle 启用是不同操作。按 GUI 提示重载或重启，再核对两个组件的启动结果。
 
-从 3.0.5 或内嵌候选升级时，默认 Assembler 存储继续使用 `<DSH_HOME>/dsh-prompt-assembler/`。保留 Tavern 数据、策略和会话选择，不重写历史。旧自定义 `assemblerStorageDir` 要移到独立 Assembler 的 `storageDir` 并从 Tavern 配置删除；3.3.0 拒绝该旧字段。原先转发的安全设置应另复制到 Assembler 的 `security`，Tavern 自身需要的 `security` 保留。完整顺序见[升级步骤](INSTALLATION.md#upgrade-to-3-3-0)。
+从 3.0.5 或内嵌候选升级时，默认 Assembler 存储继续使用 `<DSH_HOME>/dsh-prompt-assembler/`。保留 Tavern 数据、策略和会话选择，不重写历史。旧自定义 `assemblerStorageDir` 要移到独立 Assembler 的 `storageDir` 并从 Tavern 配置删除；3.3.0 拒绝该旧字段。原先转发的安全设置应另复制到 Assembler 的 `security`，Tavern 自身需要的 `security` 保留。完整顺序见[升级步骤](INSTALLATION.md#upgrade-to-3-3-1)。
 
 ## 共享服务与生命周期
 
@@ -83,6 +83,6 @@ dsh plugin --profile web add github:Player-MINEPIG/dsh-memory-manager#v1.0.0
 npm run pack:release -- --assembler node_modules/dsh-prompt-assembler
 ```
 
-打包命令构建 Tavern 前端，并输出独立的 Assembler 与 Tavern tgz。Assembler 有 build 脚本时运行它；否则必须已有预构建的 `dist/client.js`。Tavern 编辑器编入本次受检的前端 SDK，但安装包不包含第二份 Assembler 包或 Host。若指定 Assembler 源码目录，先安装其构建所需的开发依赖。冻结进阶版的安装与回退见 [v1.1.0 文档](https://github.com/Player-MINEPIG/dsh-prompt-assembler/blob/v1.1.0/docs/INSTALLATION.md)。标准后端与旧进阶诊断见 [Assembler 1.2.0 后端规则](https://github.com/Player-MINEPIG/dsh-prompt-assembler/blob/v1.2.0/docs/BACKENDS.md)。
+打包命令构建 Tavern 前端，并输出独立的 Assembler 与 Tavern tgz。Assembler 有 build 脚本时运行它；否则必须已有预构建的 `dist/client.js`。Tavern 编辑器编入本次受检的前端 SDK，但安装包不包含第二份 Assembler 包或 Host。若指定 Assembler 源码目录，先安装其构建所需的开发依赖。冻结进阶版的安装与回退见 [v1.1.0 文档](https://github.com/Player-MINEPIG/dsh-prompt-assembler/blob/v1.1.0/docs/INSTALLATION.md)。标准后端与旧进阶诊断见 [Assembler 1.2.3 后端规则](https://github.com/Player-MINEPIG/dsh-prompt-assembler/blob/v1.2.0/docs/BACKENDS.md)。
 
 [接口索引](API_SURFACES.md) · [Tavern 架构图](assets/architecture/tavern.zh-CN.html) · [组合架构图](assets/architecture/ecosystem.zh-CN.html)。

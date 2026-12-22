@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.3.1 — DSH 0.3.0 RC compatibility and DOM security
+
+- 在保留 3.3.0 周目修复与回滚/恢复实现的基础上扩展数字 RC 准入、Cordis 4.2.1 和共享 Assembler 兼容。实际验证 RC4；正式版及未来 RC 仍需另行验证。
+- 更新 DOMPurify 3.5.2 和 LinkeDOM 0.18.13，QuickJS 虚拟 DOM 的静态实体表使用受限解码。
+- 新版本仅通过 GitHub Releases 分发，依赖的独立 Assembler 1.2.3 需先安装启用。
+
+- Extend numeric RC admission, Cordis 4.2.1 and shared Assembler compatibility while preserving the 3.3.0 playthrough repair and recovery implementation. RC4 verified; final and future RC runtime behavior needs separate verification.
+- Update DOMPurify to 3.5.2 and LinkeDOM to 0.18.13, with scoped static entity-table decoding in the QuickJS virtual DOM.
+- Distribute only through GitHub Releases; install and enable independent Assembler 1.2.3 first.
+
 ## 3.3.0 — Playthrough repair
 
 - 同周目回退组合带回执的会话分支和按版本写入时间线。调用方保存进度，Host 验证检查点归属。创建前的只读检查超时可直接重试，中断后可核对并继续，回退后在首个新楼层出现前切换回复也能回到正确子会话。

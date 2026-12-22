@@ -2,9 +2,9 @@
 
 [中文](INSTALLATION.md)
 
-Build this checkout with `npm ci --legacy-peer-deps` and `npm run pack:release`. Install and enable Assembler **1.2.2** then Tavern from `.local/packages/` and restart the Host. DSH 0.3.0-rc.1 requires Node `^24.22.3 || >=26.13.1`. The published 1.2.0 and 3.3.0 download examples below apply only to DSH 0.2.2.
+Build this checkout with `npm ci --legacy-peer-deps` and `npm run pack:release`. Install and enable Assembler **1.2.3** then Tavern from `.local/packages/` and restart the Host. DSH 0.3.0-rc.1 requires Node `^24.22.3 || >=26.13.1`. The 1.2.3 and 3.3.1 Release assets below apply to the declared compatibility range; RC4 has been tested.
 
-This checkout requires independently installed and enabled Assembler 1.2.2. The two components ship separately. Tavern neither carries a private Assembler package nor downloads or starts one. Its required peer range is `~1.2.2`. See [integration](ASSEMBLER_INTEGRATION_en.md) for service ownership and optional Memory Manager.
+This checkout requires independently installed and enabled Assembler 1.2.3. The two components ship separately. Tavern neither carries a private Assembler package nor downloads or starts one. Its required peer range is `~1.2.2`. See [integration](ASSEMBLER_INTEGRATION_en.md) for service ownership and optional Memory Manager.
 
 [Request assembly](REQUEST_ASSEMBLY_en.md) covers layout CRUD, application, preview, recorded request references and legacy advanced configuration reads. Current targets are DSH **0.2.2-rc.1 / 0.2.3-alpha.3 / 0.3.0-rc.1**. Tavern embeds its frontend in DSH Web and Desktop, without an additional standalone Web UI.
 
@@ -14,16 +14,16 @@ Host and DSH crypto peer ranges are `>=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3 || >
 
 Initialize the target DSH profile first. In GUI **Plugins → Add plugin**, paste these attachment URLs in order, installing and enabling each component:
 
-1. Assembler 1.2.0.
+1. Assembler 1.2.3.
 
    ```text
-   https://github.com/Player-MINEPIG/dsh-prompt-assembler/releases/download/v1.2.0/dsh-prompt-assembler-1.2.0.tgz
+   https://github.com/Player-MINEPIG/dsh-prompt-assembler/releases/download/v1.2.3/dsh-prompt-assembler-1.2.3.tgz
    ```
 
-2. Tavern 3.3.0.
+2. Tavern 3.3.1.
 
    ```text
-   https://github.com/Player-MINEPIG/dsh-tavern/releases/download/v3.3.0/pmp-dsh-tavern-3.3.0.tgz
+   https://github.com/Player-MINEPIG/dsh-tavern/releases/download/v3.3.1/pmp-dsh-tavern-3.3.1.tgz
    ```
 
 Reload or restart the Host when the GUI requests it. If independent Assembler is already installed, check its version and enabled state. Registering a package in the profile does not establish that its bundle is enabled.
@@ -31,11 +31,11 @@ Reload or restart the Host when the GUI requests it. If independent Assembler is
 Before CLI installation or updates, stop the target Host. Put the target DSH on `PATH` and run both commands for the same profile:
 
 ```sh
-dsh plugin --profile web add https://github.com/Player-MINEPIG/dsh-prompt-assembler/releases/download/v1.2.0/dsh-prompt-assembler-1.2.0.tgz
-dsh plugin --profile web add https://github.com/Player-MINEPIG/dsh-tavern/releases/download/v3.3.0/pmp-dsh-tavern-3.3.0.tgz
+dsh plugin --profile web add https://github.com/Player-MINEPIG/dsh-prompt-assembler/releases/download/v1.2.3/dsh-prompt-assembler-1.2.3.tgz
+dsh plugin --profile web add https://github.com/Player-MINEPIG/dsh-tavern/releases/download/v3.3.1/pmp-dsh-tavern-3.3.1.tgz
 ```
 
-These are prebuilt Release attachments. They do not require downloading Assembler 1.2.0 from npm. DSH runtime dependencies and Tavern's other regular dependencies retain their own installation mechanisms.
+These are prebuilt Release attachments. They do not require downloading Assembler 1.2.3 from npm. DSH runtime dependencies and Tavern's other regular dependencies retain their own installation mechanisms.
 
 Market's "installed, effective after restart" means the package is registered, not that its plugins started. After restart, confirm that independent Assembler and Tavern both run, then open the assembly configuration and DT panel. If Assembler is missing or incompatible, install and enable a supported independent version, then reload or restart as directed by the Host. A version exemption cannot supply a missing dependency.
 
@@ -43,21 +43,22 @@ Current releases support Standard strategies on stock core only. Advanced remain
 
 <a id="upgrade-to-3-2-0"></a>
 <a id="upgrade-to-3-3-0"></a>
-## Upgrade to 3.3.0
+<a id="upgrade-to-3-3-1"></a>
+## Upgrade to 3.3.1
 
-When upgrading from 3.2.0, back up the RP workspace and stop the Host. Keep the enabled Assembler 1.2.0, update Tavern from the link above and restart. To check an older run, open its sidebar **⋯ → Repair playthrough** menu.
+When upgrading from 3.2.0, back up the RP workspace and stop the Host. Keep the enabled Assembler 1.2.3, update Tavern from the link above and restart. To check an older run, open its sidebar **⋯ → Repair playthrough** menu.
 
-From 3.1.5: back up data and stop the Host, update independent Assembler to 1.2.0, then Tavern to 3.3.0 using the commands above. Keep existing storage directories and restart with both bundles enabled.
+From 3.1.5: back up data and stop the Host, update independent Assembler to 1.2.3, then Tavern to 3.3.1 using the commands above. Keep existing storage directories and restart with both bundles enabled.
 
 ### Upgrade from a bundled Assembler version
 
 1. Stop the target Host. Back up Tavern storage, Assembler storage, the RP workspace and corresponding DSH data.
-2. Install independent Assembler 1.2.0 in the same profile and select its bundle as enabled.
+2. Install independent Assembler 1.2.3 in the same profile and select its bundle as enabled.
 3. Keep the default Assembler storage at `<DSH_HOME>/dsh-prompt-assembler/`. Do not delete that directory or replace it with an empty copy.
-4. If old Tavern configuration contains `assemblerStorageDir`, move that value to independent Assembler's `storageDir`, then remove the old Tavern field. Tavern 3.3.0 rejects the obsolete field rather than silently opening another strategy store. Keep Tavern's own `storageDir` unchanged.
+4. If old Tavern configuration contains `assemblerStorageDir`, move that value to independent Assembler's `storageDir`, then remove the old Tavern field. Tavern 3.3.1 rejects the obsolete field rather than silently opening another strategy store. Keep Tavern's own `storageDir` unchanged.
 5. Old Tavern `security` settings were also forwarded to Assembler. Copy the settings still needed for the assembly API into independent Assembler's `security`. Retain Tavern `security` settings that protect Tavern's own API.
 6. Remove the old Tavern package while retaining its data directories. In GUI use **Uninstall pmp-dsh-tavern**; in CLI run `dsh plugin --profile web remove pmp-dsh-tavern`. Do not clear Tavern, Assembler or DSH data.
-7. Reinstall Tavern using the 3.3.0 attachment URL above, confirm both bundles are enabled, and start the Host. Check character cards, strategies, session selections and Trace, then follow [runtime verification](TESTING_en.md).
+7. Reinstall Tavern using the 3.3.1 attachment URL above, confirm both bundles are enabled, and start the Host. Check character cards, strategies, session selections and Trace, then follow [runtime verification](TESTING_en.md).
 
 pnpm can retain files from the formerly bundled Assembler during an overwrite, causing SDK resolution to find 1.1.2. This upgrade from a bundled version requires removing and reinstalling the Tavern package; an overwrite alone does not reliably clear that copy.
 
@@ -90,10 +91,10 @@ If restart still produces `ERR_MODULE_NOT_FOUND`, check the target DSH version, 
 <a id="source-installation"></a>
 ### Install and package source
 
-Use an isolated test profile initialized by the target DSH. Install and enable independent Assembler there first. Tavern's development lockfile pins a reviewed GitHub commit archive and integrity. It does not require Assembler 1.2.2 to be published to npm.
+Use an isolated test profile initialized by the target DSH. Install and enable independent Assembler there first. Tavern's development lockfile pins a reviewed GitHub commit archive and integrity. It does not require Assembler 1.2.3 to be published to npm.
 
 ```sh
-git clone --branch v3.3.0 https://github.com/Player-MINEPIG/dsh-tavern.git
+git clone --branch v3.3.1 https://github.com/Player-MINEPIG/dsh-tavern.git
 cd dsh-tavern
 npm ci --legacy-peer-deps
 node scripts/install.mjs --dsh-home /absolute/path/to/test-home --profile web

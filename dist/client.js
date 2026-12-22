@@ -6717,7 +6717,7 @@ var require_acorn_jsx = __commonJS({
   }
 });
 
-// node_modules/dsh-prompt-assembler/src/history/schema.js
+// ../assembler/src/history/schema.js
 function normalizeHistoryPolicy(input = DEFAULT_HISTORY_POLICY) {
   keys(input, ["version", "enabled", "sources", "contentTypes", "fragments"]);
   if (input.version !== 1 || typeof input.enabled !== "boolean") bad("Expected policy version 1 and enabled boolean");
@@ -6742,7 +6742,7 @@ function normalizeHistoryPolicy(input = DEFAULT_HISTORY_POLICY) {
 }
 var DEFAULT_HISTORY_POLICY, bad, keys;
 var init_schema = __esm({
-  "node_modules/dsh-prompt-assembler/src/history/schema.js"() {
+  "../assembler/src/history/schema.js"() {
     DEFAULT_HISTORY_POLICY = Object.freeze({
       version: 1,
       enabled: false,
@@ -6765,7 +6765,7 @@ var init_schema = __esm({
   }
 });
 
-// node_modules/dsh-prompt-assembler/src/history-client.js
+// ../assembler/src/history-client.js
 function mountHistoryPolicyPanel(container, { sessionId, root: root2 = "/dsh-prompt-assembler/api/v1/history-policy", request: request2 = fetch, fragmentPresets = [], onDirtyChange = () => {
 }, onSaved = () => {
 }, value, backend, onChange, onInvalid = () => {
@@ -7014,7 +7014,7 @@ ${block.text}` : `\u3014${block.type}\u3015`).join("\n\n");
   } };
 }
 var init_history_client = __esm({
-  "node_modules/dsh-prompt-assembler/src/history-client.js"() {
+  "../assembler/src/history-client.js"() {
     init_schema();
   }
 });
@@ -23661,7 +23661,7 @@ ${conversationSettingsCss}
 // packages/request-assembler/client.js
 var import_react14 = require("react");
 
-// node_modules/dsh-prompt-assembler/src/assembly-error.js
+// ../assembler/src/assembly-error.js
 var import_react9 = require("react");
 function AssemblyError({ message, locale = 0, context, ...attributes }) {
   const zh = locale === 0;
@@ -23680,7 +23680,7 @@ function AssemblyError({ message, locale = 0, context, ...attributes }) {
   );
 }
 
-// node_modules/dsh-prompt-assembler/src/history-panel.js
+// ../assembler/src/history-panel.js
 var import_react10 = require("react");
 init_history_client();
 var EMPTY_PRESETS = [];
@@ -23752,7 +23752,7 @@ var historyPanelCss = `
 .history-policy-panel details[open]>summary,.history-policy-panel details p,.history-policy-panel details h4{margin-bottom:12px}.history-policy-panel pre{margin:12px 0}
 `;
 
-// node_modules/dsh-prompt-assembler/src/actual-result.js
+// ../assembler/src/actual-result.js
 var textOf = (message) => (message.content ?? []).map((block) => block.type === "text" ? block.text : `[${block.type}]`).join("\n");
 function actualAssemblyResult(record) {
   const result = record.metadata?.assembly ?? { diagnostics: [], nodes: record.messages.map((m2, index) => ({
@@ -23777,7 +23777,7 @@ function actualAssemblyResult(record) {
   return { ...result, diagnostics: result.diagnostics ?? [], nodes, messages: record.messages, historyPolicy: record.metadata?.historyPolicy, actual: true };
 }
 
-// node_modules/dsh-prompt-assembler/src/native-context.js
+// ../assembler/src/native-context.js
 var OPTIONAL_DSH_CONTEXT_NAMES = Object.freeze(["sandbox:policy", "approval:policy", "subagent:delegation", "harness:source", "app:web-surface"]);
 var REQUIRED_DSH_CONTEXT_NAMES = Object.freeze(["working-directory:current", "team:identity"]);
 var DSH_CONTEXT_NAMES = Object.freeze([...OPTIONAL_DSH_CONTEXT_NAMES, ...REQUIRED_DSH_CONTEXT_NAMES]);
@@ -23797,7 +23797,7 @@ function contextControlRows(rules, available = CONTEXT_CONTROLS.map((c) => c.kin
   })];
 }
 
-// node_modules/dsh-prompt-assembler/src/strategies.js
+// ../assembler/src/strategies.js
 var STRATEGY_PROTOCOL_VERSION = 1;
 var idPattern = /^[a-zA-Z0-9][a-zA-Z0-9_.:/-]{0,159}$/;
 var freeze = (value) => {
@@ -23865,7 +23865,7 @@ function createPositionStrategyRegistry() {
   return registry;
 }
 
-// node_modules/dsh-prompt-assembler/src/resource-positions.js
+// ../assembler/src/resource-positions.js
 var idPattern2 = /^[a-zA-Z0-9][a-zA-Z0-9_.:/-]{0,159}$/;
 function normalizePositions(value) {
   if (value === void 0) return void 0;
@@ -24003,7 +24003,7 @@ function resolvedPositionRows(preset, sources, preview) {
   return rows.map((row) => row.resolved ? known.shift() : row);
 }
 
-// node_modules/dsh-prompt-assembler/src/resource-layout.js
+// ../assembler/src/resource-layout.js
 function normalizeLayout(value) {
   if (value === void 0) return void 0;
   if (!value || value.version !== 1 || !["manual", "preset-slots"].includes(value.source) || !["preserve", "position"].includes(value.identity) || !["source-order", "error"].includes(value.fallback) || !Array.isArray(value.overrides) || value.overrides.length > 128) throw new TypeError("Invalid resource layout policy");
@@ -24022,10 +24022,10 @@ function layoutPlacement(preset) {
   return preset.backend === "native" ? preset.layout.source === "preset-slots" && preset.layout.identity === "position" ? "native-slots" : "native-roles" : preset.layout.source === "preset-slots" ? "st" : "modules";
 }
 
-// node_modules/dsh-prompt-assembler/src/resource-layout-client.js
+// ../assembler/src/resource-layout-client.js
 var import_react12 = require("react");
 
-// node_modules/dsh-prompt-assembler/src/sortable-list.js
+// ../assembler/src/sortable-list.js
 var import_react11 = require("react");
 function SortableList({ items: items2, itemKey, itemName, canMove = () => true, onMove, renderItem, className, label, handleLabel, busy: busy2, locale = 0 }) {
   const [dragFrom, setDragFrom] = (0, import_react11.useState)(null), [dropIndex, setDropIndex] = (0, import_react11.useState)(null);
@@ -24084,7 +24084,7 @@ function SortableList({ items: items2, itemKey, itemName, canMove = () => true, 
   }), placeholder(items2.length));
 }
 
-// node_modules/dsh-prompt-assembler/src/resource-layout-client.js
+// ../assembler/src/resource-layout-client.js
 var strategyName = (id, strategies, locale = 0) => strategies?.find((s) => s.id === id)?.name?.[locale] ?? id;
 function SummaryMetadata({ items: items2, className = "" }) {
   return (0, import_react12.createElement)("dl", { className: `dta-summary-meta ${className}`, style: { "--dta-meta-columns": items2.length } }, ...items2.map((item) => (0, import_react12.createElement)("div", { key: item.label }, (0, import_react12.createElement)("dt", null, item.label), (0, import_react12.createElement)("dd", { className: item.className }, item.content))));
@@ -24180,10 +24180,10 @@ function PositionDecisions({ preview, sources, strategies = createPositionStrate
   })));
 }
 
-// node_modules/dsh-prompt-assembler/src/client.js
+// ../assembler/src/client.js
 var import_react13 = require("react");
 
-// node_modules/dsh-prompt-assembler/src/model.js
+// ../assembler/src/model.js
 init_schema();
 var FORMAT = "dsh-tavern-request-assembly";
 var MODULES = Object.freeze(["native-system", "history", "input", "dsh.text"]);
@@ -24213,7 +24213,7 @@ function normalizePreset(value) {
 }
 var BUILTINS = Object.freeze([{ id: "builtin-native", ...normalizePreset({ format: FORMAT, version: 1, name: "DSH \u539F\u751F / DSH native", backend: "native", rules: DEFAULT_RULES }) }]);
 
-// node_modules/dsh-prompt-assembler/src/native-policy.js
+// ../assembler/src/native-policy.js
 var fail2 = (message, detail) => {
   throw Object.assign(new Error(message), { status: 409, code: "ASSEMBLY_NATIVE_UNSUPPORTED", detail });
 };
@@ -24265,7 +24265,7 @@ function validateNativePreset(value) {
   return preset;
 }
 
-// node_modules/dsh-prompt-assembler/src/client.js
+// ../assembler/src/client.js
 var labels = {
   "dsh.runtime-context": ["DSH \u539F\u751F\u8FD0\u884C\u73AF\u5883\u63D0\u793A\uFF08\u603B\u5F00\u5173\uFF09", "DSH runtime environment prompts (master)"],
   "dsh.sandbox-policy": ["\u6C99\u7BB1\u7B56\u7565\u63D0\u793A \xB7 sandbox:policy", "Sandbox prompt \xB7 sandbox:policy"],
@@ -25045,7 +25045,7 @@ function AssemblyPanelContent({ selectionTarget, sessionId, sessionLabel, onCrea
   ));
 }
 
-// node_modules/dsh-prompt-assembler/src/client-fetch.js
+// ../assembler/src/client-fetch.js
 var API_ROOT2 = "/dsh-prompt-assembler/api/v1";
 function createAssemblerFetch({ fetcher = (...args) => globalThis.fetch(...args), protocol = () => globalThis.location?.protocol } = {}) {
   let tokenPromise2;

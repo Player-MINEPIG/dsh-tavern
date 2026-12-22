@@ -2,7 +2,7 @@
 
 数字编号 DSH 0.3.0 RC 由版本规则准入，包括 RC4（Cordis 4.2.1）。准入测试不等于所有未来 RC 的运行验收，正式版需另外验证。后续预构建安装包仅通过 GitHub Releases 发布；npm 保留历史版本。
 
-当前源码 使用独立共享的 [dsh-prompt-assembler](https://github.com/Player-MINEPIG/dsh-prompt-assembler) 1.2.2。先安装并启用 Assembler，再安装 Tavern。Tavern 不携带或自动启动另一份 Assembler，见[接入说明](docs/ASSEMBLER_INTEGRATION.md)。新版仅支持标准版，进阶扩展冻结于 DSH 0.2.0-rc.2。
+Tavern 3.3.1 使用独立共享的 [dsh-prompt-assembler](https://github.com/Player-MINEPIG/dsh-prompt-assembler) 1.2.3。先安装并启用 Assembler，再安装 Tavern。Tavern 不携带或自动启动另一份 Assembler，见[接入说明](docs/ASSEMBLER_INTEGRATION.md)。新版仅支持标准版，进阶扩展冻结于 DSH 0.2.0-rc.2。
 
 [dsh-memory-manager v1.0.0](https://github.com/Player-MINEPIG/dsh-memory-manager/releases/tag/v1.0.0) 是可选的查看与管理扩展。Tavern 不依赖它；未安装或卸载后，世界书和 MVU 使用来源默认行为，原会话与资源保留。
 
@@ -12,15 +12,15 @@
 
 以 DeepSeek Harness（DSH）原生会话与执行机制为权威的酒馆兼容插件，提供前后端 API，支持自由组合酒馆能力与 DSH 原生功能。
 
-本文描述 Tavern **3.3.0**。独立 assembler、受限 MVU 与提示词模板的组合安装见[接入说明](docs/ASSEMBLER_INTEGRATION.md)；旧版完整文档保留在对应 Git tag。
+本文描述 Tavern **3.3.1**。独立 assembler、受限 MVU 与提示词模板的组合安装见[接入说明](docs/ASSEMBLER_INTEGRATION.md)；旧版完整文档保留在对应 Git tag。
 
 3.3.0 修复旧周目读取问答楼层时的坐标版本报错，并增加 **周目 ⋯ → 修复周目**。程序先备份并修复可核实的记录；仍有问题时，新开的 RP 工作区普通会话会交给 Agent 核对。也可以在聊天框输入 `/tavern-repair preview` 先预览。[修复范围与用法](docs/USAGE_zh-CN.md#在聊天框修复周目)
 
-> 使用当前源码时，运行 `npm ci --legacy-peer-deps` 和 `npm run pack:release`。从 `.local/packages/` 先安装并启用 Assembler **1.2.2**，再安装并启用 Tavern，重启 Host。DSH 0.3.0-rc.1 要求 Node `^24.22.3 || >=26.13.1`。下方已发布的 1.2.0 和 3.3.0 下载示例仅适用于 DSH 0.2.2 系列。
+> 使用当前源码时，运行 `npm ci --legacy-peer-deps` 和 `npm run pack:release`。从 `.local/packages/` 先安装并启用 Assembler **1.2.3**，再安装并启用 Tavern，重启 Host。DSH 0.3.0-rc.1 要求 Node `^24.22.3 || >=26.13.1`。下方 1.2.3 和 3.3.1 Release 适用于声明的兼容范围，RC4 已实测。
 
 > 当前 Tavern 源码适配 DSH **0.2.2-rc.1 / 0.2.3-alpha.3 / 0.3.0-rc.1**，提供独立 assembler 接入、受限 MVU、只读提示词模板与 RP 渲染。[变更记录](CHANGELOG.md) · [MIT License](LICENSE)。
 >
-> 从 3.1.5 升级时，备份数据并停止目标 Host，先更新独立 Assembler 至 1.2.0，再更新 Tavern 至 3.3.0。更早仍内嵌 Assembler 的版本须先卸载旧 Tavern 软件包并保留数据，再安装两个独立组件，避免 pnpm 残留旧副本。默认 Assembler 数据目录保持不变；自定义存储与原先转发的安全配置按[升级步骤](docs/INSTALLATION.md#upgrade-to-3-3-0)处理。
+> 从 3.1.5 升级时，备份数据并停止目标 Host，先更新独立 Assembler 至 1.2.3，再更新 Tavern 至 3.3.1。更早仍内嵌 Assembler 的版本须先卸载旧 Tavern 软件包并保留数据，再安装两个独立组件，避免 pnpm 残留旧副本。默认 Assembler 数据目录保持不变；自定义存储与原先转发的安全配置按[升级步骤](docs/INSTALLATION.md#upgrade-to-3-3-1)处理。
 >
 > Tavern Trace 可查看每次请求的配置、世界书触发情况和提示词段落的内容与来源；第三方工具也可通过只读 v3 API 读取这些信息。见 [API 与设计](docs/PROMPT_API_V3.md)。
 >
@@ -28,7 +28,7 @@
 
 本项目只维护嵌入 DSH Web 与桌面端的前端，不额外开发独立 Web UI。导航、输入框与会话生命周期继续由 DSH 拥有，Tavern 通过公开扩展点提供 RP 展示；第三方仍可组合 HTTP API 开发客户端。这项决策调整产品范围，不引入数据迁移。
 
-源码兼容范围为 `>=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3 || >=0.3.0-rc.0 <0.3.0-rc.-`。使用标准 Assembler 1.2.2 分别验证 DSH 0.2.2-rc.1、0.2.3-alpha.3 和 0.3.0-rc.1，对应 Cordis 4.1.0、4.2.0-alpha.2 和 4.2.0。
+源码兼容范围为 `>=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3 || >=0.3.0-rc.0 <0.3.0-rc.-`。使用标准 Assembler 1.2.3 分别验证 DSH 0.2.2-rc.1、0.2.3-alpha.3 和 0.3.0-rc.1，对应 Cordis 4.1.0、4.2.0-alpha.2 和 4.2.0。
 
 ## 设计理念
 
@@ -60,13 +60,13 @@ pmp-dsh-tavern 不是用另一套界面取代 DSH，也不会复制一份会话�
 
 ### 0. 安装
 
-请使用 DSH `0.2.2-rc.1`、Node `>=24.9.0` 与已初始化的 profile。在 GUI 的“插件 → 添加插件”中，先粘贴 [Assembler 1.2.0 安装包](https://github.com/Player-MINEPIG/dsh-prompt-assembler/releases/download/v1.2.0/dsh-prompt-assembler-1.2.0.tgz)的附件直链，安装并启用；再安装并启用 [Tavern 3.3.0](https://github.com/Player-MINEPIG/dsh-tavern/releases/download/v3.3.0/pmp-dsh-tavern-3.3.0.tgz)。按界面提示重启 Host。不要把 Release 网页地址当成安装地址。
+使用声明范围内的 DSH（RC4 已验证）、符合宿主要求的 Node 与已初始化的 profile。在 GUI 的“插件 → 添加插件”中，先粘贴 [Assembler 1.2.3 安装包](https://github.com/Player-MINEPIG/dsh-prompt-assembler/releases/download/v1.2.3/dsh-prompt-assembler-1.2.3.tgz)的附件直链，安装并启用；再安装并启用 [Tavern 3.3.1](https://github.com/Player-MINEPIG/dsh-tavern/releases/download/v3.3.1/pmp-dsh-tavern-3.3.1.tgz)。按界面提示重启 Host。不要把 Release 网页地址当成安装地址。
 
 命令行安装前停止目标 Host，按同一顺序安装两个组件：
 
 ```sh
-dsh plugin --profile web add https://github.com/Player-MINEPIG/dsh-prompt-assembler/releases/download/v1.2.0/dsh-prompt-assembler-1.2.0.tgz
-dsh plugin --profile web add https://github.com/Player-MINEPIG/dsh-tavern/releases/download/v3.3.0/pmp-dsh-tavern-3.3.0.tgz
+dsh plugin --profile web add https://github.com/Player-MINEPIG/dsh-prompt-assembler/releases/download/v1.2.3/dsh-prompt-assembler-1.2.3.tgz
+dsh plugin --profile web add https://github.com/Player-MINEPIG/dsh-tavern/releases/download/v3.3.1/pmp-dsh-tavern-3.3.1.tgz
 ```
 
 Tavern 要求 Assembler `~1.2.2`，不会自动下载或启动它。已有独立 Assembler 时先核对版本与启用状态。标准版通过 DSH 公开接口运行；进阶扩展冻结于 Assembler 1.1.0 / DSH 0.2.0-rc.2，见[接入说明](docs/ASSEMBLER_INTEGRATION.md)。
@@ -124,7 +124,7 @@ dsh plugin --profile web add github:Player-MINEPIG/dsh-memory-manager#v1.0.0
 | 模块 | 主要能力 | 详细文档 |
 | --- | --- | --- |
 | 资源 | ST 预设、V1/V2/V3 JSON/PNG 角色卡、独立/内嵌世界书、用户资料、资源绑定与导出 | [中文使用指南](docs/USAGE_zh-CN.md) |
-| 请求装配 | Assembler v1.2.0 的策略、来源模块、标准投递、旧进阶配置读取；预览和已记录请求 | [请求装配](docs/REQUEST_ASSEMBLY.md) · [接入说明](docs/ASSEMBLER_INTEGRATION.md) |
+| 请求装配 | Assembler v1.2.3 的策略、来源模块、标准投递、旧进阶配置读取；预览和已记录请求 | [请求装配](docs/REQUEST_ASSEMBLY.md) · [接入说明](docs/ASSEMBLER_INTEGRATION.md) |
 | MVU 变量 | [initvar] 初始化、受限 schema、回复变量更新、分支独立状态、Trace 查看与受限卡片读写 | [MVU](docs/MVU.md) |
 | 提示词模板 | 受限只读 EJS、来源变量依赖与装配模块接入 | [提示词模板](docs/PROMPT_TEMPLATE.md) |
 | RP 前端 | 角色卡/周目侧栏、greeting、Markdown/HTML/LaTeX 渲染、显示正则、swipe、分支、回退和显示层编辑 | [中文使用指南](docs/USAGE_zh-CN.md) |
@@ -157,7 +157,7 @@ dsh plugin --profile web add github:Player-MINEPIG/dsh-memory-manager#v1.0.0
 - [安装与卸载](docs/INSTALLATION.md) · [Installation](docs/INSTALLATION_en.md)：安装参数、更新恢复、备份与卸载
 - [HTTP API](docs/API.md) · [HTTP API](docs/API_en.md)：v1 资源合同与 v2 RP 前端稳定面
 - [请求装配](docs/REQUEST_ASSEMBLY.md) · [Request assembly](docs/REQUEST_ASSEMBLY_en.md)：策略、来源模块、标准与进阶后端、预览及实际请求
-- [Assembler 接入](docs/ASSEMBLER_INTEGRATION.md) · [Assembler integration](docs/ASSEMBLER_INTEGRATION_en.md)：v1.2.0 独立安装、共享服务、可选 Manager 与卸载
+- [Assembler 接入](docs/ASSEMBLER_INTEGRATION.md) · [Assembler integration](docs/ASSEMBLER_INTEGRATION_en.md)：v1.2.3 独立安装、共享服务、可选 Manager 与卸载
 - [MVU](docs/MVU.md) · [MVU](docs/MVU_en.md)：变量初始化、schema、更新命令、状态实例、分支与卡片权限
 - [提示词模板](docs/PROMPT_TEMPLATE.md) · [Prompt templates](docs/PROMPT_TEMPLATE_en.md)：受限 EJS 与只读变量依赖
 - [Trace v3 API 与设计](docs/PROMPT_API_V3.md) · [Trace v3 API and design](docs/PROMPT_API_V3_en.md)：历史装配索引、官方引用与按需正文读取
