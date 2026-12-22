@@ -4,7 +4,7 @@
 
 本文说明如何验证当前实现，不记录某次发布的验收结果。先按改动范围选择检查，再为受影响的 DSH 接口补充集成证据。
 
-分别使用 0.2.2-rc.1 / 0.2.3-alpha.3 / 0.3.0-rc.1 依赖根验证准入与标准 Host 行为。范围测试中的未来 RC 和正式版只检查版本策略，不表示已实际运行该版本。Web 验收额外检查窄窗口中 RP / Trace 被收进“更多”后的打开与取消固定、会话切换、空白草稿返回和卸载恢复。
+分别使用 0.2.2-rc.1 / 0.2.3-alpha.3 / 0.3.0-rc.1 / 0.3.0-rc.4 依赖根验证准入与标准 Host 行为。范围测试中的未来 RC 和正式版只检查版本策略，不表示已实际运行该版本。Web 验收额外检查窄窗口中 RP / Trace 被收进“更多”后的打开与取消固定、会话切换、空白草稿返回和卸载恢复。
 
 ## 原生人格卡
 
@@ -13,7 +13,7 @@
 <a id="backend-compatibility"></a>
 ## 3.2.0 兼容范围
 
-源码兼容范围为 `>=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3 || 0.3.0-rc.1`。使用标准 Assembler 1.2.2 分别验证 DSH 0.2.2-rc.1、0.2.3-alpha.3 和 0.3.0-rc.1，对应 Cordis 4.1.0、4.2.0-alpha.2 和 4.2.0。
+源码兼容范围为 `>=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3 || >=0.3.0-rc.0 <0.3.0-rc.-`。使用标准 Assembler 1.2.2 分别验证 DSH 0.2.2-rc.1、0.2.3-alpha.3 和 0.3.0-rc.1，对应 Cordis 4.1.0、4.2.0-alpha.2 和 4.2.0。
 
 需要登录的 Web Host 可在已登录浏览器中核验 v2 chrome 和 workspace 响应。来回切换原生与 Tavern 模式，确认 rendering-cache 的 opening 和 graphs 均读取成功。
 
@@ -99,7 +99,7 @@ node --test test/dsh017-host-migration.test.mjs test/dsh017-client-sessions.test
 
 使用开发 checkout 之外的临时 profile，保留 DSH 的 `nodeLinker: hoisted` 与 `autoInstallPeers: false`。通过 `npm run pack:release -- --assembler node_modules/dsh-prompt-assembler` 生成两个独立 tgz，先安装并启用 Assembler 1.2.2，再安装 Tavern 3.2.0。检查 Tavern 包没有 `bundleDependencies`、普通 Assembler 子依赖或嵌套 Assembler 文件。开发依赖的发布包与 lockfile 也要通过干净的 `npm ci --legacy-peer-deps` 验证，不能依赖 npm 上存在 1.2.2。
 
-在 0.2.2-rc.1 / 0.2.3-alpha.3 / 0.3.0-rc.1 分别执行以下检查：
+在 0.2.2-rc.1 / 0.2.3-alpha.3 / 0.3.0-rc.1 / 0.3.0-rc.4 分别执行以下检查：
 
 1. 只装 Tavern，确认缺失 Assembler 的提示可操作，且没有私有 Assembler 被创建。再检查 Assembler 已安装但未启用，以及实际服务低于必需版本的情况。
 2. 依次和同时启用两个 bundle。确认最终只有一个 Assembler 运行实例、一组装配 API 与一个独立配置入口。第三个消费者、Tavern 和独立 Assembler 应读取同一服务与策略库。

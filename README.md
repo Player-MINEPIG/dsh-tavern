@@ -2,6 +2,8 @@
 
 当前源码 使用独立共享的 [dsh-prompt-assembler](https://github.com/Player-MINEPIG/dsh-prompt-assembler) 1.2.2。先安装并启用 Assembler，再安装 Tavern。Tavern 不携带或自动启动另一份 Assembler，见[接入说明](docs/ASSEMBLER_INTEGRATION.md)。新版仅支持标准版，进阶扩展冻结于 DSH 0.2.0-rc.2。
 
+支持 DSH 0.3.0 的数字编号 RC，包括搭配 Cordis 4.2.1 的 RC4。0.3.0 正式版需另行验证。
+
 [dsh-memory-manager v1.0.0](https://github.com/Player-MINEPIG/dsh-memory-manager/releases/tag/v1.0.0) 是可选的查看与管理扩展。Tavern 不依赖它；未安装或卸载后，世界书和 MVU 使用来源默认行为，原会话与资源保留。
 
 [当前源码：请求装配](docs/REQUEST_ASSEMBLY.md) · [MVU](docs/MVU.md) · [提示词模板](docs/PROMPT_TEMPLATE.md) · [完整接口索引](docs/API_SURFACES.md)。
@@ -16,7 +18,7 @@
 
 > 使用当前源码时，运行 `npm ci --legacy-peer-deps` 和 `npm run pack:release`。从 `.local/packages/` 先安装并启用 Assembler **1.2.2**，再安装并启用 Tavern，重启 Host。DSH 0.3.0-rc.1 要求 Node `^24.22.3 || >=26.13.1`。下方已发布的 1.2.0 和 3.2.0 下载示例仅适用于 DSH 0.2.2 系列。
 
-> 当前 Tavern 源码适配 DSH **0.2.2-rc.1 / 0.2.3-alpha.3 / 0.3.0-rc.1**，提供独立 assembler 接入、受限 MVU、只读提示词模板与 RP 渲染。[变更记录](CHANGELOG.md) · [MIT License](LICENSE)。
+> 当前 Tavern 源码适配 DSH **0.2.2-rc.1 / 0.2.3-alpha.3 / 0.3.0-rc.N**，提供独立 assembler 接入、受限 MVU、只读提示词模板与 RP 渲染。[变更记录](CHANGELOG.md) · [MIT License](LICENSE)。
 >
 > 从 3.1.5 升级时，备份数据并停止目标 Host，先更新独立 Assembler 至 1.2.0，再更新 Tavern 至 3.2.0。更早仍内嵌 Assembler 的版本须先卸载旧 Tavern 软件包并保留数据，再安装两个独立组件，避免 pnpm 残留旧副本。默认 Assembler 数据目录保持不变；自定义存储与原先转发的安全配置按[升级步骤](docs/INSTALLATION.md#upgrade-to-3-2-0)处理。
 >
@@ -26,7 +28,7 @@
 
 本项目只维护嵌入 DSH Web 与桌面端的前端，不额外开发独立 Web UI。导航、输入框与会话生命周期继续由 DSH 拥有，Tavern 通过公开扩展点提供 RP 展示；第三方仍可组合 HTTP API 开发客户端。这项决策调整产品范围，不引入数据迁移。
 
-源码兼容范围为 `>=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3 || 0.3.0-rc.1`。使用标准 Assembler 1.2.2 分别验证 DSH 0.2.2-rc.1、0.2.3-alpha.3 和 0.3.0-rc.1，对应 Cordis 4.1.0、4.2.0-alpha.2 和 4.2.0。
+源码兼容范围为 `>=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3 || >=0.3.0-rc.0 <0.3.0-rc.-`。使用标准 Assembler 1.2.2 分别验证 DSH 0.2.2-rc.1、0.2.3-alpha.3 和 0.3.0-rc.1，对应 Cordis 4.1.0、4.2.0-alpha.2 和 4.2.0。
 
 ## 设计理念
 

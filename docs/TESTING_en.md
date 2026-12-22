@@ -4,7 +4,7 @@
 
 This guide explains how to verify the current implementation; it does not record acceptance results for a particular release. Select checks by change scope, then add integration evidence for the affected DSH interfaces.
 
-Run admission and standard Host checks against 0.2.2-rc.1 / 0.2.3-alpha.3 / 0.3.0-rc.1 dependency roots. Future RC and final-release values in range tests exercise policy, not those runtimes. Web acceptance also covers opening and unpinning RP / Trace entries folded into More in narrow windows, session switching, returning to blank drafts and restoration after removal.
+Run admission and standard Host checks against 0.2.2-rc.1 / 0.2.3-alpha.3 / 0.3.0-rc.1 / 0.3.0-rc.4 dependency roots. Future RC and final-release values in range tests exercise policy, not those runtimes. Web acceptance also covers opening and unpinning RP / Trace entries folded into More in narrow windows, session switching, returning to blank drafts and restoration after removal.
 
 ## Native personality cards
 
@@ -13,7 +13,7 @@ Run `node --test test/personality-*.test.mjs`. Set `DSH_TAVERN_PROMPT_COMPAT_ROO
 <a id="backend-compatibility"></a>
 ## 3.2.0 compatibility
 
-The source supports `>=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3 || 0.3.0-rc.1`. Test Standard Assembler 1.2.2 with DSH 0.2.2-rc.1, 0.2.3-alpha.3 and 0.3.0-rc.1 paired with Cordis 4.1.0, 4.2.0-alpha.2 and 4.2.0 respectively.
+The source supports `>=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3 || >=0.3.0-rc.0 <0.3.0-rc.-`. Test Standard Assembler 1.2.2 with DSH 0.2.2-rc.1, 0.2.3-alpha.3 and 0.3.0-rc.1 paired with Cordis 4.1.0, 4.2.0-alpha.2 and 4.2.0 respectively.
 
 For authenticated Web Hosts, open the signed-in browser and check the v2 chrome and workspace responses there. Switch between native and Tavern modes and verify both rendering-cache reads succeed.
 
@@ -99,7 +99,7 @@ Run `node --test test/tavern-bundle.test.mjs` and `npm test` to verify that Tave
 
 Use a temporary profile outside the development checkout, retaining DSH's `nodeLinker: hoisted` and `autoInstallPeers: false`. Produce two separate tarballs with `npm run pack:release -- --assembler node_modules/dsh-prompt-assembler`. Install and enable Assembler 1.2.2 before Tavern 3.2.0. Check that Tavern declares no `bundleDependencies`, regular Assembler subdependency or nested Assembler files. Verify the development release tarball and lockfile through clean `npm ci --legacy-peer-deps`; do not rely on npm version 1.2.2 being available.
 
-Run these checks against 0.2.2-rc.1 / 0.2.3-alpha.3 / 0.3.0-rc.1:
+Run these checks against 0.2.2-rc.1 / 0.2.3-alpha.3 / 0.3.0-rc.1 / 0.3.0-rc.4:
 
 1. Install Tavern alone. Confirm an actionable missing-Assembler diagnostic and no private instance. Also test Assembler installed but disabled, and a running service below the required version.
 2. Enable both bundles in either order and in one startup. Confirm one final Assembler runtime, one assembly API registration and one independent configuration entry. A third consumer, Tavern and independent Assembler must use the same service and strategy store.
