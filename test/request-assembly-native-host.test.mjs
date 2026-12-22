@@ -1,3 +1,5 @@
+import { replaySession } from 'dsh-prompt-assembler/session-reader'
+import { agentLoopPlugins } from './agent-loop-plugins.mjs'
 import { NATIVE_LORE_LAST, NATIVE_PHI_LAST } from './fixtures/assembly-references.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
@@ -15,15 +17,16 @@ import { createNativeRequestReader } from '../packages/tavern-trace/src/native-r
 import { createAssemblyBodyReader } from '../packages/tavern-trace/src/body-references.js'
 const root = process.env.DSH_ASSEMBLER_STOCK_ROOT
 const managerRoot = process.env.DSH_ASSEMBLER_MANAGER_ROOT
-for (const inHistory of [false, true]) test(`stock rc.2 standard Tavern + optional Manager + durable Trace (${inHistory ? 'in-history' : 'head'})`, { skip: !root || !managerRoot, timeout: 30000 }, async () => {
+for (const inHistory of [false, true]) test(`stock DSH standard Tavern + optional Manager + durable Trace (${inHistory ? 'in-history' : 'head'})`, { skip: !root || !managerRoot, timeout: 30000 }, async () => {
   const require = createRequire(join(resolve(root), 'package.json')), load = name => import(pathToFileURL(require.resolve(`@deepseek-ai/${name}`)))
   const { Context } = await load('cordis'), { SystemPrompt } = await load('dsh-system-prompt'), llm = await load('dsh-llm'), sessions = await load('dsh-session')
+  const legacyHost = require('@deepseek-ai/dsh-agent-loop/package.json').version === '0.2.2-rc.1'
   const ctx = new Context(), directory = mkdtempSync(join(tmpdir(), 'standard-tavern-')), requests = [], errors = []
   let store, tools = false
   try {
     for (const id of ['sessionController', 'workspaceController', 'directoryPickerController']) ctx.provide(id, {})
     await ctx.plugin(SystemPrompt, { includeHarnessIdentity: false, personaPrefix: 'OFFICIAL' })
-    for (const name of ['session', 'agent', 'session-projection', 'llm', 'tools', 'tool-executor-native', 'agent-loop']) await ctx.plugin(((await load(`dsh-${name}`)).default ?? await load(`dsh-${name}`)), name === 'agent-loop' ? { agents: [] } : {})
+    for (const name of agentLoopPlugins(require)) await ctx.plugin(((await load(`dsh-${name}`)).default ?? await load(`dsh-${name}`)), {})
     ctx.on('agent/error', e => errors.push(e.error))
     ctx.tools.register({ name: 'probe', description: 'Offline probe', parameters: { type: 'object', properties: {} }, output: { schema: { type: 'string' }, render: (_, value) => [{ type: 'text', text: value }] }, execute: async () => 'TOOL RESULT' })
     class Provider extends llm.LlmAdapter {
@@ -63,11 +66,11 @@ for (const inHistory of [false, true]) test(`stock rc.2 standard Tavern + option
     for (const messages of requests.slice(-2)) assert.equal(textOf(messages.at(-1)), 'PHI')
     assert.equal(agent.session.snapshotEvents().filter(e => e.type === 'request/assembly').length, 0)
     assert.equal(manager.traces.filter(t => t.phase === 'applied').length, 5)
-    const restored = sessions.Session.fromRestore(agent.id, structuredClone(agent.session.snapshotEvents()), agent.session.header, sessions.SessionLogOffset(0), 'detached')
+    const restored = replaySession(ctx.sessions, ctx.get('sessionData'), { meta: agent.session.header, events: structuredClone(agent.session.snapshotEvents()) })
     const reader = createAssemblyBodyReader({ inspect: async () => ({ meta: restored.header, events: restored.snapshotEvents() }) })
     const records = store.assemblyStore.list(agent.id)
     assert.equal(records.length, 5)
-    const nativeReader = createNativeRequestReader({ assemblies: store.assemblyStore,
+    const nativeReader = createNativeRequestReader({ sessionData: () => ctx.get('sessionData'), assemblies: store.assemblyStore,
       resolveSourceName: source => source.module === 'preset' ? store.get(source.resourceId).prompts.find(p => p.identifier === source.field)?.name : null,
       sessionController: { inspect: async () => ({ meta: agent.session.header, events: agent.session.snapshotEvents() }) }, sessions: () => ctx.sessions })
     store.update(resource.id, { prompts: [{ identifier: 'main', name: 'Main Renamed', enabled: true, role: 'system', content: 'NEW MAIN' }] })
@@ -91,10 +94,10 @@ for (const inHistory of [false, true]) test(`stock rc.2 standard Tavern + option
     const renamed = legacyRead.nativeProvenance.nodes.find(n => n.source.field === 'main')
     assert.equal(renamed.name, 'Main Renamed'); assert.equal(renamed.sourceStatus, 'current-name')
     assert.equal(renamed.text, 'MAIN'); assert.deepEqual(legacyRead.nativeRequest.messages, requests[0])
-    const coldReader = createNativeRequestReader({ assemblies: store.assemblyStore,
+    const coldReader = createNativeRequestReader({ sessionData: () => ctx.get('sessionData'), assemblies: store.assemblyStore,
       sessionController: { inspect: async () => ({ meta: restored.header, events: restored.snapshotEvents() }) },
       sessions: () => ({ get: () => undefined, messageProjections: ctx.sessions.messageProjections,
-        prepare: (id, options) => sessions.Session.fromRestore(id, options.seed, options.meta, 0, 'detached', ctx.sessions.messageProjections) }) })
+        prepare: (id, options) => sessions.Session.fromRestore(id, options.seed, options.meta, options.inheritedEventCount, 'detached', ctx.sessions.messageProjections) }) })
     assert.deepEqual((await coldReader.readActual(agent.id)).request.messages, requests.at(-1))
     assert.equal(agent.session.seq, beforeSeq); assert.deepEqual(agent.session.snapshotEvents(), beforeEvents)
     for (const summary of records) {
@@ -156,7 +159,9 @@ for (const inHistory of [false, true]) test(`stock rc.2 standard Tavern + option
       // Native context cleanup is a separate recorded message after these contributions.
       const request = requests.at(-1)
       assert.equal(request.at(-1).source?.kind, 'runtime-context')
-      assert.equal(textOf(request.at(-1)), 'Current runtime context: none. Earlier runtime-context snapshots no longer apply.')
+      const cleared = 'Current runtime context: none. Earlier runtime-context snapshots no longer apply.'
+      assert.equal(textOf(request.at(-1)), legacyHost
+        ? cleared : `<system-reminder>\n${cleared}\n</system-reminder>`)
       assert.deepEqual(request.filter(message => message.source?.kind !== 'runtime-context').slice(-9).map(textOf),
         ['D0','BETWEEN','EB','EA','NB','NOTE','NA',input,'CLOSE'])
     }
@@ -165,6 +170,7 @@ for (const inHistory of [false, true]) test(`stock rc.2 standard Tavern + option
     assert.ok(!requests.at(-1).some(m => textOf(m).includes('REMEMBER')), 'enabled cleanup excludes consumed context from the request')
     assert.ok(agent.session.snapshotEvents().some(e => e.type === 'user/message' && textOf(e.data).includes('REMEMBER')), 'original context remains in the audit log')
     await assemblyHandle.dispose(); await turn('WITHOUT ASSEMBLER')
-    assert.equal(textOf(requests.at(-1).filter(m => m.role === 'system').at(-1)), 'OFFICIAL')
+    assert.equal(textOf(requests.at(-1).filter(m => m.role === 'system').at(-1)), legacyHost
+      ? 'OFFICIAL' : 'From this point onward, the following system-prompt sections replace all earlier system-prompt sections.\nOFFICIAL')
   } finally { await ctx.fiber.dispose(); rmSync(directory, { recursive: true, force: true }) }
 })

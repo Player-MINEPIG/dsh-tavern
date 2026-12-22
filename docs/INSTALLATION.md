@@ -2,11 +2,15 @@
 
 [English](INSTALLATION_en.md)
 
-Tavern 3.2.0 需要独立安装并启用 Assembler 1.2.0。两个组件分别交付，Tavern 不内嵌 Assembler，不自动下载或启动它。必需 peer 范围为 `~1.2.0`。服务分工与可选 Memory Manager 见[接入说明](ASSEMBLER_INTEGRATION.md)。
+支持 DSH 0.3.0 的数字编号 RC，包括搭配 Cordis 4.2.1 的 RC4。0.3.0 正式版需另行验证。
 
-装配规则的 CRUD、应用、预览、实际请求引用与旧进阶配置读取见[请求装配器](REQUEST_ASSEMBLY.md)。当前支持 DSH **0.2.2-rc.1**，要求 Node `>=24.9.0`。Tavern 前端嵌入 DSH Web 与桌面端，不提供额外独立 Web UI。
+使用当前源码时，运行 `npm ci --legacy-peer-deps` 和 `npm run pack:release`。从 `.local/packages/` 先安装并启用 Assembler **1.2.2**，再安装并启用 Tavern，重启 Host。DSH 0.3.0-rc.1 要求 Node `^24.22.3 || >=26.13.1`。下方已发布的 1.2.0 和 3.2.0 下载示例仅适用于 DSH 0.2.2 系列。
 
-Host 与 DSH crypto peer 范围均为 `>=0.2.2-rc.1 <0.2.3-0`。范围内后续版本按策略准入，不代表逐版运行验收。旧完整说明保留在对应 Git tag。
+当前源码 需要独立安装并启用 Assembler 1.2.2。两个组件分别交付，Tavern 不内嵌 Assembler，不自动下载或启动它。必需 peer 范围为 `~1.2.2`。服务分工与可选 Memory Manager 见[接入说明](ASSEMBLER_INTEGRATION.md)。
+
+装配规则的 CRUD、应用、预览、实际请求引用与旧进阶配置读取见[请求装配器](REQUEST_ASSEMBLY.md)。当前支持 DSH **0.2.2-rc.1 / 0.2.3-alpha.3 / 0.3.0-rc.N**。Tavern 前端嵌入 DSH Web 与桌面端，不提供额外独立 Web UI。
+
+Host 与 DSH crypto peer 范围均为 `>=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3 || >=0.3.0-rc.0 <0.3.0-rc.-`。范围内后续版本按策略准入，不代表逐版运行验收。旧完整说明保留在对应 Git tag。
 
 ## 安装两个独立组件
 
@@ -75,7 +79,7 @@ Tavern 通过 `peerDependencies` 声明共享 Assembler。DSH profile 使用 `no
 
 ### DSH 提供官方运行依赖
 
-`@deepseek-ai/dsh-util-crypto` 与 `@deepseek-ai/cordis` 是 DSH 提供的必需 peers，避免安装第二份。前者范围为 `>=0.2.2-rc.1 <0.2.3-0`，后者为 `4.1.0`。浏览器合同由 `dsh.client.inject` 声明并由 DSH 提供。
+`@deepseek-ai/dsh-util-crypto` 与 `@deepseek-ai/cordis` 是 DSH 提供的必需 peers，避免安装第二份。前者范围为 `>=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3 || >=0.3.0-rc.0 <0.3.0-rc.-`，后者为 `4.1.0 || 4.2.0-alpha.2 || 4.2.0 || 4.2.1`。浏览器合同由 `dsh.client.inject` 声明并由 DSH 提供。
 
 静态 `pnpm peers check` 不识别 DSH 的运行时解析机制，可能报告这些官方 peers 缺失。Assembler 则是用户必须独立安装的第三方组件，不能把它的缺失也当成可忽略警告。应核实 Host 实际解析的组件版本并检查启动结果。不要依赖 profile 顶层是否存在同名目录，也不要把普通 Node 进程的包查找结果作为唯一依据。
 
@@ -85,7 +89,7 @@ Tavern 通过 `peerDependencies` 声明共享 Assembler。DSH profile 使用 `no
 <a id="source-installation"></a>
 ### 从源码安装和打包
 
-使用目标 DSH 初始化的独立测试 profile。先在该 profile 安装并启用独立 Assembler。Tavern 开发依赖由 lockfile 固定到经过审查的 GitHub Release 安装包和完整性，不依赖 Assembler 1.2.0 已发布到 npm。
+使用目标 DSH 初始化的独立测试 profile。先在该 profile 安装并启用独立 Assembler。Tavern 开发依赖由 lockfile 固定到经过审查的 GitHub 提交归档和完整性，不依赖 Assembler 1.2.2 已发布到 npm。
 
 ```sh
 git clone --branch v3.2.0 https://github.com/Player-MINEPIG/dsh-tavern.git

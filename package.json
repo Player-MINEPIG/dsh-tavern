@@ -92,6 +92,7 @@
       "platform": "web",
       "inject": [
         "@deepseek-ai/dsh-api-session-controller",
+        "@deepseek-ai/dsh-api-settings-controller",
         "@deepseek-ai/dsh-api-workspace-controller",
         "@deepseek-ai/dsh-client-ui-renderer",
         "@deepseek-ai/dsh-client-ui-session",
@@ -116,21 +117,26 @@
   },
   "engines": {
     "node": ">=24.9.0",
-    "dsh": ">=0.2.2-rc.1 <0.2.3-0"
+    "dsh": ">=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3 || >=0.3.0-rc.0 <0.3.0-rc.-"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "4.1.0",
-    "@deepseek-ai/dsh-llm": "0.2.2-rc.1",
-    "@deepseek-ai/dsh-util-crypto": "0.2.2-rc.1",
-    "dsh-prompt-assembler": "https://github.com/Player-MINEPIG/dsh-prompt-assembler/releases/download/v1.2.0/dsh-prompt-assembler-1.2.0.tgz",
+    "@deepseek-ai/cordis": "4.2.0",
+    "@deepseek-ai/dsh-error": "0.3.0-rc.1",
+    "@deepseek-ai/dsh-llm": "0.3.0-rc.1",
+    "@deepseek-ai/dsh-scope": "0.3.0-rc.1",
+    "@deepseek-ai/dsh-session": "0.3.0-rc.1",
+    "@deepseek-ai/dsh-session-data": "0.3.0-rc.1",
+    "@deepseek-ai/dsh-session-store": "0.3.0-rc.1",
+    "@deepseek-ai/dsh-util-crypto": "0.3.0-rc.1",
+    "dsh-prompt-assembler": "https://github.com/Player-MINEPIG/dsh-prompt-assembler/archive/44ca900e8bf08fee0443e2831164a613f406a392.tar.gz",
     "esbuild": "^0.28.2",
     "react": "18.3.1",
     "react-dom": "18.3.1"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "4.1.0",
-    "@deepseek-ai/dsh-util-crypto": ">=0.2.2-rc.1 <0.2.3-0",
-    "dsh-prompt-assembler": "~1.2.0"
+    "@deepseek-ai/cordis": "4.1.0 || 4.2.0-alpha.2 || 4.2.0 || 4.2.1",
+    "@deepseek-ai/dsh-util-crypto": ">=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3 || >=0.3.0-rc.0 <0.3.0-rc.-",
+    "dsh-prompt-assembler": "~1.2.2"
   },
   "license": "MIT",
   "repository": {
@@ -146,10 +152,10 @@
     "@jitl/quickjs-singlefile-browser-release-sync": "0.31.0",
     "acorn": "8.15.0",
     "acorn-jsx": "5.3.2",
-    "dompurify": "3.4.17",
+    "dompurify": "3.5.2",
     "json5": "2.2.3",
     "katex": "0.18.2",
-    "linkedom": "0.18.12",
+    "linkedom": "0.18.13",
     "marked": "18.0.10",
     "quickjs-emscripten-core": "0.31.0",
     "yaml": "2.9.1"

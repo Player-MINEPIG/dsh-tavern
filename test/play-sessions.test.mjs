@@ -499,12 +499,18 @@ test('live play session APIs expose chrome and workspace authority from a runnin
 }, async () => {
   assert.ok(process.env.DSH_TAVERN_PLAY_LIVE_URL, 'DSH_TAVERN_PLAY_LIVE_URL is required for live play tests')
   const baseUrl = new URL(process.env.DSH_TAVERN_PLAY_LIVE_URL)
+  // A tokenized Web launch URL exchanges the token for a same-origin cookie.
+  // Never forward the launch query or the session cookie across a redirect.
+  const headers = { accept: 'application/json', origin: baseUrl.origin }
+  if (baseUrl.searchParams.has('token')) {
+    const login = await fetch(baseUrl, { redirect: 'manual' })
+    assert.equal(login.status, 303, 'Host did not accept the Web launch URL')
+    headers.cookie = login.headers.getSetCookie().map(value => value.split(';', 1)[0]).join('; ')
+    assert.ok(headers.cookie, 'Host did not issue a Web session cookie')
+  }
   const readJson = async path => {
     const response = await fetch(new URL(path, baseUrl), {
-      headers: {
-        accept: 'application/json',
-        origin: baseUrl.origin,
-      },
+      headers, redirect: 'error',
     })
     const text = await response.text()
     assert.equal(response.status, 200, `${path} returned ${response.status}: ${text}`)

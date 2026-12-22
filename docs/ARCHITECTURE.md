@@ -6,7 +6,7 @@
 
 DSH 破坏性更新评估：[原生依赖架构图与分级矩阵](assets/dsh-dependencies/README.md)（含交互 HTML、仓库相对源码链接和升级检查入口）。
 
-当前合同面向本仓库源码（版本见 [package.json](../package.json)）与 DSH `0.2.2-rc.1`；安装标识为
+当前合同面向本仓库源码（版本见 [package.json](../package.json)）与 DSH `0.2.2-rc.1` / `0.2.3-alpha.3` / `0.3.0-rc.1`；安装标识为
 `pmp-dsh-tavern`。HTTP 挂载 `/pmp-dsh-tavern/api`，资源走 `/v1`，扮演表面合同走
 `/v2`，装配审计走 `/v3`。本文记录当前架构决策与发布审查门槛。
 
@@ -18,7 +18,7 @@ DSH 破坏性更新评估：[原生依赖架构图与分级矩阵](assets/dsh-de
 
 ## 目标 Host 与持久数据边界
 
-3.2.0 的 Host 与 DSH crypto 兼容范围为 `>=0.2.2-rc.1 <0.2.3-0`，Cordis 为 4.1.0；目标运行环境为 0.2.2-rc.1，不支持范围外的 Host；运行时验收要求见[验证清单](TESTING.md)。串行 `agent/created` listener 在首次使用前初始化选择、公开 pending-input 投影与 RP；初始化失败向外传播。
+源码兼容范围为 `>=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3 || 0.3.0-rc.1`。使用标准 Assembler 1.2.2 分别验证 DSH 0.2.2-rc.1、0.2.3-alpha.3 和 0.3.0-rc.1，对应 Cordis 4.1.0、4.2.0-alpha.2 和 4.2.0。 运行时验收要求见[验证清单](TESTING.md)。串行 `agent/created` listener 在首次使用前初始化选择、公开 pending-input 投影与 RP；初始化失败向外传播。
 
 DSH V4 拥有 system/user/assistant/tool 历史与 producer source，包括 `runtime-context` snapshot 和原生 tool-role result。准备顺序为装配 → pre-step → request/config 准备 → 接纳消息写入 → request header 与冻结消息 → stream。Trace 捕获官方正文/错误引用及生效参数，不建立第二份历史。[单向坐标升级](DSH_0.1.7_MIGRATION.md) 使用已验证的官方迁移阶段，保留全部升级前插件备份，不改写 DSH 日志。V3 之前的 header-body Trace 引用明确拒绝转换，不提供回滚工具。
 
@@ -46,7 +46,7 @@ Tavern 用 catalog 条目的 `ext.pmpDshTavern.archivedAt` 表示归档，通过
 
 ## 决策结论
 
-Tavern 是包含内部资源层的独立 DSH 插件，单向依赖另行启用的 `dsh-prompt-assembler` Host bundle。必需 peer 为 `~1.2.0`；共享 `dshPromptAssembler.version` 标识实际运行的服务版本。Host 入口不启动 Assembler，Tavern 前端也不启动独立 Assembler 客户端；内嵌策略面板复用 SDK 并访问共享 API。Memory Manager 为可选扩展。assembler 中的 adapter 读取来源公开服务，不读取来源私有文件。
+Tavern 是包含内部资源层的独立 DSH 插件，单向依赖另行启用的 `dsh-prompt-assembler` Host bundle。必需 peer 为 `~1.2.2`；共享 `dshPromptAssembler.version` 标识实际运行的服务版本。Host 入口不启动 Assembler，Tavern 前端也不启动独立 Assembler 客户端；内嵌策略面板复用 SDK 并访问共享 API。Memory Manager 为可选扩展。assembler 中的 adapter 读取来源公开服务，不读取来源私有文件。
 
 ```text
 SillyTavern JSON

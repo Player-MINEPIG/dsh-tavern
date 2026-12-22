@@ -2,11 +2,15 @@
 
 [中文](INSTALLATION.md)
 
-Tavern 3.2.0 requires independently installed and enabled Assembler 1.2.0. The two components ship separately. Tavern neither carries a private Assembler package nor downloads or starts one. Its required peer range is `~1.2.0`. See [integration](ASSEMBLER_INTEGRATION_en.md) for service ownership and optional Memory Manager.
+Numeric DSH 0.3.0 RCs are admitted, including RC4 with Cordis 4.2.1. The final 0.3.0 release needs separate verification.
 
-[Request assembly](REQUEST_ASSEMBLY_en.md) covers layout CRUD, application, preview, recorded request references and legacy advanced configuration reads. Current targets are DSH **0.2.2-rc.1**, requiring Node `>=24.9.0`. Tavern embeds its frontend in DSH Web and Desktop, without an additional standalone Web UI.
+Build this checkout with `npm ci --legacy-peer-deps` and `npm run pack:release`. Install and enable Assembler **1.2.2** then Tavern from `.local/packages/` and restart the Host. DSH 0.3.0-rc.1 requires Node `^24.22.3 || >=26.13.1`. The published 1.2.0 and 3.2.0 download examples below apply only to DSH 0.2.2.
 
-Host and DSH crypto peer ranges are `>=0.2.2-rc.1 <0.2.3-0`. Later versions in that range are admitted by policy, not a claim of individual runtime acceptance. Older full documentation remains at its Git tag.
+This checkout requires independently installed and enabled Assembler 1.2.2. The two components ship separately. Tavern neither carries a private Assembler package nor downloads or starts one. Its required peer range is `~1.2.2`. See [integration](ASSEMBLER_INTEGRATION_en.md) for service ownership and optional Memory Manager.
+
+[Request assembly](REQUEST_ASSEMBLY_en.md) covers layout CRUD, application, preview, recorded request references and legacy advanced configuration reads. Current targets are DSH **0.2.2-rc.1 / 0.2.3-alpha.3 / 0.3.0-rc.N**. Tavern embeds its frontend in DSH Web and Desktop, without an additional standalone Web UI.
+
+Host and DSH crypto peer ranges are `>=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3 || >=0.3.0-rc.0 <0.3.0-rc.-`. Later versions in that range are admitted by policy, not a claim of individual runtime acceptance. Older full documentation remains at its Git tag.
 
 ## Install both independent components
 
@@ -75,7 +79,7 @@ Tavern declares shared Assembler through `peerDependencies`. DSH profiles use `n
 
 ### DSH provides the official runtime peers
 
-Required peers `@deepseek-ai/dsh-util-crypto` and `@deepseek-ai/cordis` come from DSH instead of installing another copy. Their ranges are `>=0.2.2-rc.1 <0.2.3-0` and `4.1.0`, respectively. Browser contracts are declared through `dsh.client.inject` and supplied by DSH.
+Required peers `@deepseek-ai/dsh-util-crypto` and `@deepseek-ai/cordis` come from DSH instead of installing another copy. Their ranges are `>=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3 || >=0.3.0-rc.0 <0.3.0-rc.-` and `4.1.0 || 4.2.0-alpha.2 || 4.2.0 || 4.2.1`, respectively. Browser contracts are declared through `dsh.client.inject` and supplied by DSH.
 
 Static `pnpm peers check` does not recognize DSH runtime resolution and can report these official peers missing. Assembler is a separate third-party component that the user must install. Do not treat its absence as the same ignorable warning. Verify actual Host resolution and startup. A directory at profile top level or package lookup by ordinary Node alone is insufficient evidence.
 
@@ -85,7 +89,7 @@ If restart still produces `ERR_MODULE_NOT_FOUND`, check the target DSH version, 
 <a id="source-installation"></a>
 ### Install and package source
 
-Use an isolated test profile initialized by the target DSH. Install and enable independent Assembler there first. Tavern's development lockfile pins a reviewed GitHub Release package and integrity. It does not require Assembler 1.2.0 to be published to npm.
+Use an isolated test profile initialized by the target DSH. Install and enable independent Assembler there first. Tavern's development lockfile pins a reviewed GitHub commit archive and integrity. It does not require Assembler 1.2.2 to be published to npm.
 
 ```sh
 git clone --branch v3.2.0 https://github.com/Player-MINEPIG/dsh-tavern.git

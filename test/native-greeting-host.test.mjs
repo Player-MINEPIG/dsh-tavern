@@ -1,3 +1,5 @@
+import { replaySession } from 'dsh-prompt-assembler/session-reader'
+import { agentLoopPlugins } from './agent-loop-plugins.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
@@ -21,7 +23,7 @@ for (const inHistory of [false, true]) test(`native first-turn greeting reaches 
     ctx.provide('sessionController', { inspect: async id => ({ events: ctx.sessions.get(id).snapshotEvents(), meta: ctx.sessions.get(id).header }) })
     for (const name of ['workspaceController', 'directoryPickerController']) ctx.provide(name, {})
     await ctx.plugin(SystemPrompt, { includeHarnessIdentity: false, personaPrefix: 'OFFICIAL' })
-    for (const name of ['session', 'agent', 'session-projection', 'llm', 'tools', 'tool-executor-native', 'agent-loop']) await ctx.plugin(((await load(`dsh-${name}`)).default ?? await load(`dsh-${name}`)), name === 'agent-loop' ? { agents: [] } : {})
+    for (const name of agentLoopPlugins(require)) await ctx.plugin(((await load(`dsh-${name}`)).default ?? await load(`dsh-${name}`)), {})
     ctx.on('agent/error', event => errors.push(event.error))
     class Offline extends llm.LlmAdapter {
       async resolveModel(provider, id) { return { provider, id, name: id, ...inHistory ? { systemPromptUpdate: 'in-history' } : {} } }
@@ -41,7 +43,7 @@ for (const inHistory of [false, true]) test(`native first-turn greeting reaches 
     } })
     const preset = store.create({ name: 'Greeting slots' })
     store.update(preset.id, { prompts: [{ identifier: 'charDescription', marker: true, role: 'user', enabled: true }, { identifier: 'chatHistory', marker: true, role: 'user', enabled: true }] })
-    const reader = createNativeRequestReader({ assemblies: store.assemblyStore, sessionController: ctx.sessionController, sessions: () => ctx.sessions })
+    const reader = createNativeRequestReader({ sessionData: () => ctx.get('sessionData'), assemblies: store.assemblyStore, sessionController: ctx.sessionController, sessions: () => ctx.sessions })
     for (const mode of ['native-slots', 'native-roles']) for (const greetingIndex of [0, 1]) {
       const agent = (await ctx.agents.create({ sessionId: `greeting-${mode}-${greetingIndex}`, agentOptions: { provider: 'offline', model: 'offline' } })).agent
       store.sessionSelections.set(agent.id, { presetId: preset.id, characterCardId: character.id, character: { greetingIndex } })
@@ -61,9 +63,9 @@ for (const inHistory of [false, true]) test(`native first-turn greeting reaches 
       const firstRecord = store.assemblyStore.list(agent.id)[0]
       await turn('Continue')
       assert.equal(face.runtime.nativePlans.get(agent).logical.nodes.some(node => node.source?.field === 'greeting'), false, 'later turns do not reinject opening')
-      const restored = sessions.Session.fromRestore(agent.id, structuredClone(agent.session.snapshotEvents()), agent.session.header, sessions.SessionLogOffset(0), 'detached')
-      const cold = createNativeRequestReader({ assemblies: store.assemblyStore, sessionController: { inspect: async () => ({ meta: restored.header, events: restored.snapshotEvents() }) },
-        sessions: () => ({ get: () => undefined, messageProjections: ctx.sessions.messageProjections, prepare: (id, options) => sessions.Session.fromRestore(id, options.seed, options.meta, 0, 'detached', ctx.sessions.messageProjections) }) })
+      const restored = replaySession(ctx.sessions, ctx.get('sessionData'), { meta: agent.session.header, events: structuredClone(agent.session.snapshotEvents()) })
+      const cold = createNativeRequestReader({ sessionData: () => ctx.get('sessionData'), assemblies: store.assemblyStore, sessionController: { inspect: async () => ({ meta: restored.header, events: restored.snapshotEvents() }) },
+        sessions: () => ({ get: () => undefined, messageProjections: ctx.sessions.messageProjections, prepare: (id, options) => sessions.Session.fromRestore(id, options.seed, options.meta, options.inheritedEventCount, 'detached', ctx.sessions.messageProjections) }) })
       const historical = await cold.readBodies(store.assemblyStore.get(agent.id, firstRecord.id))
       assert.deepEqual(historical.nativeRequest.messages, first, 'cold history still resolves the first request with its greeting')
     }

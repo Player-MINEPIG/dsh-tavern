@@ -2,7 +2,11 @@
 
 [中文](ASSEMBLER_INTEGRATION.md) · [Assembly behavior](REQUEST_ASSEMBLY_en.md) · [Plugin repository](https://github.com/Player-MINEPIG/dsh-prompt-assembler)
 
-Tavern 3.2.0 requires independently installed and enabled Standard Assembler 1.2.0. Its required peer range is `~1.2.0`. Assembler owns strategy storage, source registration, request hooks, the secure API and independent configuration entry. It has no package dependency on Tavern or Memory Manager. Tavern and other plugins consume the same public service without owning private copies.
+Build this checkout with `npm ci --legacy-peer-deps` and `npm run pack:release`. Install and enable Assembler **1.2.2** then Tavern from `.local/packages/` and restart the Host. DSH 0.3.0-rc.1 requires Node `^24.22.3 || >=26.13.1`. The published 1.2.0 and 3.2.0 download examples below apply only to DSH 0.2.2.
+
+On alpha.3 and 0.3.0-rc.1, ordered assembly uses the complete presentation in preset order. When it changes, Assembler appends a whole snapshot of the visible head through the public Session API. DSH rebuilds the named sections and retains earlier events. On unload, native instructions supersede the previous presentation. Native Chat can show pre-step inputs as context rows.
+
+This checkout requires independently installed and enabled Standard Assembler 1.2.2. Its required peer range is `~1.2.2`. Assembler owns strategy storage, source registration, request hooks, the secure API and independent configuration entry. It has no package dependency on Tavern or Memory Manager. Tavern and other plugins consume the same public service without owning private copies.
 
 The Assembler repository owns `adapters/tavern` and `adapters/memory-manager`, which consume providers' public read-only services. Sources retain ownership of their data, parsing and permissions. DSH durable history remains authoritative. Third parties can fork the repository or contribute adapter changes.
 
@@ -73,7 +77,7 @@ That Manager release was validated only on DSH `0.2.0-rc.2`; support for the cur
 
 The production installation graph has independent Assembler and Tavern as two direct profile dependencies. Tavern declares compatibility through `peerDependencies`; it neither uses a GitHub URL as a regular subdependency nor declares `bundleDependencies`. The target pnpm restricts Git/URL subdependencies by default. Installing both directly does not require relaxing that policy.
 
-Development and builds use the Assembler GitHub Release tarball pinned by the lockfile. `npm ci --legacy-peer-deps` verifies its integrity without requiring version 1.2.0 on npm. For independent Assembler development, check out its matching source and run its `npm ci` and `npm run check`. To test local changes together, use `npm install --no-save --package-lock=false --legacy-peer-deps /path/to/assembler` in a temporary checkout, without committing the temporary path.
+Development and builds use the Assembler GitHub commit archive pinned by the lockfile. `npm ci --legacy-peer-deps` verifies its integrity without requiring version 1.2.2 on npm. For independent Assembler development, check out its matching source and run its `npm ci` and `npm run check`. To test local changes together, use `npm install --no-save --package-lock=false --legacy-peer-deps /path/to/assembler` in a temporary checkout, without committing the temporary path.
 
 ```sh
 npm run pack:release -- --assembler node_modules/dsh-prompt-assembler

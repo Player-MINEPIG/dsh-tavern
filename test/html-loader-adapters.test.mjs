@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 import {runInNewContext,createContext,runInContext} from 'node:vm'
-import {build} from 'esbuild'
+import {buildVirtualDOM} from '../scripts/build-card-worker.mjs'
 import {VIRTUAL_DOM_BOOTSTRAP} from '../packages/client/src/play/virtual-dom-runtime.js'
 import {sourceSha256} from '../packages/client/src/play/source-sha256.js'
 import {inspectHtmlLoader,IDENTITY_HTML_LOADER,identityLoaderBootstrap,adaptIdentityHtml} from '../packages/client/src/play/html-loader-adapters.js'
@@ -52,7 +52,7 @@ test('identity snapshot adapter requests a concrete parent action and binds late
 })
 test('identity MVU wrapper retains the original facade through the real virtual window global proxy',async()=>{
  const calls=[],sandbox=createContext({__host:raw=>{const {op,args}=JSON.parse(raw);if(op==='boundScope')return JSON.stringify({value:{mode:'initial',messageId:null}});if(op==='cardStorageScope')return JSON.stringify({value:'fixture'});if(op==='variables'){calls.push({op,args});return JSON.stringify({value:{stat_data:{fixture:true}}})}if(op==='variableWrite'){calls.push({op,args});return JSON.stringify({value:null})}return JSON.stringify({value:null})}})
- const bundled=await build({entryPoints:[new URL('../packages/client/src/play/virtual-dom-entry.js',import.meta.url).pathname],bundle:true,write:false,format:'iife',platform:'browser'})
+ const bundled=await buildVirtualDOM()
  runInContext(bundled.outputFiles[0].text,sandbox);runInContext(VIRTUAL_DOM_BOOTSTRAP,sandbox);runInContext(identityLoaderBootstrap(IDENTITY_HTML_LOADER),sandbox)
  assert.equal(runInContext('Mvu===window.Mvu',sandbox),true)
  assert.deepEqual(JSON.parse(runInContext("JSON.stringify(Mvu.getMvuData({type:'message',message_id:'latest'}))",sandbox)),{stat_data:{fixture:true}})

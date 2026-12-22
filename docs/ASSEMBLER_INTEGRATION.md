@@ -2,7 +2,11 @@
 
 [English](ASSEMBLER_INTEGRATION_en.md) · [装配行为](REQUEST_ASSEMBLY.md) · [独立插件仓库](https://github.com/Player-MINEPIG/dsh-prompt-assembler)
 
-Tavern 3.2.0 需要独立安装并启用标准 Assembler 1.2.0。必需 peer 范围为 `~1.2.0`。Assembler 拥有策略存储、来源注册、请求钩子、安全 API 和独立配置入口，不依赖 Tavern 或 Memory Manager。Tavern 及其他插件消费同一个公共服务，不各自托管副本。
+使用当前源码时，运行 `npm ci --legacy-peer-deps` 和 `npm run pack:release`。从 `.local/packages/` 先安装并启用 Assembler **1.2.2**，再安装并启用 Tavern，重启 Host。DSH 0.3.0-rc.1 要求 Node `^24.22.3 || >=26.13.1`。下方已发布的 1.2.0 和 3.2.0 下载示例仅适用于 DSH 0.2.2 系列。
+
+alpha.3 和 0.3.0-rc.1 按预设顺序提交完整系统提示。内容或顺序变化时，Assembler 通过公开 Session 接口追加当前消息头的整体快照，DSH 随后重建具名段落并保留旧事件。卸载后原生指令取代先前的装配结果。原生聊天可将 pre-step 注入显示为上下文行。
+
+当前源码 需要独立安装并启用标准 Assembler 1.2.2。必需 peer 范围为 `~1.2.2`。Assembler 拥有策略存储、来源注册、请求钩子、安全 API 和独立配置入口，不依赖 Tavern 或 Memory Manager。Tavern 及其他插件消费同一个公共服务，不各自托管副本。
 
 `adapters/tavern` 与 `adapters/memory-manager` 位于 Assembler 仓库，消费来源公开的只读服务。来源继续拥有数据、解析语法和权限，DSH durable history 是历史的权威记录。第三方可 fork 或向该仓库提交适配改动。
 
@@ -73,7 +77,7 @@ dsh plugin --profile web add github:Player-MINEPIG/dsh-memory-manager#v1.0.0
 
 生产安装图为独立 Assembler 与 Tavern 两个 profile 直接依赖。Tavern 的 `peerDependencies` 声明兼容要求，不把 GitHub URL 放入普通子依赖，也不声明 `bundleDependencies`。目标 pnpm 默认限制 Git/URL 子依赖；两个独立直接安装不依赖放宽该限制。
 
-开发与构建使用 lockfile 固定的 Assembler GitHub Release 安装包。`npm ci --legacy-peer-deps` 按锁定的完整性校验值安装，不依赖 npm 上存在 1.2.0。单独开发 Assembler 时检出其对应源码，并运行该项目的 `npm ci` 与 `npm run check`。本地联调可在临时 checkout 通过 `npm install --no-save --package-lock=false --legacy-peer-deps /path/to/assembler` 使用本地版本，不提交临时路径。
+开发与构建使用 lockfile 固定的 Assembler GitHub 提交归档。`npm ci --legacy-peer-deps` 按锁定的完整性校验值安装，不依赖 npm 上存在 1.2.2。单独开发 Assembler 时检出其对应源码，并运行该项目的 `npm ci` 与 `npm run check`。本地联调可在临时 checkout 通过 `npm install --no-save --package-lock=false --legacy-peer-deps /path/to/assembler` 使用本地版本，不提交临时路径。
 
 ```sh
 npm run pack:release -- --assembler node_modules/dsh-prompt-assembler
