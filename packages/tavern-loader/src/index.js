@@ -1,4 +1,4 @@
-import { createSessionReader } from 'dsh-prompt-assembler/session-reader'
+import { createSessionReader, replaySession } from 'dsh-prompt-assembler/session-reader'
 import { requireSharedAssembler } from './assembler-compatibility.js'
 import {createRenderingCache} from '../../rendering-cache/store.js'
 import {createRenderingCacheHandler,isRenderingCachePath} from '../../rendering-cache/http.js'
@@ -342,7 +342,7 @@ export function apply(ctx, config = {}) {
       throw error
     }
     signal?.throwIfAborted()
-    const session = sessions.get(sessionId) ?? sessions.prepare(sessionId, { seed: record.events, meta: record.meta, inheritedEventCount: record.inheritedEventCount, eventState: 'detached' })
+    const session = sessions.get(sessionId) ?? replaySession(sessions, ctx.get('sessionData'), record)
     return sessionReads.run(session, callback)
   }
   ctx.effect(() => () => sessionReads.dispose())
@@ -514,7 +514,7 @@ export function apply(ctx, config = {}) {
   if (traceStore.resetOversizedFile) {
     recordFailure('trace.record', { code: 'TRACE_STORAGE_OVERSIZED' })
   }
-  const nativeRequests = createNativeRequestReader({ assemblies: assemblyStore, sessionController: { inspect: inspectSession }, sessions: () => ctx.get('sessions'),
+  const nativeRequests = createNativeRequestReader({ sessionData: () => ctx.get('sessionData'), assemblies: assemblyStore, sessionController: { inspect: inspectSession }, sessions: () => ctx.get('sessions'),
     resolveSourceName(source) {
       if (source.plugin !== 'pmp-dsh-tavern' || source.module !== 'preset' || !source.resourceId || !source.field) return null
       const matches = store.get(source.resourceId).prompts.filter(prompt => prompt.identifier === source.field)

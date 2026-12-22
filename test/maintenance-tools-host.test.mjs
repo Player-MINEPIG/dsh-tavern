@@ -33,7 +33,7 @@ test('official Host tools opt in, preview, clean, restore, remount and dispose w
     await ctx.plugin(SystemPrompt, { personaPrefix: 'OFFLINE' })
     await ctx.plugin(await load('@deepseek-ai/dsh-session-persistence-jsonl'), { root: join(directory, 'sessions') })
     for (const name of agentLoopPlugins(require)) {
-      await ctx.plugin(((await load(`@deepseek-ai/dsh-${name}`)).default ?? await load(`@deepseek-ai/dsh-${name}`)), name === 'agent-loop' ? { agents: [] } : {})
+      await ctx.plugin(((await load(`@deepseek-ai/dsh-${name}`)).default ?? await load(`@deepseek-ai/dsh-${name}`)), {})
     }
     await ctx.plugin(((await load('@deepseek-ai/dsh-storage')).default ?? await load('@deepseek-ai/dsh-storage')))
     await ctx.plugin(await load('@deepseek-ai/dsh-storage-json'), { root: join(directory, 'storage') })
@@ -48,7 +48,7 @@ test('official Host tools opt in, preview, clean, restore, remount and dispose w
     await ctx.plugin((await load('@deepseek-ai/dsh-session-query')).SessionQueryEngine)
     ctx.provide('fs', { resolve: path => path, processPath: path => path })
     await ctx.plugin((await load('@deepseek-ai/dsh-api-gateway')).TypertGatewayService, {})
-    await ctx.plugin((await load('@deepseek-ai/dsh-api-session-controller')).SessionController, { nativeOpen: false })
+    await ctx.plugin((await load('@deepseek-ai/dsh-api-session-controller')).SessionController, {})
     await ctx.plugin((await load('@deepseek-ai/dsh-api-workspace-controller')).WorkspaceController)
     await ctx.plugin(assembler, { storageDir: join(directory, 'assembler') })
     const definitions = () => ctx.tools.getAll?.() ?? ctx.tools.schemas()

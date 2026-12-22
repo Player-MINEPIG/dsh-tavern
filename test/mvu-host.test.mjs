@@ -32,7 +32,7 @@ test('real DSH AgentLoop final replies, fork seed, restart snapshots and native 
   try {
     for (const name of ['sessionController', 'workspaceController', 'directoryPickerController']) ctx.provide(name, {})
     await ctx.plugin(SystemPrompt, { personaPrefix: 'HOST' })
-    for (const name of agentLoopPlugins(require)) await ctx.plugin(((await load(`@deepseek-ai/dsh-${name}`)).default ?? await load(`@deepseek-ai/dsh-${name}`)), name === 'agent-loop' ? { agents: [] } : {})
+    for (const name of agentLoopPlugins(require)) await ctx.plugin(((await load(`@deepseek-ai/dsh-${name}`)).default ?? await load(`@deepseek-ai/dsh-${name}`)), {})
     let broken = false
     class Adapter extends llm.LlmAdapter {
       // This fixture selects a trailing MVU system source, which requires a capable route.
@@ -71,7 +71,10 @@ test('real DSH AgentLoop final replies, fork seed, restart snapshots and native 
     assertMvuRequestContribution(requests[0], agent.session, 'mvu:host', { hp: 100 })
     assert.ok(facts.some(f => f.phase === 'applied' && f.detail === 'state-committed' && f.revision === 1))
     const boundary = agent.session.snapshotEvents().findLast(e => e.type === 'assistant/message').seq
-    const child = ctx.sessions.fork(agent.session, boundary, 'mvu-child')
+    const data = await agent.session.readonlyView?.().fork('mvu-child', { at: boundary })
+    if (data) ctx.effect(() => () => data.close())
+    const child = data ? ctx.sessions.prepare(data, { mode: 'create' }) : ctx.sessions.fork(agent.session, boundary, 'mvu-child')
+    if (data) { ctx.effect(() => ctx.sessions.enter(child)); ctx.sessions.announce(child) }
     await service.ingest(child)
     assert.equal((await service.read({ id: 'mvu:host', scope: { sessionId: child.id } })).content.stat_data.hp, 95)
     broken = true
@@ -101,7 +104,7 @@ test('real Host empty greeting binding writes state used by the first model requ
     ctx.provide('directoryPickerController', {})
     ctx.provide('workspaceController', { create: async () => ({ workspace: { workspaceId: 'synthetic-workspace' } }) })
     await ctx.plugin(SystemPrompt, { personaPrefix: 'HOST' })
-    for (const name of agentLoopPlugins(require)) await ctx.plugin(((await load(`@deepseek-ai/dsh-${name}`)).default ?? await load(`@deepseek-ai/dsh-${name}`)), name === 'agent-loop' ? { agents: [] } : {})
+    for (const name of agentLoopPlugins(require)) await ctx.plugin(((await load(`@deepseek-ai/dsh-${name}`)).default ?? await load(`@deepseek-ai/dsh-${name}`)), {})
     // Use the official controller and permission-preset creation path, not agents.create alone.
     await ctx.plugin(((await load('@deepseek-ai/dsh-typert-registry')).default ?? await load('@deepseek-ai/dsh-typert-registry')))
     await ctx.plugin(((await load('@deepseek-ai/dsh-api-remote-access')).default ?? await load('@deepseek-ai/dsh-api-remote-access')))
@@ -112,7 +115,7 @@ test('real Host empty greeting binding writes state used by the first model requ
     ctx.provide('attachments', { imageLimits: { maxImageBytes: 1024, maxImagesPerMessage: 4, maxMessageImageBytes: 4096, maxImagePixels: 4096, maxImageDimension: 1024, mediaTypes: ['image/png'] } }); ctx.provide('fs', { resolve: path => path, processPath: path => path })
     if (!ctx.get('workspaceRegistry')) ctx.provide('workspaceRegistry', { list: () => [], get: () => undefined, archivedSessionIds: [] })
     await ctx.plugin((await load('@deepseek-ai/dsh-api-gateway')).TypertGatewayService, {})
-    await ctx.plugin((await load('@deepseek-ai/dsh-api-session-controller')).SessionController, { nativeOpen: false })
+    await ctx.plugin((await load('@deepseek-ai/dsh-api-session-controller')).SessionController, {})
     await ctx.plugin(((await load('@deepseek-ai/dsh-permission-presets')).default ?? await load('@deepseek-ai/dsh-permission-presets')), { defaultPreset: 'workspace-write' })
     class Adapter extends llm.LlmAdapter {
       // This fixture selects a trailing MVU system source, which requires a capable route.
@@ -195,7 +198,7 @@ test('official persisted empty session resumes through resolveAgent, while resum
     ctx.provide('workspaceController', { create: async () => ({ workspace: { workspaceId: 'synthetic-workspace' } }) })
     await ctx.plugin(SystemPrompt, { personaPrefix: 'HOST' })
     await ctx.plugin(await load('@deepseek-ai/dsh-session-persistence-jsonl'), { root: join(directory, 'sessions') })
-    for (const name of agentLoopPlugins(require)) await ctx.plugin(((await load(`@deepseek-ai/dsh-${name}`)).default ?? await load(`@deepseek-ai/dsh-${name}`)), name === 'agent-loop' ? { agents: [] } : {})
+    for (const name of agentLoopPlugins(require)) await ctx.plugin(((await load(`@deepseek-ai/dsh-${name}`)).default ?? await load(`@deepseek-ai/dsh-${name}`)), {})
     await ctx.plugin(((await load('@deepseek-ai/dsh-typert-registry')).default ?? await load('@deepseek-ai/dsh-typert-registry')))
     await ctx.plugin(((await load('@deepseek-ai/dsh-api-remote-access')).default ?? await load('@deepseek-ai/dsh-api-remote-access')))
     ctx.provide('agentDefaultModel', { currentSelection: () => ({ provider: 'resume-test', model: 'test' }), saveSelection: async () => {} })
@@ -205,7 +208,7 @@ test('official persisted empty session resumes through resolveAgent, while resum
     ctx.provide('attachments', { imageLimits: { maxImageBytes: 1024, maxImagesPerMessage: 4, maxMessageImageBytes: 4096, maxImagePixels: 4096, maxImageDimension: 1024, mediaTypes: ['image/png'] } }); ctx.provide('fs', { resolve: path => path, processPath: path => path })
     if (!ctx.get('workspaceRegistry')) ctx.provide('workspaceRegistry', { list: () => [], get: () => undefined, archivedSessionIds: [] })
     await ctx.plugin((await load('@deepseek-ai/dsh-api-gateway')).TypertGatewayService, {})
-    await ctx.plugin((await load('@deepseek-ai/dsh-api-session-controller')).SessionController, { nativeOpen: false })
+    await ctx.plugin((await load('@deepseek-ai/dsh-api-session-controller')).SessionController, {})
     await ctx.plugin(((await load('@deepseek-ai/dsh-permission-presets')).default ?? await load('@deepseek-ai/dsh-permission-presets')), { defaultPreset: 'workspace-write' })
     class Adapter extends llm.LlmAdapter {
       async listModels(provider) { return [{ provider, id: 'test', name: 'Synthetic resume' }, { provider, id: 'changed', name: 'Synthetic changed' }] }

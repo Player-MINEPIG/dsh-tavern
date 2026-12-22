@@ -16,7 +16,7 @@ test('assembly API keeps edits distinct from apply, rejects running/unsupported 
   try {
     const store = new AssemblyPresetStore(root)
     let core = null, running = false, prepared, notifications = 0
-    const runtime = new RequestAssembler({ ctx: { get: () => core }, store, resources: { compile: () => ({ assemblyInput: {} }) } })
+    const runtime = new RequestAssembler({ ctx: { get: key => key === 'agentLoop' ? core : undefined }, store, resources: { compile: () => ({ assemblyInput: {} }) } })
   runtime.registerRequestBackend(new CoreRequestBackend(runtime))
     const handler = createAssemblyApi({ store, runtime, agents: () => new Map(running ? [['session', { status: 'running' }]] : []),
       sessions: () => ({ get: () => null, prepare(id, options) { prepared = { id, options }; return { deriveMessages: () => [] } } }),

@@ -4,12 +4,12 @@
 
 This guide explains how to verify the current implementation; it does not record acceptance results for a particular release. Select checks by change scope, then add integration evidence for the affected DSH interfaces.
 
-Run admission and standard Host checks against 0.2.2-rc.1 / 0.2.3-alpha.3 dependency roots. Future RC and final-release values in range tests exercise policy, not those runtimes. Web acceptance also covers opening and unpinning RP / Trace entries folded into More in narrow windows, session switching, returning to blank drafts and restoration after removal.
+Run admission and standard Host checks against 0.2.2-rc.1 / 0.2.3-alpha.3 / 0.3.0-rc.1 / 0.3.0-rc.4 dependency roots. Future RC and final-release values in range tests exercise policy, not those runtimes. Web acceptance also covers opening and unpinning RP / Trace entries folded into More in narrow windows, session switching, returning to blank drafts and restoration after removal.
 
 <a id="backend-compatibility"></a>
 ## 3.2.0 compatibility
 
-The source supports `>=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3`. Test against both 0.2.2-rc.1 with Cordis 4.1.0 and 0.2.3-alpha.3 with Cordis 4.2.0-alpha.2. Use Standard Assembler 1.2.1 on alpha.3.
+The source supports `>=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3 || >=0.3.0-rc.0 <0.3.0-rc.-`. Test Standard Assembler 1.2.2 with DSH 0.2.2-rc.1, 0.2.3-alpha.3 and 0.3.0-rc.1 paired with Cordis 4.1.0, 4.2.0-alpha.2 and 4.2.0 respectively.
 
 For authenticated Web Hosts, open the signed-in browser and check the v2 chrome and workspace responses there. Switch between native and Tavern modes and verify both rendering-cache reads succeed.
 
@@ -21,9 +21,9 @@ Frontend, backend and operation logs must be verified together. Run the presenta
 
 ## Environment and commands
 
-Standalone Tavern tests require Node.js `>=24.9.0`; the target DSH `0.2.2-rc.1 / 0.2.3-alpha.3` requires Node.js `>=24.9.0`. Use the latter requirement when running real DSH modules or a Host, and verify the versions of the core packages actually resolved. The standalone CI matrix does not establish support for every DSH runtime.
+Standalone Tavern tests require Node.js `>=24.9.0`. Use Node `^24.22.3 || >=26.13.1` for DSH 0.3.0-rc.1 and verify the versions of the core packages actually resolved. The standalone CI matrix does not establish support for every DSH runtime.
 
-Run `npm ci --legacy-peer-deps` at the repository root to install locked dependencies, then run these commands. [package.json](../package.json) is the command definition source. The development lockfile pins the Assembler GitHub commit tarball and its integrity hash and includes official `@deepseek-ai/dsh-llm` `0.2.3-alpha.3` for tests. The target DSH supplies official peers at runtime; the user installs and enables independent Assembler.
+Run `npm ci --legacy-peer-deps` at the repository root to install locked dependencies, then run these commands. [package.json](../package.json) is the command definition source. The development lockfile pins the Assembler GitHub commit tarball and its integrity hash and includes official `@deepseek-ai/dsh-llm` `0.3.0-rc.1` for tests. The target DSH supplies official peers at runtime; the user installs and enables independent Assembler.
 
 | Change scope | Check |
 | --- | --- |
@@ -93,9 +93,9 @@ For this compatibility boundary, additionally check all five resources through c
 
 Run `node --test test/tavern-bundle.test.mjs` and `npm test` to verify that Tavern only consumes the independent service and creates no Host or standalone-client copy. Package contents and lifecycle are separate boundaries and need separate checks. Run `DSH_TAVERN_PROMPT_COMPAT_ROOT=<official dependency directory> node --test test/host-client-discovery.test.mjs` to verify that the declared Host file is anchored by the official patch loader and advertises Tavern in the official browser module graph.
 
-Use a temporary profile outside the development checkout, retaining DSH's `nodeLinker: hoisted` and `autoInstallPeers: false`. Produce two separate tarballs with `npm run pack:release -- --assembler node_modules/dsh-prompt-assembler`. Install and enable Assembler 1.2.1 before Tavern 3.2.0. Check that Tavern declares no `bundleDependencies`, regular Assembler subdependency or nested Assembler files. Verify the development release tarball and lockfile through clean `npm ci --legacy-peer-deps`; do not rely on npm version 1.2.1 being available.
+Use a temporary profile outside the development checkout, retaining DSH's `nodeLinker: hoisted` and `autoInstallPeers: false`. Produce two separate tarballs with `npm run pack:release -- --assembler node_modules/dsh-prompt-assembler`. Install and enable Assembler 1.2.2 before Tavern 3.2.0. Check that Tavern declares no `bundleDependencies`, regular Assembler subdependency or nested Assembler files. Verify the development release tarball and lockfile through clean `npm ci --legacy-peer-deps`; do not rely on npm version 1.2.2 being available.
 
-Run these checks against 0.2.2-rc.1 / 0.2.3-alpha.3:
+Run these checks against 0.2.2-rc.1 / 0.2.3-alpha.3 / 0.3.0-rc.1 / 0.3.0-rc.4:
 
 1. Install Tavern alone. Confirm an actionable missing-Assembler diagnostic and no private instance. Also test Assembler installed but disabled, and a running service below the required version.
 2. Enable both bundles in either order and in one startup. Confirm one final Assembler runtime, one assembly API registration and one independent configuration entry. A third consumer, Tavern and independent Assembler must use the same service and strategy store.
@@ -117,6 +117,8 @@ For real DOM fullscreen regression, set `TITLEBAR_FIXTURE_PATH` to export the HT
 Use an authorized, isolated test profile, a workspace copy, and the target DSH version; see [installation](INSTALLATION_en.md). After replacing backend files in a running Host, restart it to load the new code.
 
 This opt-in smoke only reads v2 `GET /chrome` and `GET /workspace`, checking mode and workspace information from a running Host. It does not cover writes, Remote transport, or UI lifecycle. Replace the URL with the test Host address.
+
+For authenticated Web Hosts, supply the temporary launch URL including `?token=…` through the environment. The test exchanges it for a same-origin cookie in memory. Keep the URL out of logs and version control.
 
 ```sh
 DSH_TAVERN_PLAY_LIVE=1 \

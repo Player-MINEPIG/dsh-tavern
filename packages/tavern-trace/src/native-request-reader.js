@@ -1,15 +1,11 @@
+import { replaySession } from 'dsh-prompt-assembler/session-reader'
 import { createAssemblyBodyReader } from './body-references.js'
 
 /** Replay the recorded cut through public DSH Session primitives, never attach it. */
-export function createNativeRequestReader({ assemblies, sessionController, sessions, resolveSourceName }) {
+export function createNativeRequestReader({ assemblies, sessionController, sessions, sessionData, resolveSourceName }) {
   const readBodies = createAssemblyBodyReader(sessionController, { resolveSourceName, deriveAtCut(inspection, cut) {
-    const service = sessions(), id = inspection.meta.id
-    const prefix = inspection.events.filter(event => event.seq <= cut)
-    const inherited = Math.min(inspection.inheritedEventCount ?? 0, prefix.length)
-    const live = service.get(id)
-    const replay = live ? live.constructor.fromRestore(id, prefix, inspection.meta,
-      inherited, 'detached', service.messageProjections) : service.prepare(id, { seed: prefix,
-      meta: inspection.meta, inheritedEventCount: inherited, eventState: 'detached' })
+    const events = inspection.events.filter(event => event.seq <= cut)
+    const replay = replaySession(sessions(), sessionData?.(), { ...inspection, events })
     return replay.deriveMessages()
   } })
   return { readBodies, async readActual(sessionId) {

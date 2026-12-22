@@ -26,7 +26,7 @@ test('DSH real AgentLoop: official sections, LLM capture, durable system message
     await root.plugin(SystemPrompt, { personaPrefix: 'HOST_PERSONA' })
     for (const name of agentLoopPlugins(require)) {
       const module = await load(`@deepseek-ai/dsh-${name}`)
-      await root.plugin(module.default ?? module, name === 'agent-loop' ? { agents: [] } : {})
+      await root.plugin(module.default ?? module, {})
     }
     class SyntheticAdapter extends llm.LlmAdapter {
       async *stream() {

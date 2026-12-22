@@ -9840,6 +9840,13 @@ __export(entry_exports, {
 module.exports = __toCommonJS(entry_exports);
 var import_dsh_client_ui_primitives = require("@deepseek-ai/dsh-client-ui-primitives");
 
+// packages/client/src/model-catalog.js
+async function loadModelCatalog(ctx) {
+  const models = ctx.get("remote.models");
+  if (models) return models.catalog();
+  return ctx.remote.session.modelCatalog();
+}
+
 // packages/client/src/play/draft-native-controls.js
 var import_react2 = require("react");
 
@@ -12432,7 +12439,7 @@ function DraftNativeControls({ native, draft, locked, change, report, primary, o
   (0, import_react2.useEffect)(() => {
     let active = true;
     setLoading(true);
-    Promise.all([native.remote.session.modelCatalog(), native.remote.permissionPresets.catalog()]).then(([models, permission]) => {
+    Promise.all([loadModelCatalog(native), native.remote.permissionPresets.catalog()]).then(([models, permission]) => {
       if (!models.ok) throw Error(models.error.message);
       if (!permission.ok) throw Error(permission.error.message);
       if (active) {

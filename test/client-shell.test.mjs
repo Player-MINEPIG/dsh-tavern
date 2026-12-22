@@ -23,6 +23,7 @@ test('client manifest injects every DSH 0.1.2 contract owner it consumes', () =>
   const manifest = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
   assert.deepEqual(manifest.dsh.client.inject, [
     '@deepseek-ai/dsh-api-session-controller',
+    '@deepseek-ai/dsh-api-settings-controller',
     '@deepseek-ai/dsh-api-workspace-controller',
     '@deepseek-ai/dsh-client-ui-renderer',
     '@deepseek-ai/dsh-client-ui-session',

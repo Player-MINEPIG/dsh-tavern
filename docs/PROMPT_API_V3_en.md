@@ -1,6 +1,6 @@
 # Prompt assembly Trace and primitive API v3
 
-Contract version: Tavern **3.2.0**, targeting DSH **0.2.2-rc.1 / 0.2.3-alpha.3**.
+Contract version: Tavern **3.2.0**, targeting DSH **0.2.2-rc.1 / 0.2.3-alpha.3 / 0.3.0-rc.1**.
 
 [中文](PROMPT_API_V3.md) · [API index and scope audit](API_en.md#api-scope) · [Verification](TESTING_en.md)
 

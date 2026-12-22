@@ -6,7 +6,7 @@ The required independent [assembler plugin](ASSEMBLER_INTEGRATION_en.md) owns re
 
 For DSH breaking-update reviews, see the [native dependency diagram and coupling matrix](assets/dsh-dependencies/README_en.md), with interactive HTML, repository-relative source links, and upgrade check entry points.
 
-The current contract targets this repository's source (version in [package.json](../package.json)) and DSH `0.2.2-rc.1` / `0.2.3-alpha.3`.
+The current contract targets this repository's source (version in [package.json](../package.json)) and DSH `0.2.2-rc.1` / `0.2.3-alpha.3` / `0.3.0-rc.1`.
 The install identity is `pmp-dsh-tavern`. HTTP mounts at `/pmp-dsh-tavern/api`;
 resources use `/v1`, the play-surface contract uses `/v2`, and assembly audit uses `/v3`.
 This page records the current architecture and release-review gates.
@@ -19,7 +19,7 @@ The operation journal is bounded Tavern-owned diagnostic storage, separate from 
 
 ## Target Host and durable-data boundary
 
-The source supports `>=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3`. Test against both 0.2.2-rc.1 with Cordis 4.1.0 and 0.2.3-alpha.3 with Cordis 4.2.0-alpha.2. Use Standard Assembler 1.2.1 on alpha.3. See the [verification checklist](TESTING_en.md) for runtime acceptance requirements. The serial `agent/created` listener initializes selection, public pending-input projection, and RP before first use; initialization failure propagates.
+The source supports `>=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3 || 0.3.0-rc.1`. Test Standard Assembler 1.2.2 with DSH 0.2.2-rc.1, 0.2.3-alpha.3 and 0.3.0-rc.1 paired with Cordis 4.1.0, 4.2.0-alpha.2 and 4.2.0 respectively. See the [verification checklist](TESTING_en.md) for runtime acceptance requirements. The serial `agent/created` listener initializes selection, public pending-input projection, and RP before first use; initialization failure propagates.
 
 DSH V4 owns system/user/assistant/tool history and producer sources, including `runtime-context` snapshots and native tool-role results. Preparation order is assembly → pre-step → request/config preparation → accepted message commits → request header and frozen messages → stream. Trace captures official body/error references and effective parameters; it is not another history store. The [one-way coordinate upgrade](DSH_0.1.7_MIGRATION_en.md) follows verified official migration stages, retains all pre-upgrade plugin backups, and never rewrites DSH logs. Pre-V3 header-body Trace references explicitly refuse conversion; no rollback tool is provided.
 
@@ -47,7 +47,7 @@ Math rendering lives in `packages/client/src/play/math.js` and uses Marked's pub
 
 ## Decisions
 
-Tavern is an installable DSH plugin with internal resource layers and a one-way dependency on an independently enabled `dsh-prompt-assembler` Host bundle. The required peer range is `~1.2.0`; shared `dshPromptAssembler.version` identifies the actual running service version. The Host entry does not start Assembler, and Tavern’s frontend does not start its standalone client. The embedded strategy panel reuses the SDK and shared API. Memory Manager is optional. Assembler adapters call public source services, never source-private files.
+Tavern is an installable DSH plugin with internal resource layers and a one-way dependency on an independently enabled `dsh-prompt-assembler` Host bundle. The required peer range is `~1.2.2`; shared `dshPromptAssembler.version` identifies the actual running service version. The Host entry does not start Assembler, and Tavern’s frontend does not start its standalone client. The embedded strategy panel reuses the SDK and shared API. Memory Manager is optional. Assembler adapters call public source services, never source-private files.
 
 ```text
 SillyTavern JSON
