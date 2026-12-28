@@ -6,7 +6,15 @@ const require=createRequire(import.meta.url)
 import { fileURLToPath } from 'node:url'
 export function buildVirtualDOM() {
   const inject = [fileURLToPath(new URL('../packages/client/src/play/virtual-dom-atob.js',import.meta.url))]
-  return build({inject,entryPoints:[fileURLToPath(new URL('../packages/client/src/play/virtual-dom-entry.js',import.meta.url))],bundle:true,write:false,format:'iife',platform:'browser',minify:true})
+  // Match LinkeDOM's standalone worker even when native canvas is installed.
+  const canvas = join(dirname(require.resolve('linkedom/package.json')), 'commonjs/canvas-shim.cjs')
+  return build({
+    inject, alias: { canvas }, metafile: true,
+    // Keep CSSOM's significant spaces before newlines escaped in the nested bundle.
+    supported: { 'template-literal': false },
+    entryPoints: [fileURLToPath(new URL('../packages/client/src/play/virtual-dom-entry.js', import.meta.url))],
+    bundle: true, write: false, format: 'iife', platform: 'browser', minify: true,
+  })
 }
 
 export async function cardWorkerDefines() {
