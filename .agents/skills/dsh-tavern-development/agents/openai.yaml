@@ -1,4 +1,4 @@
 interface:
-  display_name: "DSH Tavern Development"
-  short_description: "Develop dsh-tavern against versioned DSH contracts"
-  default_prompt: "Use $dsh-tavern-development to implement this change against the correct DSH version and project contracts."
+  display_name: "DSH Tavern 开发"
+  short_description: "核对 Tavern 接口与装配职责、DSH 版本兼容性及发布状态"
+  default_prompt: "使用 $dsh-tavern-development 核对这次改动涉及的项目约定，并按实际影响选择验证方式。"
