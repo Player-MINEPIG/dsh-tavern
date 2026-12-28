@@ -1,27 +1,17 @@
-# Versioned DSH compatibility
+# DSH 兼容性
 
-Use this reference when a change depends on DSH behavior rather than Tavern-only logic.
+优先采用任务指定的 DSH 版本。未指定时，从 [package.json](../../../../package.json) 的 `engines.dsh` 和必需的 peer 依赖判断准入范围，从[兼容性记录](../../../../docs/TESTING.md#backend-compatibility)确认实测版本。本机安装版本只说明当前环境。
 
-## Target contract
+## 何时核对上游
 
-Use the task's explicit DSH target. Otherwise resolve the supported range from the current [package.json](../../../../package.json) (`engines.dsh` and required peers). Use the [verification guide](../../../../docs/TESTING.md#backend-compatibility) for the official runtime actually exercised; a version admitted by the range is not necessarily one tested. A historical Tavern baseline is not the current default.
+已有证据足以判断的常规维护可直接使用本地代码、类型和测试。适配新版本、变更跨项目契约或证据冲突时，核对目标版本对应的上游标签或提交。上游最新分支无法证明旧版行为，预发布版本之间也可能不兼容。
 
-The installed DSH version is a validation environment, not a replacement for the target contract. Verify affected public seams against code, exported types, or official documentation at the target's immutable upstream tag or commit. Upstream `master` is migration evidence, not proof of older-version behavior; prerelease versions may break compatibility.
+关注改动涉及的部分。Node 版本需同时满足 Tavern 和目标 DSH 的要求。装配问题还需确认标准 Assembler 的版本和启用状态，旧版 Advanced 的结果不能代替标准版验证。
 
-For prompt integration, Tavern consumes the separately installed Standard Assembler peer. Check its version and enabled state as well as the DSH Host; the frozen Advanced path is not evidence for current Standard support. See [Assembler integration](../../../../docs/ASSEMBLER_INTEGRATION.md).
+## 验证能说明什么
 
-Inspect the dimensions affected by the change: service or slot signatures, ownership, lifecycle/disposal, Remote events, durable schema, or failure behavior. Tavern documents explain the integration but do not override the target DSH implementation.
+具体步骤见[开发验证](../../../../docs/TESTING.md)。可复用实现和环境均匹配的验证结果，说明实际覆盖的版本和缺口。
 
-For Node support, intersect Tavern's `engines.node` with the target DSH requirement and any runtime features exercised by the check. The [CI matrix](../../../../.github/workflows/ci.yml) establishes standalone test coverage, not compatibility with every DSH runtime.
-
-## Integration evidence
-
-Choose checks for the affected behavior; command selection is in [AGENTS.md](../../../../AGENTS.md), and environment setup, runnable procedures, and coverage limits are in [developer verification](../../../../docs/TESTING.md).
-
-- Host reads: set `host_url` to the running test Host origin, then run `DSH_TAVERN_PLAY_LIVE=1 DSH_TAVERN_PLAY_LIVE_URL="$host_url" node --test test/play-sessions.test.mjs`. The opt-in live smoke reads only v2 `GET /chrome` and `GET /workspace`; it does not establish writes, Remote compatibility, or browser lifecycle behavior.
-- Prompt assembly and Trace: use `DSH_TAVERN_PROMPT_COMPAT_ROOT` to resolve the target official Host modules. Check the affected assembly against the final request, historical reads after Host restart, missing references, and failure attribution as applicable. Follow [Prompt API v3](../../../../docs/PROMPT_API_V3.md) and the verification guide; real-module tests with a synthetic model do not establish Web Host, browser, provider, or third-party integration acceptance.
-- DSH services or Remote calls: exercise the affected path on a Host running the target version.
-- Client slots, stores, or lifecycle: verify affected mounting, ownership, disposal, switching, and interactions in the target runtime/browser.
-- Session-coordinate migration: see [migration guidance](../../../../docs/DSH_0.1.7_MIGRATION.md) and [integration tests](../../../../test/coordinate-migration-integration.test.mjs). `DSH_TAVERN_COMPAT_ROOT` points to the DSH dependency environment; these tests use real codecs with temporary data, not a live Host. Include `test/dsh017-host-migration.test.mjs` for V3→V4 inserted events, child evidence, Trace reference verification, retained backups, and refusal. The offline command requires explicit child-log evidence and refuses pre-V3 header-body Trace conversion.
-
-Use task-authorized environments. If required runtime evidence is unavailable, finish independent work and report the specific validation gap and versions actually exercised; do not claim full integration acceptance from fixtures or skipped tests.
+- Host 只读检查覆盖所读接口。写入、Remote 调用和客户端挂载、切换、卸载需在目标环境验证相应行为。
+- 官方模块配合模拟模型可验证装配和 [Trace](../../../../docs/PROMPT_API_V3.md)，无法据此确认浏览器、真实提供方或第三方集成可用。
+- [会话迁移](../../../../docs/DSH_0.1.7_MIGRATION.md)的格式支持范围独立于运行时准入范围。临时日志的编解码测试不能代替真实 Host 迁移验收。

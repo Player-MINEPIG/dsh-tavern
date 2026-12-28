@@ -1,45 +1,26 @@
-# Project Guidelines
+# DSH Tavern 项目约定
 
-This file records project-specific guidance. General scope control, debugging, review, and skill maintenance belong to applicable global skills, used according to their own triggers. This project does not require installing or loading them for every task.
+根据任务和风险自行选择调查路径、实现方式和验证范围。局部改动可直接从相关代码和测试入手。需要判断项目契约、DSH 兼容性或发布状态时，按需查阅[开发技能](.agents/skills/dsh-tavern-development/SKILL.md)。
 
-For project contracts, DSH version compatibility, or release evidence, use the topic links in the [development skill](.agents/skills/dsh-tavern-development/SKILL.md).
+## 项目边界
 
-## Project Boundaries
+- 以 DSH 持久化历史为准，只通过公开扩展点集成。卸载 Tavern 后，原生 DSH 和原会话仍须可用。若要改变这些约定，先说明对外行为、兼容性和迁移成本，取得用户同意后再实施。
+- 公开 API 提供可组合的原语，组合策略由调用方决定。新增端点前，核对 [Tavern 现有接口](docs/API.md#api-scope)和 DSH 公开扩展点，说明还缺少什么能力。
+- 仅在用户明确将私有开发计划作为工作区提供时读取。未经明确许可，禁止将私有计划内容、仓库地址、用户数据或本机绝对路径写入公开仓库。
+- 在真实 DSH 用户配置（profile）中安装、卸载、迁移或写入数据，须有相应任务授权。普通代码修改不包含这些权限。使用临时目录和测试夹具时，可自行构建、测试、修复和重跑。
 
-- Preserve the current architecture during ordinary maintenance: DSH durable history is authoritative, integration uses public DSH extension points, and native DSH and original sessions remain usable after Tavern is removed. When changing these decisions, explain the external behavior, compatibility, and migration costs, then implement the user-approved decision.
-- Keep public APIs as composable primitives. Before adding an endpoint, check existing Tavern APIs and public DSH extension points, identify the missing capability, and leave composition policy to callers. Use the [API scope](docs/API.md#api-scope) as the current boundary.
-- Read private development plans only when explicitly provided as a workspace. Without explicit approval, do not copy private-plan content, repository coordinates, user data, or absolute local paths into the public repository.
-- Installation, uninstallation, migration, and data writes against real DSH profiles must fall within the task's authorization. Ordinary code changes do not automatically authorize these operations.
+<a id="development-and-release"></a>
+## 开发与发布
 
-## Development and release
+- 从最新远端 `dev` 创建工作分支。一个 PR 围绕一个可独立验证和回退的目标，完成基础检查和相关测试后通过 PR 合入 `dev`。已授权向配置的远端推送验证通过的工作分支，禁止强推。创建 PR 需明确授权。
+- 开发包只部署到指定的 `dev` 环境，稳定环境跟随 `main`。日常部署不推进 `main`，不打版本标签。
+- 准备发布时，从 `dev` 选定候选提交，按[发布核对项](docs/TESTING.md#patch-release-documents)同步最终版本、变更记录、双语文档和安装示例，完成全量检查与验收，确保审核通过即可发布。仅准备候选时，未经另行授权不得推送、打标签或发布。
+- 仅在用户明确要求正式发布并确认候选提交和版本后，才将 `main` 快进到该提交并在同一提交打标签。无法快进时停止发布并核对分支历史，禁止重置 `main`、移动已发布标签或覆盖发布附件。发布后核实远端提交、标签、Release 和下载链接。
 
-- Start work branches from the latest remote `dev`. Integrate features and fixes through PRs targeting `dev`, after the applicable checks pass. The maintainer authorizes pushing validated work branches to the configured remote; do not force-push. Opening a PR requires explicit authorization.
-- Use `dev` for ordinary integration and deployment. A deployment does not advance `main` or create a version tag.
-- For an explicitly requested formal release, select and validate a candidate from `dev`. Obtain maintainer confirmation of its exact commit and version before fast-forwarding `main` to that commit and tagging the same commit. If a fast-forward is impossible, stop and reconcile the history; never reset `main` or move a published tag.
+## 验证与文档
 
-## Documentation
+按[开发验证](docs/TESTING.md)选择与改动相关的检查。仅改文档时核对内容、链接和差异即可。修改客户端包时，运行相关测试并构建，随源码提交生成的 `dist/client.js` 变更。
 
-Keep `docs/` for maintained project documentation: current contracts, architecture, integration, usage, and reusable verification procedures, with matching bilingual documents and diagrams. Replace obsolete prose instead of appending dated corrections or completed-stage ledgers. Release announcements, issue reply drafts, development plans, and run-specific acceptance records belong under Git-ignored `.local/`, not in the repository or installable package. Version history belongs in root `CHANGELOG.md`; readers can use the corresponding Git tag for older full documentation. Retain older-format details only where they explain a currently supported compatibility or migration path.
+用现有工具在已授权环境中完成受影响的 Host、浏览器和桌面检查，说明无法验证的具体行为。自动化测试通过不能单独证明界面验收完成。
 
-When asked to prepare a release, deliver a fully validated candidate that can be published immediately after review without another content-editing pass. Set the final version, changelog, bilingual documentation, and installation/tag examples to the intended release. Do not leave “preparing for release,” “unreleased,” or old-version installation placeholders in that candidate. Keep pending approval/publication status in the handoff and Git-ignored `.local/`, without claiming publication has occurred. If review finds issues, revise or roll back the candidate before publication; release preparation itself does not authorize a push, tag, or release.
-
-## Validation by Change Scope
-
-Local builds and tests using temporary directories and fixtures, including fixes and reruns for failures caused by the requested change, may proceed without step-by-step confirmation.
-
-Complete affected Host, browser, and desktop checks that available tools and task-authorized environments permit before handing off manual acceptance. Reserve remaining items for maintainer judgment or unavailable environments and integrations, and state the specific gap; passing automated tests alone does not establish UI acceptance.
-
-Command definitions live in [package.json](package.json). Select according to the affected behavior:
-
-| Change scope | Validation |
-| --- | --- |
-| Documentation only | Check content, links, and diff; no build or test suite needed |
-| Localized logic | `node --test test/<relevant-file>.test.mjs` |
-| Cross-module behavior | `npm test` |
-| Client bundle changes | Run relevant tests and `npm run build`; include any resulting change to the tracked `dist/client.js` |
-| Full build and test coverage needed | `npm run check` |
-| Protocol, installation/package contents, or release preparation | `npm run verify:2.0` (selected tests, build, and package dry run), plus runtime acceptance appropriate to the task |
-
-For DSH integration changes, see the [compatibility reference](.agents/skills/dsh-tavern-development/references/dsh-compatibility.md) for real Host, browser, and migration checks and what they establish.
-
-<!-- Rationale: https://x.com/pvncher/status/2095991462416490862. Keep persistent guidance concise and load topic-specific details on demand. -->
+`docs/` 维护当前契约、架构、用法和可复用的验证方法，同步相关中英文文档和图示。直接替换过时说明，仅为仍支持的兼容或迁移路径保留旧细节。版本历史写入根目录 `CHANGELOG.md`。开发计划、公告与回复草稿、待发布状态和单次验收记录放在 Git 忽略的 `.local/`，不提交或打包。

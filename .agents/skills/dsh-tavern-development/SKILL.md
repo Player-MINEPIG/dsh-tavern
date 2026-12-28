@@ -1,27 +1,20 @@
 ---
 name: dsh-tavern-development
-description: Use for DSH Tavern repository work needing project contracts, version-specific DSH integration, or release evidence.
+description: 在 DSH Tavern 开发或审查中，判断公开接口与提示词装配的职责、目标 DSH 版本兼容性，或核实开发、部署和发布状态。
 ---
 
-# DSH Tavern Development
+# DSH Tavern 开发
 
-Use project-specific evidence for the requested change. Shared architecture, completion criteria, permissions, and local validation commands live in [AGENTS.md](../../../AGENTS.md).
+[项目约定](../../../AGENTS.md)规定架构和授权边界。以下资料按需选用，没有固定阅读顺序。
 
-## Read only what the task needs
+## 接口与装配
 
-- Integration baseline, release status, development plans, or conflicting sources: [source authority](references/source-authority.md).
-- DSH APIs, Host/client lifecycle, installation compatibility, or runtime support: [DSH compatibility](references/dsh-compatibility.md).
-- Product behavior: [README](../../../README.md) and [usage](../../../docs/USAGE_zh-CN.md).
-- Architecture and lifecycle: [architecture](../../../docs/ARCHITECTURE.md) and [loader contract](../../../docs/LOADER_CONTRACT.md).
-- Public interfaces: start with the [API surface index](../../../docs/API_SURFACES.md), then consult the [HTTP API](../../../docs/API.md) and [frontend integration](../../../docs/FRONTEND_INTEGRATION_zh-CN.md).
-- Assembler ownership, dependency admission, installation order, or Standard versus legacy Advanced behavior: [independent Assembler integration](../../../docs/ASSEMBLER_INTEGRATION.md).
-- Message or prompt behavior: [DSH message flow](../../../docs/DSH_MESSAGE_FLOW.md) and [prompt pipeline](../../../docs/PROMPT_PIPELINE.md).
-- Prompt Trace, historical provenance, or v3 consumers: [Prompt API v3](../../../docs/PROMPT_API_V3.md).
-- Automated, Host, browser, or external integration acceptance: [developer verification](../../../docs/TESTING.md).
-- Trust boundaries: [security](../../../SECURITY.md) and [RP secure mode](../../../docs/RP_SECURE_MODE.md).
+- [公开接口](../../../docs/API_SURFACES.md)中，v1 管当前资源与配置，v2 管 RP 操作，v3 管历史装配记录与官方引用。查询历史时，区分来源字段原文、运行时装配结果和当次留存的记录，不能用当前配置推断历史正文。
+- [标准 Assembler](../../../docs/ASSEMBLER_INTEGRATION.md)独立安装并启用，负责策略和请求排列。Tavern 负责来源内容、解析和权限。说明[提示词处理](../../../docs/PROMPT_PIPELINE.md)时统一用“装配”（assemble / assembly），保留代码原名。
+- 涉及 DSH 服务、客户端生命周期或迁移时，参考 [DSH 兼容性](references/dsh-compatibility.md)。其他常用入口有[架构](../../../docs/ARCHITECTURE.md)、[安全边界](../../../SECURITY.md)和[开发验证](../../../docs/TESTING.md)。
 
-These are topic entry points, not a reading checklist. Small edits can use the affected file and nearby evidence directly.
+## 判断项目状态
 
-For API changes, distinguish current resources/configuration, runtime assembly, and historical assembly records; also distinguish source-field originals from assembled text. Check the linked contracts before proposing overlapping endpoints or treating one representation as another.
+开发计划表达意图，当前实现看任务分支的代码和测试。资料冲突时，指出影响结论的版本和行为差异。
 
-Use **装配 / assemble / assembly** for prompt preparation in explanations and documentation. Preserve actual code identifiers such as `compilePresetForDsh` when referring to implementation.
+集成基线看远端 `dev` 的具体提交，部署状态看实际运行的构建。已发布版本以发布产物或项目明确指定且有对应标签和文档的版本为准。仅有标签不足以认定发布。无法核实远端时，注明所用本地引用及其局限。
