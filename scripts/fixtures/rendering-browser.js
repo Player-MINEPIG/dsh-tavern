@@ -1,7 +1,8 @@
+import './empty-rendering-cache.js'
 import React from 'react'
 import {createRoot} from 'react-dom/client'
 import {flushSync} from 'react-dom'
-import {MessageContent,prepareCardDocument} from '../../packages/client/src/play/scripted-content.js'
+import {MessageContent} from '../../packages/client/src/play/scripted-content.js'
 import {renderingTrust as trust} from '../../packages/client/src/play/rendering-trust.js'
 import {ConversationSettingsPanel} from '../../packages/client/src/conversation-panel.js'
 import {setClientUiSettings} from '../../packages/client/src/i18n.js'
@@ -25,8 +26,13 @@ try{
  doc().getElementById('plus').click();await pause(60);check('clean-room jquery subset uses the card DOM bridge',doc().getElementById('count').textContent==='4')
  const old=doc();render();await pause(30);doc().getElementById('plus').click();await pause(60);check('repeat rendering preserves approved dependency runtime',doc().getElementById('count').textContent==='5')
  trust.revoke(owner,script);await pause(100);old.getElementById('plus').click();check('revocation destroys old listeners and shows a blocked fallback',old.getElementById('count').textContent==='5'&&container.querySelector('[role=alert]'))
- await stage(script,code);render(wrapper,'two');await pause(160);check('scope switch starts a fresh approved runtime',doc().getElementById('count').textContent==='3')
- render(wrapper,'two',{enabled:false});await pause(80);check('global script disable never resolves remote HTML',!doc()?.getElementById('plus'))
+ await stage(script,code);render(wrapper,'two')
+ for(let i=0;i<150&&doc()?.getElementById('count')?.textContent!=='3';i++)await pause(20)
+ check('scope switch starts a fresh approved runtime',doc().getElementById('count').textContent==='3')
+ render(wrapper,'two',{enabled:false});await pause(80)
+ const inert=doc()
+ inert?.getElementById('plus')?.click();await pause(100)
+ check('disabled scripts leave sanitized static content inert',inert?.getElementById('count')?.textContent==='0'&&!inert.querySelector('script'))
  let listener=null,disposed=0
  const binding={getSnapshot:()=>({version:1,scope:{sessionId:'bound'},revision:1,status:'available',variables:{stat_data:{hp:7},schema:{}}}),subscribe:fn=>{listener=fn;return()=>{listener=null}},dispose:()=>{disposed++}}
  const variableHtml='<body><output id="hp"></output><script>document.getElementById("hp").textContent=String(getVariables({type:"message"}).stat_data.hp);TavernUI.onVariables(snapshot=>document.getElementById("hp").textContent=String(snapshot.variables.stat_data.hp));</script></body>'
@@ -37,16 +43,18 @@ try{
  render(variableHtml,'pending',{createBinding:signal=>new Promise(resolve=>{resolveBinding=resolve;signal.addEventListener('abort',()=>{aborted=true})})});await pause(50)
  render('Gone','other');resolveBinding(binding);await pause(80);check('switch during binding load aborts and disposes stale result',aborted&&disposed===2&&!container.querySelector('iframe'))
  trust.clear()
- let guard
+ let guard, updated
  const character={source:{raw:{data:{extensions:{tavern_helper:[['scripts',[{name:'Fixture helper',content:'TavernUI.getContext()'}]],['variables',{}]],regex_scripts:[{replaceString:wrapper}]}}}}}
  const client={getCharacter:async()=>({character}),getFile:async()=>({content:'{"schemaVersion":1,"rules":[]}'})}
- flushSync(()=>root.render(React.createElement(ConversationSettingsPanel,{client,activeSnapshot:{selection:{characterCardId:'fixture'}},settings:{textScale:1,actionScale:1},status:{text:'Saved'},update:()=>{},reset:()=>{},close:()=>{},registerBeforeLeave:fn=>{guard=fn;return()=>{guard=null}}})))
+ flushSync(()=>root.render(React.createElement(ConversationSettingsPanel,{client,activeSnapshot:{selection:{characterCardId:'fixture'}},settings:{textScale:1,actionScale:1},status:{text:'Saved'},update:value=>{updated=value},reset:()=>{},close:()=>{},registerBeforeLeave:fn=>{guard=fn;return()=>{guard=null}}})))
  await pause(120);check('unified page mounts appearance regex and external controls',container.querySelectorAll('[role=tab]').length===3&&container.querySelector('.dtv-bubble-editor')&&container.querySelector('.dtv-regex-panel')&&container.querySelector('.dtv-rendering-settings'))
  container.querySelectorAll('[role=tab]')[2].click();await pause(20)
  const button=text=>[...container.querySelectorAll('button')].find(el=>el.textContent===text)
- button('Stage inline source for review').click();await pause(60);check('settings stages exact helper source and digest without approving',container.querySelector('.dtv-rendering-settings textarea')?.value==='TavernUI.getContext()'&&!trust.inspect(owner,owner+':scripts[0]').approved)
- button('Content reviewed: allow restricted execution').click();await pause(30);check('settings approval is reflected by exact source trust record',trust.inspect(owner,owner+':scripts[0]').approved)
- button('Revoke and clear').click();await pause(20);check('settings revoke clears approved content',trust.inspect(owner,owner+':scripts[0]')===null)
+ const helper=container.querySelector('.dtv-script-entry'),toggle=helper?.querySelector('input[type=checkbox]')
+ check('helper source is read-only',helper?.querySelector('textarea[readonly]')?.value==='TavernUI.getContext()')
+ const initial=toggle.checked;toggle.click();await pause(40)
+ const entry=updated?.scriptEnablement?.entries[0]
+ check('helper checkbox updates only owner-scoped enablement',entry?.owner===owner&&entry.enabled===!initial&&Object.keys(entry).length===3)
  container.querySelectorAll('[role=tab]')[1].click();await pause(20);button('New rule').click();await pause(20)
  const originalConfirm=window.confirm;window.confirm=()=>false;check('unified shell navigation protects unsaved regex changes',guard()===false);window.confirm=originalConfirm
  root.unmount();trust.clear();check('unmount clears all cards and unified controls',!container.children.length)
