@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url'
 
 const runtimeRoot = process.env.DSH_TAVERN_PROMPT_COMPAT_ROOT
 
-test('official plugin admission accepts 0.2.2 and the supported alpha and RC lines', { skip: !runtimeRoot }, async () => {
+test('official plugin admission accepts 0.2.2 and supported alpha and numeric RCs', { skip: !runtimeRoot }, async () => {
   const require = createRequire(join(resolve(runtimeRoot), 'package.json'))
   const { satisfies } = require('semver')
   const { evaluatePluginCompatibility } = await import(pathToFileURL(require.resolve('@deepseek-ai/dsh-app-boot')).href)
