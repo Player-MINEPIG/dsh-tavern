@@ -1,6 +1,6 @@
 {
   "name": "pmp-dsh-tavern",
-  "version": "3.2.0",
+  "version": "3.3.1",
   "description": "A SillyTavern compatibility plugin that keeps DSH authoritative over sessions and execution, with frontend and backend APIs for composing Tavern capabilities with native DSH features.",
   "type": "module",
   "main": "packages/tavern-loader/src/bundle.js",
@@ -130,6 +130,7 @@
     "@deepseek-ai/dsh-util-crypto": "0.3.0-rc.1",
     "dsh-prompt-assembler": "https://github.com/Player-MINEPIG/dsh-prompt-assembler/archive/44ca900e8bf08fee0443e2831164a613f406a392.tar.gz",
     "esbuild": "^0.28.2",
+    "linkedom": "0.18.13",
     "react": "18.3.1",
     "react-dom": "18.3.1"
   },
@@ -155,9 +156,14 @@
     "dompurify": "3.5.2",
     "json5": "2.2.3",
     "katex": "0.18.2",
-    "linkedom": "0.18.13",
     "marked": "18.0.10",
     "quickjs-emscripten-core": "0.31.0",
     "yaml": "2.9.1"
+  },
+  "overrides": {
+    "linkedom": {
+      "htmlparser2": "11.0.0",
+      "domutils": "4.1.2"
+    }
   }
 }

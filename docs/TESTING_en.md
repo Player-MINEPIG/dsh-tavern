@@ -1,13 +1,15 @@
 # Development verification
+This branch extends the RC1 compatibility commit that contains v3.3.0. RC4 official dependencies were checked for admission, Host behavior and temporary V0/V1→V4 and V3/V4 repair fixtures. The migration tool adds only the explicitly verified RC4 codec release, not future RC5.
+
 
 [简体中文](TESTING.md)
 
 This guide explains how to verify the current implementation; it does not record acceptance results for a particular release. Select checks by change scope, then add integration evidence for the affected DSH interfaces.
 
-Run admission and standard Host checks against 0.2.2-rc.1 / 0.2.3-alpha.3 / 0.3.0-rc.1 / 0.3.0-rc.4 dependency roots. Future RC and final-release values in range tests exercise policy, not those runtimes. Web acceptance also covers opening and unpinning RP / Trace entries folded into More in narrow windows, session switching, returning to blank drafts and restoration after removal.
+Run admission and standard Host checks against 0.2.2-rc.1 / 0.2.3-alpha.3 / 0.3.0-rc.1 dependency roots. Future RC and final-release values in range tests exercise policy, not those runtimes. Web acceptance also covers opening and unpinning RP / Trace entries folded into More in narrow windows, session switching, returning to blank drafts and restoration after removal.
 
 <a id="backend-compatibility"></a>
-## 3.2.0 compatibility
+## 3.3.0 compatibility
 
 The source supports `>=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3 || >=0.3.0-rc.0 <0.3.0-rc.-`. Test Standard Assembler 1.2.2 with DSH 0.2.2-rc.1, 0.2.3-alpha.3 and 0.3.0-rc.1 paired with Cordis 4.1.0, 4.2.0-alpha.2 and 4.2.0 respectively.
 
@@ -93,16 +95,16 @@ For this compatibility boundary, additionally check all five resources through c
 
 Run `node --test test/tavern-bundle.test.mjs` and `npm test` to verify that Tavern only consumes the independent service and creates no Host or standalone-client copy. Package contents and lifecycle are separate boundaries and need separate checks. Run `DSH_TAVERN_PROMPT_COMPAT_ROOT=<official dependency directory> node --test test/host-client-discovery.test.mjs` to verify that the declared Host file is anchored by the official patch loader and advertises Tavern in the official browser module graph.
 
-Use a temporary profile outside the development checkout, retaining DSH's `nodeLinker: hoisted` and `autoInstallPeers: false`. Produce two separate tarballs with `npm run pack:release -- --assembler node_modules/dsh-prompt-assembler`. Install and enable Assembler 1.2.2 before Tavern 3.2.0. Check that Tavern declares no `bundleDependencies`, regular Assembler subdependency or nested Assembler files. Verify the development release tarball and lockfile through clean `npm ci --legacy-peer-deps`; do not rely on npm version 1.2.2 being available.
+Use a temporary profile outside the development checkout, retaining DSH's `nodeLinker: hoisted` and `autoInstallPeers: false`. Produce two separate tarballs with `npm run pack:release -- --assembler node_modules/dsh-prompt-assembler`. Install and enable Assembler 1.2.2 before Tavern 3.3.0. Check that Tavern declares no `bundleDependencies`, regular Assembler subdependency or nested Assembler files. Verify the development release tarball and lockfile through clean `npm ci --legacy-peer-deps`; do not rely on npm version 1.2.2 being available.
 
-Run these checks against 0.2.2-rc.1 / 0.2.3-alpha.3 / 0.3.0-rc.1 / 0.3.0-rc.4:
+Run these checks against 0.2.2-rc.1 / 0.2.3-alpha.3 / 0.3.0-rc.1:
 
 1. Install Tavern alone. Confirm an actionable missing-Assembler diagnostic and no private instance. Also test Assembler installed but disabled, and a running service below the required version.
 2. Enable both bundles in either order and in one startup. Confirm one final Assembler runtime, one assembly API registration and one independent configuration entry. A third consumer, Tavern and independent Assembler must use the same service and strategy store.
 3. Compare the actual Host service `version`, Tavern SDK resolution path and independent package version. Import success, directory presence or a successful install command does not establish service availability. A compatible SDK must not hide an incompatible running service.
 4. Open both the independent assembler and Tavern editor. Save and apply strategies, checking refresh synchronization, unsaved drafts, session switching and closing. Tavern's client must not register another standalone Assembler configuration entry or overlay.
 5. Disable, reenable and remove Tavern. Independent Assembler, a third consumer, saved strategies and session selections must remain; Tavern sources and provider must be released. Then disable or remove Assembler and confirm consumers stop without restoring a private copy.
-6. Upgrade from 3.0.5 or a bundled candidate. Preserve default Assembler storage. Separately use custom `assemblerStorageDir` and formerly forwarded security settings to exercise the [upgrade procedure](INSTALLATION_en.md#upgrade-to-3-2-0). Reject the obsolete field before new resource writes. After moving settings to the independent component and removing the old field, retain readable strategies and selections.
+6. Upgrade from 3.0.5 or a bundled candidate. Preserve default Assembler storage. Separately use custom `assemblerStorageDir` and formerly forwarded security settings to exercise the [upgrade procedure](INSTALLATION_en.md#upgrade-to-3-3-0). Reject the obsolete field before new resource writes. After moving settings to the independent component and removing the old field, retain readable strategies and selections.
 
 In the real GUI, separately install the final Release attachment URL and a fixed Git revision. Record the entered address, profile/lock source and actual loaded versions. Reject Release webpage addresses; repository installation must not select an attachment automatically. Stop a CLI target Host before installation; GUI operations follow their own reload or restart prompts. Preserve an upgrade copy and never run removal experiments in real user profiles.
 
@@ -149,6 +151,11 @@ Current DSH acceptance covers the stock Standard backend only. Legacy advanced H
 ## Invalid playthrough archive and cleanup regression
 
 Run `node --test test/play-maintenance.test.mjs test/play-cleanup.test.mjs test/play-archive.test.mjs` and `node scripts/verify-play-maintenance-browser.mjs`. Temporary workspaces cover archive of multiple diagnostic failures, including corruption, missing data, and read failures, while preserving healthy runs and drafts, CAS, and workspace identity. Cleanup separately covers strict all-reference absence, surviving branches, empty references, cancellation, case aliases, shared import context, interrupted cleanup, and restore conflicts. The Chrome fixture checks real React buttons, counts, older Hosts, and response isolation after switching or unmounting.
+
+
+Run `node --test test/generation-recovery.test.mjs` to check the composition of keyed session creation, message submission and revision-checked file writes after losing a response. It also checks that command repair can publish a verified reply without sending another input.
+
+The Node 24 and 26 PR jobs run failure injection for rollbacks, generation, creation and root detachment. The release job installs the supported DSH version and runs `test/maintenance-tools-host.test.mjs` and `test/draft-native-controls-host.test.mjs` against a temporary workspace with an offline provider. Run `node scripts/verify-playthrough-rollback-browser.mjs` to verify in Chrome that clicking rollback opens the saved child.
 
 Set `DSH_TAVERN_PROMPT_COMPAT_ROOT` to the target official runtime and run `node --test test/maintenance-tools-host.test.mjs`. Real Cordis, tools, and Session controller check default-disabled behavior, opt-in, preview, clean, restore, remount, and disposal while native sessions remain unchanged. This uses temporary data and no real model calls.
 

@@ -1,5 +1,27 @@
 # Changelog
 
+## 3.3.1 — DSH 0.3.0 RC compatibility and DOM security
+
+- 在保留 3.3.0 周目修复与回滚/恢复实现的基础上扩展数字 RC 准入、Cordis 4.2.1 和共享 Assembler 兼容。实际验证 RC4；正式版及未来 RC 仍需另行验证。
+- 更新 DOMPurify 3.5.2 和 LinkeDOM 0.18.13，QuickJS 虚拟 DOM 的静态实体表使用受限解码。
+- 新版本仅通过 GitHub Releases 分发，依赖的独立 Assembler 1.2.3 需先安装启用。
+
+- Extend numeric RC admission, Cordis 4.2.1 and shared Assembler compatibility while preserving the 3.3.0 playthrough repair and recovery implementation. RC4 verified; final and future RC runtime behavior needs separate verification.
+- Update DOMPurify to 3.5.2 and LinkeDOM to 0.18.13, with scoped static entity-table decoding in the QuickJS virtual DOM.
+- Distribute only through GitHub Releases; install and enable independent Assembler 1.2.3 first.
+
+## 3.3.0 — Playthrough repair
+
+- 同周目回退组合带回执的会话分支和按版本写入时间线。调用方保存进度，Host 验证检查点归属。创建前的只读检查超时可直接重试，中断后可核对并继续，回退后在首个新楼层出现前切换回复也能回到正确子会话。
+- Same-playthrough rollbacks compose a keyed session fork with a revision-checked timeline write. The caller records progress under a Host-enforced checkpoint. A stalled read before fork creation can be retried immediately. Switching replies before the first new QA preserves the rollback child.
+
+- 重新生成回复和重试停止的提问会保留原生请求 ID。刷新后可接回子会话并登记已核实的回复。开场草稿、新分支周目和根会话解绑支持在写入中断后恢复。
+- Reply generation and stopped-request retries keep a durable native request identity. Reopening the playthrough can recover the child and verified reply. Draft creation, forks into new playthroughs and root detachment can resume partial publication.
+- 修复 [#28](https://github.com/Player-MINEPIG/dsh-tavern/issues/28) 涉及的楼层坐标版本问题。新记录保存版本；旧引用只在原生历史能核实时恢复，来源不明的记录会列出原因。
+- 新增 `/tavern-repair preview` 与 `/tavern-repair`。可预览或备份后修复缺失问答、未接回的续写和取消后误记的楼层。侧栏 **周目 ⋯ → 修复周目** 在 RP 工作区新开普通会话，先执行程序化修复，再将待处理项交给 Agent。
+- From 3.2.0, update Tavern and keep the enabled independent Assembler 1.2.0. New QA references store their session format. Recovery checks old references against durable DSH history and reports ambiguous coordinates.
+- Preview or apply workspace repairs in chat, or choose **⋯ → Repair playthrough** for a single run. The repair chat backs up changes, recovers verified QA and continuations, removes qualifying cancelled reply references and hands unresolved issues to its agent.
+
 ## 3.2.0 — DSH 0.2.2-rc.1 compatibility
 
 - Requires independent Assembler 1.2.0, Cordis 4.1.0 and Node >=24.9.0.

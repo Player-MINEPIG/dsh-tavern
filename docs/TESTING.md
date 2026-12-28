@@ -1,13 +1,15 @@
 # 开发验证
+本分支以 v3.3.0 的 RC1 适配提交为基线。已使用 RC4 官方依赖验证准入、Host 行为及临时 V0/V1→V4、V3/V4 修复样本；迁移工具只额外开放已验证的 RC4 格式库，不自动开放将来的 RC5。
+
 
 [English](TESTING_en.md)
 
 本文说明如何验证当前实现，不记录某次发布的验收结果。先按改动范围选择检查，再为受影响的 DSH 接口补充集成证据。
 
-分别使用 0.2.2-rc.1 / 0.2.3-alpha.3 / 0.3.0-rc.1 / 0.3.0-rc.4 依赖根验证准入与标准 Host 行为。范围测试中的未来 RC 和正式版只检查版本策略，不表示已实际运行该版本。Web 验收额外检查窄窗口中 RP / Trace 被收进“更多”后的打开与取消固定、会话切换、空白草稿返回和卸载恢复。
+分别使用 0.2.2-rc.1 / 0.2.3-alpha.3 / 0.3.0-rc.1 依赖根验证准入与标准 Host 行为。范围测试中的未来 RC 和正式版只检查版本策略，不表示已实际运行该版本。Web 验收额外检查窄窗口中 RP / Trace 被收进“更多”后的打开与取消固定、会话切换、空白草稿返回和卸载恢复。
 
 <a id="backend-compatibility"></a>
-## 3.2.0 兼容范围
+## 3.3.0 兼容范围
 
 源码兼容范围为 `>=0.2.2-rc.1 <0.2.3-0 || 0.2.3-alpha.3 || >=0.3.0-rc.0 <0.3.0-rc.-`。使用标准 Assembler 1.2.2 分别验证 DSH 0.2.2-rc.1、0.2.3-alpha.3 和 0.3.0-rc.1，对应 Cordis 4.1.0、4.2.0-alpha.2 和 4.2.0。
 
@@ -93,16 +95,16 @@ node --test test/dsh017-host-migration.test.mjs test/dsh017-client-sessions.test
 
 运行 `node --test test/tavern-bundle.test.mjs` 与 `npm test`，验证 Tavern 只消费独立服务，不创建 Host 或独立客户端副本。包内容与 lifecycle 是两个边界，分别检查。运行 `DSH_TAVERN_PROMPT_COMPAT_ROOT=<官方依赖目录> node --test test/host-client-discovery.test.mjs`，检查官方 patch loader 锚定声明的 Host 文件，并在官方浏览器模块图中发现 Tavern。
 
-使用开发 checkout 之外的临时 profile，保留 DSH 的 `nodeLinker: hoisted` 与 `autoInstallPeers: false`。通过 `npm run pack:release -- --assembler node_modules/dsh-prompt-assembler` 生成两个独立 tgz，先安装并启用 Assembler 1.2.2，再安装 Tavern 3.2.0。检查 Tavern 包没有 `bundleDependencies`、普通 Assembler 子依赖或嵌套 Assembler 文件。开发依赖的发布包与 lockfile 也要通过干净的 `npm ci --legacy-peer-deps` 验证，不能依赖 npm 上存在 1.2.2。
+使用开发 checkout 之外的临时 profile，保留 DSH 的 `nodeLinker: hoisted` 与 `autoInstallPeers: false`。通过 `npm run pack:release -- --assembler node_modules/dsh-prompt-assembler` 生成两个独立 tgz，先安装并启用 Assembler 1.2.2，再安装 Tavern 3.3.0。检查 Tavern 包没有 `bundleDependencies`、普通 Assembler 子依赖或嵌套 Assembler 文件。开发依赖的发布包与 lockfile 也要通过干净的 `npm ci --legacy-peer-deps` 验证，不能依赖 npm 上存在 1.2.2。
 
-在 0.2.2-rc.1 / 0.2.3-alpha.3 / 0.3.0-rc.1 / 0.3.0-rc.4 分别执行以下检查：
+在 0.2.2-rc.1 / 0.2.3-alpha.3 / 0.3.0-rc.1 分别执行以下检查：
 
 1. 只装 Tavern，确认缺失 Assembler 的提示可操作，且没有私有 Assembler 被创建。再检查 Assembler 已安装但未启用，以及实际服务低于必需版本的情况。
 2. 依次和同时启用两个 bundle。确认最终只有一个 Assembler 运行实例、一组装配 API 与一个独立配置入口。第三个消费者、Tavern 和独立 Assembler 应读取同一服务与策略库。
 3. 比较 Host 实际服务 `version`、Tavern SDK 解析地址和独立包版本。不以包导入成功、目录存在或安装命令退出成功代替服务验证。SDK 兼容但服务版本不兼容时仍须明确拒绝。
 4. 打开独立装配器与 Tavern 编辑器，保存并应用策略，核对刷新同步、未保存草稿、会话切换与关闭。Tavern 的客户端不得注册第二个独立 Assembler 配置入口或 overlay。
 5. 停用、重新启用和卸载 Tavern。独立 Assembler、第三个消费者、已保存策略与会话选择应保留；Tavern 来源和 provider 应释放。再停用或卸载 Assembler，确认消费者停止，不恢复私有副本。
-6. 从 3.0.5 或内嵌候选升级。保留默认 Assembler 目录，另以自定义 `assemblerStorageDir` 和原先转发的安全配置验证[升级步骤](INSTALLATION.md#upgrade-to-3-2-0)。旧字段必须在写入新资源前被拒绝；移到独立配置并删除旧字段后，原策略和选择仍可读取。
+6. 从 3.0.5 或内嵌候选升级。保留默认 Assembler 目录，另以自定义 `assemblerStorageDir` 和原先转发的安全配置验证[升级步骤](INSTALLATION.md#upgrade-to-3-3-0)。旧字段必须在写入新资源前被拒绝；移到独立配置并删除旧字段后，原策略和选择仍可读取。
 
 真实 GUI 另分别使用最终 Release 附件直链与固定 Git 提交地址安装，记录输入、profile/lock 解析来源及实际加载版本。Release 网页地址应被拒绝，仓库安装不应自行选择附件。安装前停止 CLI 目标 Host；GUI 按自己的重载或重启提示操作。保留升级前副本，不在真实用户 profile 中执行卸载试验。
 
@@ -149,6 +151,11 @@ node --test test/play-sessions.test.mjs
 ## 失效周目归档与清理回归
 
 运行 `node --test test/play-maintenance.test.mjs test/play-cleanup.test.mjs test/play-archive.test.mjs` 和 `node scripts/verify-play-maintenance-browser.mjs`。临时工作区覆盖诊断中无法打开的多周目归档，包括损坏、缺失和读取错误；同时检查健康周目与草稿保留、CAS 和工作区切换。清理单独覆盖全部引用缺失的严格判据、存活分支、空引用、取消、大小写目录别名、共享导入上下文、中断与恢复冲突。Chrome 夹具验证真实 React 按钮、结果数量、旧 Host、切换和卸载后的响应隔离。
+
+
+运行 `node --test test/generation-recovery.test.mjs`，验证丢失响应后如何组合带回执的会话创建、提问和文件版本写入，以及修复命令能否登记已核实的回复并避免重复发送。
+
+PR 的 Node 24/26 全量任务包含回退、生成、创建和根会话解绑的故障注入测试。发布检查还安装固定版本的官方 DSH，在离线 provider 和临时工作区运行 `test/maintenance-tools-host.test.mjs` 与 `test/draft-native-controls-host.test.mjs`。Chrome 通过 `node scripts/verify-playthrough-rollback-browser.mjs` 验证点击回退实际打开已保存的子会话。
 
 设置 `DSH_TAVERN_PROMPT_COMPAT_ROOT` 为目标官方 runtime 后运行 `node --test test/maintenance-tools-host.test.mjs`。真实 Cordis、工具与 Session controller 验证默认关闭、启用、预览、清理、恢复、重新挂载和卸载后工具释放，并对照原生会话未变。该测试只使用临时数据，不调用真实模型。
 
